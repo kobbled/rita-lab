@@ -1,0 +1,32 @@
+# RiTa Lab: static site plus /words/* proxied to wordtools, so the app can call
+# /words/api/... as same-origin on both rita.lab and wikipi.local/rita/.
+
+(rita_site) {
+	root * /srv/sites/rita-playground
+	# vendor/ paths are versioned (rita-4.1.0), so cache them; revalidate everything else
+	@vendor path /vendor/*
+	header @vendor Cache-Control "public, max-age=31536000, immutable"
+	@notvendor not path /vendor/*
+	header @notvendor Cache-Control "no-cache"
+	file_server
+}
+
+http://rita.lab {
+	redir /words /words/
+	handle_path /words/* {
+		reverse_proxy wordtools:8000
+	}
+	handle {
+		import rita_site
+	}
+}
+
+# Inside the :80 catch-all (wikipi.local / IP):
+#	redir /rita /rita/
+#	handle_path /rita/* {
+#		import rita_site
+#	}
+#	redir /words /words/
+#	handle_path /words/* {
+#		reverse_proxy wordtools:8000
+#	}

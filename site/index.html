@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RiTa Lab</title>
+<link rel="stylesheet" href="css/lab.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">RiTa Lab</a>
+  <span class="status">
+    RiTa <span id="ritaVersion">…</span>
+    · <span id="wtBadge" class="badge" title="wordtools API (rhymes, WordNet, Wiktionary)">wordtools …</span>
+  </span>
+</header>
+
+<div class="layout">
+  <nav id="nav" aria-label="Sections"></nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p class="pad">RiTa Lab needs JavaScript.</p></noscript>
+<!-- Classic script first: defines the global RiTa before the modules run -->
+<script src="vendor/rita-4.1.0/rita.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+# RiTa Lab
+
+Offline writing tools for poetry, song lyrics and fiction, built on [RiTa](https://rednoise.org/rita/) 4.1.0. It's a static site with no build step: plain HTML, CSS and ES modules, and RiTa runs in the browser. It's served from a Raspberry Pi homelab ("wikipi") at `http://rita.lab` and `http://wikipi.local/rita/`.
+
+Word data that RiTa doesn't bundle (WordNet senses, Wiktionary definitions) comes from the companion **wordtools** API, which Caddy proxies at `/words/api/` on the same origin.
+
+## Layout
+
+```
+site/
+  index.html            shell: header, sidebar, <main id="view">
+  css/lab.css           light/dark tokens and shared components
+  js/app.js             hash router (#/tools/word/light, #/workbench, #/library ...)
+  js/lib/               dom helpers, localStorage, seed bar, output panel,
+                        favourites, Markdown export, wordtools client
+  js/views/             one module per page; render(args) -> { el, title, cleanup?, mounted? }
+  vendor/rita-4.1.0/    rita.min.js (+ .map) and RiTa's GPL-3.0 LICENSE
+deploy/Caddyfile.snippet   how Caddy serves it
+deploy.sh               rsync site/ to wikipi
+```
+
+## Conventions
+
+- **Seeded runs.** Call `nextSeed()` once at the start of a generation run; it seeds RiTa and returns the seed. The seed bar lets you pin, type or re-roll a seed. Results show the seed they came from.
+- **Outputs** go through `outputPanel()`, which gives copy, ★ favourite and copy-as-Markdown (vault frontmatter: `Created`, `source`, `generator`, `seed`).
+- **Clipboard** falls back to `execCommand('copy')`, because the site is plain HTTP and `navigator.clipboard` needs HTTPS.
+- **Storage** is `localStorage` under the `ritalab.` prefix. It's per browser and per address, so `rita.lab` and `wikipi.local/rita/` keep separate data.
+
+## Develop and deploy
+
+Edit the files under `site/`, then:
+
+```bash
+DRY_RUN=1 ./deploy.sh   # show what would change
+./deploy.sh             # rsync to wikipi:/srv/sites/rita-playground/
+```
+
+Then reload the page. Caddy sends `Cache-Control: no-cache` for everything except `vendor/`, so edits show up straight away.
+
+For local testing without the Pi, any static server works (`python3 -m http.server -d site`), but the wordtools panels will show as offline.
+
+## Roadmap
+
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (this shell) is done; M5 is the RiScript workbench.
+
+## Licences
+
+RiTa is GPL-3.0 (`site/vendor/rita-4.1.0/LICENSE`). No licence has been chosen for the RiTa Lab code yet. Because it ships RiTa, a public repository would be distributing GPL code, so GPL-3.0 is the simplest choice.
