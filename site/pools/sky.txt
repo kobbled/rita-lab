@@ -1,0 +1,26 @@
+# Sky and night
+aurora
+comet
+constellation
+dawn
+dusk
+eclipse
+evening
+galaxy
+horizon
+meteor
+midnight
+moon
+moonlight
+nebula
+night
+planet
+shadow
+star
+starlight
+sun
+sunrise
+sunset
+twilight
+void
+zenith

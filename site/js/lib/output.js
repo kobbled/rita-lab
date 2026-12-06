@@ -1,9 +1,10 @@
 // Output panel: shows a run's results with copy, favourite and copy-as-Markdown.
-import { h, copyWithToast, toast } from './dom.js';
+import { h, copyWithToast, toast, download } from './dom.js';
 import { isFavourite, toggleFavourite } from './favourites.js';
 import { toMarkdown } from './markdown.js';
 
 export function outputPanel({ generator, emptyText = 'Nothing generated yet.' } = {}) {
+  const fileStem = () => `${String(generator).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${current.seed}`;
   const head = h('div', { class: 'output-head' });
   const list = h('div', {}, h('p', { class: 'empty' }, emptyText));
   const el = h('section', { class: 'card output' }, head, list);
@@ -29,11 +30,13 @@ export function outputPanel({ generator, emptyText = 'Nothing generated yet.' } 
   function show(texts, { seed } = {}) {
     current = { texts, seed };
     const meta = { generator, seed };
-    head.replaceChildren(
+    head.replaceChildren(...[
       h('span', { class: 'meta' }, `${texts.length} result${texts.length === 1 ? '' : 's'} · seed ${seed}`),
       h('button', { class: 'ghost', type: 'button', onclick: () => copyWithToast(texts.join('\n\n'), 'Copied all') }, 'Copy all'),
       h('button', { class: 'ghost', type: 'button', onclick: () => copyWithToast(toMarkdown(texts.map(text => ({ text })), meta), 'Copied as Markdown') }, 'Copy as Markdown'),
-    );
+      texts.length > 1 ? h('button', { class: 'linkish', type: 'button', title: 'Download as plain text, one result per paragraph', onclick: () => download(`${fileStem()}.txt`, texts.join('\n\n') + '\n', 'text/plain') }, '.txt') : null,
+      texts.length > 1 ? h('button', { class: 'linkish', type: 'button', title: 'Download as Markdown with frontmatter', onclick: () => download(`${fileStem()}.md`, toMarkdown(texts.map(text => ({ text })), meta)) }, '.md') : null,
+    ].filter(Boolean));
     list.replaceChildren(...texts.map(text => h('div', { class: 'result' },
       h('pre', {}, text),
       h('div', { class: 'actions' },
@@ -49,5 +52,5 @@ export function outputPanel({ generator, emptyText = 'Nothing generated yet.' } 
     list.replaceChildren(h('pre', { class: 'err' }, msg));
   }
 
-  return { el, show, error, get current() { return current; } };
+  return { el, show, error, setGenerator(g) { generator = g; }, get current() { return current; } };
 }

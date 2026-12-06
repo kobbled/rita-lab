@@ -1,0 +1,13 @@
+{
+  "note": "Starter word pools for the workbench. One word or phrase per line; # starts a comment. M9 builds the full theme pools.",
+  "pools": [
+    { "file": "colors", "title": "Colours", "pos": "jj" },
+    { "file": "birds", "title": "Birds", "pos": "nn" },
+    { "file": "trees", "title": "Trees and plants", "pos": "nn" },
+    { "file": "weather", "title": "Weather", "pos": "nn" },
+    { "file": "sky", "title": "Sky and night", "pos": "nn" },
+    { "file": "feelings", "title": "Feelings (abstract nouns)", "pos": "nn" },
+    { "file": "motion", "title": "Verbs of motion", "pos": "vb" },
+    { "file": "textures", "title": "Textures", "pos": "jj" }
+  ]
+}

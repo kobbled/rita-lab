@@ -1,0 +1,26 @@
+# Weather
+breeze
+cloud
+dew
+drizzle
+drought
+fog
+frost
+gale
+hail
+haze
+lightning
+mist
+monsoon
+rain
+rainbow
+sleet
+snow
+squall
+storm
+sunlight
+thaw
+thunder
+tempest
+whirlwind
+wind

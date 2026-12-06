@@ -2,7 +2,7 @@
 :root {
   --bg: #fafaf7; --fg: #1d1d1b; --muted: #6b6b66; --card: #fff; --line: #e3e2dc;
   --accent: #3b5bdb; --accent-fg: #fff; --chip: #eef1fb; --chip-fg: #2b44a8;
-  --ok: #2b8a3e; --bad: #c92a2a; --star: #e8a400;
+  --ok: #2b8a3e; --bad: #c92a2a; --star: #e8a400; --warn: #d9480f;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --radius: 10px;
 }
@@ -10,7 +10,7 @@
   :root {
     --bg: #161615; --fg: #ecebe6; --muted: #9a9993; --card: #1f1f1d; --line: #33332f;
     --accent: #8ca2ff; --accent-fg: #10152b; --chip: #262b3d; --chip-fg: #b7c4ff;
-    --ok: #69db7c; --bad: #ff8787; --star: #ffd43b;
+    --ok: #69db7c; --bad: #ff8787; --star: #ffd43b; --warn: #ffa94d;
   }
 }
 
@@ -45,7 +45,7 @@ nav span.todo small { opacity: .8; }
 main { padding: 20px 20px 64px; max-width: 980px; width: 100%; outline: none; }
 
 @media (max-width: 760px) {
-  .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   nav {
     display: flex; gap: 4px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line);
     padding: 8px; position: sticky; top: 0; background: var(--bg); z-index: 5;
@@ -126,3 +126,48 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 input[type=checkbox] { min-height: 0; width: 18px; height: 18px; padding: 0; margin: 0; accent-color: var(--accent); }
+
+/* ---- workbench (M5) ---- */
+.libbar .name-input { flex: 1 1 220px; font-weight: 600; }
+.libbar select { flex: 0 1 260px; min-width: 0; }
+button.linkish { background: none; border: 0; color: var(--accent); padding: 4px 6px; min-height: 32px; }
+button.linkish:hover { text-decoration: underline; }
+.warn-text { color: var(--warn); }
+.segs { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+button.seg { background: transparent; color: var(--fg); border-radius: 0; min-height: 34px; padding: 4px 12px; }
+button.seg.on { background: var(--accent); color: var(--accent-fg); }
+textarea.editor { min-height: 300px; line-height: 1.45; tab-size: 2; }
+textarea.pools { min-height: 120px; }
+label.check { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); cursor: pointer; }
+.msgs:not(:empty) { margin-top: 8px; display: grid; gap: 4px; }
+.msg { border-radius: 6px; padding: 6px 10px; font-size: 13px; border-left: 3px solid var(--muted); background: var(--bg); overflow-wrap: anywhere; white-space: pre-wrap; }
+.msg.err { border-color: var(--bad); color: var(--bad); }
+.msg.warn { border-color: var(--warn); }
+.msg.info { border-color: var(--accent); }
+.msg.ok { border-color: var(--ok); }
+.tabs { display: flex; gap: 2px; overflow-x: auto; margin: 4px 0 -1px; position: relative; z-index: 1; }
+button.tab {
+  background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: 0;
+  border-radius: 8px 8px 0 0; padding: 6px 12px; min-height: 38px; white-space: nowrap;
+}
+button.tab.on { background: var(--card); color: var(--fg); border-color: var(--line); }
+button.tab.ping::after { content: " •"; color: var(--accent); }
+.tabs + div > section.card:first-child { border-top-left-radius: 0; }
+pre.trace { margin: 0; max-height: 480px; overflow: auto; font: 12px/1.45 var(--mono); white-space: pre; }
+pre.code { margin: 6px 0; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; font: 13px/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.try { margin: 6px 0 0; font: 14px/1.5 Georgia, serif; white-space: pre-wrap; }
+pre.try:empty { display: none; }
+.cheat { border-top: 1px solid var(--line); padding: 10px 0; }
+.cheat.broken pre.code { border-style: dashed; border-color: var(--bad); }
+table.tx { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.tx th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 14px 6px 4px; }
+table.tx td { border-top: 1px solid var(--line); padding: 6px; vertical-align: top; }
+table.tx td:first-child { white-space: nowrap; }
+ul.tree, ul.tree ul { list-style: none; margin: 0; padding-left: 18px; }
+ul.tree { padding-left: 0; font-size: 14px; }
+ul.tree li { margin: 2px 0; }
+ul.tree li::before { content: "└ "; color: var(--line); }
+ul.tree .tag { margin-left: 6px; }
+code.k-undefined { color: var(--bad); }
+code.k-recursive, code.k-pool, code.k-variable { color: var(--muted); }
+code { font-family: var(--mono); font-size: .92em; }

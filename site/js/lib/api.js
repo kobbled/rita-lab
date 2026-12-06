@@ -2,13 +2,17 @@
 // wikipi.local, so the same absolute path is same-origin everywhere (no CORS).
 const BASE = '/words/api/';
 
-async function get(path, params, timeout = 10000) {
+async function get(path, params, timeout = 10000, init = {}) {
   const url = BASE + path + (params ? `?${new URLSearchParams(params)}` : '');
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), timeout);
   try {
-    const r = await fetch(url, { signal: ctl.signal });
-    if (!r.ok) throw new Error(`wordtools ${path}: HTTP ${r.status}`);
+    const r = await fetch(url, { ...init, signal: ctl.signal });
+    if (!r.ok) {
+      let detail = '';
+      try { detail = (await r.json()).detail; } catch { /* not JSON */ }
+      throw new Error(`wordtools ${path}: HTTP ${r.status}${typeof detail === 'string' && detail ? ` (${detail})` : ''}`);
+    }
     return await r.json();
   } catch (e) {
     if (e.name === 'AbortError') throw new Error(`wordtools ${path}: timed out`);
@@ -24,6 +28,14 @@ export const api = {
   rhymes: word => get('rhymes', { word }),
   thesaurus: word => get('thesaurus', { word }),
   define: word => get('define', { word }, 25000), // Wiktionary can be slow on a cold disk
+  related: (word, rel = 'synonyms') => get('related', { word, rel }, 20000),
+  // Shared library (/srv/apps/wordtools/library on wikipi)
+  libList: kind => get('library', kind ? { kind } : null, 5000),
+  libGet: id => get(`library/${encodeURIComponent(id)}`),
+  libPut: (id, doc) => get(`library/${encodeURIComponent(id)}`, null, 10000, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(doc),
+  }),
+  libDelete: id => get(`library/${encodeURIComponent(id)}`, null, 10000, { method: 'DELETE' }),
 };
 
 let status = { online: null, checked: 0 };

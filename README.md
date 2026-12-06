@@ -14,10 +14,27 @@ site/
   js/lib/               dom helpers, localStorage, seed bar, output panel,
                         favourites, Markdown export, wordtools client
   js/views/             one module per page; render(args) -> { el, title, cleanup?, mounted? }
+  js/lib/riscript.js    run grammars/scripts (seeded, multi-pass), analysis, JSON <-> script
+  js/lib/transforms.js  lab transforms registered with RiTa.addTransform
+  js/lib/pools.js       word pools -> RiScript context
+  js/lib/library.js     grammar library (localStorage + wordtools /api/library)
+  js/lib/cheatsheet.js  tested RiScript examples
+  pools/                starter word lists
   vendor/rita-4.1.0/    rita.min.js (+ .map) and RiTa's GPL-3.0 LICENSE
 deploy/Caddyfile.snippet   how Caddy serves it
 deploy.sh               rsync site/ to wikipi
 ```
+
+## Workbench (M5)
+
+`#/workbench` is a RiScript editor:
+
+- **Two modes:** Grammar (a JSON object of rules, expanded from `start`) and Script (plain RiScript with `$name=[…]` lines). Switching converts between them.
+- **Runs** ×1–250 with unique and sort options. **Trace** shows how the first result was built; the **Rules** tab flags undefined names and rules that `start` never reaches.
+- **Lab transforms** (`js/lib/transforms.js`): `.rhyme() .slant() .allit()`, meter (`.iamb() .trochee() .dactyl() .anapest() .amphibrach() .spondee() .mono()`), syllables (`.syl1()`–`.syl4()`, `.word()`), WordNet (`.syn() .ant() .broader() .narrower()`, via wordtools `/api/related`) and verb forms (`.past() .third() .ing() .pp() .plural() .a()`). They act on the last word of their input. WordNet misses are fetched between passes and the run repeats with the same seed, so results stay reproducible.
+- **Word pools** (`site/pools/*.txt`, listed in `pools/index.json`): `bird: @birds` or `color: red, amber` in the Pools tab gives `$bird`, `$color`.
+- **Library:** saved grammars go to this browser and to wikipi (wordtools `/api/library`, files in `/srv/apps/wordtools/library`, included in the nightly backup), so every device sees them. Newest `updated` wins. Import/export as JSON.
+- **Cheat sheet:** examples tested against RiTa 4.1.0, including what doesn't work in this version (comparison gates like `$lt`, transform arguments, gating a dynamic `$variable`).
 
 ## Conventions
 
@@ -41,7 +58,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (this shell) is done; M5 is the RiScript workbench.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell) and M5 (RiScript workbench) are done; M6 is the writer's search tools.
 
 ## Licences
 

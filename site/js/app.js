@@ -7,6 +7,7 @@
 import { h } from './lib/dom.js';
 import { checkWordtools } from './lib/api.js';
 import { releaseSeedBars } from './lib/seed.js';
+import { registerTransforms } from './lib/transforms.js';
 import * as home from './views/home.js';
 import * as word from './views/word.js';
 import * as workbench from './views/workbench.js';
@@ -14,6 +15,7 @@ import * as library from './views/library.js';
 import { planned } from './views/planned.js';
 
 RiTa.SILENCE_LTS = true; // don't log "Used LTS-rules" for every invented word
+registerTransforms();    // .rhyme() .syn() .iamb() ... available in every grammar
 
 // Sidebar. `todo` entries are shown greyed out as a roadmap.
 const NAV = [
