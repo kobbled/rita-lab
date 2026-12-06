@@ -2,7 +2,8 @@
 # /words/api/... as same-origin on both rita.lab and wikipi.local/rita/.
 
 (rita_site) {
-	root * /srv/sites/rita-playground
+	# git clone of github.com/kobbled/rita-lab; only site/ is served
+	root * /srv/sites/rita-lab/site
 	# vendor/ paths are versioned (rita-4.1.0), so cache them; revalidate everything else
 	@vendor path /vendor/*
 	header @vendor Cache-Control "public, max-age=31536000, immutable"

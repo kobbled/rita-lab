@@ -22,7 +22,7 @@ site/
   pools/                starter word lists
   vendor/rita-4.1.0/    rita.min.js (+ .map) and RiTa's GPL-3.0 LICENSE
 deploy/Caddyfile.snippet   how Caddy serves it
-deploy.sh               rsync site/ to wikipi
+deploy.sh               make wikipi pull the pushed commit (see below)
 ```
 
 ## Workbench (M5)
@@ -45,14 +45,20 @@ deploy.sh               rsync site/ to wikipi
 
 ## Develop and deploy
 
-Edit the files under `site/`, then:
+The GitHub repo is the source of truth. wikipi isn't signed in to GitHub, so changes go one way:
+
+1. Edit and commit on the desktop (`~/Documents/git/rita-lab`), then `git push`.
+2. Run `./deploy.sh`. It refuses if you have uncommitted or unpushed work, then SSHes to the Pi and runs `git pull --ff-only` in its clone at `/srv/sites/rita-lab`. The repo is public, so the Pi pulls over HTTPS without credentials.
+3. Reload the page. Caddy sends `Cache-Control: no-cache` for everything except `vendor/`, so changes show up straight away.
 
 ```bash
-DRY_RUN=1 ./deploy.sh   # show what would change
-./deploy.sh             # rsync to wikipi:/srv/sites/rita-playground/
+DRY_RUN=1 ./deploy.sh   # show what the Pi would pull
+./deploy.sh             # make the Pi pull
 ```
 
-Then reload the page. Caddy sends `Cache-Control: no-cache` for everything except `vendor/`, so edits show up straight away.
+Don't edit files on the Pi. Its clone only fast-forwards, so local edits there would block the next pull.
+
+Caddy serves `/srv/sites/rita-lab/site` only (see `deploy/Caddyfile.snippet`), so `.git`, `README.md` and the scripts aren't reachable over HTTP.
 
 For local testing without the Pi, any static server works (`python3 -m http.server -d site`), but the wordtools panels will show as offline.
 
