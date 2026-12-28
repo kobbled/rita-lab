@@ -15,6 +15,7 @@ site/
   js/poems/             the Poems page (M10): #/poems/<mode>/<form>
   js/gen/erase.js       erasure poems: which words of a passage to keep
   js/gen/scene.js       ekphrastic poems: reads a description of a picture
+  js/gen/artwork.js     ekphrastic poems: finds the description in an artwork's Wikipedia article
   js/gen/song.js        songs for the Lyrics page: #/poems/lyric/<shape>
   js/gen/engine-poem.js poem engine: fills a mode's lines to fit a form
   js/pools/             word pools: browse, one list, builder (M9)
@@ -199,6 +200,12 @@ A mode's `kinds` says what its pools hold, so your words know where to go: `noun
 - `sceneMode(mode, scene, { medium, artist })` puts those words into the mode's pools. `{they}`, `{is}`, `{s}`, `{frame}` and so on in a rule are written in to agree with the figure and the medium; rules that need something the picture hasn't got are dropped. `{paint}` marks a line only for paintings.
 - A mode's `arc` gives each form a list of stages (what the eye sees, the figure, outside the frame, the artist). A poem of several stanzas goes through them in order. `apart` keeps a word from turning up twice in a line, and `again` lets the picture's own words return in the next stanza.
 
+**Ekphrastic poems from Wikipedia (M10.9b).** "Start from" lists 51 famous artworks by movement (`generators/poem/gallery.json`, titles only), and "Look it up" takes any other. To add one to the list, use its exact article title. The title is kept in the address: `#/poems/ekphrastic/haiku/American%20Gothic`.
+
+- The article comes from Kiwix through wordtools (`/words/api/corpus/wiki`). `js/gen/artwork.js` picks up to six sentences (120 words) that say what the picture shows, skipping history, opinions, copies and explicit passages, and finds the artist and the kind of work.
+- The sentences go in the description box to edit, with a Wikipedia credit (CC BY-SA 4.0) that is also in the Markdown you copy or save.
+- Some articles say little about how the work looks; the page then asks you to add your own words.
+
 **Refrain forms.** The villanelle, pantoum and ghazal are written in one go, because their lines depend on each other.
 
 - **Villanelle:** `refrains` marks the lines that repeat (`1` and `2`). The engine writes each once and copies it.
@@ -248,7 +255,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts, erasure and ekphrastic poems from a description; shape poems, and ekphrastic poems from Wikipedia articles, are next.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts, erasure, and ekphrastic poems from a description or a Wikipedia article; shape poems are next.
 
 ## Licences
 

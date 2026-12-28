@@ -1,12 +1,15 @@
-// Ekphrastic poems (M10.9a): poems about a picture you describe.   #/poems/ekphrastic/<form>
+// Ekphrastic poems (M10.9): poems about a picture you describe.   #/poems/ekphrastic/<form>
+// or about an artwork, described in the words of its Wikipedia article on wikipi.   #/poems/ekphrastic/<form>/<article>
 import { h, route } from '../lib/dom.js';
+import { api } from '../lib/api.js';
 import { load, save } from '../lib/store.js';
 import { nextSeed, seedBar } from '../lib/seed.js';
 import { outputPanel } from '../lib/output.js';
 import { checkGuesses } from '../lib/lookup.js';
 import { countWords } from '../lib/render.js';
-import { textInput } from '../lib/toolkit.js';
+import { searchForm, textInput } from '../lib/toolkit.js';
 import { canWrite, loadForms, loadMode, makePoem, prepare } from '../gen/engine-poem.js';
+import { readArtwork } from '../gen/artwork.js';
 import { foundIn, MEDIUMS, readScene, sceneMode, trimScene } from '../gen/scene.js';
 import { field, linesOf, modePills, options } from './shared.js';
 
@@ -21,20 +24,26 @@ const EXAMPLES = [
   { id: 'porch', title: 'A photo of a dog (made up)', artist: '', medium: 'photo', text: 'An old dog is sleeping on a wooden porch. Rain is falling on the road, and a red bicycle leans against the fence.' },
   { id: 'statue', title: 'A statue in a park (made up)', artist: '', medium: 'sculpture', text: 'A young man is leaning on a tree stump and looking away from the sea. His arm is broken. Moss grows on his shoulder, and a pigeon sits on his hand.' },
 ];
-const DEFAULTS = { text: EXAMPLES[0].text, artist: EXAMPLES[0].artist, medium: EXAMPLES[0].medium, form: 'free', count: 3, stanzas: 3, slant: false, off: [], pronoun: '' };
+const DEFAULTS = { text: EXAMPLES[0].text, artist: EXAMPLES[0].artist, medium: EXAMPLES[0].medium, form: 'free', count: 3, stanzas: 3, slant: false, off: [], pronoun: '', source: null, named: false };
 
-/** Is this still the example, with a few changes? At least half of its words are there. */
-function stillAbout(example, text) {
+const exampleSource = x => (x ? { example: x.id, text: x.text } : null);
+
+/** Is this still the example or article, with a few changes? At least half of its words are there. */
+function stillAbout(source, text) {
   const words = s => new Set(s.toLowerCase().match(/\p{L}+/gu) || []);
   const now = words(text);
-  const then = [...words(example.text)];
+  const then = [...words(source.text)];
   return then.filter(w => now.has(w)).length >= then.length / 2;
 }
 
-export async function render([formId] = []) {
-  const set = { ...DEFAULTS, ...load('ekphrastic', {}) };
-  set.from ??= EXAMPLES.find(x => x.text === set.text)?.id || ''; // the example the artist came from, if it did
-  const [{ forms }, modes, mode] = await Promise.all([loadForms(), fetch('generators/poem/index.json').then(r => r.json()), loadMode('ekphrastic')]);
+export async function render([formId, article] = []) {
+  const saved = load('ekphrastic', {});
+  const set = { ...DEFAULTS, ...saved };
+  // source: what the description started from, { example, text } or { article, text }; named: you typed the artist yourself
+  if (saved.source === undefined) set.source = exampleSource(EXAMPLES.find(x => x.id === saved.from) || EXAMPLES.find(x => x.text === set.text));
+  if (saved.named === undefined) set.named = saved.from === '' && !!saved.artist;
+  delete set.from;
+  const [{ forms }, modes, mode, gallery] = await Promise.all([loadForms(), fetch('generators/poem/index.json').then(r => r.json()), loadMode('ekphrastic'), fetch('generators/poem/gallery.json').then(r => r.json())]);
   const writable = forms.filter(f => canWrite(mode, f));
   const pick = x => writable.find(f => f.id === x);
   if (formId && !forms.some(f => f.id === formId)) return { title: 'Ekphrastic poems', el: h('p', {}, `There’s no form called “${formId}”. `, h('a', { href: '#/poems/ekphrastic' }, 'Ekphrastic poems')) };
@@ -43,7 +52,16 @@ export async function render([formId] = []) {
   const out = outputPanel({ generator: 'Ekphrastic', emptyText: 'Press Write.' });
   const box = h('textarea', { class: 'paste', placeholder: 'A girl in a blue dress is reading a letter by the window…' });
   box.value = set.text;
-  const exampleSel = h('select', {}, options([['', 'My own'], ...EXAMPLES.map(x => [x.id, x.title])], EXAMPLES.find(x => x.text === set.text)?.id || ''));
+  // examples by id, artworks by "wiki:" and the article's title
+  const startSel = h('select', {}, options([['', 'My own']]),
+    h('optgroup', { label: 'Examples' }, options(EXAMPLES.map(x => [x.id, x.title]))),
+    gallery.map(g => h('optgroup', { label: g.group }, options(g.articles.map(a => [`wiki:${a}`, a.replace(/ \([^()]*\)$/, '')])))));
+  const other = h('option', { hidden: true }); // an artwork you looked up that isn't in the list
+  startSel.append(other);
+  const lookInput = textInput('', 'Artwork', 'The Hay Wain, Bedroom in Arles…');
+  const lookForm = searchForm([lookInput], 'Look it up', () => { if (lookInput.value.trim()) look(lookInput.value.trim()); });
+  const looked = h('div', { 'aria-live': 'polite' });
+  const credit = h('p', { class: 'small muted' });
   const mediumSel = h('select', {}, options(Object.entries(MEDIUMS).map(([k, m]) => [k, m.title]), set.medium));
   const artistInput = textInput(set.artist, 'Artist', 'if you know');
   const formSel = h('select', {}, options(writable.map(f => [f.id, f.title]), form.id));
@@ -58,13 +76,28 @@ export async function render([formId] = []) {
   const status = h('p', { class: 'small muted', 'aria-live': 'polite', hidden: true });
   const stanzas = () => (form.stanzas ? Math.min(form.stanzas, set.stanzas) : 1);
 
+  const address = () => route('poems', 'ekphrastic', form.id, ...(set.source?.article ? [set.source.article] : []));
+  /** Show where the description came from: in the list, the credit and the address. */
+  function paintSource() {
+    const title = set.source?.article;
+    if (title && ![...startSel.options].some(o => o !== other && o.value === `wiki:${title}`)) {
+      other.value = `wiki:${title}`;
+      other.textContent = title;
+      other.hidden = false;
+    }
+    startSel.value = title ? `wiki:${title}` : EXAMPLES.find(x => x.text === set.text)?.id || '';
+    credit.hidden = !title;
+    credit.textContent = title ? `Sentences from “${title}” on Wikipedia, trimmed (CC BY-SA 4.0). Change them as you like.` : '';
+  }
+
   let scene = null; // as read
   function readBox() {
     set.text = box.value.trim();
-    scene = countWords(set.text) <= MOST_WORDS ? readScene(set.text) : null;
+    scene = countWords(set.text) <= MOST_WORDS ? readScene(set.text, { not: artistInput.value }) : null;
     const ids = scene ? foundIn(scene).map(f => f.id) : [];
     set.off = set.off.filter(id => ids.includes(id));
     paintFound();
+    paintSource();
   }
   /** Everything the poems will use. Tap one to leave it out. */
   function paintFound() {
@@ -111,7 +144,7 @@ export async function render([formId] = []) {
     const turn = ++run;
     status.hidden = true;
     const n = countWords(set.text);
-    if (!n) { out.error('Describe a picture in the box above, or pick an example.'); return; }
+    if (!n) { out.error(set.source?.article ? 'Describe it in the box above, or pick another artwork.' : 'Describe a picture in the box above, or pick one from the list.'); return; }
     if (n > MOST_WORDS) { out.error(`That’s ${n} words. The most that fits is ${MOST_WORDS}, so keep the part you’d point at first.`); return; }
     const seed = nextSeed();
     const poems = [];
@@ -137,7 +170,7 @@ export async function render([formId] = []) {
       if (!poems.length) { out.error('No poem fit this form. Try another seed or form, or describe a little more.'); return; }
       out.show(poems.map(p => p.text), {
         seed, seeds: poems.map(p => p.seed),
-        params: { mode: 'ekphrastic', form: form.id, picture: set.text.replace(/\s+/g, ' '), medium: set.medium, ...(set.artist ? { artist: set.artist } : {}), ...(stanzas() > 1 ? { stanzas: stanzas() } : {}), ...(form.scheme && set.slant ? { slant: 'yes' } : {}), ...(set.off.length ? { 'left out': set.off.map(x => x.split(':')[1]).join(', ') } : {}), ...(using.figure && set.pronoun ? { pronoun: set.pronoun } : {}) },
+        params: { mode: 'ekphrastic', form: form.id, ...(set.source?.article ? { article: `“${set.source.article}”, Wikipedia, CC BY-SA 4.0` } : {}), picture: set.text.replace(/\s+/g, ' '), medium: set.medium, ...(set.artist ? { artist: set.artist } : {}), ...(stanzas() > 1 ? { stanzas: stanzas() } : {}), ...(form.scheme && set.slant ? { slant: 'yes' } : {}), ...(set.off.length ? { 'left out': set.off.map(x => x.split(':')[1]).join(', ') } : {}), ...(using.figure && set.pronoun ? { pronoun: set.pronoun } : {}) },
         notes: poems.map(p => [p.slant ? 'has slant rhymes' : '', `seed ${p.seed}`].filter(Boolean).join(' · ')),
         extras: poems.map(linesOf),
       });
@@ -149,19 +182,75 @@ export async function render([formId] = []) {
     }
   }
 
-  exampleSel.addEventListener('change', () => {
-    const x = EXAMPLES.find(e => e.id === exampleSel.value);
-    box.value = x?.text || '';
-    artistInput.value = x?.artist || '';
-    if (x) mediumSel.value = x.medium;
-    Object.assign(set, { off: [], pronoun: '', from: x?.id || '' });
+  /** Put a new description in the box, from an example, an article or (null) nowhere. */
+  function start(source, { artist = '', medium = '' } = {}) {
+    box.value = source?.text || '';
+    artistInput.value = artist;
+    if (medium) mediumSel.value = medium;
+    Object.assign(set, { off: [], pronoun: '', named: false, source });
     readBox();
+    history.replaceState(null, '', address());
+  }
+
+  let turnOf = 0; // lookups: only the last one asked for counts
+  /** Read an artwork's article and describe the picture in its words. */
+  async function look(title, tried = []) {
+    const turn = ++turnOf;
+    const say = (kind, text, choices = []) => looked.replaceChildren(h('div', { class: `msg ${kind}` }, text),
+      choices.length ? h('div', { class: 'row', style: 'margin-top:6px' }, choices.slice(0, 16).map(x => h('button', { type: 'button', class: 'pill', onclick: () => { lookInput.value = x; look(x); } }, x))) : '');
+    say('info', `Looking up “${title}”. The first look at an article can take up to a minute.`);
+    const giveUp = (...args) => { say(...args); paintSource(); };
+    try {
+      const r = await api.wiki(title);
+      if (turn !== turnOf) return;
+      if (!r.found) {
+        const near = (r.suggestions || []).filter(x => x !== title);
+        const same = near.find(x => x.toLowerCase() === title.toLowerCase());
+        if (same && !tried.includes(same)) { look(same, [...tried, title]); return; }
+        giveUp('warn', near.length ? `There’s no article called “${title}”. Did you mean:` : `There’s no article called “${title}”. Check the spelling, or describe the picture yourself.`, near);
+        return;
+      }
+      const art = r.disambiguation ? { art: false } : readArtwork(r);
+      if (!art.art) {
+        // "The Hay Wain" is the painting, but "Automat" is a restaurant
+        const next = `${title.replace(/ \([^()]*\)$/, '')} (painting)`;
+        if (!tried.length && next !== title) {
+          const p = await api.wiki(next);
+          if (turn !== turnOf) return;
+          if (p.found && !p.disambiguation && readArtwork(p).art) { look(next, [title]); return; }
+        }
+        giveUp('warn', r.disambiguation ? `“${title}” could mean several things:` : `“${r.title}” doesn’t seem to be about a picture or a statue. Try the title with the artist’s name, like “The Kiss (Klimt)”.`, r.disambiguation ? r.options : []);
+        return;
+      }
+      start({ article: r.title, text: art.description }, art);
+      const n = countWords(art.description);
+      if (n < 25) say('info', n ? `The article on “${r.title}” says little about what the picture looks like. Add what you can see.` : `The article on “${r.title}” doesn’t say what the picture looks like. Describe it in the box, and the rest is filled in.`);
+      else looked.replaceChildren();
+      write();
+    } catch (e) {
+      if (turn !== turnOf) return;
+      giveUp('warn', e instanceof TypeError || /timed out|HTTP 5/.test(e.message) ? 'Wikipedia lives on wikipi, which didn’t answer. You can still use the examples or describe a picture yourself.' : e.message);
+    }
+  }
+
+  startSel.addEventListener('change', () => {
+    const value = startSel.value;
+    if (value.startsWith('wiki:')) { look(value.slice(5)); return; }
+    turnOf += 1;
+    looked.replaceChildren();
+    const x = EXAMPLES.find(e => e.id === value);
+    start(exampleSource(x), x);
     if (x) write(); else { run += 1; keep(); box.focus(); }
   });
   box.addEventListener('change', () => {
-    exampleSel.value = EXAMPLES.find(x => x.text === box.value.trim())?.id || '';
-    const from = EXAMPLES.find(x => x.id === set.from);
-    if (from && box.value.trim() && !stillAbout(from, box.value)) { artistInput.value = ''; set.from = ''; } // your own picture: not by the example's artist
+    turnOf += 1; // a lookup that's still running mustn't overwrite what you typed
+    looked.replaceChildren();
+    // your own picture now: not by the example's artist, unless you named them
+    if (set.source?.text && box.value.trim() && !stillAbout(set.source, box.value)) {
+      if (!set.named) artistInput.value = '';
+      set.source = null;
+      history.replaceState(null, '', address());
+    }
     const was = scene?.figure?.head;
     readBox();
     if (scene?.figure?.head !== was) set.pronoun = ''; // someone else now
@@ -170,20 +259,21 @@ export async function render([formId] = []) {
   });
   formSel.addEventListener('change', () => {
     form = pick(formSel.value);
-    history.replaceState(null, '', route('poems', 'ekphrastic', form.id));
+    history.replaceState(null, '', address());
     paintForm();
     write();
   });
-  artistInput.addEventListener('change', () => { set.from = ''; }); // you've named the artist, so it stays
+  artistInput.addEventListener('change', () => { set.named = !!artistInput.value.trim(); readBox(); }); // you've named the artist, so it stays
   for (const el of [mediumSel, artistInput, countSel, stanzaSel, slantBox]) el.addEventListener('change', () => write());
   paintForm();
   readBox();
 
   return {
     title: `Ekphrastic: ${form.title}`,
-    cleanup: () => { run += 1; },
+    cleanup: () => { run += 1; turnOf += 1; },
     mounted: () => {
-      if (formId && formId !== form.id) history.replaceState(null, '', route('poems', 'ekphrastic', form.id));
+      if (article && article !== set.source?.article) { look(article); return; }
+      history.replaceState(null, '', address());
       write();
     },
     el: h('div', {},
@@ -191,9 +281,10 @@ export async function render([formId] = []) {
       h('p', { class: 'lede' }, mode.note),
       modePills(modes, 'ekphrastic', form.id),
       h('section', { class: 'card' },
-        h('div', { class: 'fields' }, field('Example', exampleSel), field('It’s a', mediumSel), field('Artist', artistInput)),
+        h('div', { class: 'fields' }, field('Start from', startSel), field('It’s a', mediumSel), field('Artist', artistInput)),
+        h('div', { class: 'field', style: 'margin-bottom:10px' }, h('span', {}, 'Or look up any artwork on Wikipedia'), lookForm, looked),
         h('label', { class: 'field', style: 'margin-bottom:10px' }, h('span', {}, 'What’s in the picture? A few plain sentences work best'), box),
-        found, status,
+        credit, found, status,
         h('div', { class: 'fields' }, field('Form', formSel), stanzaField, field('How many', countSel)),
         about,
         h('div', { class: 'row', style: 'margin-bottom:10px' }, button, slantField),

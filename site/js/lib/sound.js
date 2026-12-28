@@ -305,7 +305,8 @@ function addEnding(base, w) {
  * undefined (RiTa's lexicon), 'yours' (taught), 'inflected', 'cmudict', or 'guess' (letter-to-sound rules; guessed: true).
  */
 export function soundOf(word) {
-  const w = String(word).trim().toLowerCase().replace(/’/g, "'").replace(/^'+/, '');
+  // accents off: Cézanne is sounded like Cezanne
+  const w = String(word).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").replace(/^'+/, '');
   if (!/^[a-z][a-z'-]*$/.test(w)) return null;
   if (taughtSpelling(w)) return respelled(w, taughtSpelling(w));
   if (Object.hasOwn(SPECIAL, w)) return finish(w, parse(SPECIAL[w]), RiTa.pos(w));
@@ -315,7 +316,12 @@ export function soundOf(word) {
   if (base) return addEnding(base, w);
   const syl = RiTa.syllables(w).split('/').map(s => s.split('-').filter(p => isVowel(p) || p in CONSONANTS));
   const st = RiTa.stresses(w).split('/').map(d => (d === '1' ? '1' : '0')).join('');
-  if (!syl.some(s => s.some(isVowel)) || st.length !== syl.length) return null;
+  if (!syl.some(s => s.some(isVowel))) { // RiTa's rules can lose an "ou" altogether: Toulouse
+    const oo = w.replace(/ou/g, 'oo');
+    const s = oo === w ? null : soundOf(oo);
+    return s && { ...s, w };
+  }
+  if (st.length !== syl.length) return null;
   // an unstressed guess (nearly always wrong for a whole word) gets its first syllable stressed
   const stress = st.includes('1') ? st : `1${st.slice(1)}`;
   return { ...finish(w, { syl, ph: syl.flat(), st: stress }, RiTa.pos(w)), source: 'guess', guessed: true };

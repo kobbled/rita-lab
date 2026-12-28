@@ -2,7 +2,7 @@
  "id": "ekphrastic",
  "title": "Ekphrastic",
  "apart": true,
- "note": "Describe a picture, real or imagined. The poem starts with what the eye sees, turns to the figure in it, wonders what’s outside the frame, and ends by talking to the artist.",
+ "note": "Pick a famous artwork, look one up on Wikipedia, or describe a picture yourself. The poem starts with what the eye sees, turns to the figure in it, wonders what’s outside the frame, and ends by talking to the artist.",
  "pools": {
   "end": "light, night, sight, white, height, kite, room, gloom, bloom, broom, wall, hall, fall, shawl, scrawl, air, stair, hair, chair, glare, prayer, stare, square, door, floor, shore, roar, core, blue, hue, view, dew, shoe, sky, eye, sigh, lie, goodbye, day, spray, way, grey, hay, clay, bay, gold, cold, fold, line, sign, shine, design, vine, wine, stone, bone, tone, phone, throne, face, lace, space, place, grace, trace, hand, sand, land, band, glass, grass, brass, rain, stain, lane, grain, pane, plain, chain, frame, name, flame, shame, game, dust, rust, trust, crust, snow, glow, bow, crow, ground, sound, mound, stream, dream, gleam, beam, tree, sea, knee, key, bread, thread, bed, red, head, dread, leaf, grief, belief, tide, side, pride, street, heat, sheet, feet, seat, moon, noon, spoon, tune, cloud, crowd, shroud, edge, hedge, ledge, year, fear, tear, ear, heart, art, part, cart, brown, crown, gown, town, smoke, cloak, oak, joke, bell, shell, smell, green, queen, wing, ring, spring, string, sleep, deep, boat, coat, throat, note, black, crack, track, back, lamp, damp, smile, mile, while, fire, choir, wire, sail, veil, trail, nail, flower, hour, tower, shower",
   "feeling": "@feelings, patience, silence, hunger, sadness, boredom, mercy, distance, stillness",
@@ -491,7 +491,7 @@
    "[First | At first], the <thing>. / Then, <where>, the <tone> <thing>.",
    "look: <where>, the <one>, / and beyond it the <end>.",
    "look: a <count>, / a <count>, [and | then] all that <color>.",
-   "[Look: | Here:] <who> {is} <doing> / and [will be | has been] forever.",
+   "[Look: | Here:] <who> {is} <doing> / and [will be | {has} been] forever.",
    "{paint}[someone | someone once] mixed <color> / until it [became | turned into] the <one>.",
    "[In the {work} | In the picture] <event> / [and always will be | and nobody minds].",
    "Here are the <many>, / [and | then] the <tone> silence <where>.",

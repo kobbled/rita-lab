@@ -22,7 +22,7 @@ const STRETCH = new Set('temperate desperate chocolate general generally camera 
 
 /** [{ text, start, end }] for each word; hyphens and dashes split words. */
 export function wordsOf(line) {
-  return [...line.matchAll(/['’]?[A-Za-z][A-Za-z'’]*/g)].map(m => {
+  return [...line.matchAll(/['’]?[A-Za-zÀ-ÖØ-öø-ɏ][A-Za-zÀ-ÖØ-öø-ɏ'’]*/g)].map(m => {
     const text = m[0].replace(/['’]+$/, x => (/in$/i.test(m[0].slice(0, -x.length)) ? x : '')); // keep runnin', drop a closing quote
     return { text, start: m.index, end: m.index + text.length };
   });

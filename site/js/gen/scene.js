@@ -31,6 +31,14 @@ const STOPS = set('and or but while as that which who whom whose where when beca
 const LINKS = set('seem seems look looks appear appears feel feels'); // "the sky looks grey"
 const VAGUE = set('painting picture photo photograph image scene view artwork work portrait canvas front back side middle center centre top bottom left right kind sort lot part way one something someone somebody nothing nobody everything thing things pair group number foreground background distance hint bit look style composition favourite favorite statue sculpture bust drawing sketch print fresco tapestry');
 const CLOTHES = set('dress suit coat hat shirt cloak robe robes gown skirt jacket uniform scarf shawl apron veil clothes boots shoes gloves cap bonnet dresses suits coats hats jeans sweater armour armor rags silk velvet lace tutu tutus trousers pants tie jumper pyjamas pajamas'); // "in a blue dress" isn't a place
+const ABSTRACT = set('perspective composition experience condition recreation reproduction parody interpretation change changes more most other others half portion addition fact order serve result type types sense degree use effect effects moment appearance indication indications place set position support original features feature details detail latter former example case time kinds sorts size scale look looks shows show lies forms stretches manner means purpose reference attention presence importance rest variety range extent aspect aspects element elements viewer viewers visitor visitors sublime sense action vision domination harvest');
+const isAbstract = w => ABSTRACT.has(w) || /.{4}(ity|ism|escence|ology)$/.test(w);
+// verbs that say nothing you could see, so "the bird is appearing" is left out
+const WEAK = set('appear seem represent depict show include contain exist emphasize emphasise express create constitute suggest belong relate find portray indicate employ intensify embody convey illustrate measure become allow serve help continue defeat make have resemble refer mean consist derive tend begin start render use provide produce exemplify reveal contrast highlight add evoke accompany occur');
+// nouns first, whatever the lexicon says they can do: rolling hills and wheat fields
+const NOUNISH = set('house field form paint clothe head ship light eye thread feature colour color shadow shoulder hand face arm leg stone flower tree window floor bed book back');
+const PARTICLES = set('van von der den de da di del della du la le el');
+const NOT_A_LOOK = set('on off out in up down away seen shown visible present positioned painted assumed held built revealed dressed featured hung depicted placed located situated portrayed represented covered set made done found able likely similar various several other certain main'); // "a crucifix can be seen" doesn't make it a seen crucifix
 const SPOTS = set('foreground background distance corner middle'); // no use as things, but "in the distance" is a place
 const PEOPLE_BY_S = /^(men|women|children|people|feet|teeth|geese|mice|wolves|sheep)$/;
 
@@ -38,14 +46,15 @@ const MASS_TOO = set('foam moss air ivy music lightning traffic steam dusk dawn 
 
 const lower = w => w.toLowerCase();
 const tagsOf = w => { const e = soundOf(w); return e && !e.guessed ? e.pos || [] : []; };
-const canNoun = w => { const t = tagsOf(w); return t.length ? t.some(x => x.startsWith('nn')) : !/(ly|ing|ed)$/.test(w); };
+const canNoun = w => { if (/[^e]ed$/.test(w) && w.length > 5) return false; const t = tagsOf(w); return t.length ? t.some(x => x.startsWith('nn')) : !/(ly|ing|ed)$/.test(w); };
 const canAdj = w => COLORS.has(w) || tagsOf(w).some(x => x === 'jj');
 const small = w => PREPS.has(w) || OTHER_PREPS.has(w) || DETS.has(w) || AUX.has(w) || STOPS.has(w) || w in PRONOUNS || /^(not|very|quite|almost|just|only|still|also|too|out|away|alone|asleep|nowhere|everywhere|together|late|early)$/.test(w);
 const isBeing = w => isPerson(w) || ANIMALS.has(w) || BEINGS.has(w) || BEINGS.has(w.replace(/s$/, ''));
 const JUNK = set('idk lol kinda sorta gonna wanna um uh etc btw w ok okay really maybe');
-const isIng = w => /ing$/.test(w) && w.length > 4 && !/^(bring|cling|fling|sling|spring|sting|string|swing|thing|wring|nothing|something|anything|everything|evening|morning|ceiling|railing)$/.test(w);
+const isIng = w => /ing$/.test(w) && w.length > 4 && !/^(bring|cling|fling|sling|spring|sting|string|swing|thing|wring|nothing|something|anything|everything|evening|morning|ceiling|railing|building|clothing|wedding|painting|earring|drawing|lightning|offspring|pudding|lining|opening|herring|engraving|carving)$/.test(w);
 const isPlural = w => PEOPLE_BY_S.test(w) || (/s$/.test(w) && !/(ss|us|is)$/.test(w) && (!tagsOf(w).length || tagsOf(w)[0] === 'nns' || wordKinds(w).noun !== w));
-const firstAdj = w => COLORS.has(w) || tagsOf(w)[0] === 'jj';
+const firstAdj = w => COLORS.has(w) || tagsOf(w)[0] === 'jj' || (w.includes('-') && !tagsOf(w).length);
+const owns = w => /('s|s')$/.test(w); // the woman's hands
 /** looks -> look, reading -> read, rises -> rise */
 function baseVerb(w) {
   const known = wordKinds(w).verb;
@@ -57,7 +66,7 @@ function baseVerb(w) {
 /** Text -> clauses' tokens: [{ w (lower case), text, tag, name, end (punctuation after it) }]. */
 function read(text) {
   // symbols mean something in pools and rules, so only words and punctuation get through
-  let clean = String(text).replace(/’/g, "'").replace(/<[^>]*>/g, ' ').replace(/[^\p{L}\p{M}\p{N}\s.,;:!?'"“”()—–-]/gu, ' ').replace(/(\p{L})[.:;,!?](?=\p{L})/gu, '$1. ').replace(/\b(it|he|she|there|that|here|what|who)'s\b/gi, '$1 is').replace(/\b(they|we|you)'re\b/gi, '$1 are').replace(/\bI'm\b/g, 'I am').replace(/\w+n't\b/gi, 'not');
+  let clean = String(text).replace(/’/g, "'").replace(/<[^>]*>/g, ' ').replace(/[^\p{L}\p{M}\p{N}\s.,;:!?'"“”()—–-]/gu, ' ').replace(/(\p{L})[.:;,!?](?=\p{L})/gu, '$1. ').replace(/\b(it|he|she|there|that|here|what|who)'s\b/gi, '$1 is').replace(/\b(they|we|you)'re\b/gi, '$1 are').replace(/\bI'm\b/g, 'I am').replace(/[–—]/g, ', ').replace(/\w+n't\b/gi, 'not');
   if (!/\p{Ll}/u.test(clean)) clean = clean.toLowerCase(); // ALL CAPITALS
   return clean.split(/(?<=[.!?;:])\s+|\n+/).map(s => {
     const tokens = [];
@@ -66,7 +75,8 @@ function read(text) {
       if (!core) { if (tokens.length) tokens[tokens.length - 1].end = true; continue; }
       if (JUNK.has(lower(core)) || /^[^aio]$/i.test(core) || /^\d+$/.test(core)) continue;
       if (/^["“(]/.test(raw) && tokens.length) tokens[tokens.length - 1].end = true;
-      tokens.push({ w: lower(core), text: core, end: /[,.;:!?)"”]$/.test(raw), name: /^\p{Lu}/u.test(core) && core !== 'I' && (tokens.length > 0 || Object.hasOwn(NAMED, lower(core)) || (!RiTa.hasWord(lower(core)) && !tagsOf(lower(core)).length && !small(lower(core)) && !isBeing(lower(core)) && !/s$/.test(core))) });
+      const particle = PARTICLES.has(core) && tokens[tokens.length - 1]?.name && !tokens[tokens.length - 1].end;
+      tokens.push({ w: lower(core), text: core, end: /[,.;:!?)"”]$/.test(raw), name: particle || /^\p{Lu}/u.test(core) && core !== 'I' && (tokens.length > 0 || Object.hasOwn(NAMED, lower(core)) || (!RiTa.hasWord(lower(core)) && !tagsOf(lower(core)).length && !small(lower(core)) && !isBeing(lower(core)) && !/s$/.test(core))) });
     }
     if (tokens.length) RiTa.pos(tokens.map(t => t.w)).forEach((tag, i) => { if (tokens[i]) tokens[i].tag = tag; });
     return tokens;
@@ -78,9 +88,15 @@ const verbForm = w => tagsOf(w).some(x => x === 'vbz' || x === 'vb');
 /** Is the word at i a verb that says what the noun before it does? */
 function verbAt(s, i, plural) {
   const t = s[i];
-  if (!t || small(t.w) || t.name || isPerson(t.w)) return false;
+  if (!t || small(t.w) || t.name || isPerson(t.w) || owns(t.w)) return false;
   const before = s[i - 1];
   if (before && !before.end && (PREPS.has(before.w) || OTHER_PREPS.has(before.w) || DETS.has(before.w))) return false;
+  const verbOf = baseVerb(t.w);
+  if ((NOUNISH.has(verbOf) && !(s[i + 1] && !t.end && (DETS.has(s[i + 1].w) || isIng(t.w)))) || (s[i + 1]?.w === 'of' && !t.end)) return false;
+  // "engulfed in shadow" is done to it; "walked over the hill" isn't
+  if (/ed$/.test(t.w) && !ALONE.has(verbOf) && !(s[i + 1] && !t.end && DETS.has(s[i + 1].w))) return false;
+  // icy mountains, winding paths
+  if (isIng(t.w) && before?.end && (ALONE.has(verbOf) || /^(winding|rolling|flowing)$/.test(t.w)) && !t.end && s[i + 1] && !small(s[i + 1].w) && canNoun(s[i + 1].w) && !/ly$/.test(s[i + 1].w)) return false;
   if (isIng(t.w)) return !!baseVerb(t.w) && !(canNoun(t.w) && t.tag === 'nn' && !tagsOf(t.w).includes('vbg'));
   const tags = tagsOf(t.w);
   if (/^vb[zdp]?$/.test(t.tag) && tags.some(x => /^vb/.test(x))) return true;
@@ -99,14 +115,16 @@ function phraseAt(s, i) {
   let k = i;
   let det = '';
   while (s[k] && DETS.has(s[k].w) && !s[k].name) { det = s[k].w; k += 1; if (s[k - 1].end) return null; }
-  const from = k;
+  let from = k;
   let last = -1;
   for (; k < s.length; k++) {
     const { w, name, end } = s[k];
+    if (owns(w)) { from = k + 1; last = -1; det = 'the'; if (end) return null; continue; }
     if (w === 'and' && last < 0 && k > from && canAdj(s[k + 1]?.w || '')) continue; // cold and empty street
     if (last < 0 && canAdj(w) && !end && s[k + 1]?.w === 'and' && canAdj(s[k + 2]?.w || '') && s[k + 3] && !s[k + 2].end && !small(s[k + 3].w)) continue; // a dark and stormy sky
     if (small(w)) break;
     if (name && last >= 0) break;
+    if (last >= 0 && isIng(w)) break; // a woman lying on a bed
     if (last >= 0 && firstAdj(w) && !(firstAdj(s[last].w) && !s[last].end)) break; // hands open, but a white wooden house
     // two empty chairs: "chairs" isn't what the empty does
     if (last >= 0 && !(firstAdj(s[last].w) && !s[last].end && /^nn/.test(tagsOf(w)[0])) && verbAt(s, k, isPlural(s[last].w))) break;
@@ -123,9 +141,9 @@ function phraseAt(s, i) {
   const words = s.slice(from, last + 1);
   const head = words[words.length - 1];
   if (!det && COLORS.has(head.w) && words.every(t => COLORS.has(t.w) || t.w === 'and')) return { colors: words.filter(t => t.w !== 'and').map(t => t.w), to: last + 1 };
-  const adjs = words.slice(0, -1).filter(t => t.w !== 'and').map(t => t.w);
+  const adjs = words.slice(0, -1).filter(t => t.w !== 'and' && !(NOT_A_LOOK.has(t.w)) && !/ly$/.test(t.w)).map(t => (t.name ? t.text : t.w)); // Italian, not italian
   const plural = isPlural(head.w);
-  const name = head.name && !det;
+  const name = head.name && (!det || !RiTa.hasWord(head.w) || Object.hasOwn(NAMED, head.w));
   const mass = !plural && !/^(an?|one|each|every|another)$/.test(det) && (MASS.has(head.w) || MASS_TOO.has(head.w) || /(ness|light|shine)$/.test(head.w) || (!det && !name && !isBeing(head.w) && PREPS.has(s[i - 1]?.w))); // at dusk
   return { det, adjs, head: head.w, text: head.text, name, plural, mass, being: isBeing(head.w), to: last + 1, end: head.end };
 }
@@ -141,7 +159,7 @@ function actionAt(s, i) {
   if (!s[i].end) {
     while (k < s.length && words.length < 7) {
       const { w, end } = s[k];
-      if (STOPS.has(w) || AUX.has(w) || (isIng(w) && verbAt(s, k))) break;
+      if (STOPS.has(w) || AUX.has(w) || /^(she|he|they)$/.test(w) || (isIng(w) && verbAt(s, k))) break;
       if (DETS.has(w) || !small(w)) {
         const np = phraseAt(s, k);
         if (np && VAGUE.has(np.head) && words[words.length - 1] === 'with') break; // with his back to us
@@ -168,7 +186,8 @@ function actionAt(s, i) {
  *   one, many, count: things to follow "the" (one of it, several) and "a"; where: 'by the window'; doing: 'reading a letter';
  *   event: 'the light is falling on the table'; color, adj }.
  */
-export function readScene(text) {
+export function readScene(text, { not = '' } = {}) {
+  const skip = new Set(not.toLowerCase().split(/\s+/).filter(w => w.length > 3)); // the artist, who isn't in the picture
   const out = { one: new Set(), many: new Set(), count: new Set(), where: new Set(), doing: new Set(), event: new Set(), color: new Set(), adj: new Set() };
   const beings = [];
   const acts = []; // { who: a phrase or 'pronoun', texts }
@@ -179,30 +198,35 @@ export function readScene(text) {
     np = { ...np, adjs: np.adjs.filter(a => a !== 'own') };
     for (const a of np.adjs) { if (COLORS.has(a)) out.color.add(a); else if (canAdj(a) && tagsOf(a)[0]?.startsWith('jj')) out.adj.add(a); }
     if (np.being) beings.push(np);
-    if (np.name || VAGUE.has(np.head)) return;
+    if (np.name || VAGUE.has(np.head) || isAbstract(np.head)) return;
     const texts = [np.head, ...(np.adjs.length ? [nameOf(np).join(' ')] : []), ...(np.of ? [`${np.head} of ${np.of}`] : [])];
     for (const t of texts) { out[np.plural ? 'many' : 'one'].add(t); if (!np.plural && !np.mass) out.count.add(t); }
   };
   for (const s of sentences) {
     let subject = null; // what the next verb belongs to
+    let recent = null; // the last person or animal, for "who"
+    let acted = false;
     let prep = '';
     let i = 0;
     while (i < s.length) {
       const { w, end } = s[i];
+      if (w === 'who' && recent) { subject = recent; prep = ''; i += 1; continue; }
       if (w in PRONOUNS && !(OWNED.has(w) && s[i + 1] && !small(s[i + 1].w) && !end)) { said[PRONOUNS[w]] = true; if (!/^(her|him)$/.test(w)) subject = 'pronoun'; prep = ''; i += 1; continue; }
+      if (/^(as|after|before|until)$/.test(w) && s[i + 1] && (DETS.has(s[i + 1].w) || s[i + 1].w in PRONOUNS)) { const np = phraseAt(s, i + 1); if (s[i + 1].w in PRONOUNS || (np && !np.colors && verbAt(s, np.to, np.plural))) { prep = ''; i += 1; continue; } } // as a small dog barks
       if (PREPS.has(w) || OTHER_PREPS.has(w)) { prep = w; i += 1; continue; }
       if (/^(i|we|you)$/.test(w)) { subject = null; prep = ''; i += 1; if (s[i] && !small(s[i].w)) i += 1; continue; } // "the lamp I hate"
       if (AUX.has(w) || LINKS.has(w)) {
         // "the sky is grey"
         const next = s[i + 1];
-        if (next && subject?.head && canAdj(next.w) && !verbAt(s, i + 1) && !(s[i + 2] && !next.end && !small(s[i + 2].w) && canNoun(s[i + 2].w))) { add({ ...subject, adjs: [next.w] }); i += 2; continue; }
+        if (next && subject?.head && canAdj(next.w) && !NOT_A_LOOK.has(next.w) && !verbAt(s, i + 1) && !(s[i + 2] && !next.end && !small(s[i + 2].w) && canNoun(s[i + 2].w))) { add({ ...subject, adjs: [next.w] }); i += 2; continue; }
         if (/^(is|are|was|were|be|been|being)$/.test(w) && next && !isIng(next.w) && /^vb[nd]$/.test(next.tag) && !verbForm(next.w)) { i += 2; prep = ''; continue; } // are wrapped in a robe
         if (AUX.has(w)) { i += 1; continue; }
         if (!subject && next && canAdj(next.w)) { out.adj.add(next.w); i += 2; continue; }
       }
       if (subject && !prep && verbAt(s, i, subject.plural)) {
         const act = actionAt(s, i);
-        if (act.texts.length) acts.push({ who: subject, texts: act.texts });
+        acted = true;
+        if (act.texts.length && !WEAK.has(baseVerb(w))) acts.push({ who: subject, texts: act.texts });
         i += 1; // its things and places are read in their own right
         continue;
       }
@@ -219,23 +243,26 @@ export function readScene(text) {
         }
       }
       if (NOT_PEOPLE.has(np.head) && s[np.to]?.name) { i = np.to + 1; prep = ''; continue; }
+      if (np.name && skip.has(np.head)) { subject = null; prep = ''; i = np.to; continue; }
       if (np.name && !prep) np.being = true; // Ophelia floats
       add(np);
+      if (np.being) recent = np;
       if (PREPS.has(prep)) {
         const det = OWNED.has(np.det) ? np.det : np.name || (!np.det && (np.plural || np.mass)) ? '' : 'the';
         const noun = np.name ? np.text : np.head;
-        if ((!VAGUE.has(np.head) || SPOTS.has(np.head)) && !CLOTHES.has(np.head) && !np.being && s[i - 2]?.w !== np.head) {
+        if ((!VAGUE.has(np.head) || SPOTS.has(np.head)) && !isAbstract(np.head) && !CLOTHES.has(np.head) && !np.being && s[i - 2]?.w !== np.head) {
           out.where.add([prep, det, noun].filter(Boolean).join(' '));
           if (np.adjs.length) out.where.add([prep, det, np.adjs[np.adjs.length - 1], noun].filter(Boolean).join(' '));
         }
-      } else if (!prep && (!subject || np.being || s[np.to] && verbAt(s, np.to, np.plural) || AUX.has(s[np.to]?.w))) subject = np;
+      } else if (!prep && (!subject || (np.being && !acted) || s[np.to] && verbAt(s, np.to, np.plural) || AUX.has(s[np.to]?.w))) subject = np;
       // a thing in a place can still be doing something: "a boat on the lake, drifting" stays with the boat
       if (prep && verbAt(s, np.to, np.plural) && !np.end && !subject) subject = np;
       prep = '';
       i = np.to;
     }
   }
-  const main = beings.find(b => b.name || isPerson(b.head) || BEINGS.has(b.head) && !ANIMALS.has(b.head)) || beings[0] || null;
+  const vague = b => /^figures?$/.test(b.head);
+  const main = beings.find(b => !vague(b) && (b.name || isPerson(b.head))) || beings.find(b => b.name || isPerson(b.head) || BEINGS.has(b.head) && !ANIMALS.has(b.head)) || beings[0] || null;
   let figure = null;
   if (main) {
     const own = NAMED[main.head] || SHE.has(main.head) || /.woman$/.test(main.head) ? NAMED[main.head] || 'she' : HE.has(main.head) || /.man$/.test(main.head) ? 'he' : '';
@@ -258,6 +285,7 @@ export const MEDIUMS = {
   // frame: where the picture stops; a statue has none
   painting: { title: 'Painting', maker: 'painter', work: 'painting', made: 'painted', did: 'painted', frame: 'frame', stuff: 'paint, varnish, canvas, linen, pigment, oil, brushwork, glaze' },
   photo: { title: 'Photograph', maker: 'photographer', work: 'photograph', made: 'taken', did: 'took', frame: 'frame', stuff: 'film, silver, paper, emulsion, grain, lens, shutter' },
+  print: { title: 'Print', maker: 'printmaker', work: 'print', made: 'printed', did: 'printed', frame: 'frame', stuff: 'ink, paper, indigo, pigment, cherrywood, line, pressure' },
   sculpture: { title: 'Sculpture', maker: 'sculptor', work: 'statue', made: 'carved', did: 'carved', frame: 'room', stuff: 'marble, plaster, bronze, stone, chisel, clay, dust' },
 };
 
@@ -267,6 +295,8 @@ const PRONOUN = {
   she: { they: 'she', them: 'her', their: 'her' }, he: { they: 'he', them: 'him', their: 'his' },
   it: { they: 'it', them: 'it', their: 'its' }, they: { they: 'they', them: 'them', their: 'their' },
 };
+
+const FIRST_NAMED = /^(leonardo da|michelangelo|raphael|raffaello|rembrandt|titian|tiziano|donatello|artemisia|giotto)\b/i;
 
 /**
  * The mode with a description's words in it. Lines that need something the description hasn't got are left out,
@@ -279,7 +309,8 @@ export function sceneMode(mode, scene, { medium = 'painting', artist = '' } = {}
   const several = !f || f.pronoun === 'they'; // "they are", also of one person
   const things = [...scene.one, ...scene.many];
   const name = artist.trim().replace(/[<>|[\]{}$#,/]/g, ' ').replace(/\s+/g, ' ').trim();
-  const last = (name.match(/((?:van|von|der|den|de|da|di|del|della|la|le|el)\s+)*\S+$/i) || [''])[0]; // van Gogh, de la Tour
+  // van Gogh and de la Tour, but Toulouse-Lautrec; Leonardo and Rembrandt go by their first names
+  const last = FIRST_NAMED.test(name) ? name.split(' ')[0] : (name.match(/((?:van|von|der|den|de la|da|di|del|della|la|le|el)\s+)*\S+$/i) || [''])[0];
   // the short way of saying each action, for lines with a beat to keep
   const short = all => all.filter(t => !all.some(o => o !== t && t.startsWith(`${o} `)));
   // too short a description to write from is helped out with what any picture has

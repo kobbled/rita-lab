@@ -19,7 +19,7 @@ export async function render([modeId, formId, textId] = []) {
   if (modeId === 'lyric') return song.render([formId]);
   if (modeId === 'visual') return visual.render([formId]);
   if (modeId === 'erasure') return erasure.render([formId]);
-  if (modeId === 'ekphrastic') return ekphrastic.render([formId]);
+  if (modeId === 'ekphrastic') return ekphrastic.render([formId, textId]);
   const [{ forms }, modes] = await Promise.all([loadForms(), fetch('generators/poem/index.json').then(r => r.json())]);
   const set = { form: 'haiku', count: 3, stanzas: 1, slant: false, vars: {}, words: '', kinds: {}, lengths: {}, ...load('poems', {}) };
   const id = modeId || modes[0].id;

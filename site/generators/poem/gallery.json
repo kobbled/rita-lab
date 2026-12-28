@@ -1,0 +1,98 @@
+[
+ {
+  "group": "Renaissance",
+  "articles": [
+   "Mona Lisa",
+   "The Birth of Venus",
+   "Arnolfini Portrait",
+   "The Garden of Earthly Delights",
+   "The Hunters in the Snow"
+  ]
+ },
+ {
+  "group": "Baroque and Rococo",
+  "articles": [
+   "The Calling of Saint Matthew",
+   "Judith Slaying Holofernes (Artemisia Gentileschi, Naples)",
+   "The Night Watch",
+   "The Milkmaid (Vermeer)",
+   "Las Meninas",
+   "The Swing (Fragonard)"
+  ]
+ },
+ {
+  "group": "Romanticism",
+  "articles": [
+   "The Nightmare",
+   "The Third of May 1808",
+   "Wanderer above the Sea of Fog",
+   "The Raft of the Medusa",
+   "Saturn Devouring His Son",
+   "The Fighting Temeraire"
+  ]
+ },
+ {
+  "group": "Realists and Pre-Raphaelites",
+  "articles": [
+   "Ophelia (Millais)",
+   "The Angelus (painting)",
+   "The Lady of Shalott (painting)"
+  ]
+ },
+ {
+  "group": "Impressionists and after",
+  "articles": [
+   "Impression, Sunrise",
+   "L'Absinthe",
+   "Paris Street; Rainy Day",
+   "Luncheon of the Boating Party",
+   "A Sunday Afternoon on the Island of La Grande Jatte",
+   "The Potato Eaters",
+   "The Night Café",
+   "Café Terrace at Night",
+   "The Starry Night",
+   "The Card Players"
+  ]
+ },
+ {
+  "group": "Modern",
+  "articles": [
+   "The Sleeping Gypsy",
+   "The Kiss (Klimt)",
+   "Automat (Hopper)",
+   "Nighthawks (Hopper)",
+   "American Gothic",
+   "Christina's World",
+   "The Persistence of Memory",
+   "Guernica (Picasso)",
+   "The Son of Man"
+  ]
+ },
+ {
+  "group": "Japan and China",
+  "articles": [
+   "Along the River During the Qingming Festival",
+   "The Great Wave off Kanagawa",
+   "Fine Wind, Clear Morning",
+   "Sudden Shower over Shin-Ōhashi Bridge and Atake"
+  ]
+ },
+ {
+  "group": "Sculpture",
+  "articles": [
+   "Winged Victory of Samothrace",
+   "Venus de Milo",
+   "Laocoön and His Sons",
+   "David (Michelangelo)",
+   "Ecstasy of Saint Teresa",
+   "The Thinker"
+  ]
+ },
+ {
+  "group": "Photographs",
+  "articles": [
+   "Lunch atop a Skyscraper",
+   "Migrant Mother"
+  ]
+ }
+]

@@ -9,7 +9,7 @@
 //   #/poems/lyric/<shape>  song lyrics (M10.10)
 //   #/poems/visual/<layout>  poems set out as pictures (M10.8)
 //   #/poems/erasure/<text>   a passage with most of its words covered (M10.8c)
-//   #/poems/ekphrastic/<form>   poems about a picture you describe (M10.9)
+//   #/poems/ekphrastic/<form>/<article>   poems about a picture you describe, or an artwork on Wikipedia (M10.9)
 //   #/stories              planned
 //   #/library              saved grammars and favourites
 import { h } from './lib/dom.js';
