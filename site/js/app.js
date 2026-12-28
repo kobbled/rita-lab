@@ -1,6 +1,7 @@
 // RiTa Lab shell: hash router, sidebar, header status.
 //   #/                     home
-//   #/tools/<tool>/<args>  search tools: word, rhymes, meaning, mosaic, meter, alliteration, palette, ladder, inflect
+//   #/tools/<tool>/<args>  search tools: word, rhymes, meaning, mosaic, meter, alliteration, palette, ladder, inflect,
+//                         sound, scansion, fitter
 //   #/workbench            RiScript workbench
 //   #/poems #/stories #/corpora   planned
 //   #/library              saved grammars and favourites
@@ -18,6 +19,9 @@ import * as alliteration from './tools/alliteration.js';
 import * as palette from './tools/palette.js';
 import * as ladder from './tools/ladder.js';
 import * as inflect from './tools/inflect.js';
+import * as sound from './tools/sound.js';
+import * as scansion from './tools/scansion.js';
+import * as fitter from './tools/fitter.js';
 import * as workbench from './views/workbench.js';
 import * as library from './views/library.js';
 import { planned } from './views/planned.js';
@@ -25,7 +29,7 @@ import { planned } from './views/planned.js';
 RiTa.SILENCE_LTS = true; // don't log "Used LTS-rules" for every invented word
 registerTransforms();    // .rhyme() .syn() .iamb() ... available in every grammar
 
-const TOOLS = { word, rhymes, meaning, mosaic, meter, alliteration, palette, ladder, inflect };
+const TOOLS = { word, rhymes, meaning, mosaic, meter, alliteration, palette, ladder, inflect, sound, scansion, fitter };
 
 // Sidebar. `todo` entries are shown greyed out as a roadmap.
 const NAV = [
@@ -40,7 +44,9 @@ const NAV = [
   { id: 'tools/palette', label: 'Sound palette', sub: true },
   { id: 'tools/ladder', label: 'Word ladder', sub: true },
   { id: 'tools/inflect', label: 'Inflector', sub: true },
-  { todo: 'Letter-to-sound, scansion', ms: 'M7', sub: true },
+  { id: 'tools/sound', label: 'Pronunciation', sub: true },
+  { id: 'tools/scansion', label: 'Scansion', sub: true },
+  { id: 'tools/fitter', label: 'Lyric fitter', sub: true },
   { head: 'Write' },
   { id: 'workbench', label: 'Workbench' },
   { id: 'poems', label: 'Poems' },
@@ -52,7 +58,7 @@ const NAV = [
 
 const ROUTES = {
   '': args => home.render(args),
-  tools: ([tool = 'word', ...rest]) => (Object.hasOwn(TOOLS, tool) ? TOOLS[tool].render(rest) : planned('tools')),
+  tools: ([tool = 'word', ...rest]) => (Object.hasOwn(TOOLS, tool) ? TOOLS[tool].render(rest) : h('p', {}, 'No such tool. ', h('a', { href: '#/' }, 'Home'))),
   workbench: args => workbench.render(args),
   poems: () => planned('poems'),
   stories: () => planned('stories'),

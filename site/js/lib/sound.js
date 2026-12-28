@@ -1,8 +1,11 @@
 // Sound index over RiTa's lexicon (about 22,000 words), shared by the search tools and transforms.
 //   lexicon()        every word with its phones, syllables, stress and part of speech
-//   soundOf(word)    the same for any word; letter-to-sound rules cover words RiTa doesn't know
+//   soundOf(word)    the same for any word: lexicon, CMUdict if learned, inflections worked out from their
+//                    base word (RiTa says "roses" has one syllable), else letter-to-sound rules
 //   distance/score   how close two rhyming parts sound (same model as wordtools app/near.py)
 // Phones are RiTa's lower-case ARPAbet, e.g. light -> l ay t.
+
+import { load, save } from './store.js';
 
 export const VOWELS = {
   // start height, start backness, end height, end backness (0 = high/front, 1 = low/back)
@@ -158,16 +161,141 @@ export function lexicon() {
 let byWord = null;
 const known = w => (byWord ??= new Map(lexicon().map(e => [e.w, e]))).get(w);
 
-/** Sound of any word. Unknown words get RiTa's letter-to-sound guess (guessed: true). null if it has no sound. */
+// Contractions and old spellings that RiTa's rules get wrong (i'm -> "im", thou -> "thoo")
+const SPECIAL = {
+  "i'm": 'ay1-m', "i'd": 'ay1-d', "i'll": 'ay1-l', "i've": 'ay1-v', "we'll": 'w-iy1-l', "we'd": 'w-iy1-d', "we're": 'w-ih1-r', "we've": 'w-iy1-v',
+  "he'd": 'hh-iy1-d', "he'll": 'hh-iy1-l', "she'd": 'sh-iy1-d', "she'll": 'sh-iy1-l', "you'd": 'y-uw1-d', "you'll": 'y-uw1-l', "you're": 'y-uh1-r', "you've": 'y-uw1-v',
+  "they'd": 'dh-ey1-d', "they'll": 'dh-ey1-l', "they're": 'dh-eh1-r', "they've": 'dh-ey1-v', "it'll": 'ih1 t-ah-l', "who'd": 'hh-uw1-d', "who'll": 'hh-uw1-l',
+  "didn't": 'd-ih1 d-ah-n-t', "wouldn't": 'w-uh1 d-ah-n-t', "couldn't": 'k-uh1 d-ah-n-t', "shouldn't": 'sh-uh1 d-ah-n-t', "isn't": 'ih1 z-ah-n-t', "wasn't": 'w-aa1 z-ah-n-t',
+  "doesn't": 'd-ah1 z-ah-n-t', "hasn't": 'hh-ae1 z-ah-n-t', "haven't": 'hh-ae1 v-ah-n-t', "hadn't": 'hh-ae1 d-ah-n-t', "aren't": 'aa1-r-n-t', "weren't": 'w-er1-n-t', "won't": 'w-ow1-n-t', "can't": 'k-ae1-n-t', "ain't": 'ey1-n-t',
+  "o'er": 'ao1-r', "e'er": 'eh1-r', "ne'er": 'n-eh1-r', "e'en": 'iy1-n', "ev'ry": 'eh1-v r-iy', "heav'n": 'hh-eh1-v-n', "pow'r": 'p-aw1-r', "flow'r": 'f-l-aw1-r', thou: 'dh-aw1', twas: 't-w-ah1-z', tis: 't-ih1-z', gonna: 'g-ah1 n-ah', wanna: 'w-aa1 n-ah',
+};
+
+// Pronunciations fetched from CMUdict for words RiTa would only guess
+const learned = new Map();
+/** Store a CMUdict pronunciation, e.g. learn('keiko', 'K EY1 K OW0'). */
+export function learn(word, arpabet) {
+  const syl = syllabify(arpabet.split(' ').map(p => p.replace(/\d/, '').toLowerCase()));
+  const st = arpabet.split(' ').filter(p => /\d$/.test(p)).map(p => (p.endsWith('1') ? '1' : '0')).join('');
+  if (st && syl.length === st.length) learned.set(word, { ...finish(word, { syl, ph: syl.flat(), st }, RiTa.pos(word)), source: 'cmudict' });
+}
+
+// Your own pronunciations, written as respellings: { nokomis: 'no-KO-mis' }. Kept in this browser.
+let taught = null;
+const taughtWords = () => (taught ??= load('sayas', {}));
+/** Sound of a respelling: syllables split by hyphens, the stressed one in capitals. null if it can't be read. */
+export function respelled(word, spelling) {
+  const parts = String(spelling).trim().split(/[\s-]+/).filter(Boolean);
+  if (!parts.length || !parts.every(p => /^[A-Za-z']+$/.test(p))) return null;
+  const syl = parts.map(p => RiTa.phones(p.toLowerCase()).split('-').filter(x => isVowel(x) || x in CONSONANTS));
+  if (!syl.every(x => x.filter(isVowel).length === 1)) return null;
+  const caps = parts.findIndex(p => p.length > 0 && p === p.toUpperCase() && p !== p.toLowerCase());
+  const st = parts.map((_, i) => (i === Math.max(0, caps) ? '1' : '0')).join('');
+  return { ...finish(word, { syl, ph: syl.flat(), st }, RiTa.pos(word)), source: 'yours' };
+}
+/** Remember a respelling, or forget it if spelling is empty. Returns false if it can't be read. */
+export function teach(word, spelling) {
+  const all = { ...taughtWords() };
+  if (!spelling) delete all[word];
+  else if (respelled(word, spelling)) all[word] = spelling;
+  else return false;
+  taught = all;
+  save('sayas', all);
+  return true;
+}
+export const taughtSpelling = word => (Object.hasOwn(taughtWords(), word) ? taughtWords()[word] : '');
+
+/** Phones -> syllables, giving each vowel the longest start that can begin an English word. */
+export function syllabify(phones) {
+  const starts = wordStarts();
+  const { onset, v, c } = split(phones);
+  const syl = [];
+  let carry = onset ? onset.split('-') : [];
+  v.forEach((vowel, i) => {
+    const cluster = c[i] ? c[i].split('-') : [];
+    let cut = i === v.length - 1 ? cluster.length : 0;
+    while (cut < cluster.length && !starts.has(cluster.slice(cut).join('-'))) cut++;
+    syl.push([...carry, vowel, ...cluster.slice(0, cut)]);
+    carry = cluster.slice(cut);
+  });
+  return syl;
+}
+let starts = null;
+function wordStarts() {
+  if (starts) return starts;
+  const count = new Map();
+  for (const e of lexicon()) { const o = split(e.ph).onset; count.set(o, (count.get(o) || 0) + 1); }
+  return (starts = new Map([...count].filter(([, n]) => n >= 5)));
+}
+
+const SIBILANT = new Set(['s', 'z', 'sh', 'zh', 'ch', 'jh']);
+const VOICELESS = new Set(['p', 't', 'k', 'f', 'th', 's', 'sh', 'ch']);
+/** [suffix, spellings of the base to try] */
+const SUFFIXES = [
+  [/'s$/, b => [b]], [/ies$/, b => [`${b}y`, `${b}ie`]], [/es$/, b => [`${b}e`, b]], [/s$/, b => [b]],
+  [/ied$/, b => [`${b}y`, `${b}ie`]], [/ed$/, b => [`${b}e`, b, b.replace(/(.)\1$/, '$1')]],
+  [/ing$/, b => [b, `${b}e`, b.replace(/(.)\1$/, '$1')]], [/in'$/, b => [b, `${b}e`, b.replace(/(.)\1$/, '$1')]],
+];
+
+/** Regular plural, possessive, -s, -ed or -ing form of a lexicon word, sounded from its base. */
+function inflected(w) {
+  for (const [re, bases] of SUFFIXES) {
+    if (!re.test(w)) continue;
+    const base = bases(w.replace(re, '')).filter(b => b.length > 1).map(b => known(b) || learned.get(b)).find(Boolean);
+    if (!base) continue;
+    return addEnding(base, w);
+  }
+  return null;
+}
+
+/** The sound of w, a regular -s, -'s, -ed or -ing form of base. */
+function addEnding(base, w) {
+  const last = base.ph[base.ph.length - 1];
+  let end;
+  if (/ing$/.test(w)) end = ['ih', 'ng'];
+  else if (/in'$/.test(w)) end = ['ah', 'n'];
+  else if (/ed$/.test(w)) end = last === 't' || last === 'd' ? ['ah', 'd'] : VOICELESS.has(last) ? ['t'] : ['d'];
+  else end = SIBILANT.has(last) ? ['ah', 'z'] : VOICELESS.has(last) ? ['s'] : ['z'];
+  const syl = base.syl.map(x => [...x]);
+  let st = base.st;
+  if (isVowel(end[0])) { // a new syllable, taking the last consonant with it: ro-ses, drif-ting
+    const tail = syl[syl.length - 1];
+    syl.push([...(isVowel(last) ? [] : [tail.pop()]), ...end]);
+    st += '0';
+  } else syl[syl.length - 1].push(...end);
+  return { ...finish(w, { syl, ph: syl.flat(), st }, RiTa.pos(w)), source: 'inflected', base: base.w };
+}
+
+/**
+ * Sound of any word, or null if it has none. source says where it came from:
+ * undefined (RiTa's lexicon), 'yours' (taught), 'inflected', 'cmudict', or 'guess' (letter-to-sound rules; guessed: true).
+ */
 export function soundOf(word) {
-  const w = String(word).trim().toLowerCase();
+  const w = String(word).trim().toLowerCase().replace(/’/g, "'").replace(/^'+/, '');
   if (!/^[a-z][a-z'-]*$/.test(w)) return null;
-  if (known(w)) return known(w);
+  if (taughtSpelling(w)) return respelled(w, taughtSpelling(w));
+  if (Object.hasOwn(SPECIAL, w)) return finish(w, parse(SPECIAL[w]), RiTa.pos(w));
+  const e = known(w) || learned.get(w) || inflected(w);
+  if (e) return e;
+  const base = /'s$/.test(w) && taughtSpelling(w.slice(0, -2)) ? soundOf(w.slice(0, -2)) : null;
+  if (base) return addEnding(base, w);
   const syl = RiTa.syllables(w).split('/').map(s => s.split('-').filter(p => isVowel(p) || p in CONSONANTS));
   const st = RiTa.stresses(w).split('/').map(d => (d === '1' ? '1' : '0')).join('');
   if (!syl.some(s => s.some(isVowel)) || st.length !== syl.length) return null;
-  return { ...finish(w, { syl, ph: syl.flat(), st }, RiTa.pos(w)), guessed: !RiTa.hasWord(w) };
+  // an unstressed guess (nearly always wrong for a whole word) gets its first syllable stressed
+  const stress = st.includes('1') ? st : `1${st.slice(1)}`;
+  return { ...finish(w, { syl, ph: syl.flat(), st: stress }, RiTa.pos(w)), source: 'guess', guessed: true };
 }
+
+const IPA = {
+  iy: 'i', ih: 'ɪ', ey: 'eɪ', eh: 'ɛ', ae: 'æ', aa: 'ɑ', ao: 'ɔ', ah: 'ʌ', ow: 'oʊ', uh: 'ʊ', uw: 'u', ay: 'aɪ', aw: 'aʊ', oy: 'ɔɪ', er: 'ɝ',
+  p: 'p', b: 'b', t: 't', d: 'd', k: 'k', g: 'ɡ', ch: 'tʃ', jh: 'dʒ', f: 'f', v: 'v', th: 'θ', dh: 'ð', s: 's', z: 'z', sh: 'ʃ', zh: 'ʒ', hh: 'h', m: 'm', n: 'n', ng: 'ŋ', l: 'l', r: 'ɹ', w: 'w', y: 'j',
+};
+/** IPA (General American), with the stress mark before the stressed syllable. */
+export const ipaOf = e => e.syl.map((s, i) => (e.n > 1 && e.st[i] === '1' ? 'ˈ' : '')
+  + s.map(p => (e.st[i] !== '1' && p === 'ah' ? 'ə' : e.st[i] !== '1' && p === 'er' ? 'ɚ' : IPA[p])).join('')).join('');
+/** CMUdict-style ARPAbet: G L IH1 M ER0 AH0 S. */
+export const arpabetOf = e => e.syl.map((s, i) => s.map(p => p.toUpperCase() + (isVowel(p) ? e.st[i] : '')).join(' ')).join(' ');
 
 /** True if one of the word's tags is in the family: nn (nouns), vb (verbs), jj, rb. '' matches all. */
 export const hasPos = (tags, family) => !family || tags.some(t => t.startsWith(family));

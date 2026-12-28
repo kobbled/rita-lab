@@ -2,11 +2,6 @@
 import { h } from '../lib/dom.js';
 
 const PLANS = {
-  tools: {
-    title: 'Letter-to-sound and scansion',
-    intro: 'Coming in M7. The other search tools are in the sidebar.',
-    items: ['Scansion and syllable fitter for lyrics', 'Letter-to-sound inspector for invented words', 'Pronounceability score', '“Say it” with the browser’s speech'],
-  },
   poems: {
     title: 'Poems',
     intro: 'Coming in M9 (theme word pools) and M10 (poem engine and modes).',

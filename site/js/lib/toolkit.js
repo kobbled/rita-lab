@@ -158,7 +158,7 @@ export const noSound = w => h('p', { class: 'empty' }, `Can’t work out how “
 /** Buttons to other tools for the same word. */
 export function alsoTry(word, except = '') {
   const s = soundOf(word);
-  const links = [['word', 'Word'], ['rhymes', 'Rhymes'], ['mosaic', 'Mosaic rhymes'], ['alliteration', 'Alliteration'], ['ladder', 'Word ladder'], ['inflect', 'Inflector']]
+  const links = [['word', 'Word'], ['sound', 'Pronunciation'], ['rhymes', 'Rhymes'], ['mosaic', 'Mosaic rhymes'], ['alliteration', 'Alliteration'], ['ladder', 'Word ladder'], ['inflect', 'Inflector']]
     .filter(([id]) => id !== except && (id !== 'mosaic' || s?.n > 1));
   return h('p', { class: 'small muted' }, `“${word}” in: `, links.map(([id, label], i) => [i ? ' · ' : '', h('a', { href: route('tools', id, word) }, label)]));
 }

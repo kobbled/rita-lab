@@ -11,7 +11,7 @@ site/
   index.html            shell: header, sidebar, <main id="view">
   css/lab.css           light/dark tokens and shared components
   js/app.js             hash router (#/tools/word/light, #/workbench, #/library ...)
-  js/tools/             search tools (M6), one module per page: #/tools/<tool>/<args>
+  js/tools/             search, sound and scansion tools (M6, M7), one module per page: #/tools/<tool>/<args>
   js/lib/               dom helpers, localStorage, seed bar, output panel,
                         favourites, Markdown export, wordtools client
   js/views/             one module per page; render(args) -> { el, title, cleanup?, mounted? }
@@ -20,6 +20,11 @@ site/
   js/lib/sound.js       sound index over RiTa's lexicon, near-rhyme scoring, palettes
   js/lib/mosaic.js      two-word rhyme search
   js/lib/phrases.js     alliteration/assonance phrases from a tag pattern
+  js/lib/scan.js        scansion: syllable stress, feet, meter of a line and of a verse
+  js/lib/fit.js         lyric fitter: targets, measuring a line, swap suggestions
+  js/lib/pronounceable.js  how easy an invented word is to say (0-100)
+  js/lib/speak.js       "say it" (offline voices only) and tapped rhythm
+  js/lib/lookup.js      asks wordtools' CMUdict about words RiTa would only guess
   js/lib/ladder.js      one-letter neighbours, anagrams, word ladders
   js/lib/morph.js       verb and noun forms
   js/lib/toolkit.js     shared widgets: word lists, filters, click mode, draft pad
@@ -48,6 +53,18 @@ deploy.sh               make wikipi pull the pushed commit (see below)
 A click on a word copies it, looks it up, or adds it to a **draft pad** that follows you between tools (kept in `localStorage`).
 
 Slant scores come from phoneme features (vowel height and backness; consonant manner, place and voicing). `js/lib/sound.js` and wordtools' `app/near.py` hold the same model, so keep their numbers in step. The lab uses wordtools' larger CMUdict list when it's online and its own index otherwise.
+
+## Sound and scansion (M7)
+
+| Page | What it does |
+| --- | --- |
+| `#/tools/sound/glimmerous` | How a word sounds: syllables, stress, IPA, ARPAbet, where that came from, and how easy it is to say. Several words give a ranked table |
+| `#/tools/scansion` | Marks strong and weak syllables, splits lines into feet, names each line's meter |
+| `#/tools/fitter` | Checks lines against a target (`8 6 8 6`, or grids like `x X x X \| x X x`) and suggests same-meaning swaps |
+
+A word's sound comes from the first of these that has it: your own respelling (kept in the browser under `ritalab.sayas`), a fixed list of contractions, RiTa's lexicon, CMUdict via wordtools, the word's base form plus its ending, RiTa's letter-to-sound guess. RiTa's own sounds for forms like "roses" are often wrong, so `soundOf` in `js/lib/sound.js` works them out instead. Use it rather than `RiTa.analyze`.
+
+Scansion tries each meter on every line as a chain of feet, with a small cost for each substitution, and picks the meter that suits the whole verse. The costs are in `METERS`, `ON` and `OFF` in `js/lib/scan.js`.
 
 ## Workbench (M5)
 
@@ -88,7 +105,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench) and M6 (search tools) are done; M7 is the letter-to-sound and scansion lab.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools) and M7 (sound and scansion) are done; M8 is the n-gram / Markov studio.
 
 ## Licences
 
