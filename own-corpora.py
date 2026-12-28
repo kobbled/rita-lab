@@ -3,14 +3,14 @@
 
   ./own-corpora.py            make site/corpora/own/ and poets/ on this computer (git-ignored) and list what went in
   ./own-corpora.py --list     only list what would go in and what's left out, and why
-  ./own-corpora.py --push     also copy own/ to wikipi (never poets/)
+  ./own-corpora.py --push     also copy both to wikipi
 
-The files are never committed: this repo is public. On wikipi they sit in the same git-ignored folder, so anyone
+The files are never committed: this repo is public. On wikipi they sit in the same git-ignored folders, so anyone
 on the home network can read them, like the rest of the site.
 
 Other poets: notes in Topics/Poetry whose `author:` is someone else become one text per poet in site/corpora/poets/.
 Poems or lyrics you have as plain text can go in too: poets/books/<Name>.txt, joined with that writer's notes.
-They're usually under copyright, so that folder stays on this computer: never committed, never pushed.
+They're usually under copyright, so never commit them.
 
 Left out: anything under a Covers folder, songs whose `author:` isn't you, and notes with `corpus: false`.
 Song notes use only what's under a "lyrics" heading, if they have one. Chord lines, embeds and code are dropped.
@@ -177,7 +177,7 @@ def main():
             print(f"  - {n}: {why}")
     for poet, notes in sorted(poets.items()):
         words = sum(len(t.split()) for _, t in notes)
-        print(f"\n{poet} (someone else's work, stays on this computer): {words} words")
+        print(f"\n{poet} (someone else's work, never committed): {words} words")
         for n, t in notes:
             print(f"  + {n} ({len(t.split())} words)")
         if words < THIN:
@@ -198,17 +198,20 @@ def main():
         while slug in taken:
             slug += "-2"
         taken[slug] = ({"id": slug, "name": poet, "file": f"{slug}.txt", "unit": "lines",
-                        "note": f"From {origin(notes)}. Probably under copyright: kept on this computer only."},
+                        "note": f"From {origin(notes)}. Probably under copyright: kept out of the public repo."},
                        "\n\n".join(t for _, t in notes))
     write(POETS, list(taken.values()))
 
     if args.push:
         ssh = "ssh -o HostKeyAlias=192.168.1.65"
-        check = subprocess.run([*ssh.split(), HOST, f"cd {DEST} && git check-ignore -q site/corpora/own/index.json"])
+        check = subprocess.run([*ssh.split(), HOST, f"cd {DEST} && git check-ignore -q site/corpora/own/index.json && git check-ignore -q site/corpora/poets/index.json"])
         if check.returncode != 0:
-            sys.exit("The Pi's copy of the site doesn't ignore corpora/own yet. Run ./deploy.sh first, then --push again.")
-        subprocess.run(["rsync", "-rt", "--delete", "-e", ssh, f"{OUT}/", f"{HOST}:{DEST}/site/corpora/own/"], check=True)
-        print(f"Copied to {HOST}:{DEST}/site/corpora/own/")
+            sys.exit("The Pi's copy of the site doesn't ignore corpora/own and corpora/poets yet. Run ./deploy.sh first, then --push again.")
+        for folder in (OUT, POETS):
+            if folder.is_dir():
+                # books/ is only the script's input, so it stays here
+                subprocess.run(["rsync", "-rt", "--delete", "--exclude=/books/", "-e", ssh, f"{folder}/", f"{HOST}:{DEST}/site/corpora/{folder.name}/"], check=True)
+                print(f"Copied to {HOST}:{DEST}/site/corpora/{folder.name}/")
 
 
 if __name__ == "__main__":

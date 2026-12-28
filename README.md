@@ -37,7 +37,7 @@ site/
   js/lib/cheatsheet.js  tested RiScript examples
   pools/                starter word lists
   corpora/              public-domain texts + index.json; names/ has the name forge's lists
-  corpora/poets/        poems by others saved in the vault, one text per poet. Git-ignored, never pushed
+  corpora/poets/        poems by others saved in the vault, one text per writer. Git-ignored
   corpora/own/          your own writing, made by own-corpora.py. Git-ignored: this repo is public
   vendor/rita-4.1.0/    rita.min.js (+ .map) and RiTa's GPL-3.0 LICENSE
 deploy/Caddyfile.snippet   how Caddy serves it
@@ -90,7 +90,7 @@ Added texts and built models live in IndexedDB, per browser and per address. Mod
 
 **Your own writing.** `./own-corpora.py --list` shows what would go in; `./own-corpora.py` writes `site/corpora/own/`; `--push` also copies it to the Pi, where anyone on the home network can read it. It skips `Covers/` folders, songs whose `author:` isn't in `RITA_ME`, and notes with `corpus: false`, and won't write unless git ignores the folder.
 
-**Other poets.** Save poems as notes in the vault's `Topics/Poetry` with an `author:`, and the same script makes one text per poet in `site/corpora/poets/`. They're usually under copyright, so they stay on the desktop: git-ignored, and `--push` leaves them out. Poems or lyrics you have as plain text can be added as `site/corpora/poets/books/<Name>.txt`; the script joins them with that writer's notes. Only public-domain texts belong in `site/corpora/` itself.
+**Other poets.** Save poems as notes in the vault's `Topics/Poetry` with an `author:`, and the same script makes one text per poet in `site/corpora/poets/`. They're usually under copyright, so they're git-ignored too. `--push` copies them to the Pi along with your own writing, but not the `books/` folder. Poems or lyrics you have as plain text can be added as `site/corpora/poets/books/<Name>.txt`; the script joins them with that writer's notes. Only public-domain texts belong in `site/corpora/` itself.
 
 **A new name list** is a text file in `site/corpora/names/` with one name per line, plus a line in its `index.json`. Around 60 names or more work well.
 
