@@ -4,7 +4,7 @@ import { load, save } from './store.js';
 import { VERSION, Model, clean, guessUnit, hash, pieces } from './markov.js';
 
 export const MAX_CHARS = 4_000_000; // about 700,000 words; more would stall a phone
-const GROUPS = { own: 'Your writing', poets: 'Poets you’ve collected', mine: 'Added in this browser', ready: 'Ready-made' };
+const GROUPS = { own: 'Your writing', poets: 'Writers you’ve collected', mine: 'Added in this browser', ready: 'Ready-made' };
 export { GROUPS };
 
 const listing = new Map();

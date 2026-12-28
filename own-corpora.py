@@ -9,7 +9,7 @@ The files are never committed: this repo is public. On wikipi they sit in the sa
 on the home network can read them, like the rest of the site.
 
 Other poets: notes in Topics/Poetry whose `author:` is someone else become one text per poet in site/corpora/poets/.
-Poems from a book you own can go in as plain text: poets/books/<Poet's name>.txt, joined with that poet's notes.
+Poems or lyrics you have as plain text can go in too: poets/books/<Name>.txt, joined with that writer's notes.
 They're usually under copyright, so that folder stays on this computer: never committed, never pushed.
 
 Left out: anything under a Covers folder, songs whose `author:` isn't you, and notes with `corpus: false`.
@@ -139,7 +139,7 @@ def collect():
 def origin(notes: list) -> str:
     saved = sum(not n.startswith("books/") for n, _ in notes)
     parts = [f"{saved} poem{'s' if saved != 1 else ''} saved in your vault"] if saved else []
-    return " and ".join(parts + (["your book"] if saved < len(notes) else []))
+    return " and ".join(parts + (["your own copy"] if saved < len(notes) else []))
 
 
 def ignored(folder: Path) -> bool:
@@ -177,7 +177,7 @@ def main():
             print(f"  - {n}: {why}")
     for poet, notes in sorted(poets.items()):
         words = sum(len(t.split()) for _, t in notes)
-        print(f"\n{poet} (another poet, stays on this computer): {words} words")
+        print(f"\n{poet} (someone else's work, stays on this computer): {words} words")
         for n, t in notes:
             print(f"  + {n} ({len(t.split())} words)")
         if words < THIN:
