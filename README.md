@@ -160,6 +160,10 @@ A wording that can never fit a form's syllables or meter is skipped silently, so
 
 A mode's `cut` section has its own `plans`, `rules` and `soften` that use those pools; the engine then fits syllables, beats and rhymes as usual. Two scraps from one line never meet in a stanza, and a whole line of the text is never a scrap. Words whose sound would be a guess are left out, so a seed gives the same poem with or without wordtools. Texts under about 2,000 words are too short for sonnets.
 
+**Your words.** Up to five words of yours go into every poem, in whatever form the line needs (forgive → forgives, forgiven). The page guesses what each one is (thing, person or animal, name, verb, adjective, adverb), and you can change it. A capital means a name. `js/gen/yourwords.js` finds the slots a word can take: "a" needs something you can count, a name takes the place of "the gate", and an adverb follows a verb. The engine spreads the words over the poem and tries again until they fit; any that don't are listed under the poem. With no words, seeds give the same poems as before.
+
+A mode's `kinds` says what its pools hold, so your words know where to go: `noun`, `being`, `place`, `adj` (before a noun), `pred` (after "is"), `mod` (other words that can stand before a noun), `alone` (verbs like sleep) and `acts` (verbs like carry). Your words never go in pools that aren't listed.
+
 **Adding a form.** Add it to `site/generators/forms.json`; its `note` explains the fields.
 
 ## Workbench (M5)
@@ -201,7 +205,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes; refrain forms, the other modes and lyric mode are next.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, cut-ups and your own words; refrain forms, the other modes and lyric mode are next.
 
 ## Licences
 

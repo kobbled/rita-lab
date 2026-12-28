@@ -90,6 +90,15 @@
     "toy": "bean, bone, bowl, bun, cat, chair, cheese, clock, coat, crow, crumb, dove, duck, frog, goat, goose, ham, hat, hen, lamb, moth, mouse, pea, pear, pie, plum, shoe, snail, spoon, toad, tree, vet, wig",
     "part": "@romantic-body"
   },
+  "kinds": {
+    "noun": ["thing", "body", "part", "letter", "count", "mass", "longing", "storm", "power", "toy"],
+    "being": ["lover"],
+    "place": ["place", "garden", "vast", "ruin"],
+    "adj": ["adj", "funny"],
+    "pred": ["look", "mood", "state"],
+    "alone": ["intrans", "storm_v", "vast_v", "garden_v"],
+    "acts": ["trans"]
+  },
   "plans": {
     "haiku": [
       ["haiku"]

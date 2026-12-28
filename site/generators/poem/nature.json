@@ -150,6 +150,15 @@
     "funny": "bashful, cheerful, crooked, dapper, elderly, foolish, gloomy, grumpy, haughty, jolly, lanky, nervous, noisy, peculiar, pompous, portly, scruffy, silly, sleepy, sulky, tidy, weary",
     "state": "absurd, bad, bland, bleak, bright, clear, crude, dry, dull, frail, free, good, grand, gray, high, ill, late, long, loud, low, meek, odd, pale, plain, polite, poor, profound, proud, rich, round, rude, sad, severe, shrill, shy, sly, small, sore, sound, stale, still, strange, tall, unwell, vain, warm, weak, worn"
   },
+  "kinds": {
+    "noun": ["thing", "flower", "tree", "light", "weather", "falling", "coming", "feeling", "kigo"],
+    "being": ["bird", "beast", "bug"],
+    "place": ["place", "land", "water", "roof"],
+    "adj": ["adj", "sadj", "trait", "funny"],
+    "pred": ["look", "mood", "state"],
+    "mod": ["season", "month", "time"],
+    "alone": ["bird_v", "voice", "beast_v", "bug_v", "grow_v", "tree_v", "water_v", "weather_v", "light_v"]
+  },
   "plans": {
     "haiku": [
       ["haiku"]

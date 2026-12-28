@@ -17,6 +17,7 @@ import { distance, isVowel, score, soundOf } from '../lib/sound.js';
 import { inflect } from '../lib/morph.js';
 import { wordsFor } from '../lib/pools.js';
 import { checkGuesses } from '../lib/lookup.js';
+import { joinScraps, placings, scrapForms } from './yourwords.js';
 
 const TAGS = { pl: 'nns', s: 'vbz', ed: 'vbd', ing: 'vbg', pp: 'vbn' };
 const TOKEN = /<([a-z_]\w*)(?::([a-z]+))?(?:=(\w+))?>|['’]?[A-Za-z][A-Za-z'’]*/g;
@@ -24,6 +25,8 @@ const STOCK = 30; // expansions of each alternative of a rule
 const WORDINGS = 8; // tries at one alternative before moving on, so the easy ones don't crowd out the rest
 const UNIT_TRIES = 160;
 const STANZA_TRIES = 25;
+const PLACE_TRIES = 90; // tries at fitting each number of your words into a rule's lines
+const STALLED = 6; // stanzas tried without getting more of your words in, before settling
 const PICKY = 4; // how strongly a smoother rhythm is preferred
 const SLANT = 78; // lowest near-rhyme score that counts as a slant rhyme
 const ARTICLES = new Set(['a', 'an', 'the']);
@@ -173,7 +176,22 @@ export async function prepare(mode) {
     if (!measured.has(id)) measured.set(id, (lists.get(key) || []).map(w => measureWord(inForm(w, form), w)).filter(Boolean));
     return measured.get(id);
   }
-  return { mode, vars, words, stock, problems, endings: new Map() };
+  const kinds = new Map(Object.entries(mode.kinds || {}).flatMap(([kind, list]) => list.map(p => [p, kind])));
+  const kindOf = pool => (Array.isArray(mode.pools[pool]) ? 'scrap' : kinds.get(pool) || '');
+
+  /** The ways one of your words can fill a slot, measured. */
+  function yours(word, { pool, form }) {
+    const id = `yours:${word.kind}:${word.base}:${kindOf(pool) === 'scrap' ? pool : ''}:${form}`;
+    if (!measured.has(id)) {
+      const mine = t => { const w = measureWord(t, word.base); return w && { ...w, mine: true }; };
+      const texts = kindOf(pool) === 'scrap' ? [...scrapForms(word, pool), ...joinScraps(word, pool, mode.pools[pool])] : [inForm(word.base, form)];
+      // a scrap that already has the word in it is best of all
+      const found = kindOf(pool) === 'scrap' ? words(pool).filter(w => ` ${w.text.toLowerCase()} `.includes(` ${word.forms.find(f => ` ${w.text.toLowerCase()} `.includes(` ${f} `))} `)) : [];
+      measured.set(id, [...found.map(w => ({ ...w, mine: true })), ...texts.map(mine).filter(Boolean)]);
+    }
+    return measured.get(id);
+  }
+  return { mode, vars, words, yours, kindOf, stock, problems, endings: new Map() };
 }
 
 // ---------- lines ----------
@@ -199,6 +217,9 @@ function literalWord(w) {
 
 /** A scrap that comes from a line already cut, or repeats a word that matters. */
 const sharesScrap = (w, used, own) => used.has(w.from) || w.words.some(x => !PLAIN.has(x) && (used.has(x) || own.has(x)));
+
+/** A whole number from 0 to n - 1. (RiTa.random(n) can give fractions.) */
+const below = n => Math.floor(RiTa.random() * n);
 
 /** Pick from [value, weight] pairs with RiTa's random numbers. */
 function weighted(pairs) {
@@ -232,7 +253,9 @@ function fillLine(writer, { items, gaps }, line, state, allowed) {
   for (let k = items.length - 1; k >= 0; k--) {
     const it = items[k];
     let list;
-    if (it.word) { const w = literalWord(it.word); list = w ? [w] : []; } else {
+    const mine = it.yours ?? (it.name ? state.bound[it.name]?.yours : undefined); // one of your words, here or earlier under this name
+    if (mine !== undefined) list = writer.yours(state.yours[mine], it);
+    else if (it.word) { const w = literalWord(it.word); list = w ? [w] : []; } else {
       const bound = it.name && state.bound[it.name];
       list = writer.words(it.pool, it.form).filter(w => (w.from ? !sharesScrap(w, state.used, own) : bound ? w.base === bound : !state.used.has(w.base) && !w.words.some(x => own.has(x) && !PLAIN.has(x))));
     }
@@ -277,7 +300,7 @@ function fillLine(writer, { items, gaps }, line, state, allowed) {
     const group = weighted(pairs);
     const word = RiTa.random(group);
     if (!items[k].word && taken.has(word.base)) return null; // the same word twice in a line: try other wording
-    if (word.from && picks.some(p => p.from && sharesScrap(word, new Set([p.from, ...p.words]), own))) return null;
+    if (word.from && !word.mine && picks.some(p => p.from && sharesScrap(word, new Set([p.from, ...p.words]), own))) return null;
     picks.push(word);
     i += word.kinds.length;
   }
@@ -338,9 +361,10 @@ function layout(form, stanzas) {
 
 /**
  * One go at a stanza. before: what the stanza ahead of it used, so the two don't repeat each other.
- * Returns { lines, used, said, bound } or null.
+ * mine: { words, todo } if some of your own words (by number) have to go in this stanza.
+ * Returns { lines, used, said, bound, placed } or null.
  */
-function tryStanza(writer, form, rows, before, isLast, slant) {
+function tryStanza(writer, form, rows, before, isLast, slant, mine) {
   const { mode } = writer;
   const soft = mode.soften || {};
   const units = RiTa.random(mode.plans[form.plan]).map(u => (isLast ? u : soft[u] || u));
@@ -348,19 +372,27 @@ function tryStanza(writer, form, rows, before, isLast, slant) {
   const need = new Map();
   for (const r of rows) if (r.letter) need.set(r.letter, (need.get(r.letter) ?? -1) + 1);
 
-  let state = { used: before.used, bound: before.bound, said: before.said, lines: [], rhymes: {} };
+  let state = { used: before.used, bound: before.bound, said: before.said, lines: [], rhymes: {}, yours: mine?.words };
+  // spread your words over the stanza; one that doesn't fit where it was meant to go moves on to the next rule
+  const plan = mine && mine.todo.map(w => [w, below(units.length)]);
+  const placed = new Set();
   for (let u = 0; u < units.length; u++) {
     let done = null;
     let wordings = null;
-    for (let i = 0; i < UNIT_TRIES && !done; i++) {
-      if (i % WORDINGS === 0) wordings = RiTa.random(writer.stock(units[u]));
-      const texts = RiTa.random(wordings);
+    const want = plan ? plan.filter(([w, at]) => at <= u && !placed.has(w)).map(p => p[0]) : [];
+    const extra = want.length * PLACE_TRIES; // tries spent on your words, asking for one fewer each time round
+    for (let i = -extra; i < UNIT_TRIES && !done; i++) {
+      if (!wordings || i % (i < 0 ? 3 : WORDINGS) === 0) wordings = RiTa.random(writer.stock(units[u]));
+      let texts = RiTa.random(wordings);
+      const now = i < 0 ? some(want, Math.ceil(-i / PLACE_TRIES)) : [];
       const at = state.lines.length;
       if (at + texts.length > rows.length || (u === units.length - 1 && at + texts.length !== rows.length)) continue;
       // don't say the same thing twice, unless nothing else fits
       const words = texts.flatMap(t => t.items).filter(it => it.word && !PLAIN.has(it.word.toLowerCase())).map(it => it.word.toLowerCase());
       if (i < UNIT_TRIES * 0.8 && words.some(w => state.said.has(w))) continue;
-      const next = { used: new Set([...state.used, ...words]), bound: { ...state.bound }, said: new Set([...state.said, ...words]), lines: [...state.lines], rhymes: { ...state.rhymes } };
+      if (now.length) texts = placeAll(writer, texts, now, mine.words, state.bound);
+      if (!texts) continue;
+      const next = { yours: state.yours, used: new Set([...state.used, ...words]), bound: { ...state.bound }, said: new Set([...state.said, ...words]), lines: [...state.lines], rhymes: { ...state.rhymes } };
       const ok = texts.every((text, k) => {
         const { line, letter } = rows[at + k];
         const mates = letter ? next.rhymes[letter] || [] : null;
@@ -373,13 +405,13 @@ function tryStanza(writer, form, rows, before, isLast, slant) {
           next.used.add(p.base);
           if (p.from) next.used.add(p.from);
           for (const w of p.words) if (!PLAIN.has(w)) next.used.add(w);
-          if (it.name) next.bound[it.name] = p.base;
+          if (it.name) next.bound[it.name] = it.yours !== undefined ? { yours: it.yours } : next.bound[it.name]?.yours !== undefined ? next.bound[it.name] : p.base;
         });
         if (letter) next.rhymes[letter] = [...mates, filled.end];
         next.lines.push({ ...filled, opens: k === 0 });
         return true;
       });
-      if (ok) done = next;
+      if (ok) { done = next; now.forEach(w => placed.add(w)); }
     }
     if (!done) return null;
     state = done;
@@ -387,7 +419,26 @@ function tryStanza(writer, form, rows, before, isLast, slant) {
   if (state.lines.length !== rows.length) return null;
   // remember only this stanza's words: a long poem would run out of them otherwise
   const own = (all, old) => new Set([...all].filter(w => !old.has(w)));
-  return { lines: state.lines, bound: state.bound, used: own(state.used, before.used), said: own(state.said, before.said) };
+  return { lines: state.lines, bound: state.bound, used: own(state.used, before.used), said: own(state.said, before.said), placed };
+}
+
+/** n of a list, at random. */
+function some(list, n) {
+  const left = [...list];
+  while (left.length > n) left.splice(below(left.length), 1);
+  return left;
+}
+
+/** Work your words into a rule's lines, each in a slot picked at random. null if there's no room. */
+function placeAll(writer, texts, now, words, bound) {
+  const out = [...texts];
+  for (const w of now) {
+    const ways = out.flatMap((t, k) => placings(t, words[w], w, writer.kindOf, bound).map(p => [k, p]));
+    if (!ways.length) return null;
+    const [k, p] = RiTa.random(ways);
+    out[k] = p;
+  }
+  return out;
 }
 
 function endingsFor(writer, form) {
@@ -426,9 +477,10 @@ export const canWrite = (mode, form) => !!mode.plans[form.plan];
 
 /**
  * Write one poem. vars: { season: 'autumn' }; anything left out is picked at random.
- * Returns { text, seed, vars, lines: [{ text, n, beats }], slant } or null if nothing fits.
+ * words: your own, from readWords(); as many as fit go in, and missed lists the rest.
+ * Returns { text, seed, vars, lines: [{ text, n, beats }], slant, missed } or null if nothing fits.
  */
-export function makePoem(writer, form, { seed, vars = {}, stanzas = 1, slant = false }) {
+export function makePoem(writer, form, { seed, vars = {}, stanzas = 1, slant = false, words = [] }) {
   if (!canWrite(writer.mode, form)) throw new Error(`${writer.mode.title} can’t write a ${form.title.toLowerCase()} yet.`);
   RiTa.randomSeed(seed);
   for (const [k, v] of Object.entries(writer.mode.vars || {})) {
@@ -441,22 +493,36 @@ export function makePoem(writer, form, { seed, vars = {}, stanzas = 1, slant = f
   const rows = layout(form, form.stanzas ? Math.max(1, Math.min(form.stanzas, stanzas)) : 1);
   const count = form.stanzas ? rows.length / form.lines.length : 1;
   const size = form.lines.length;
-  let before = { used: new Set(), said: new Set(), bound: {} };
+  // your words are kept out of the ordinary picks, so none turns up twice
+  const yours = words;
+  const reserved = yours.flatMap(w => w.forms);
+  const share = yours.map((_, w) => [w, count > 1 ? below(count) : 0]); // which stanza each is meant for
+  const placed = new Set();
+  let before = { used: new Set(reserved), said: new Set(), bound: {} };
   const lines = [];
   for (let s = 0; s < count; s++) {
     const part = rows.slice(s * size, (s + 1) * size);
+    const todo = share.filter(([w, at]) => at <= s && !placed.has(w)).map(p => p[0]);
     let done = null;
     // perfect rhymes first; slant ones if you asked for them, or if nothing else works
     for (const loose of slant ? [true] : form.scheme ? [false, true] : [false]) {
-      for (let i = 0; i < STANZA_TRIES && !done; i++) done = tryStanza(writer, form, part, before, s === count - 1, loose);
+      let stalled = 0;
+      for (let i = 0; i < STANZA_TRIES && !(done && (!todo.length || done.placed.size === todo.length || stalled >= STALLED)); i++) {
+        const got = tryStanza(writer, form, part, before, s === count - 1, loose, todo.length ? { words: yours, todo } : null);
+        if (got && (!done || got.placed.size > done.placed.size)) { done = got; stalled = 0; } else if (done) stalled += 1;
+      }
       if (done) break;
     }
     if (!done) return null;
     lines.push(...done.lines);
-    before = done;
+    done.placed.forEach(w => placed.add(w));
+    before = yours.length ? { ...done, used: new Set([...done.used, ...reserved]) } : done;
   }
   const mates = new Map();
   lines.forEach((l, j) => { const x = rows[j].letter; if (x) (mates.get(x) || mates.set(x, []).get(x)).push(l.end); });
   const slanted = [...mates.values()].some(m => m.some(w => w.key !== m[0].key));
-  return { text: layOut(lines, rows, form), seed, vars: chosen, lines: lines.map(({ text, n, beats }) => ({ text, n, beats })), slant: slanted };
+  const text = layOut(lines, rows, form);
+  const said = new Set(wordsOf(text).map(w => w.text.toLowerCase()));
+  const missed = yours.filter((y, w) => !placed.has(w) && !y.forms.some(f => said.has(f))).map(w => w.text); // a rule may have said one itself
+  return { text, seed, vars: chosen, lines: lines.map(({ text, n, beats }) => ({ text, n, beats })), slant: slanted, missed };
 }

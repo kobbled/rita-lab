@@ -9,6 +9,10 @@ import { markedLine } from '../lib/verse.js';
 import { readCorpus } from '../lib/corpora.js';
 import { fillPicker } from '../corpora/shared.js';
 import { cutMode } from '../gen/cutup.js';
+import { KINDS, MOST_WORDS, readWords } from '../gen/yourwords.js';
+import { checkGuesses } from '../lib/lookup.js';
+import { wordsOf } from '../lib/scan.js';
+import { textInput } from '../lib/toolkit.js';
 import { canWrite, loadForms, loadMode, makePoem, prepare } from '../gen/engine-poem.js';
 
 const COUNTS = [1, 3, 6, 12];
@@ -28,7 +32,7 @@ function linesOf(poem) {
 
 export async function render([modeId, formId, textId] = []) {
   const [{ forms }, modes] = await Promise.all([loadForms(), fetch('generators/poem/index.json').then(r => r.json())]);
-  const set = { form: 'haiku', count: 3, stanzas: 1, slant: false, vars: {}, ...load('poems', {}) };
+  const set = { form: 'haiku', count: 3, stanzas: 1, slant: false, vars: {}, words: '', kinds: {}, ...load('poems', {}) };
   const id = modeId || modes[0].id;
   if (!modes.some(m => m.id === id)) return { title: 'Poems', el: h('p', {}, `There’s no poem mode called “${id}”. `, h('a', { href: '#/poems' }, 'Poems')) };
   const mode = await loadMode(id);
@@ -39,6 +43,26 @@ export async function render([modeId, formId, textId] = []) {
   let form = pick(formId) || pick(set.form) || writable[0];
   let writer = await prepare(mode);
   const wordWriter = writer;
+  // your own words: what was typed, and a kind for any you've corrected
+  const wordsBox = textInput(set.words, 'Your words', 'lantern, forgive, Edmonton');
+  wordsBox.classList.add('wide');
+  const wordRow = h('div', { class: 'row small' });
+  const wordNote = h('p', { class: 'small muted', 'aria-live': 'polite' });
+  let mine = [];
+  function paintWords() {
+    const { words, problems } = readWords(wordsBox.value, set.kinds);
+    mine = words;
+    wordRow.hidden = !words.length;
+    wordRow.replaceChildren(...words.map(w => {
+      const key = w.text.toLowerCase();
+      const sel = h('select', { 'aria-label': `What “${w.text}” is` }, options(Object.entries(KINDS), w.shown));
+      sel.addEventListener('change', () => { set.kinds = { ...set.kinds, [key]: sel.value }; paintWords(); write(); });
+      return h('label', { class: 'check' }, w.text, sel);
+    }));
+    wordNote.textContent = problems.join(' ');
+    wordNote.hidden = !problems.length;
+  }
+  wordsBox.addEventListener('change', () => { paintWords(); write(); });
   let text = null; // the text being cut up, or null for the mode's own words
 
   const out = outputPanel({ generator: '', emptyText: 'Press Write.' });
@@ -77,6 +101,8 @@ export async function render([modeId, formId, textId] = []) {
     set.count = Number(countSel.value);
     if (form.stanzas) set.stanzas = Number(stanzaSel.value);
     set.slant = slantBox.checked;
+    set.words = wordsBox.value.trim();
+    set.kinds = Object.fromEntries(Object.entries(set.kinds).filter(([k]) => mine.some(w => w.text.toLowerCase() === k)));
     set.vars = Object.fromEntries(varSels.filter(v => v.el.value).map(v => [v.name, v.el.value]));
     save('poems', set);
   }
@@ -92,33 +118,35 @@ export async function render([modeId, formId, textId] = []) {
   const button = h('button', { type: 'button', onclick: () => write() }, 'Write');
   async function write() {
     keep();
-    const mine = ++run;
+    const turn = ++run;
     const seed = nextSeed();
     const poems = [];
     button.textContent = 'Writing…';
     try {
       await openText();
-      if (mine !== run) return;
+      // names and rare words: ask CMUdict how they sound, if wordtools is there
+      await checkGuesses(mine.flatMap(w => w.forms).flatMap(f => wordsOf(f).map(x => x.text.toLowerCase())));
+      if (turn !== run) return;
       // each poem has its own seed, counting up, so any one of them can be written again
       for (let i = 0; i < set.count; i++) {
         await new Promise(r => setTimeout(r)); // let the page repaint
-        if (mine !== run) return;
-        const p = makePoem(writer, form, { seed: seed + i, vars: set.vars, stanzas: set.stanzas, slant: set.slant });
+        if (turn !== run) return;
+        const p = makePoem(writer, form, { seed: seed + i, vars: set.vars, stanzas: set.stanzas, slant: set.slant, words: mine });
         if (p) poems.push(p);
       }
       out.setGenerator(`${mode.title}: ${form.title}${text ? `, cut from ${text.name}` : ''}`);
       if (!poems.length) { out.error(text ? `Couldn’t make this form from ${text.name}. Try another seed, a shorter form or a longer text.` : 'No poem fit this form. Try another seed, or allow slant rhymes.'); return; }
       out.show(poems.map(p => p.text), {
         seed, seeds: poems.map(p => p.seed),
-        params: { mode: mode.id, form: form.id, ...(text ? { text: text.name } : set.vars), ...(form.stanzas && set.stanzas > 1 ? { stanzas: set.stanzas } : {}), ...(form.scheme && set.slant ? { slant: 'yes' } : {}) },
-        notes: poems.map(p => [text ? `cut from ${text.name}` : '', ...Object.values(p.vars), p.slant ? 'has slant rhymes' : '', `seed ${p.seed}`].filter(Boolean).join(' · ')),
+        params: { mode: mode.id, form: form.id, ...(text ? { text: text.name } : set.vars), ...(form.stanzas && set.stanzas > 1 ? { stanzas: set.stanzas } : {}), ...(form.scheme && set.slant ? { slant: 'yes' } : {}), ...(mine.length ? { words: mine.map(w => w.text).join(', ') } : {}) },
+        notes: poems.map(p => [text ? `cut from ${text.name}` : '', ...Object.values(p.vars), p.slant ? 'has slant rhymes' : '', p.missed.length ? `didn’t fit: ${p.missed.join(', ')}` : '', `seed ${p.seed}`].filter(Boolean).join(' · ')),
         extras: poems.map(linesOf),
       });
     } catch (e) {
       console.error(e);
       out.error(e.message);
     } finally {
-      if (mine === run) button.textContent = 'Write';
+      if (turn === run) button.textContent = 'Write';
     }
   }
 
@@ -136,6 +164,7 @@ export async function render([modeId, formId, textId] = []) {
   });
   for (const el of [countSel, stanzaSel, slantBox, ...varSels.map(v => v.el)]) el.addEventListener('change', () => write());
   paintForm();
+  paintWords();
 
   return {
     title: `${mode.title}: ${form.title}`,
@@ -151,6 +180,7 @@ export async function render([modeId, formId, textId] = []) {
       h('section', { class: 'card' },
         h('div', { class: 'fields' }, field('Form', formSel), textField, varSels.map(v => v.field), stanzaField, field('How many', countSel)),
         about, status,
+        h('div', { class: 'field' }, h('span', {}, `Your words (up to ${MOST_WORDS}, in any form)`), wordsBox, wordRow, wordNote),
         h('div', { class: 'row', style: 'margin-bottom:10px' }, button, slantField),
         seedBar({ onRun: write }).el),
       writer.problems.length ? h('p', { class: 'warn-text small' }, `Some words didn’t load: ${writer.problems.join('; ')}`) : null,

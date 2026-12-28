@@ -92,6 +92,16 @@
     },
     "toy": "bean, bell, bone, bowl, broom, bun, cat, chair, cheese, clock, crow, crown, cup, door, dove, duck, frog, goat, goose, hat, hen, key, kite, lamp, loaf, map, pear, pie, plum, rope, rose, shoe, sign, snail, snake, spoon, stone, tree, wheel"
   },
+  "kinds": {
+    "noun": ["thing", "sign", "element", "vessel", "dark", "lamp", "count", "toy", "coming", "body", "virtue"],
+    "being": ["seeker"],
+    "place": ["place", "liminal", "sky"],
+    "adj": ["adj", "funny"],
+    "pred": ["look", "mood", "state"],
+    "mod": ["num"],
+    "alone": ["body_v", "rite_v"],
+    "acts": ["act"]
+  },
   "plans": {
     "haiku": [
       ["haiku"]

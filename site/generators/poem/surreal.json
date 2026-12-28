@@ -54,6 +54,16 @@
     "funny": "anonymous, bashful, boneless, inflatable, invisible, upside-down, melted, nocturnal, peculiar, punctual, sleepy, weightless, woolen, wooden",
     "toy": "bean, bell, bone, bowl, broom, bun, cake, chair, cheese, clock, coat, crow, crumb, dove, duck, fork, frog, goat, goose, ham, hat, hen, key, kite, lamp, loaf, map, mouse, pea, pear, pie, plum, rope, shoe, snail, spoon, stone, toad, train, tree, vet, wheel, wig"
   },
+  "kinds": {
+    "noun": ["object", "thing", "count", "body", "abst", "toy"],
+    "being": ["who"],
+    "place": ["place"],
+    "adj": ["swap", "funny"],
+    "pred": ["look", "mood", "state"],
+    "mod": ["num"],
+    "alone": ["intrans"],
+    "acts": ["trans"]
+  },
   "plans": {
     "haiku": [
       ["haiku"]
