@@ -14,12 +14,6 @@ const PLANS = {
     items: ['Story cards: premise, characters, setting, beats, twists', 'Literary, contemporary, historical (era word pools from Wikipedia), science fiction',
       'TTRPG kits: D&D-style fantasy, cyberpunk, Lovecraftian horror, Mothership-style sci-fi horror', 'Dice tables, NPCs, hooks, roleplay prompts; export to Markdown'],
   },
-  corpora: {
-    title: 'Corpora & Markov',
-    intro: 'Coming in M8. Gutenberg authors come last (M14), once that ZIM is installed.',
-    items: ['Load text: paste, upload, your own vault writing, Wikipedia articles via Kiwix', 'Markov generator with n, temperature and a verbatim-copy limit',
-      'Next-word suggester', 'Concordance and keyword-in-context', 'Name forge (character-level n-grams)'],
-  },
 };
 
 export function planned(key) {

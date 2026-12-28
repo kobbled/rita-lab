@@ -31,6 +31,8 @@ export const api = {
   define: word => get('define', { word }, 25000), // Wiktionary can be slow on a cold disk
   // rel: synonyms, antonyms, related, broader, narrower, sisters. depth 2-4 follows the relation further out
   related: (word, rel = 'synonyms', depth = 1) => get('related', depth > 1 ? { word, rel, depth } : { word, rel }, 20000),
+  // Text of a Wikipedia article or Wiktionary entry. The Pi's disk can take 15 s to find a page the first time
+  wiki: (title, book = 'wikipedia') => get('corpus/wiki', { title, book }, 90000),
   // Shared library (/srv/apps/wordtools/library on wikipi)
   libList: kind => get('library', kind ? { kind } : null, 5000),
   libGet: id => get(`library/${encodeURIComponent(id)}`),

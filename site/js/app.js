@@ -3,7 +3,8 @@
 //   #/tools/<tool>/<args>  search tools: word, rhymes, meaning, mosaic, meter, alliteration, palette, ladder, inflect,
 //                         sound, scansion, fitter
 //   #/workbench            RiScript workbench
-//   #/poems #/stories #/corpora   planned
+//   #/corpora/<page>/<args>  texts, generate, next, concordance, names (M8)
+//   #/poems #/stories      planned
 //   #/library              saved grammars and favourites
 import { h } from './lib/dom.js';
 import { checkWordtools } from './lib/api.js';
@@ -22,6 +23,11 @@ import * as inflect from './tools/inflect.js';
 import * as sound from './tools/sound.js';
 import * as scansion from './tools/scansion.js';
 import * as fitter from './tools/fitter.js';
+import * as texts from './corpora/texts.js';
+import * as generate from './corpora/generate.js';
+import * as next from './corpora/next.js';
+import * as concordance from './corpora/concordance.js';
+import * as names from './corpora/names.js';
 import * as workbench from './views/workbench.js';
 import * as library from './views/library.js';
 import { planned } from './views/planned.js';
@@ -30,6 +36,7 @@ RiTa.SILENCE_LTS = true; // don't log "Used LTS-rules" for every invented word
 registerTransforms();    // .rhyme() .syn() .iamb() ... available in every grammar
 
 const TOOLS = { word, rhymes, meaning, mosaic, meter, alliteration, palette, ladder, inflect, sound, scansion, fitter };
+const CORPORA = { texts, generate, next, concordance, names };
 
 // Sidebar. `todo` entries are shown greyed out as a roadmap.
 const NAV = [
@@ -51,7 +58,12 @@ const NAV = [
   { id: 'workbench', label: 'Workbench' },
   { id: 'poems', label: 'Poems' },
   { id: 'stories', label: 'Stories' },
-  { id: 'corpora', label: 'Corpora' },
+  { head: 'Corpora' },
+  { id: 'corpora/texts', label: 'Texts', sub: true },
+  { id: 'corpora/generate', label: 'Generate', sub: true },
+  { id: 'corpora/next', label: 'Next word', sub: true },
+  { id: 'corpora/concordance', label: 'Concordance', sub: true },
+  { id: 'corpora/names', label: 'Name forge', sub: true },
   { head: 'Keep' },
   { id: 'library', label: 'Library' },
 ];
@@ -62,7 +74,7 @@ const ROUTES = {
   workbench: args => workbench.render(args),
   poems: () => planned('poems'),
   stories: () => planned('stories'),
-  corpora: () => planned('corpora'),
+  corpora: ([page = 'texts', ...rest]) => (Object.hasOwn(CORPORA, page) ? CORPORA[page].render(rest) : h('p', {}, 'No such page. ', h('a', { href: '#/corpora' }, 'Corpora'))),
   library: args => library.render(args),
 };
 
@@ -90,7 +102,7 @@ let cleanup = null;
 async function navigate() {
   const { section, args } = parse();
   const view = ROUTES[section] || (() => h('p', {}, 'Not found. ', h('a', { href: '#/' }, 'Home')));
-  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section);
+  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section === 'corpora' ? `corpora/${args[0] || 'texts'}` : section);
 
   if (typeof cleanup === 'function') cleanup();
   releaseSeedBars();

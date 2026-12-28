@@ -231,3 +231,41 @@ textarea.verse { min-height: 150px; font: 16px/1.6 Georgia, "Iowan Old Style", s
   button, select, input:not([type=checkbox]):not([type=radio]) { min-height: 44px; }
   button.icon.icon, button.linkish.linkish, button.tab.tab { min-height: 44px; min-width: 44px; }
 }
+
+/* ---- corpora (M8) ---- */
+[hidden] { display: none !important; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 14px; margin-bottom: 12px; align-items: start; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field select, .field input { width: 100%; min-width: 0; }
+.pair { display: flex; align-items: center; gap: 6px; }
+input.num { min-width: 0; }
+input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--accent); min-height: 30px; flex: 1 1 160px; min-width: 0; }
+.field input[type=range] { flex: 0 0 auto; }
+textarea.paste { min-height: 130px; font: 15px/1.5 Georgia, "Iowan Old Style", serif; }
+pre.peek { white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.5 Georgia, "Iowan Old Style", serif; max-height: 320px; overflow: auto; margin: 8px 0; }
+details summary { cursor: pointer; color: var(--accent); padding: 6px 0; }
+.result .note { color: var(--muted); font-size: 12px; margin-right: auto; padding-left: 8px; align-self: center; }
+a.word { background: var(--chip); color: var(--chip-fg); border: 1px solid transparent; border-radius: 999px; padding: 3px 11px; min-height: 32px; display: inline-flex; gap: 5px; align-items: center; text-decoration: none; }
+a.word:hover, a.word:focus-visible { border-color: var(--accent); }
+a.word small { opacity: .7; font-size: 11px; }
+button.word.at { background: var(--accent); color: var(--accent-fg); }
+.kwic { font: 15px/1.5 Georgia, "Iowan Old Style", serif; }
+.kw { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 7px; padding: 2px 0; border-top: 1px solid var(--line); }
+.kw:first-child { border-top: 0; }
+.kw .l { display: flex; justify-content: flex-end; }
+.kw .l, .kw .r { overflow: hidden; white-space: nowrap; color: var(--muted); }
+.kw b { color: var(--accent); }
+.kw .tight { margin-left: -7px; }
+.names { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 18px; }
+.name { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); padding: 2px 0; min-width: 0; }
+.name .big { font: 600 17px/1.3 Georgia, "Iowan Old Style", serif; color: var(--fg); padding-left: 0; }
+.name a { text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.name .acts { margin-left: auto; display: flex; }
+@media (max-width: 760px) {
+  a.word { min-height: 44px; padding: 3px 14px; }
+  main a.btn, main .segs .seg, main details summary { min-height: 44px; }
+  main a.btn { display: inline-flex; align-items: center; }
+  main details summary { padding: 11px 0; }
+  .name a { padding: 13px 0; }
+  .fields { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+}

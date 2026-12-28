@@ -12,6 +12,7 @@ site/
   css/lab.css           light/dark tokens and shared components
   js/app.js             hash router (#/tools/word/light, #/workbench, #/library ...)
   js/tools/             search, sound and scansion tools (M6, M7), one module per page: #/tools/<tool>/<args>
+  js/corpora/           texts, Markov generator, next word, concordance, name forge (M8)
   js/lib/               dom helpers, localStorage, seed bar, output panel,
                         favourites, Markdown export, wordtools client
   js/views/             one module per page; render(args) -> { el, title, cleanup?, mounted? }
@@ -25,6 +26,9 @@ site/
   js/lib/pronounceable.js  how easy an invented word is to say (0-100)
   js/lib/speak.js       "say it" (offline voices only) and tapped rhythm
   js/lib/lookup.js      asks wordtools' CMUdict about words RiTa would only guess
+  js/lib/markov.js      n-gram models (suffix array), generation, next-word odds, text statistics
+  js/lib/corpora.js     the list of texts and the model cache
+  js/lib/db.js          small IndexedDB store (falls back to memory)
   js/lib/ladder.js      one-letter neighbours, anagrams, word ladders
   js/lib/morph.js       verb and noun forms
   js/lib/toolkit.js     shared widgets: word lists, filters, click mode, draft pad
@@ -32,8 +36,11 @@ site/
   js/lib/library.js     grammar library (localStorage + wordtools /api/library)
   js/lib/cheatsheet.js  tested RiScript examples
   pools/                starter word lists
+  corpora/              public-domain texts + index.json; names/ has the name forge's lists
+  corpora/own/          your own writing, made by own-corpora.py. Git-ignored: this repo is public
   vendor/rita-4.1.0/    rita.min.js (+ .map) and RiTa's GPL-3.0 LICENSE
 deploy/Caddyfile.snippet   how Caddy serves it
+own-corpora.py          turn vault writing into corpora/own/ (--list, --push)
 deploy.sh               make wikipi pull the pushed commit (see below)
 ```
 
@@ -65,6 +72,24 @@ Slant scores come from phoneme features (vowel height and backness; consonant ma
 A word's sound comes from the first of these that has it: your own respelling (kept in the browser under `ritalab.sayas`), a fixed list of contractions, RiTa's lexicon, CMUdict via wordtools, the word's base form plus its ending, RiTa's letter-to-sound guess. RiTa's own sounds for forms like "roses" are often wrong, so `soundOf` in `js/lib/sound.js` works them out instead. Use it rather than `RiTa.analyze`.
 
 Scansion tries each meter on every line as a chain of feet, with a small cost for each substitution, and picks the meter that suits the whole verse. The costs are in `METERS`, `ON` and `OFF` in `js/lib/scan.js`.
+
+## Corpora and Markov (M8)
+
+| Page | What it does |
+| --- | --- |
+| `#/corpora/texts` | Add a text by pasting, from a `.txt`/`.md` file, or from Wikipedia/Wiktionary on the Pi. Shows word count and type/token ratio |
+| `#/corpora/generate/dickinson` | New lines in the style of a text: memory (n), strangeness, copy limit, length, start words, rhyme or pattern to end on, and a second text to blend in |
+| `#/corpora/next/dickinson` | An editor that suggests the text's likely next words. Tab adds one; "Finish the line" writes the rest |
+| `#/corpora/concordance/dickinson/sea` | Word counts, every use of a word in context (`rain*` works), and the words it keeps company with |
+| `#/corpora/names` | Invented names from up to three name lists, filtered by how easy they are to say and by RiTa's lexicon |
+
+Added texts and built models live in IndexedDB, per browser and per address. Models are cached by a hash of the text; one model serves every n.
+
+`js/lib/markov.js` is the lab's own sampler rather than `RiTa.markov`, whose temperature works on raw counts (an 80/20 choice becomes 99.75/0.25), whose prompt has to start a sentence, and which can't blend two models. It uses RiTa's random numbers, so seeds work as usual.
+
+**Your own writing.** `./own-corpora.py --list` shows what would go in; `./own-corpora.py` writes `site/corpora/own/`; `--push` also copies it to the Pi, where anyone on the home network can read it. It skips `Covers/` folders, notes whose `author:` isn't in `RITA_ME`, and notes with `corpus: false`, and won't write unless git ignores the folder.
+
+**A new name list** is a text file in `site/corpora/names/` with one name per line, plus a line in its `index.json`. Around 60 names or more work well.
 
 ## Workbench (M5)
 
@@ -105,7 +130,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools) and M7 (sound and scansion) are done; M8 is the n-gram / Markov studio.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion) and M8 (corpora and Markov) are done; M9 is word pools.
 
 ## Licences
 

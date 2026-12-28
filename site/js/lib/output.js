@@ -27,7 +27,8 @@ export function outputPanel({ generator, emptyText = 'Nothing generated yet.' } 
     return b;
   }
 
-  function show(texts, { seed } = {}) {
+  /** notes: one short remark per text, shown under it. */
+  function show(texts, { seed, notes = [] } = {}) {
     current = { texts, seed };
     const meta = { generator, seed };
     head.replaceChildren(...[
@@ -37,9 +38,10 @@ export function outputPanel({ generator, emptyText = 'Nothing generated yet.' } 
       texts.length > 1 ? h('button', { class: 'linkish', type: 'button', title: 'Download as plain text, one result per paragraph', onclick: () => download(`${fileStem()}.txt`, texts.join('\n\n') + '\n', 'text/plain') }, '.txt') : null,
       texts.length > 1 ? h('button', { class: 'linkish', type: 'button', title: 'Download as Markdown with frontmatter', onclick: () => download(`${fileStem()}.md`, toMarkdown(texts.map(text => ({ text })), meta)) }, '.md') : null,
     ].filter(Boolean));
-    list.replaceChildren(...texts.map(text => h('div', { class: 'result' },
+    list.replaceChildren(...texts.map((text, i) => h('div', { class: 'result' },
       h('pre', {}, text),
       h('div', { class: 'actions' },
+        notes[i] ? h('span', { class: 'note' }, notes[i]) : null,
         h('button', { class: 'icon', type: 'button', title: 'Copy', onclick: () => copyWithToast(text) }, '⧉'),
         h('button', { class: 'icon', type: 'button', title: 'Copy as Markdown', onclick: () => copyWithToast(toMarkdown([{ text }], meta), 'Copied as Markdown') }, 'MD'),
         starButton(text, seed),

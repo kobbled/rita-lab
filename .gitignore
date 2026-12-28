@@ -2,3 +2,6 @@
 *.swp
 *~
 *.code-workspace
+
+# Your own writing, made by own-corpora.py. This repo is public: never commit it.
+site/corpora/own/

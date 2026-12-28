@@ -52,8 +52,8 @@ export function tap(pattern) {
 export const sayButton = (text, label = '🔊 Say it') => h('button', { class: 'icon say', type: 'button', title: 'Read it aloud', 'aria-label': `Say “${text}”`, onclick: () => say(text) }, label);
 export const tapButton = (pattern, label = '🥁') => h('button', { class: 'icon', type: 'button', title: 'Tap the rhythm', 'aria-label': 'Tap the rhythm', onclick: () => tap(pattern) }, label);
 
-/** Voice and speed pickers. Voices can load late, so it repaints when they arrive. */
-export function voiceBar() {
+/** Voice and speed pickers. Voices can load late, so it repaints when they arrive. quiet: show nothing if there are no voices. */
+export function voiceBar({ quiet = false } = {}) {
   const box = h('div', { class: 'row small filters' });
   const paint = () => {
     const list = localVoices().sort((a, b) => /^en/i.test(b.lang) - /^en/i.test(a.lang) || a.name.localeCompare(b.name));
@@ -67,6 +67,7 @@ export function voiceBar() {
       voices.value = currentVoice().voiceURI;
       voices.addEventListener('change', () => { opts.voice = voices.value; save('speak', opts); });
     }
+    box.hidden = quiet && !list.length;
     box.replaceChildren(h('span', { class: 'muted' }, 'Voice:'), voices, speed);
   };
   paint();

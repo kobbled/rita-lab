@@ -1,0 +1,57 @@
+[
+ {
+  "id": "old-english",
+  "name": "Old English people",
+  "file": "old-english.txt"
+ },
+ {
+  "id": "norse",
+  "name": "Norse people",
+  "file": "norse.txt"
+ },
+ {
+  "id": "latin",
+  "name": "Roman people",
+  "file": "latin.txt"
+ },
+ {
+  "id": "elvish",
+  "name": "Elvish (made up)",
+  "file": "elvish.txt"
+ },
+ {
+  "id": "japanese",
+  "name": "Japanese people",
+  "file": "japanese.txt"
+ },
+ {
+  "id": "welsh",
+  "name": "Welsh people",
+  "file": "welsh.txt"
+ },
+ {
+  "id": "english-places",
+  "name": "English villages",
+  "file": "english-places.txt"
+ },
+ {
+  "id": "norse-places",
+  "name": "Norse places",
+  "file": "norse-places.txt"
+ },
+ {
+  "id": "celtic-places",
+  "name": "Celtic places",
+  "file": "celtic-places.txt"
+ },
+ {
+  "id": "fantasy-places",
+  "name": "Fantasy realms (made up)",
+  "file": "fantasy-places.txt"
+ },
+ {
+  "id": "corporate",
+  "name": "Corporations (made up)",
+  "file": "corporate.txt"
+ }
+]

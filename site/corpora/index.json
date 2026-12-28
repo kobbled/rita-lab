@@ -1,0 +1,23 @@
+[
+ {
+  "id": "blake",
+  "name": "Blake: Songs of Innocence and of Experience",
+  "file": "blake.txt",
+  "unit": "lines",
+  "note": "William Blake, 1794. Public domain; from Project Gutenberg #1934"
+ },
+ {
+  "id": "dickinson",
+  "name": "Dickinson: Poems, Series One",
+  "file": "dickinson.txt",
+  "unit": "lines",
+  "note": "Emily Dickinson, 1890. Public domain; from Project Gutenberg #2678"
+ },
+ {
+  "id": "sonnets",
+  "name": "Shakespeare: Sonnets",
+  "file": "sonnets.txt",
+  "unit": "lines",
+  "note": "William Shakespeare, 1609. Public domain; from Project Gutenberg #1041"
+ }
+]
