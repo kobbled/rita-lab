@@ -248,6 +248,25 @@ function inflected(w) {
   return null;
 }
 
+const NOUN_OR_VERB = /^(nn|vbp?)$/, VERB = /^vbp?$/; // base forms only: not "ates" or "helds"
+/**
+ * Is this a word RiTa knows, or a properly spelled -s, -ed or -ing form of one? RiTa.hasWord alone misses many
+ * ("closes", "composes"). The base must be a noun or verb, so names and rare words mostly stay out.
+ */
+export function isCommon(word) {
+  const w = String(word).toLowerCase();
+  if (RiTa.hasWord(w)) return true;
+  const is = (base, tags) => base.length > 2 && !!known(base)?.pos.some(t => tags.test(t));
+  const m = /^(.+?)(ies|es|s|ied|ed|ing)$/.exec(w);
+  if (!m || /'/.test(w)) return false;
+  const [, b, end] = m;
+  if (end === 'ies') return is(`${b}y`, NOUN_OR_VERB) || is(`${b}ie`, NOUN_OR_VERB);
+  if (end === 'ied') return is(`${b}y`, VERB) || is(`${b}ie`, VERB);
+  if (end === 'es') return is(`${b}e`, NOUN_OR_VERB) || (/(s|x|z|ch|sh|o)$/.test(b) && is(b, NOUN_OR_VERB));
+  if (end === 's') return !/(s|x|z|ch|sh|[^aeiou]y)$/.test(b) && is(b, NOUN_OR_VERB);
+  return is(`${b}e`, VERB) || is(b, VERB) || (/([^aeiou])\1$/.test(b) && is(b.slice(0, -1), VERB));
+}
+
 /** The sound of w, a regular -s, -'s, -ed or -ing form of base. */
 function addEnding(base, w) {
   const last = base.ph[base.ph.length - 1];

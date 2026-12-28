@@ -3,7 +3,7 @@
 import { h, route } from '../lib/dom.js';
 import { api } from '../lib/api.js';
 import { load, save } from '../lib/store.js';
-import { eyeRhymes, lightRhymes, nearRhymes, soundOf } from '../lib/sound.js';
+import { eyeRhymes, isCommon, lightRhymes, nearRhymes, soundOf } from '../lib/sound.js';
 import { alsoTry, bySyllables, clickBar, filters, groups, item, lastWord, noSound, searchForm, textInput, wordList } from '../lib/toolkit.js';
 
 const TABS = [['perfect', 'Perfect'], ['slant', 'Slant'], ['eye', 'Eye']];
@@ -13,7 +13,7 @@ const KIND = { assonance: 'same vowels, different consonants', consonance: 'same
 function collect(w, cmu, near) {
   const entry = new Map();
   const sound = x => { if (!entry.has(x)) entry.set(x, soundOf(x)); return entry.get(x); };
-  const make = (word, extra) => { const e = sound(word); return { ...(e ? item(e) : { word, n: extra?.n || 1 }), e, dim: !RiTa.hasWord(word), ...extra }; };
+  const make = (word, extra) => { const e = sound(word); return { ...(e ? item(e) : { word, n: extra?.n || 1 }), e, dim: !isCommon(word), ...extra }; };
   const uniq = list => [...new Map(list.map(x => [x.word, x])).values()].filter(x => x.word !== w);
 
   const local = nearRhymes(w);
