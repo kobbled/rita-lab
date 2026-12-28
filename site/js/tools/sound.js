@@ -12,7 +12,7 @@ const wordsIn = s => [...new Set(String(s).toLowerCase().replace(/’/g, "'").ma
 /** Where the pronunciation came from: [badge text, class, explanation]. */
 function origin(s) {
   if (s.source === 'yours') return ['your pronunciation', 'mine', 'You taught RiTa Lab how to say this.'];
-  if (s.source === 'cmudict') return ['in CMUdict', 'done', 'RiTa doesn’t know this word, but CMUdict (on wikipi) does.'];
+  if (s.source === 'cmudict') return ['in CMUdict', 'done', 'RiTa doesn’t know this word, but CMUdict does.'];
   if (s.source === 'inflected') return ['in lexicon', 'done', `Worked out from “${s.base}”.`];
   if (s.source === 'guess' && !RiTa.hasWord(s.w)) return ['not in lexicon', 'guess', 'Guessed from the spelling by RiTa’s letter-to-sound rules.'];
   if (s.source === 'guess') return ['form of a known word', 'done', 'RiTa knows its base word; the sound follows the spelling.'];

@@ -29,7 +29,7 @@ export function wordsOf(line) {
 }
 
 /** Syllables of a word: { stress: 'fixed' | 'weak' | 'content' | 'flex' | 'function' ... }, plus a shorter variant if it has one. */
-function sylsOf(word) {
+export function sylsOf(word) {
   const w = word.text.toLowerCase().replace(/’/g, "'").replace(/^'+/, '');
   const e = soundOf(w);
   if (!e) return null;

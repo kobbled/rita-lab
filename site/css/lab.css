@@ -285,3 +285,8 @@ button.word.cut:hover, button.word.cut:focus-visible { border-color: var(--bad);
   .poolrow .row a, .back a { display: inline-flex; align-items: center; min-height: 44px; }
   .chips a { min-height: 40px; display: inline-flex; align-items: center; padding: 1px 13px; }
 }
+
+/* ---- poems (M10) ---- */
+.poemlines { padding: 0 12px 6px; font-size: 14px; }
+.poemlines .vline { justify-content: space-between; padding: 4px 0; }
+@media (max-width: 760px) { .seedbar button, .seedbar input:not([type=checkbox]) { min-height: 44px; } }

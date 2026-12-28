@@ -5,6 +5,7 @@
 //   distance/score   how close two rhyming parts sound (same model as wordtools app/near.py)
 // Phones are RiTa's lower-case ARPAbet, e.g. light -> l ay t.
 
+import { MORE_SOUNDS } from './moresounds.js';
 import { load, save } from './store.js';
 
 export const VOWELS = {
@@ -175,9 +176,21 @@ const SPECIAL = {
 const learned = new Map();
 /** Store a CMUdict pronunciation, e.g. learn('keiko', 'K EY1 K OW0'). */
 export function learn(word, arpabet) {
+  const e = fromCmu(word, arpabet);
+  if (e) learned.set(word, e);
+}
+function fromCmu(word, arpabet) {
   const syl = syllabify(arpabet.split(' ').map(p => p.replace(/\d/, '').toLowerCase()));
   const st = arpabet.split(' ').filter(p => /\d$/.test(p)).map(p => (p.endsWith('1') ? '1' : '0')).join('');
-  if (st && syl.length === st.length) learned.set(word, { ...finish(word, { syl, ph: syl.flat(), st }, RiTa.pos(word)), source: 'cmudict' });
+  return st && syl.length === st.length ? { ...finish(word, { syl, ph: syl.flat(), st }, RiTa.pos(word)), source: 'cmudict' } : null;
+}
+
+// The same for the words in the shipped pools, which come with the site
+let more = null;
+function shipped(w) {
+  more ??= new Map(MORE_SOUNDS.trim().split('\n').map(l => [l.slice(0, l.indexOf(' ')), l.slice(l.indexOf(' ') + 1)]));
+  if (typeof more.get(w) === 'string') more.set(w, fromCmu(w, more.get(w)));
+  return more.get(w);
 }
 
 // Your own pronunciations, written as respellings: { nokomis: 'no-KO-mis' }. Kept in this browser.
@@ -232,7 +245,7 @@ const SIBILANT = new Set(['s', 'z', 'sh', 'zh', 'ch', 'jh']);
 const VOICELESS = new Set(['p', 't', 'k', 'f', 'th', 's', 'sh', 'ch']);
 /** [suffix, spellings of the base to try] */
 const SUFFIXES = [
-  [/'s$/, b => [b]], [/ies$/, b => [`${b}y`, `${b}ie`]], [/es$/, b => [`${b}e`, b]], [/s$/, b => [b]],
+  [/'s$/, b => [b]], [/ies$/, b => [`${b}y`, `${b}ie`]], [/es$/, b => (/(ss|sh|ch|x|zz)$/.test(b) ? [b, `${b}e`] : [`${b}e`, b])], [/s$/, b => [b]],
   [/ied$/, b => [`${b}y`, `${b}ie`]], [/ed$/, b => [`${b}e`, b, b.replace(/(.)\1$/, '$1')]],
   [/ing$/, b => [b, `${b}e`, b.replace(/(.)\1$/, '$1')]], [/in'$/, b => [b, `${b}e`, b.replace(/(.)\1$/, '$1')]],
 ];
@@ -241,7 +254,7 @@ const SUFFIXES = [
 function inflected(w) {
   for (const [re, bases] of SUFFIXES) {
     if (!re.test(w)) continue;
-    const base = bases(w.replace(re, '')).filter(b => b.length > 1).map(b => known(b) || learned.get(b)).find(Boolean);
+    const base = bases(w.replace(re, '')).filter(b => b.length > 1).map(b => known(b) || learned.get(b) || shipped(b)).find(Boolean);
     if (!base) continue;
     return addEnding(base, w);
   }
@@ -294,7 +307,7 @@ export function soundOf(word) {
   if (!/^[a-z][a-z'-]*$/.test(w)) return null;
   if (taughtSpelling(w)) return respelled(w, taughtSpelling(w));
   if (Object.hasOwn(SPECIAL, w)) return finish(w, parse(SPECIAL[w]), RiTa.pos(w));
-  const e = known(w) || learned.get(w) || inflected(w);
+  const e = known(w) || learned.get(w) || shipped(w) || inflected(w);
   if (e) return e;
   const base = /'s$/.test(w) && taughtSpelling(w.slice(0, -2)) ? soundOf(w.slice(0, -2)) : null;
   if (base) return addEnding(base, w);

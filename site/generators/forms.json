@@ -1,0 +1,27 @@
+{
+  "note": "Poem forms. A line is {syllables}, {min, max} or {meter, feet}. scheme: one letter per line, - for no rhyme. plan: which of a mode's plans to use. case: lines (capital on every line), sentence, or none (no capitals or end stops). stanzas: how many can be written in a row. breaks: line numbers (from 0) followed by a gap.",
+  "forms": [
+    { "id": "haiku", "title": "Haiku", "about": "5-7-5 syllables", "plan": "haiku", "case": "none",
+      "lines": [{ "syllables": 5 }, { "syllables": 7 }, { "syllables": 5 }] },
+    { "id": "tanka", "title": "Tanka", "about": "5-7-5-7-7 syllables", "plan": "tanka", "case": "none",
+      "lines": [{ "syllables": 5 }, { "syllables": 7 }, { "syllables": 5 }, { "syllables": 7 }, { "syllables": 7 }] },
+    { "id": "cinquain", "title": "Cinquain", "about": "2-4-6-8-2 syllables", "plan": "cinquain", "case": "sentence",
+      "lines": [{ "syllables": 2 }, { "syllables": 4 }, { "syllables": 6 }, { "syllables": 8 }, { "syllables": 2 }] },
+    { "id": "couplet", "title": "Couplet", "about": "AA, iambic pentameter", "plan": "couplet", "case": "lines", "scheme": "AA", "stanzas": 4,
+      "lines": [{ "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }] },
+    { "id": "quatrain-abab", "title": "Quatrain, ABAB", "about": "alternate rhymes, iambic tetrameter", "plan": "quatrain", "case": "lines", "scheme": "ABAB", "stanzas": 4,
+      "lines": [{ "meter": "iambic", "feet": 4 }, { "meter": "iambic", "feet": 4 }, { "meter": "iambic", "feet": 4 }, { "meter": "iambic", "feet": 4 }] },
+    { "id": "quatrain-aabb", "title": "Quatrain, AABB", "about": "rhyming pairs, iambic tetrameter", "plan": "quatrain", "case": "lines", "scheme": "AABB", "stanzas": 4,
+      "lines": [{ "meter": "iambic", "feet": 4 }, { "meter": "iambic", "feet": 4 }, { "meter": "iambic", "feet": 4 }, { "meter": "iambic", "feet": 4 }] },
+    { "id": "quatrain-abba", "title": "Quatrain, ABBA", "about": "enclosed rhymes, iambic tetrameter", "plan": "quatrain", "case": "lines", "scheme": "ABBA", "stanzas": 4,
+      "lines": [{ "meter": "iambic", "feet": 4 }, { "meter": "iambic", "feet": 4 }, { "meter": "iambic", "feet": 4 }, { "meter": "iambic", "feet": 4 }] },
+    { "id": "ballad", "title": "Ballad stanza", "about": "ABCB, 8-6-8-6 syllables", "plan": "quatrain", "case": "lines", "scheme": "-A-A", "stanzas": 6,
+      "lines": [{ "meter": "iambic", "feet": 4 }, { "meter": "iambic", "feet": 3 }, { "meter": "iambic", "feet": 4 }, { "meter": "iambic", "feet": 3 }] },
+    { "id": "limerick", "title": "Limerick", "about": "AABBA, anapestic", "plan": "limerick", "case": "sentence", "scheme": "AABBA",
+      "lines": [{ "meter": "anapestic", "feet": 3 }, { "meter": "anapestic", "feet": 3 }, { "meter": "anapestic", "feet": 2 }, { "meter": "anapestic", "feet": 2 }, { "meter": "anapestic", "feet": 3 }] },
+    { "id": "sonnet", "title": "Sonnet", "about": "ABAB CDCD EFEF GG, iambic pentameter", "plan": "sonnet", "case": "lines", "scheme": "ABABCDCDEFEFGG", "breaks": [3, 7, 11],
+      "lines": [{ "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }, { "meter": "iambic", "feet": 5 }] },
+    { "id": "free", "title": "Free verse", "about": "no rhyme or meter, 3 to 11 syllables a line", "plan": "free", "case": "sentence", "stanzas": 3,
+      "lines": [{ "min": 5, "max": 11 }, { "min": 3, "max": 9 }, { "min": 5, "max": 11 }, { "min": 3, "max": 9 }, { "min": 5, "max": 11 }] }
+  ]
+}

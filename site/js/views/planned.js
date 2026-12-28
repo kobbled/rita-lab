@@ -2,12 +2,6 @@
 import { h } from '../lib/dom.js';
 
 const PLANS = {
-  poems: {
-    title: 'Poems',
-    intro: 'Coming in M10 (poem engine and modes). The theme word pools it will use are ready.',
-    items: ['Forms: couplet, quatrain, haiku, tanka, cinquain, limerick, ballad stanza, free verse, sonnet, villanelle, pantoum, ghazal',
-      'Modes: Nature, Mystic, Romantic, Surrealist (with cut-up), Visual / concrete (shape, erasure), Ekphrastic (from Wikipedia artworks)', 'Lyric mode: verse / chorus / bridge with syllable targets'],
-  },
   stories: {
     title: 'Stories',
     intro: 'Coming in M11 (fiction) and M12 (TTRPG kits).',

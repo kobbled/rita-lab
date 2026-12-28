@@ -5,7 +5,8 @@
 //   #/workbench            RiScript workbench
 //   #/corpora/<page>/<args>  texts, generate, next, concordance, names (M8)
 //   #/pools/theme/<id>, #/pools/list/<list>, #/pools/build   word pools (M9)
-//   #/poems #/stories      planned
+//   #/poems/<mode>/<form>  poem generators (M10)
+//   #/stories              planned
 //   #/library              saved grammars and favourites
 import { h } from './lib/dom.js';
 import { checkWordtools } from './lib/api.js';
@@ -32,6 +33,7 @@ import * as names from './corpora/names.js';
 import * as poolBrowse from './pools/browse.js';
 import * as poolList from './pools/list.js';
 import * as poolBuild from './pools/build.js';
+import * as poems from './poems/write.js';
 import * as workbench from './views/workbench.js';
 import * as library from './views/library.js';
 import { planned } from './views/planned.js';
@@ -78,7 +80,7 @@ const ROUTES = {
   '': args => home.render(args),
   tools: ([tool = 'word', ...rest]) => (Object.hasOwn(TOOLS, tool) ? TOOLS[tool].render(rest) : h('p', {}, 'No such tool. ', h('a', { href: '#/' }, 'Home'))),
   workbench: args => workbench.render(args),
-  poems: () => planned('poems'),
+  poems: args => poems.render(args),
   stories: () => planned('stories'),
   corpora: ([page = 'texts', ...rest]) => (Object.hasOwn(CORPORA, page) ? CORPORA[page].render(rest) : h('p', {}, 'No such page. ', h('a', { href: '#/corpora' }, 'Corpora'))),
   pools: ([page = 'theme', ...rest]) => {

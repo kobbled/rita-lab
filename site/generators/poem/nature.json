@@ -1,0 +1,394 @@
+{
+  "id": "nature",
+  "title": "Nature",
+  "note": "Seasons, creatures, weather and light. Observation first, then a change, then something close to a thought.",
+  "vars": {
+    "season": {
+      "title": "Season",
+      "values": ["spring", "summer", "autumn", "winter"]
+    }
+  },
+  "pools": {
+    "bird": "@birds",
+    "tree": "alder, ash, aspen, birch, cedar, elm, hawthorn, hemlock, juniper, larch, oak, pine, rowan, spruce, willow, yew",
+    "flower": {
+      "by": "season",
+      "all": "vine, wildflower, petal",
+      "of": {
+        "spring": "anemone, bluebell, buttercup, columbine, cowslip, crocus, daffodil, daisy, dandelion, dogwood, iris, lilac, magnolia, orchid, pansy, peony, primrose, seedling, tulip, violet, hyacinth",
+        "summer": "buttercup, cattail, cornflower, daisy, foxglove, gorse, harebell, hollyhock, honeysuckle, jasmine, lily, lotus, marigold, orchid, rosebud, sunflower, water lily, yarrow, bramble, poppy",
+        "autumn": "aster, bramble, cattail, dahlia, harebell, heather, marigold, mushroom, toadstool, thistle, yarrow, rosebud, seedling",
+        "winter": "fern, holly, ivy, snowdrop, seedling, bramble, rosebud, thistle"
+      }
+    },
+    "land": "@nature-land",
+    "water": "brook, creek, harbor, lake, marsh, ocean, pond, pool, river, rivulet, sea, stream, tide, waterfall",
+    "light": "afterglow, darkness, daybreak, daylight, dusk, light, moonlight, morning, starlight, sunlight, sunset, twilight, evening, shadow",
+    "weather": {
+      "by": "season",
+      "all": "breeze, cloud, mist, rain, storm, wind",
+      "of": {
+        "spring": "drizzle, fog, shower",
+        "summer": "haze, thunder, drizzle",
+        "autumn": "fog, frost, drizzle",
+        "winter": "snow, frost, fog, sleet, blizzard"
+      }
+    },
+    "falling": {
+      "by": "season",
+      "all": "dew, mist, rain, dusk, wind, moonlight, starlight, shade",
+      "of": {
+        "spring": "fog, birdsong",
+        "summer": "thunder, haze",
+        "autumn": "fog, frost, smoke",
+        "winter": "fog, frost, snow"
+      }
+    },
+    "beast": "badger, bear, coyote, deer, elk, fawn, fox, hare, hedgehog, horse, lynx, moose, mouse, otter, rabbit, stag, squirrel, weasel, wolf",
+    "bug": "bee, beetle, butterfly, cicada, cricket, dragonfly, firefly, moth, snail, spider",
+    "bird_v": "call, circle, cry, dip, drift, glide, hover, linger, rise, settle, sing, soar, turn, wait, wheel",
+    "voice": "call, chatter, cry, murmur, sing, trill, warble, whistle",
+    "beast_v": "breathe, drink, linger, listen, pause, rest, run, sleep, stir, turn, wait, wander, watch",
+    "bug_v": "cling, climb, crawl, drift, hum, rest, settle, sleep, tremble, wait",
+    "grow_v": "bend, bloom, droop, fade, fall, lean, nod, open, shiver, sleep, sway, tremble, wake, wither",
+    "tree_v": "bend, creak, groan, lean, murmur, shiver, sigh, sleep, stand, sway, tremble, wait",
+    "water_v": "bend, darken, deepen, flow, gleam, glitter, move, murmur, ripple, run, shimmer, shine, sing, sleep, slow, turn, wander, whisper",
+    "weather_v": "drift, gather, hang, lift, linger, move, pass, roll, settle, thin, turn, wander, whisper",
+    "light_v": "deepen, drift, fade, fall, gather, lean, linger, pool, settle, spill, spread, thin, tremble, wake",
+    "adj": "ancient, bare, broken, crooked, dark, deep, distant, empty, faded, hidden, hollow, lonely, narrow, old, pale, quiet, restless, shallow, silent, silver, slender, small, still, tangled, weathered, wild",
+    "feeling": "comfort, hunger, longing, patience, quiet, silence, sorrow, stillness, wonder, joy, peace, sleep, grace, rest, hope",
+    "time": "afternoon, dawn, daybreak, dusk, evening, midnight, morning, nightfall, noon, twilight",
+    "kigo": {
+      "by": "season",
+      "of": {
+        "spring": "@nature-spring",
+        "summer": "@nature-summer",
+        "autumn": "@nature-autumn",
+        "winter": "@nature-winter"
+      }
+    },
+    "season": {
+      "by": "season",
+      "of": {
+        "spring": "spring",
+        "summer": "summer",
+        "autumn": "autumn",
+        "winter": "winter"
+      }
+    },
+    "month": {
+      "by": "season",
+      "of": {
+        "spring": "March, April, May",
+        "summer": "June, July, August",
+        "autumn": "September, October, November",
+        "winter": "December, January, February"
+      }
+    },
+    "sadj": {
+      "by": "season",
+      "of": {
+        "spring": "bright, damp, early, fresh, gentle, green, misty, new, pale, rainy, soft, tender, waking, young",
+        "summer": "drowsy, dry, dusty, golden, hazy, heavy, humming, lazy, long, slow, sunlit, sweet, warm",
+        "autumn": "amber, bare, brittle, brown, copper, dim, fading, fallen, golden, misty, red, russet, smoky, withered",
+        "winter": "bare, bitter, black, bleak, brittle, cold, dark, frozen, frosty, gray, hard, icy, leafless, pale, silent, white"
+      }
+    },
+    "place": {
+      "by": "season",
+      "all": "bank, barn, bay, beach, bluff, bog, bridge, brook, cairn, cliff, cove, creek, crest, dale, dell, ditch, dune, farm, fen, fence, field, ford, gate, glade, glen, gorge, grove, heath, hedge, hill, knoll, lake, lane, lea, ledge, marsh, mill, moor, mound, path, peak, pier, plain, pond, pool, rail, reeds, reef, ridge, rill, road, rock, sand, sea, shore, slope, spring, stile, stone, stream, thorn, tide, town, trail, tree, vale, wall, waves, weir, well, wood, yard",
+      "of": {
+        "spring": "grass, flood, corn",
+        "summer": "corn, hay, rye, wheat, grass",
+        "autumn": "corn, hay, wheat, leaves",
+        "winter": "snow, ice, sleet, frost"
+      }
+    },
+    "roof": {
+      "by": "season",
+      "all": "ash, birch, bough, branch, bridge, cloud, clouds, eaves, elm, fir, hill, larch, moon, oak, pine, rain, sky, spruce, stars, sun, thorn, yew",
+      "of": {
+        "spring": "leaves, buds, vine",
+        "summer": "leaves, vine, shade",
+        "autumn": "leaves, vine",
+        "winter": "snow, boughs, ice"
+      }
+    },
+    "thing": {
+      "by": "season",
+      "all": "air, ash, bark, bough, brook, cloud, creek, dark, dawn, dew, dust, earth, field, flame, foam, glade, gleam, glow, grain, grass, ground, hill, leaf, light, marsh, mist, moon, moor, moss, night, path, plain, rain, reed, road, root, rose, sand, sea, shade, sky, soil, song, star, stone, storm, stream, sun, thorn, tide, vine, wave, wind, wing, wood",
+      "of": {
+        "spring": "bloom, seed, thaw, bud, flood",
+        "summer": "wheat, corn, seed, heat, shade, bloom, haze",
+        "autumn": "frost, wheat, seed, fall, smoke, fog, rust",
+        "winter": "snow, frost, cold, ice, sleet"
+      }
+    },
+    "coming": {
+      "by": "season",
+      "all": "dark, dawn, dew, fog, light, mist, moon, night, rain, storm, sun, tide, wind",
+      "of": {
+        "spring": "thaw, green",
+        "summer": "heat, haze",
+        "autumn": "frost, cold, smoke, leaves",
+        "winter": "snow, frost, cold, ice"
+      }
+    },
+    "look": "bare, black, blue, bright, brown, calm, clear, cold, dark, deep, dim, dry, gold, gray, green, high, low, old, pale, red, slow, soft, still, strange, sweet, thin, warm, white, wide, wild, worn, bleak, plain",
+    "mood": "alone, awake, aware, calm, cold, free, glad, here, home, late, lost, near, old, slow, small, still, strange, strong, tired, torn, warm, whole, worn, young",
+    "air": {
+      "by": "season",
+      "all": "mist, rain, wind",
+      "of": {
+        "spring": "drizzle, fog",
+        "summer": "haze, thunder, drizzle",
+        "autumn": "fog, frost, drizzle, smoke",
+        "winter": "snow, frost, fog, sleet"
+      }
+    },
+    "trait": "old, drowsy, gentle, hidden, lonely, patient, quiet, ragged, restless, silent, silver, slender, slow, small, solitary, still, weathered, wild, young",
+    "funny": "bashful, cheerful, crooked, dapper, elderly, foolish, gloomy, grumpy, haughty, jolly, lanky, nervous, noisy, peculiar, pompous, portly, scruffy, silly, sleepy, sulky, tidy, weary",
+    "state": "absurd, bad, bland, bleak, bright, clear, crude, dry, dull, frail, free, good, grand, gray, high, ill, late, long, loud, low, meek, odd, pale, plain, polite, poor, profound, proud, rich, round, rude, sad, severe, shrill, shy, sly, small, sore, sound, stale, still, strange, tall, unwell, vain, warm, weak, worn"
+  },
+  "plans": {
+    "haiku": [
+      ["haiku"]
+    ],
+    "tanka": [
+      ["haiku", "tanka_turn"]
+    ],
+    "cinquain": [
+      ["cinquain"]
+    ],
+    "couplet": [
+      ["long_pair"],
+      ["long_close2"],
+      ["long_scene", "long_close"]
+    ],
+    "quatrain": [
+      ["scene", "scene", "close2"],
+      ["pair", "close2"],
+      ["scene", "turn", "close2"],
+      ["pair", "scene", "close"],
+      ["pair", "turn", "close"]
+    ],
+    "limerick": [
+      ["lim_open", "lim_middle", "lim_end"]
+    ],
+    "sonnet": [
+      [
+        "long_pair",
+        "long_scene",
+        "long_scene",
+        "long_pair",
+        "long_scene",
+        "long_turn",
+        "volta",
+        "long_pair",
+        "long_scene",
+        "long_close2"
+      ],
+      [
+        "long_scene",
+        "long_scene",
+        "long_pair",
+        "long_pair",
+        "long_pair",
+        "volta",
+        "long_scene",
+        "long_pair",
+        "long_close2"
+      ]
+    ],
+    "free": [
+      ["free_open", "free_mid", "free_end"]
+    ]
+  },
+  "soften": {
+    "close": "scene",
+    "close2": "pair",
+    "long_close": "long_scene",
+    "long_close2": "long_pair"
+  },
+  "rules": {
+    "where": "above | across | along | beside | beside | beyond | beyond | behind | near | near | past | by",
+    "over": "over | across | above | beyond | past",
+    "and": "and | and | while | as",
+    "haiku": [
+      "<season> <time> — / [a | the] <bird> <bird_v:s> $over the <water> / and [does not return | is gone again | calls only once | leaves no name]",
+      "<sadj> <kigo> — / $where the <adj> <land> / [a | one] <beast> <beast_v:s>",
+      "<sadj> <kigo> — / $where the <adj> <water> / the <season> <light> <light_v:s>",
+      "[first | last | thin | <month>] <light> — / the <weather> <weather_v:s> from the <tree:pl> / one [leaf | branch | breath | field] at a time",
+      "<month> <time> — / even the <beast> <beast_v:s> / [to listen | without a sound | a little while | more slowly now | for the <weather>]",
+      "the <adj> <water> — / a <bug> <bug_v:s> on [the moon | its own shadow | a single reed | a floating leaf], / [then nothing | then <weather> | and is still | and the ripples close]",
+      "no one on the [path | road | bridge | shore] — / only [the | a] <bird>, a <beast>, / the <adj> <light>",
+      "after the <weather> / a <beast> <beast_v:s> [where | while] the <kigo> / [was | ends | waits | begins]",
+      "<light> on the <water>; / [somewhere in the <land>, | far off, | beyond the <tree:pl>,] a <bird> / [calls to no one | begins again | sings itself to sleep | waits for the <coming>]",
+      "the <bird> is gone — / <sadj> <kigo> $where the <land>, / the <adj> <thing>",
+      "<time> <weather> — / the <beast> turns its [head | face | ear] toward / the sound of <water:pl>",
+      "between two <tree:pl> / the <season> moon, and [under | below] it / [a | one] <trait> <beast>",
+      "how [slowly | quietly | softly] the <water> / <water_v:s> through the <season> <time> / [with | without] its <bird:pl>",
+      "<kigo> [on | by] the [door | gate | wall | stile] — / the [house | field | village] [has gone | goes] <adj> / $and the <light> <light_v:s>",
+      "[one | a] <adj> <flower>, / and all the <air> of <month> / [bending | leaning | turning] to touch it",
+      "<sadj> <month> — / the <tree> [gives | lends | leaves] its <adj> [shade | shadow | branches] / to a <bug> [| asleep | at rest]",
+      "<season> <time> — / $under the <adj> <roof>, / the [weight | sound | smell | taste] of <air>"
+    ],
+    "tanka_turn": [
+      "[tonight | today | this <time>] I [bring | carry | leave] my <feeling> / to the <adj> <thing> and the <thing>",
+      "and I, who came for <feeling>, / go home [with | wearing] the <adj> <weather>",
+      "[what would I tell you | what could I say to you now] / that the <adj> <water> [has not | hasn't]",
+      "I [think of | write to | wait for] you, and the <light> / <light_v:s> along the <adj> <land>",
+      "so many <season> <time:pl>, / and still I [stop | wait | stand] to hear the <thing>"
+    ],
+    "cinquain": [
+      "[Look: | Hush: | Listen:] / the <sadj> <kigo>, / the <water> <water_v:ing>, / and [over | across | above] the <adj> <land> a <bird>, / [singing | alone | rising | waiting].",
+      "<month>. / <sadj> <kigo>, / [and | then] <light> on the <water>, / the <beast> that <beast_v:s> beside the <tree:pl>, / <light>",
+      "<season>: / the <adj> <land>, / the <weather> <weather_v:ing>, / and [no one | nothing] there but the <bird:pl>, / <voice:ing>",
+      "<light>, / and the <kigo>, / the <bird> on the <place>, / the <adj> <water> <water_v:ing> toward / <month>"
+    ],
+    "scene": [
+      "the <trait> <bird> <bird_v:s> $where the <place>,",
+      "the <bird> <bird_v:s> $where the [| <adj>] <place>,",
+      "the <adj> <water> <water_v:s> $where the <place>,",
+      "the <water> <water_v:s>, the <flower:pl> <grow_v>,",
+      "the <tree:pl> <tree_v> $where the [| <adj>] <place>,",
+      "the <light> <light_v:s> $where the [| <adj>] <place>,",
+      "the <weather> <weather_v:s> $where the [| <sadj>] <place>,",
+      "a <beast> <beast_v:s> $where the [| <adj>] <place>,",
+      "a <trait> <beast> has [crossed | found | left | known] the <place>,",
+      "the <thing> is <look>, the <thing> is <look>,",
+      "the <land> is <look> with <season> <thing>,",
+      "and <light> <light_v:s> $where the [| <sadj>] <place>,",
+      "the <season> <weather> <weather_v:s> $where the <place>,",
+      "the <flower:pl> <grow_v> $where the [| <adj>] <place>,",
+      "[one | a] <bug> <bug_v:s> $where the [| <adj>] <place>,",
+      "the <month> <thing> is [soft and | cold and | still and | long and | almost] <look>,",
+      "the <bird> <bird_v:s> $under the [| <adj>] <roof>,",
+      "a <beast> <beast_v:s> $under the [| <adj>] <roof>,",
+      "the <flower:pl> <grow_v> $under the [| <adj>] <roof>,"
+    ],
+    "pair": [
+      "when <falling> <weather_v:s> $where the <land>, / the <bird> <bird_v:s> $where the [| <adj>] <place>.",
+      "I walked [| alone | at dusk | at dawn] $where the [| <adj>] <place> / and heard the <bird> <voice> $where the <place>.",
+      "no <bird> <voice:s>, no <flower> <grow_v:s>, / and all the <land> is [| still and | cold and | dark and] <look>.",
+      "there is a <adj> [| and <adj>] <thing> / [where <season> <light> [cannot | does not | will not | may not] [go | reach | fall | stay | shine] | that <season> <light> [cannot | does not | will not | may not] [find | reach | touch | hold]].",
+      "the <beast> [| that <beast_v:s>] $where the <place> / has [heard | known | seen | left | learned] the <adj> <thing>.",
+      "the <tree:pl> <tree_v>, and [soon | now | still] the <coming> / [will | must | may] [cover | gather | hold | keep] the <place>.",
+      "the <season> <light> <light_v:s>, and [then | so | now] / the <water> <water_v:s> $where the <place>.",
+      "a <bird> <bird_v:s>. [The | A] <sadj> <thing> / is all that's left $where the <place>.",
+      "as <light> <light_v:s> [| so softly | so slowly] on the <place>, / the <weather> <weather_v:s> $where the <place>.",
+      "where <flower:pl> <grow_v> $where the <place>, / a <trait> <bug> <bug_v:s> [all | the] [night | day | noon] [| long | alone].",
+      "a <beast> <beast_v:s> $under the <roof>, / and [then | so] the <coming> comes $where the <place>."
+    ],
+    "turn": [
+      "but [now | still | soon] the <weather> <weather_v:s> $where the <place>,",
+      "then [all | all at once | at last] the <thing> [turns | grows | is] <look>,",
+      "until the <light> <light_v:s> $where the <place>,",
+      "but [nothing | no one] <beast_v:s> $where the <place>,",
+      "and then a <bird> <voice:s> [| once] $where the <place>,",
+      "but [something | nothing] [| in the <land>] [turns | moves | grows] <look>,"
+    ],
+    "volta": [
+      "yet still the <light> <light_v:s> $where the [| <adj>] <place>,",
+      "and yet the <adj> <water> [| only] <water_v:s>, and I am <mood>;",
+      "but I have [seen | heard | known | loved] the <adj> [| and <adj>] <thing>,",
+      "and yet I [love | know | keep] the <adj> [| and <adj>] <thing>;"
+    ],
+    "close": [
+      "and I am <mood>, and I am <mood>.",
+      "and all the [| <adj>] <land> is <look>.",
+      "and [what was | all that's] <look> [is | grows | will be] <look>.",
+      "and I [go | walk | come | turn] [home | back] $where the <place>.",
+      "and <season> [leaves | keeps | has] no [| other] [name | word] but <thing>.",
+      "and nothing [| more] is [left | lost | gone] $where the <place>."
+    ],
+    "close2": [
+      "I [leave | lay | set] my <feeling> $where the <place> / and [walk | go | turn] [home | back | on] $where the <place>.",
+      "and I, who came to [find | learn | ask | hear] the <thing>, / have [only | never] [known | heard | held | kept] the <thing>.",
+      "what <season> [gives | brings], the <weather> [will | may | must] [take | keep | hide], / [and | but] [I | we] [still | will] [wait | walk | stand] $where the <place>.",
+      "[so | now] let the <coming> [take | have | keep] the <place>: / [I | we] [still | will] [have | keep | hear] the <thing>.",
+      "[there | here] is no <feeling> [like | but] the <thing>, / no [other | better] [word | road | home | rest] than <thing>.",
+      "and [if | when] the <light> <light_v:s> [| again] $where the <place>, / [I | we] [will | shall] be [| <mood> and | still and | there and] <mood>.",
+      "the <season> [will not | cannot | does not] [ask | tell | say] my name; / the <thing> [| and <thing>] [is | are | will be] the same."
+    ],
+    "lim_open": [
+      "There once was a <beast=who> [from | by | near] the <place> / whose [whisker | singing | temper | snoring | dancing | left ear | behaviour | opinion] was [terribly | dreadfully | awfully | frightfully | rather too | always too] <state>;",
+      "A <funny> [old | young] <beast=who> [from | of | by] the <place> / [was certain | had noticed | was told | was sorry] that the [weather | river | mountain | morning | meadow | evening] was <state>;",
+      "A <beast=who> who lived [by | in | near] the <place> / [declared to a <bird> | remarked to a <bug>] it was <state>;"
+    ],
+    "lim_middle": [
+      "it [danced | slept | sang | sneezed | rolled | hid | dined] [in | on | by] the <place> / and [danced | slept | sang | sneezed | rolled | hid | dined] [in | on | by] the <place>,",
+      "it [asked | begged | told] a <bug> [for | of | about] <thing> / and [asked | begged | told] a <bird> [for | of | about] <thing>,"
+    ],
+    "lim_end": [
+      "that [ridiculous | impossible | remarkable | unfortunate | magnificent] <beast=who> [of | from | by] the <place>.",
+      "that <funny> [old | young] <beast=who> [of | from | by] the <place>.",
+      "[and | till] the <bird:pl> all [agreed | complained | declared] [it was | they were] <state>."
+    ],
+    "free_open": [
+      "[This <time> | Tonight | All <month> | Again] the <weather> <weather_v:s> / $over the <adj> <land>,",
+      "The <water> is [learning | forgetting | remembering] [the | its] <thing> / [again | slowly | all <month>],",
+      "[I | We] came [down | out | back] to the <water> / to [look for | listen for | wait for | ask about] the <kigo>,",
+      "There is a <bird> [in | above | near] the <tree:pl> / that [knows | has forgotten | remembers] the <thing>,"
+    ],
+    "free_mid": [
+      "and the <sadj> <kigo>, and the <light> <light_v:ing> [on | over | across] the <land>.",
+      "and a <beast> that <beast_v:s> [as if | as though] the <season> [were | was] [a door | a name | a question | listening].",
+      "the way a <bug> <bug_v:s> [by | near | beside] the <adj> <place>.",
+      "past the <tree:pl>, past the <flower:pl>, past the last of the <light>."
+    ],
+    "free_end": [
+      "[Nothing | No one] [asks | answers | explains]. / The <thing> [goes on | stays | waits], <look>.",
+      "[I | We] [stand | wait | stay] until the <thing> / is [only | almost | just] [a kind of <feeling> | another <land>].",
+      "[It is | This is] [enough: | almost enough: | what we have:] / the <thing>, the <thing>, the <adj> <season> <light>.",
+      "[Listen: | Look:] [| even now] / the <water> <water_v:s> [without | with] [us | me | a word]."
+    ],
+    "under": "beneath | beneath | below | under",
+    "long_pair": [
+      "I walked [alone | at dusk | at dawn] $where the <adj> <place> / and heard the <bird> <voice> $where the <place>.",
+      "the <season> <light> <light_v:s>, and [then | so | now] the <water> / <water_v:s> [slowly | softly | gently] $where the [| <adj>] <place>.",
+      "there is a <adj> and <adj> <thing> / that <season> <light> [cannot | does not | will not] [find | reach | touch | hold].",
+      "when <falling> <weather_v:s> $where the <adj> <land>, / the <trait> <bird> <bird_v:s> $where the <adj> <place>.",
+      "a <trait> <beast> <beast_v:s> $under the <adj> <roof> / and [waits | hopes | looks | listens] for the <coming> [| to come] $where the <place>.",
+      "the <flower:pl> <grow_v>, the <tree:pl> <tree_v>, / the <bird:pl> <bird_v> $where the <adj> <place>.",
+      "[whatever | the little] <season> [gives | brings] us, [soon | still] the <coming> / [will | must | may] [gather | cover | carry | hide] [| all] $where the <adj> <place>.",
+      "as <light> <light_v:s> [slowly | softly] on the <place>, / the <weather> <weather_v:s> $where the <adj> <land>.",
+      "no <bird> <voice:s> $where the <adj> <place>, / no <beast> <beast_v:s> $under the <adj> <roof>.",
+      "the <trait> <beast> that <beast_v:s> $where the <place> / has [known | heard | left | learned] the <adj> and <adj> <thing>.",
+      "I [stood | stopped | slept] [| an hour | all day] $under the <adj> <roof> / and [watched | heard] the <weather> [come down | go by | roll in] $where the <place>.",
+      "a <trait> <bird> <bird_v:s>. The <sadj> <thing> / is all the <season> [left | brought] $where the <place>."
+    ],
+    "long_scene": [
+      "the <trait> <bird> <bird_v:s> $where the <adj> <place>,",
+      "the <adj> <water> <water_v:s> $where the <adj> <place>,",
+      "the <flower:pl> <grow_v> $where the <adj> <place>,",
+      "the <tree:pl> <tree_v>, and <light> <light_v:s> $where the <place>,",
+      "the <season> <weather> <weather_v:s> $where the <adj> <place>,",
+      "a <trait> <beast> <beast_v:s> $under the <adj> <roof>,",
+      "a <trait> <bug> <bug_v:s> $where the <adj> <place>,",
+      "the <thing> is <look>, the <adj> <thing> is <look>,",
+      "a <trait> <beast> has [crossed | found | left | known] the <adj> <place>,",
+      "and [all | still] the <adj> <land> is [| cold and | still and | dark and] <look>,"
+    ],
+    "long_turn": [
+      "but [now | still | soon] the <season> <weather> <weather_v:s> $where the <place>,",
+      "until the <light> <light_v:s> $where the <adj> <place>,",
+      "but [nothing | no one] <beast_v:s> $where the <adj> <place>,",
+      "and then a <trait> <bird> <voice:s> $where the <place>,"
+    ],
+    "long_close": [
+      "and I am [<mood> | <mood> and <mood>], and I am <mood>.",
+      "and I [go | walk | come | turn] [home | back] $where the <adj> <place>.",
+      "and <season> [leaves | keeps | has] no other [name | word] but [| <adj>] <thing>.",
+      "and nothing more is [left | lost | gone] $where the <adj> <place>.",
+      "and all the <adj> <land> is [| still and | cold and | dark and] <look>."
+    ],
+    "long_close2": [
+      "so let the <coming> [take | have | keep] the <adj> <place>: / [I | we] [still | will] [have | keep | hear] the <season> and the <thing>.",
+      "I [leave | lay | set] my <feeling> $where the <adj> <place> / and [walk | go | turn] [| slowly] [home | back] $where the <adj> <place>.",
+      "and I, who came [| so far] to [find | learn | ask | hear] the <adj> <thing>, / have [only | never] [known | heard | held | kept] the <adj> <thing>.",
+      "there is no <feeling> like the <adj> <thing>, / no other [word | road | home | rest] than [| this one] <adj> <thing>.",
+      "and when the <season> <light> <light_v:s> $where the <place>, / [I | we] [will | shall] be [<mood> and <mood> | still and there] and <mood>."
+    ]
+  }
+}

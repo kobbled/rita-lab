@@ -181,6 +181,15 @@ export async function resolveItem(it) {
   return wordsOf(it.file);
 }
 
+/** Words for a list of items written like a pool line, "@birds, phoenix". Returns { words, errors }. */
+export async function wordsFor(text) {
+  const errors = [];
+  const parts = await Promise.all(String(text).split(',').map(s => s.trim()).filter(Boolean).map(async s => {
+    try { return await resolveItem(parseItem(s)); } catch (e) { errors.push(e.message); return []; }
+  }));
+  return { words: uniq(parts.flat()), errors };
+}
+
 /** Parse pools text into [{name, items, line}] and errors. */
 export function parsePools(text) {
   const pools = [];

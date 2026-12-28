@@ -12,6 +12,8 @@ site/
   css/lab.css           light/dark tokens and shared components
   js/app.js             hash router (#/tools/word/light, #/workbench, #/library ...)
   js/tools/             search, sound and scansion tools (M6, M7), one module per page: #/tools/<tool>/<args>
+  js/poems/             the Poems page (M10): #/poems/<mode>/<form>
+  js/gen/engine-poem.js poem engine: fills a mode's lines to fit a form
   js/pools/             word pools: browse, one list, builder (M9)
   js/corpora/           texts, Markov generator, next word, concordance, name forge (M8)
   js/lib/               dom helpers, localStorage, seed bar, output panel,
@@ -20,6 +22,7 @@ site/
   js/lib/riscript.js    run grammars/scripts (seeded, multi-pass), analysis, JSON <-> script
   js/lib/transforms.js  lab transforms registered with RiTa.addTransform
   js/lib/sound.js       sound index over RiTa's lexicon, near-rhyme scoring, palettes
+  js/lib/moresounds.js  sounds for pool words RiTa's lexicon lacks (from CMUdict)
   js/lib/mosaic.js      two-word rhyme search
   js/lib/phrases.js     alliteration/assonance phrases from a tag pattern
   js/lib/scan.js        scansion: syllable stress, feet, meter of a line and of a verse
@@ -38,7 +41,8 @@ site/
   js/lib/docs.js        documents kept in localStorage and wordtools /api/library (grammars, pools)
   js/lib/library.js     grammar library, on top of docs.js
   js/lib/cheatsheet.js  tested RiScript examples
-  pools/                96 themed word lists + index.json
+  generators/           poem forms (forms.json) and modes (poem/<mode>.json), as data
+  pools/                100 themed word lists + index.json
   corpora/              public-domain texts + index.json; names/ has the name forge's lists
   corpora/poets/        poems by others saved in the vault, one text per writer. Git-ignored
   corpora/own/          your own writing, made by own-corpora.py. Git-ignored: this repo is public
@@ -73,7 +77,7 @@ Slant scores come from phoneme features (vowel height and backness; consonant ma
 | `#/tools/scansion` | Marks strong and weak syllables, splits lines into feet, names each line's meter |
 | `#/tools/fitter` | Checks lines against a target (`8 6 8 6`, or grids like `x X x X \| x X x`) and suggests same-meaning swaps |
 
-A word's sound comes from the first of these that has it: your own respelling (kept in the browser under `ritalab.sayas`), a fixed list of contractions, RiTa's lexicon, CMUdict via wordtools, the word's base form plus its ending, RiTa's letter-to-sound guess. RiTa's own sounds for forms like "roses" are often wrong, so `soundOf` in `js/lib/sound.js` works them out instead. Use it rather than `RiTa.analyze`.
+A word's sound comes from the first of these that has it: your own respelling (kept in the browser under `ritalab.sayas`), a fixed list of contractions, RiTa's lexicon, CMUdict via wordtools, the shipped list in `moresounds.js`, the word's base form plus its ending, RiTa's letter-to-sound guess. RiTa's own sounds for forms like "roses" are often wrong, so `soundOf` in `js/lib/sound.js` works them out instead. Use it rather than `RiTa.analyze`.
 
 Scansion tries each meter on every line as a chain of feet, with a small cost for each substitution, and picks the meter that suits the whole verse. The costs are in `METERS`, `ON` and `OFF` in `js/lib/scan.js`.
 
@@ -121,6 +125,28 @@ In a grammar's Pools tab, a line is `name: item, item`, where an item is:
 
 **Adding a ready-made list.** Put `<theme>-<name>.txt` in `site/pools/` (one entry per line, `#` for comments; the builder's *Download .txt* writes this format) and add a line to `index.json`. Use base forms for verbs and singulars for nouns. `noun` says whether entries take "a": `count`, `mass` or `mixed`.
 
+## Poems (M10)
+
+`#/poems/nature/haiku` writes poems in a mode and a form. Nature is the only mode so far. Forms: haiku, tanka, cinquain, couplet, quatrain (ABAB, AABB, ABBA), ballad stanza, limerick, sonnet and free verse. Each poem has its own seed, which gives the same poem again as long as the word lists and rules haven't changed.
+
+RiScript decides what a line says; `js/gen/engine-poem.js` decides which words go in it:
+
+1. A mode's **plan** for the form names the rules to use in order, e.g. `["scene", "turn", "close2"]`.
+2. Each rule expands to one or more lines split by ` / `, with slots left in: `the <bird> <bird_v:s> over the <water>,`
+3. The slots are filled so the line has exactly the right syllables, its stresses suit the meter, and its last word rhymes. Rhymes come from the mode's own words.
+4. If a wording can't fit, another is tried, then a fresh poem. Slant rhymes are used if you allow them or if nothing else fits; the poem is then marked.
+
+| Slot | Gives |
+| --- | --- |
+| `<bird>` | a word from the mode's pool `bird` |
+| `<bird:a>` `<bird:pl>` | a heron, herons |
+| `<bird_v:s>` `:ed` `:ing` `:pp` | sings, sang, singing, sung |
+| `<beast=who>` | remembers the word: later `<beast=who>` slots repeat it |
+
+**Adding a mode.** Write `site/generators/poem/<id>.json` and add it to `index.json` there. It holds `pools` (written like a grammar's Pools tab, or `{"by": "season", "all": …, "of": {…}}` to depend on a variable), `vars` (pickers such as season), `plans` (for each form's `plan`, one or more lists of rules whose lines add up to the form's) and `rules`. A mode only offers the forms it has plans for. `soften` swaps closing rules for others in every stanza but the last.
+
+**Adding a form.** Add it to `site/generators/forms.json`; its `note` explains the fields.
+
 ## Workbench (M5)
 
 `#/workbench` is a RiScript editor:
@@ -160,7 +186,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done; M10 is poem generators.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms and the nature mode; refrain forms, the other modes and lyric mode are next.
 
 ## Licences
 

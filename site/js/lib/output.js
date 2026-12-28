@@ -27,25 +27,31 @@ export function outputPanel({ generator, emptyText = 'Nothing generated yet.' } 
     return b;
   }
 
-  /** notes: one short remark per text, shown under it. */
-  function show(texts, { seed, notes = [] } = {}) {
+  /**
+   * notes: one short remark per text, shown under it. seeds: each text's own seed, if they differ.
+   * params: settings to record in the Markdown. extras: a node to show under each text.
+   */
+  function show(texts, { seed, seeds = [], notes = [], params, extras = [] } = {}) {
     current = { texts, seed };
-    const meta = { generator, seed };
+    const meta = { generator, seed, params };
+    const metaOf = i => ({ ...meta, seed: seeds[i] ?? seed });
+    const items = texts.map((text, i) => ({ text, seed: seeds[i] ?? seed, generator }));
     head.replaceChildren(...[
       h('span', { class: 'meta' }, `${texts.length} result${texts.length === 1 ? '' : 's'} · seed ${seed}`),
       h('button', { class: 'ghost', type: 'button', onclick: () => copyWithToast(texts.join('\n\n'), 'Copied all') }, 'Copy all'),
-      h('button', { class: 'ghost', type: 'button', onclick: () => copyWithToast(toMarkdown(texts.map(text => ({ text })), meta), 'Copied as Markdown') }, 'Copy as Markdown'),
+      h('button', { class: 'ghost', type: 'button', onclick: () => copyWithToast(toMarkdown(items, meta), 'Copied as Markdown') }, 'Copy as Markdown'),
       texts.length > 1 ? h('button', { class: 'linkish', type: 'button', title: 'Download as plain text, one result per paragraph', onclick: () => download(`${fileStem()}.txt`, texts.join('\n\n') + '\n', 'text/plain') }, '.txt') : null,
-      texts.length > 1 ? h('button', { class: 'linkish', type: 'button', title: 'Download as Markdown with frontmatter', onclick: () => download(`${fileStem()}.md`, toMarkdown(texts.map(text => ({ text })), meta)) }, '.md') : null,
+      texts.length > 1 ? h('button', { class: 'linkish', type: 'button', title: 'Download as Markdown with frontmatter', onclick: () => download(`${fileStem()}.md`, toMarkdown(items, meta)) }, '.md') : null,
     ].filter(Boolean));
     list.replaceChildren(...texts.map((text, i) => h('div', { class: 'result' },
       h('pre', {}, text),
       h('div', { class: 'actions' },
         notes[i] ? h('span', { class: 'note' }, notes[i]) : null,
         h('button', { class: 'icon', type: 'button', title: 'Copy', onclick: () => copyWithToast(text) }, '⧉'),
-        h('button', { class: 'icon', type: 'button', title: 'Copy as Markdown', onclick: () => copyWithToast(toMarkdown([{ text }], meta), 'Copied as Markdown') }, 'MD'),
-        starButton(text, seed),
+        h('button', { class: 'icon', type: 'button', title: 'Copy as Markdown', onclick: () => copyWithToast(toMarkdown([{ text }], metaOf(i)), 'Copied as Markdown') }, 'MD'),
+        starButton(text, seeds[i] ?? seed),
       ),
+      extras[i],
     )));
   }
 
