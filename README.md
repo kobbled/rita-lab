@@ -127,7 +127,7 @@ In a grammar's Pools tab, a line is `name: item, item`, where an item is:
 
 ## Poems (M10)
 
-`#/poems/nature/haiku` writes poems in a mode and a form. Nature is the only mode so far. Forms: haiku, tanka, cinquain, couplet, quatrain (ABAB, AABB, ABBA), ballad stanza, limerick, sonnet and free verse. Each poem has its own seed, which gives the same poem again as long as the word lists and rules haven't changed.
+`#/poems/nature/haiku` writes poems in a mode and a form. Modes: **nature** (pick a season), **mystic** (invocation, vision, revelation; pick a path of light or shadow) and **romantic** (storms, ruins, gardens, love letters; pick a subject: beloved, absence, sublime or ruins). Forms: haiku, tanka, cinquain, couplet, quatrain (ABAB, AABB, ABBA), ballad stanza, limerick, ode stanza (romantic only so far), sonnet and free verse. Each poem has its own seed, which gives the same poem again as long as the word lists and rules haven't changed.
 
 RiScript decides what a line says; `js/gen/engine-poem.js` decides which words go in it:
 
@@ -144,6 +144,8 @@ RiScript decides what a line says; `js/gen/engine-poem.js` decides which words g
 | `<beast=who>` | remembers the word: later `<beast=who>` slots repeat it |
 
 **Adding a mode.** Write `site/generators/poem/<id>.json` and add it to `index.json` there. It holds `pools` (written like a grammar's Pools tab, or `{"by": "season", "all": …, "of": {…}}` to depend on a variable), `vars` (pickers such as season), `plans` (for each form's `plan`, one or more lists of rules whose lines add up to the form's) and `rules`. A mode only offers the forms it has plans for. `soften` swaps closing rules for others in every stanza but the last.
+
+A wording that can never fit a form's syllables or meter is skipped silently, so check that each one turns up. Words outside RiTa's lexicon need a line in `js/lib/moresounds.js`, or their stress is a guess.
 
 **Adding a form.** Add it to `site/generators/forms.json`; its `note` explains the fields.
 
@@ -186,7 +188,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms and the nature mode; refrain forms, the other modes and lyric mode are next.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic and romantic modes; refrain forms, the other modes and lyric mode are next.
 
 ## Licences
 

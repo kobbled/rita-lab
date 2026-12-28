@@ -1,0 +1,333 @@
+{
+  "id": "mystic",
+  "title": "Mystic",
+  "note": "Prayers, visions and riddles. Call something down, see it, then be changed by it.",
+  "vars": {
+    "path": {
+      "title": "Path",
+      "values": ["light", "shadow"]
+    }
+  },
+  "pools": {
+    "sky": "@mystic-heavens",
+    "element": "@mystic-elements",
+    "sign": "@mystic-geometry",
+    "alchemy": "@mystic-alchemy",
+    "liminal": "@mystic-liminal",
+    "seeker": "@mystic-seekers",
+    "adj": "@mystic-qualities",
+    "virtue": {
+      "by": "path",
+      "all": "",
+      "of": {
+        "light": "@mystic-virtues",
+        "shadow": "@mystic-vices"
+      }
+    },
+    "boon": {
+      "by": "path",
+      "all": "silence, stillness, wisdom, truth",
+      "of": {
+        "light": "@mystic-virtues",
+        "shadow": "darkness, oblivion, sleep, nothing, night, solitude, forgetting"
+      }
+    },
+    "num": "three, four, five, seven, nine, ten, twelve, forty, seventy",
+    "body": "comet, crescent, evening star, meteor, moon, morning star, planet, star, sun, wheel",
+    "body_v": "burn, climb, darken, descend, fall, hang, linger, open, rise, sink, tremble, turn, wait, wake, wander",
+    "rite_v": "ascend, bow, burn, chant, dance, descend, fast, kneel, listen, mourn, pray, sing, sleep, wait, wake, wander, watch, weep",
+    "act": "anoint, bless, break, carry, conjure, divide, forgive, gather, guard, invoke, kindle, name, offer, open, praise, receive, remember, renounce, seal, summon, unveil, wash",
+    "vessel": "alembic, bowl, cauldron, chalice, crucible, cup, flask, furnace, jar, lamp, retort, vessel",
+    "dark": "abyss, cave, cloud, crypt, dark, depth, dusk, grave, midnight, night, shade, shadow, silence, tomb, veil, void, wound",
+    "lamp": "beacon, candle, crown, dawn, door, eye, flame, lamp, lantern, morning, rose, song, spark, star, sun, torch, window",
+    "place": {
+      "by": "path",
+      "all": "arch, bell, bridge, cave, cell, deep, door, fire, flood, ford, gate, grove, hall, hill, house, keep, lake, mount, path, road, sea, shore, shrine, spire, spring, stair, stone, stream, throne, tower, tree, vault, veil, wall, well",
+      "of": {
+        "light": "choir, field, height, light, dawn, vine, wheel",
+        "shadow": "crypt, dark, grave, night, tomb, thorn, void, pit"
+      }
+    },
+    "thing": {
+      "by": "path",
+      "all": "bell, book, bread, breath, clay, crown, cup, door, dream, dust, earth, eye, fire, flame, flood, gate, hand, heart, key, name, oil, rain, ring, robe, salt, sea, seal, seed, sign, song, soul, spell, star, stone, throne, tongue, tree, vow, wheel, wind, wine, word, thread",
+      "of": {
+        "light": "dawn, dove, gold, grace, grain, height, lamp, light, praise, psalm, ray, rose, spark, spring, sun, vine, wing",
+        "shadow": "ash, blood, bone, dark, depth, ghost, grave, lead, moon, night, shade, sleep, smoke, snake, thorn, tomb, void, wound"
+      }
+    },
+    "look": {
+      "by": "path",
+      "all": "bare, deep, high, known, near, old, one, sealed, still, strange, shut, vast",
+      "of": {
+        "light": "bright, clear, free, gold, new, pure, sweet, true, warm, white, whole, wise",
+        "shadow": "black, blind, bound, cold, dark, drowned, gray, lost, low, mute, pale"
+      }
+    },
+    "mood": {
+      "by": "path",
+      "all": "awake, bare, changed, here, known, small, still, unmade",
+      "of": {
+        "light": "free, healed, made new, unafraid, unbound, whole, wise",
+        "shadow": "alone, afraid, blind, lost, unknown, unnamed, undone"
+      }
+    },
+    "coming": {
+      "by": "path",
+      "all": "fire, flood, light, night, rain, sea, wind, word, hour",
+      "of": {
+        "light": "dawn, day, grace, song, sun",
+        "shadow": "dark, shade, sleep, smoke"
+      }
+    },
+    "funny": "absent-minded, bashful, cheerful, elderly, forgetful, gloomy, grumpy, nervous, pompous, portly, scruffy, sleepy, sulky, weary",
+    "state": "absurd, bad, bland, bleak, clear, crude, dull, good, grand, grave, late, long, loud, low, odd, pale, plain, polite, poor, profound, rude, sad, severe, shrill, small, sore, stale, strange, tall, unwell, vain, weak",
+    "count": {
+      "by": "path",
+      "all": "bell, bone, book, bowl, crown, cup, door, dream, eye, hand, heart, key, knife, name, ring, robe, seal, seed, sign, song, spell, star, stone, thorn, throne, tongue, tree, vow, wheel, word",
+      "of": {
+        "light": "dove, lamp, psalm, ray, rose, spark, vine, wing",
+        "shadow": "ghost, grave, shade, snake, tomb, wound"
+      }
+    },
+    "toy": "bean, bell, bone, bowl, broom, bun, cat, chair, cheese, clock, crow, crown, cup, door, dove, duck, frog, goat, goose, hat, hen, key, kite, lamp, loaf, map, pear, pie, plum, rope, rose, shoe, sign, snail, snake, spoon, stone, tree, wheel"
+  },
+  "plans": {
+    "haiku": [
+      ["haiku"]
+    ],
+    "tanka": [
+      ["haiku", "tanka_turn"]
+    ],
+    "cinquain": [
+      ["cinquain"]
+    ],
+    "couplet": [
+      ["long_pair"],
+      ["long_reveal"],
+      ["long_invoke"],
+      ["long_vision", "long_close"]
+    ],
+    "quatrain": [
+      ["invoke", "reveal"],
+      ["vision", "vision", "reveal"],
+      ["scene2", "reveal"],
+      ["vision", "turn", "reveal"],
+      ["scene2", "turn", "close"],
+      ["invoke", "vision", "close"]
+    ],
+    "limerick": [
+      ["lim_open", "lim_middle", "lim_end"]
+    ],
+    "sonnet": [
+      [
+        "long_invoke",
+        "long_vision",
+        "long_vision",
+        "long_pair",
+        "long_vision",
+        "long_turn",
+        "volta5",
+        "long_vision",
+        "long_pair",
+        "long_reveal"
+      ],
+      [
+        "long_invoke",
+        "long_pair",
+        "long_vision",
+        "long_vision",
+        "long_pair",
+        "volta5",
+        "long_vision",
+        "long_pair",
+        "long_reveal"
+      ]
+    ],
+    "free": [
+      ["free_open", "free_mid", "free_end"]
+    ]
+  },
+  "soften": {
+    "close": "vision",
+    "reveal": "scene2",
+    "long_close": "long_vision",
+    "long_reveal": "long_pair"
+  },
+  "rules": {
+    "at": "at | at | by | by | before | before | beyond | beneath | behind | within",
+    "by_": "by | before | beside | behind | beyond",
+    "haiku": [
+      "<num> <adj> <sign:pl> / [traced | written] in <adj> <element> — / the <sky> [turns | waits | wakes | listens]",
+      "at the <adj> <liminal> / the <seeker> [puts down | sets down | gives up] [the | a] <count> / and [is let in | walks on through | is no one now | waits to be named]",
+      "the <dark> is a <lamp> — / [the | a] <seeker> [carries | follows] it / [down | up] the <adj> [stair | road | hill]",
+      "<element> on the tongue — / the <adj> <liminal> / [answers to my name | knows my other name | speaks my second name | keeps my hidden name]",
+      "the bell stops. [A | The] <seeker> / goes on hearing [<element> | the <thing>], / <element>, <element>",
+      "a <body> in the well — / the <seeker> lowers a [rope | cup | hand] / and [brings | draws | pulls] up <element>",
+      "I asked the <liminal> / for <boon>. It gave me back / [a | one] <adj> <count>",
+      "one [candle | lantern | ember] [burning | left now | going] — / all the <dark> of the <liminal> / [leans in to look back | bends down to drink it | gathers round to look | bows its heavy head]",
+      "with [both hands empty | nothing to give] / the <seeker> <rite_v:s> before / the <adj> <liminal>",
+      "no door in the <place> — / still the <seeker> [knocks | waits | sings] until / the <element> [answers | opens | wakes]",
+      "[gold is for the sun, / silver for the moon — for me, | iron is for Mars, / copper for Venus — for me, | lead for Saturn, tin / for Jupiter, and for me,] / [a | one] <count> of <element>",
+      "the <seeker> [knows | keeps | learns] / <num> names for <element>, / [and none for | and one for] [the <thing> | <virtue>]",
+      "after the last [prayer | psalm | vow | fast] / the <element> in the <vessel> / [will not stop burning | goes on listening | has not stopped praying | keeps its own silence]",
+      "the <body> goes out — / [far off | somewhere] a <seeker> [closes | opens] / [a | the] <adj> [book | eye | door | hand]",
+      "[inside | under] the <dark>, / another <dark>; inside that, / the <adj> <lamp>"
+    ],
+    "tanka_turn": [
+      "[tonight | at last | at dawn] I [bring | carry | lay down] my <virtue> / to the <adj> <thing> and the <thing>",
+      "and I, who came for <boon>, / go home [with | wearing] the <adj> <element>",
+      "[who would believe me tonight | what will I tell the others]: / the <dark> was a <adj> <lamp>",
+      "as in the <sky>, so in me: / the <thing>, the <thing>, the <adj> <thing>",
+      "you were the <thing>, and the hand / that [held | broke | blessed] it, and the <adj> <thing>"
+    ],
+    "cinquain": [
+      "<virtue>: / the <adj> <liminal>, / the <seeker> <rite_v:ing>, / <num> <sign:pl> [of | drawn in] <element>, / [then | and] <thing>",
+      "[Listen. | Come in. | Be still. | Look up.] / The <adj> <liminal> / is [filling | burning | ringing] with <element>, / and [something | no one] in the <dark> <rite_v:s>: / <thing>, <thing>.",
+      "[Look up. | Behold.] / <num> <adj> <sign:pl>, / the <body> <body_v:ing>, / and [under | over] it a <seeker> who <rite_v:s>, / [unnamed | alone | unseen].",
+      "<thing>, <thing>, / the <adj> <thing>, / the <seeker> <rite_v:ing>, / the <dark> that is a <adj> <lamp>, / <thing>, <thing>."
+    ],
+    "invoke": [
+      "O <adj> <thing>, O <adj> <thing>, / [come down | rise up | wake now], and [[open | kindle | enter] every <place> | [bless | guard | wake] the <adj> <place>].",
+      "O <thing> of <element>, <thing> of <thing>, / [remember | forgive | receive | unveil | awaken] me $at the <place>.",
+      "I [call | name | praise] the <sign>, I [call | name | praise] the <thing>, / I [call | name | praise] the <adj> [| and <adj>] <thing>.",
+      "come, <seeker>, [come | wake], and [bring | break | bless] the <thing>; / come, <seeker>, [come | wake], and [bring | break | bless] the <thing>.",
+      "by <element> and by <adj> <thing>, / by <num> <sign:pl> [wake | raise | call] the <thing>.",
+      "let <num> <sign:pl> [guard | seal | bless] the <place>, / let <element> [guard | seal | bless] the [| <adj>] <thing>."
+    ],
+    "vision": [
+      "I saw a <sign> of <adj> <element>,",
+      "I saw the <adj> <seeker> <rite_v>,",
+      "a <seeker> <rite_v:s> $at the [| <adj>] <place>,",
+      "the <body> <body_v:s> $at the [| <adj>] <place>,",
+      "the <adj> <body> <body_v:s> $at the <place>,",
+      "I drew a <sign> in <element> and <thing>,",
+      "<num> <seeker:pl> <rite_v> $at the <place>,",
+      "<num> <sign:pl> [turn | burn | wake] $at the <place>,",
+      "there is <element> $by_ the [| <adj>] <place>,",
+      "the <dark> is a <adj> <lamp>,",
+      "the <liminal> is <look>, the <thing> is <look>,",
+      "the <thing> is <look>, the <thing> is <look>,",
+      "I [heard | knew] the <thing> [inside | within] the <thing>,"
+    ],
+    "scene2": [
+      "I saw a <seeker> $by_ the <place> / who [held | broke | blessed | bore] the <thing>, who [held | broke | blessed | bore] the <thing>.",
+      "there is a <dark> that is a <lamp>, / there is a <count> that is a <count>.",
+      "[the sun has gold, and Saturn lead | the moon has silver, Saturn lead | and Saturn lead, the sun has gold], / and mine is [all | but] the <adj> <thing>.",
+      "the <seeker> came to <act> the <thing> / and [found | heard | became] the <adj> [| and <adj>] <thing>.",
+      "no <alchemy> and no <adj> <thing> / can [open | alter | enter] [any | every] <adj> <thing>.",
+      "I asked the <seeker> for the <thing>. / [The answer was | They gave to me] the <adj> <thing>.",
+      "I drew a <sign> $by_ the <place>, / and from it [came | stepped | rose] the <adj> <thing>.",
+      "when <num> <seeker:pl> <rite_v> $at the <place>, / the <element> [answers | listens | opens] [to | like] the <thing>."
+    ],
+    "turn": [
+      "but [now | still] the <body> <body_v:s> $at the <place>,",
+      "then [all | all at once | at last] the <thing> [turns | grows | is] <look>,",
+      "until the <body> <body_v:s> $at the <place>,",
+      "there came a voice $by_ the <place>,",
+      "and no one <rite_v:s> $at the <place>,",
+      "but [something | nothing] [in | beneath] the <dark> [is | was] <look>,"
+    ],
+    "close": [
+      "and I am <mood>, and I am <mood>.",
+      "and what was <look> is now made <look>.",
+      "and I became the <adj> <thing>.",
+      "and all the <adj> <thing> is <look>.",
+      "for every <count> [is now | becomes] a <count>.",
+      "and [in | behind] the <thing> there [is | was] a <count>."
+    ],
+    "reveal": [
+      "I am the <thing>, I am the <thing>, / I am the <adj> [| and <adj>] <thing>.",
+      "as in the <sky>, so in the <thing>; / as in the <thing>, so in the <thing>.",
+      "I [brought | gave | laid down] my <virtue> $at the <place> / and [went | came | walked] [away | home] [without | with only | with] a <count>.",
+      "and I, who came to <act> the <thing>, / [am now | became | am still] the <thing>, the <adj> <thing>.",
+      "[so | now] let the <coming> [take | have | keep] the <thing>: / I [was | am] the <thing>, I [was | am] the <thing>.",
+      "and [when | if] the <coming> [comes to | asks for | calls to] the <place>, / I [will | shall] be <mood>, I [will | shall] be <mood>.",
+      "ask not the <seeker> for the <thing>: / the one who [asks | seeks] becomes the <thing>."
+    ],
+    "long_invoke": [
+      "O <adj> <thing>, O <adj> and <adj> <thing>, / [come down | rise up | wake now], and [[open | kindle | enter] every <adj> <place> | [bless | guard | wake] the <adj> and <adj> <place>].",
+      "O <thing> of <element>, <thing> of <thing> and <thing>, / [remember | forgive | receive | unveil | awaken] me $at the <adj> <place>.",
+      "I [call | name | praise] the <adj> <sign>, the <adj> <thing>, / I [call | name | praise] the <seeker> and the <adj> <thing>.",
+      "let <num> <adj> <sign:pl> [guard | seal | bless] the <place>, / let <element> and <element> [guard | seal | bless] the [| <adj>] <thing>."
+    ],
+    "long_vision": [
+      "I saw a <sign> of <element> $at the [| <adj>] <place>,",
+      "a <adj> <seeker> <rite_v:s> $at the <adj> <place>,",
+      "the <adj> <body> <body_v:s> $at the <adj> <place>,",
+      "I drew a <sign> in <element> and <adj> <thing>,",
+      "<num> <adj> <seeker:pl> <rite_v> $at the <adj> <place>,",
+      "the <liminal> is <look>, the <adj> <thing> is <look>,",
+      "I [heard | knew] the <adj> <thing> [inside | within] the <thing>,",
+      "there is <element> $by_ the <adj> <place>,"
+    ],
+    "long_pair": [
+      "I saw a <adj> <seeker> $by_ the <place> / who [held | broke | blessed | bore] the <thing>, who [held | broke | blessed | bore] the <adj> <thing>.",
+      "there is a <adj> <dark> that is a <lamp>, / there is a <adj> <count> that is a <count>.",
+      "[the moon has silver, and the sun has gold | the sun has gold, and Saturn has the lead | and Mars has iron, Saturn has the lead], / and mine is [only | all | but] the <adj> and <adj> <thing>.",
+      "the <seeker> came to <act> the <adj> <thing> / and [found | heard | became] the <adj> and <adj> <thing>.",
+      "no <adj> <alchemy> and no <adj> <thing> / can ever [open | alter | enter] any <adj> <thing>.",
+      "I asked the <adj> <seeker> for the <thing>. / [The answer was | They gave to me] the <adj> [| and <adj>] <thing>.",
+      "I drew a <sign> $by_ the <adj> <place>, / and from it [came | stepped | rose] the <adj> [| and <adj>] <thing>.",
+      "when <num> <seeker:pl> <rite_v> $at the <adj> <place>, / the <element> [answers | listens | opens] [to | like] the <adj> <thing>."
+    ],
+    "long_turn": [
+      "but [now | still] the <adj> <body> <body_v:s> $at the <place>,",
+      "until the <adj> <body> <body_v:s> $at the <place>,",
+      "and then a [murmur | singing | whisper] [rose | came] $by_ the <place>,",
+      "but [something | nothing] [in | beneath] the <adj> <dark> [is | was] <look>,"
+    ],
+    "long_close": [
+      "and I am <mood>, and I am <mood> and <mood>.",
+      "and what was <look> and <look> is now made <look>.",
+      "and I became the <adj> <thing>, the <thing>.",
+      "and [in | behind] the <adj> <thing> there [is | was] a <count>."
+    ],
+    "long_reveal": [
+      "I am the <thing>, I am the <adj> <thing>, / I am the <adj> [and <adj> | <seeker> and the] <thing>.",
+      "as in the <adj> <sky>, so in the <thing>; / as in the <thing>, so in the <adj> <thing>.",
+      "I [brought | gave | laid down] my <virtue> $at the <adj> <place> / and [went | came | walked] [away | home] [without | with only | with] a <adj> <count>.",
+      "and I, who came to <act> the <adj> <thing>, / [was | am] [| now | only] the <adj> and <adj> <thing>.",
+      "and [when | if] the <coming> [comes to | asks for | calls to] the <adj> <place>, / I [will | shall] be <mood>, I [will | shall] be <mood> and <mood>."
+    ],
+    "lim_open": [
+      "There once was a <seeker=who> [from | by | near] the <place> / whose [chanting | fasting | halo | turban | third eye | incense | horoscope | sermon] was [terribly | dreadfully | awfully | frightfully | rather too | always too] <state>;",
+      "A <funny> [old | young] <seeker=who> [from | of | by] the <place> / [was certain | had noticed | was told | had foreseen] that the [stars | omens | spirits | portents | planets] [were | looked | sounded] <state>;",
+      "A <seeker=who> who lived [by | in | near] the <place> / [foretold | declared | prophesied] that the [weather | future | porridge | sermon | universe] was <state>;"
+    ],
+    "lim_middle": [
+      "they [chanted | fasted | hummed | danced | knelt | wept | dozed] [in | on | by] the <place> / and [chanted | fasted | hummed | danced | knelt | wept | dozed] [in | on | by] the <place>,",
+      "they [asked | begged | wept | prayed] for a <toy> / and [asked | begged | wept | prayed] for a <toy>,"
+    ],
+    "lim_end": [
+      "that [ridiculous | impossible | remarkable | unfortunate | enlightened] <seeker=who> [of | from | by] the <place>.",
+      "that <funny> [old | young] <seeker=who> [of | from | by] the <place>.",
+      "[and | till] the <seeker:pl> all [agreed | complained | declared] [it was | they were] <state>."
+    ],
+    "free_open": [
+      "[Come, | Rise, | Wake,] <adj> <thing>. / [Come | Rise | Wake], <thing> of <element>,",
+      "I went down to the <liminal> / [carrying | wearing | holding] [only | nothing but] my <virtue>,",
+      "[Once | In the beginning | At the hour of <element>] / there was a <dark> that was a <lamp>,",
+      "The <seeker> [told me | wrote]: / [draw | trace] <num> <sign:pl> in <element>,"
+    ],
+    "free_mid": [
+      "and the <body> <body_v:s>, and the <element> [has | keeps] [no name | your name | <num> names].",
+      "and a <seeker> <rite_v:s> [as if | as though] the <dark> [were | was] [a door | a mother | a question | listening].",
+      "the way <element> [remembers | forgives | answers | becomes] the <thing>.",
+      "past the <liminal>, past the last <thing>."
+    ],
+    "free_end": [
+      "[Nothing | No one] [asks | answers | explains]. / The <dark> [goes on | stays | waits], <look>.",
+      "And I [saw | knew | heard] that the <thing> / [was | is] [only | always | already] [the <adj> <thing> | a kind of <boon>].",
+      "[It is | This is] [enough: | the teaching: | what was hidden:] / the <thing>, the <thing>, the <adj> <thing>.",
+      "[Listen: | Look:] [| even now] / the <liminal> [opens | is singing | is burning] [without | with | for] [us | me | a word]."
+    ],
+    "volta5": [
+      "and yet the <adj> <dark> is a <adj> <lamp>;",
+      "yet I have been the <adj> and <adj> <thing>;",
+      "but [what | the one] I sought was [| always] <look> and <look> and <look>;",
+      "and yet a voice said, [Child, | Love, | Friend,] the <thing> is <look>;",
+      "but I have [touched | heard | worn | known] the <adj> and <adj> <thing>;"
+    ]
+  }
+}

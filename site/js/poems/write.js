@@ -30,7 +30,8 @@ export async function render([modeId, formId] = []) {
   const mode = await loadMode(id);
   const writable = forms.filter(f => canWrite(mode, f));
   const pick = x => writable.find(f => f.id === x);
-  if (formId && !pick(formId)) return { title: 'Poems', el: h('p', {}, `The ${mode.title} mode has no form called “${formId}”. `, h('a', { href: `#/poems/${id}` }, 'Poems')) };
+  // switching modes can land on a form this one doesn't have; only an unknown form is an error
+  if (formId && !forms.some(f => f.id === formId)) return { title: 'Poems', el: h('p', {}, `The ${mode.title} mode has no form called “${formId}”. `, h('a', { href: `#/poems/${id}` }, 'Poems')) };
   let form = pick(formId) || pick(set.form) || writable[0];
   const writer = await prepare(mode);
 
@@ -106,11 +107,14 @@ export async function render([modeId, formId] = []) {
   return {
     title: `${mode.title}: ${form.title}`,
     cleanup: () => { run += 1; },
-    mounted: () => write(),
+    mounted: () => {
+      if (formId && formId !== form.id) history.replaceState(null, '', `#/poems/${id}/${form.id}`);
+      write();
+    },
     el: h('div', {},
       h('h1', {}, 'Poems'),
       h('p', { class: 'lede' }, mode.note),
-      modes.length > 1 ? h('div', { class: 'segs' }, modes.map(m => h('a', { class: `seg${m.id === id ? ' on' : ''}`, href: `#/poems/${m.id}/${form.id}` }, m.title))) : null,
+      modes.length > 1 ? h('div', { class: 'row', role: 'group', style: 'margin-bottom:12px', 'aria-label': 'Mode' }, modes.map(m => h('a', { class: `pill${m.id === id ? ' on' : ''}`, 'aria-current': m.id === id ? 'page' : null, href: `#/poems/${m.id}/${form.id}` }, m.title))) : null,
       h('section', { class: 'card' },
         h('div', { class: 'fields' }, field('Form', formSel), varSels.map(v => field(v.title, v.el)), stanzaField, field('How many', countSel)),
         about,

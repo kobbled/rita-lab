@@ -1,0 +1,372 @@
+{
+  "id": "romantic",
+  "title": "Romantic",
+  "note": "Storms, ruins, gardens and love letters. Speak to someone, or something, that can’t answer.",
+  "vars": {
+    "subject": {
+      "title": "Subject",
+      "values": ["beloved", "absence", "sublime", "ruins"]
+    }
+  },
+  "pools": {
+    "feeling": "@feelings",
+    "longing": "@romantic-longing",
+    "body": "arm, breast, breath, brow, cheek, eye, face, hair, hand, heart, heartbeat, kiss, laughter, lip, mouth, name, palm, pulse, shadow, shoulder, sigh, silence, skin, sleep, smile, tear, throat, touch, voice, wrist",
+    "letter": "@romantic-letters",
+    "garden": "@romantic-garden",
+    "vast": "@romantic-sublime",
+    "ruin": "@romantic-ruins",
+    "storm": "@romantic-storms",
+    "adj": "@romantic-qualities",
+    "power": {
+      "by": "subject",
+      "all": "",
+      "of": {
+        "beloved": "heart, love, star, rose, light, flame, dream, nightingale, breath, spring, wonder",
+        "absence": "absence, silence, distance, memory, shadow, night, moon, solitude, ghost, winter",
+        "sublime": "mountain, ocean, storm, tempest, torrent, abyss, wind, peak, thunder, glacier, summit",
+        "ruins": "tower, temple, abbey, ruin, column, tomb, castle, arch, stone, chapel, statue"
+      }
+    },
+    "intrans": "ache, break, burn, dream, falter, grieve, languish, linger, melt, mourn, pine, return, sigh, sing, sleep, surrender, swoon, tremble, wait, wake, wander, weep, whisper, wonder, yearn",
+    "trans": "adore, beseech, cherish, crave, embrace, follow, forget, forgive, haunt, hold, keep, kiss, lose, love, mourn, remember, seek, worship",
+    "storm_v": "break, burn, climb, darken, descend, fall, gather, howl, rage, rise, roar, roll, tremble, wake, weep",
+    "vast_v": "call, darken, dream, gleam, listen, rise, sleep, stand, tremble, wait, wake, watch, whisper",
+    "garden_v": "bloom, darken, dream, fade, gleam, listen, sleep, stir, tremble, wait, wake, whisper",
+    "place": {
+      "by": "subject",
+      "all": "door, gate, glade, grove, hill, lake, lane, moor, sea, shore, stair, stream, vale, wall, wood, world, field, tide, bay, beach, brook, cave, clay, cliff, crest, dell, fen, fire, flame, glen, ground, hall, heath, hedge, height, ledge, mill, mound, night, oak, pine, plain, pool, rain, reeds, ridge, rill, sky, sleep, slope, spring, stone, thorn, throne, trees, tower, tree, waves, well, yew",
+      "of": {
+        "beloved": "bower, lawn, pond, rose, vine, bed, lamp",
+        "absence": "road, pier, hearth, bridge, sand, snow, rail, dark",
+        "sublime": "peak, crag, gulf, foam, steep, void, wave, deep, cloud",
+        "ruins": "nave, tomb, vault, arch, keep, grave, spire"
+      }
+    },
+    "thing": {
+      "by": "subject",
+      "all": "air, breath, dark, dawn, dream, fire, flame, heart, light, moon, name, night, rain, rose, sea, sky, song, soul, star, storm, sun, tide, vow, wave, wind, word, world, ash, bell, bloom, bough, bower, clay, cloud, crown, day, deep, dew, dust, eye, flood, flower, foam, ghost, gleam, gloom, glow, grain, ground, hill, hour, key, kiss, leaf, moss, noon, pain, shade, shore, sleep, snow, spark, spell, spring, stone, stream, tear, thorn, tree, vine, wine, wing, year, youth, truth",
+      "of": {
+        "beloved": "bliss, grace, gold, lark, hand",
+        "absence": "ache, frost, grief",
+        "sublime": "gale, height, roar, void",
+        "ruins": "rust, throne"
+      }
+    },
+    "mass": {
+      "by": "subject",
+      "all": "air, dew, dusk, fire, light, mist, moonlight, rain, sleep, song, starlight, wind",
+      "of": {
+        "beloved": "blossom, honey, spring, summer, wine, birdsong",
+        "absence": "ash, frost, silence, smoke, snow, winter",
+        "sublime": "foam, hail, lightning, snow, thunder, spray",
+        "ruins": "dust, ivy, moss, rust, shade, smoke"
+      }
+    },
+    "count": "bell, bird, book, cloud, dream, flame, ghost, grave, hand, heart, key, kiss, lamp, leaf, name, rose, sea, ship, song, star, stone, storm, sword, tear, thorn, tree, vow, wave, wing, word, world",
+    "look": {
+      "by": "subject",
+      "all": "bare, bright, cold, dark, deep, dim, far, high, lone, low, pale, still, strange, vast, wide, wild",
+      "of": {
+        "beloved": "fair, sweet, warm, red, kind, dear, light",
+        "absence": "gray, lost, long, numb, slow",
+        "sublime": "black, white, steep, loud, stark",
+        "ruins": "gray, green, old, lost, worn"
+      }
+    },
+    "mood": {
+      "by": "subject",
+      "all": "afraid, alone, awake, here, lost, mine, near, still, true, undone, wild, yours, young",
+      "of": {
+        "beloved": "aflame, found, glad, warm",
+        "absence": "cold, far, gone, late",
+        "sublime": "free, small, unbound",
+        "ruins": "old, gray, unknown"
+      }
+    },
+    "lover": "poet, lover, baron, countess, widow, painter, duchess, captain, shepherd, stranger, gardener, minstrel, dreamer, duke, bard, lord, earl, count, knight, heiress",
+    "funny": "bashful, brooding, dramatic, foolish, gloomy, lovelorn, moody, pallid, peculiar, pining, pompous, romantic, sleepy, sulky, tearful, weary",
+    "state": "absurd, bad, bland, bleak, coy, crude, dull, faint, good, grand, grave, late, long, loud, low, odd, pale, plain, poor, profound, rude, sad, severe, shy, small, sore, stale, strange, sweet, tall, thin, unwell, vain, weak, wet, wild",
+    "toy": "bean, bone, bowl, bun, cat, chair, cheese, clock, coat, crow, crumb, dove, duck, frog, goat, goose, ham, hat, hen, lamb, moth, mouse, pea, pear, pie, plum, shoe, snail, spoon, toad, tree, vet, wig",
+    "part": "@romantic-body"
+  },
+  "plans": {
+    "haiku": [
+      ["haiku"]
+    ],
+    "tanka": [
+      ["haiku", "tanka_turn"]
+    ],
+    "cinquain": [
+      ["cinquain"]
+    ],
+    "couplet": [
+      ["long_pair"],
+      ["long_close2"],
+      ["long_invoke"],
+      ["long_scene", "long_close"]
+    ],
+    "quatrain": [
+      ["invoke", "close2"],
+      ["scene", "scene", "close2"],
+      ["pair", "close2"],
+      ["scene", "turn", "close2"],
+      ["pair", "turn", "close"],
+      ["invoke", "scene", "close"]
+    ],
+    "limerick": [
+      ["lim_open", "lim_middle", "lim_end"]
+    ],
+    "ode": [
+      [
+        "long_invoke",
+        "long_scene",
+        "long_scene",
+        "long_pair",
+        "long_turn",
+        "long_scene",
+        "long_close2"
+      ],
+      [
+        "long_invoke",
+        "long_pair",
+        "long_scene",
+        "volta",
+        "long_pair",
+        "long_close2"
+      ]
+    ],
+    "sonnet": [
+      [
+        "long_invoke",
+        "long_scene",
+        "long_scene",
+        "long_pair",
+        "long_scene",
+        "long_turn",
+        "volta",
+        "long_scene",
+        "long_pair",
+        "long_close2"
+      ],
+      [
+        "long_scene",
+        "long_scene",
+        "long_pair",
+        "long_invoke",
+        "long_pair",
+        "volta",
+        "long_scene",
+        "long_pair",
+        "long_close2"
+      ]
+    ],
+    "free": [
+      ["free_open", "free_mid", "free_end"]
+    ]
+  },
+  "soften": {
+    "close": "scene",
+    "close2": "pair",
+    "long_close": "long_scene",
+    "long_close2": "long_pair"
+  },
+  "rules": {
+    "at": "by | by | before | beside | beside | beyond | beyond | above | near | along",
+    "haiku": [
+      "one <adj> <letter> — / [all night | at dawn | at dusk] the <garden> keeps / [your name to itself | what you didn't say | the shape of your hand]",
+      "after the <storm> / the <garden> <garden_v:s> [alone | again] — / [I still know your step | no word from you yet | I read your letter | your chair by the door]",
+      "the <ruin> at dusk — / [someone once <trans:ed> someone here, | two people once <trans:ed> here,] / [the ivy knows it | the wind won't tell whom | the moss keeps the names]",
+      "above the <vast> / one <adj> <storm>, and below, / [you, lighting a lamp | my hand on your sleeve | two coats on one chair | a boat turning back]",
+      "your <part> asleep — / the <adj> <vast>, the <mass>, / [and nowhere to climb | and no need of maps | the tide going out]",
+      "I <trans> the <letter>, / then the <garden>, then the <thing>, / then even the <mass>",
+      "how far are you now? / The <garden> [turns | leans] toward the <place> / [and waits | and listens] for <mass>",
+      "<longing>, <longing> — / the <adj> <garden> [at night | at dawn] / [opens all the same | keeps a place for you | remembers your step]",
+      "the <garden> you loved — / [tonight | this year] it <garden_v:s>, it <garden_v:s>, / [and no one tells it | and nobody comes | and I let it speak]",
+      "too late for <letter:pl> — / the <vast> [keeps | holds] its <mass> / and I [keep | hold] your <part>",
+      "<mass> on the <ruin> — / I say your name [once | twice], and [once | twice] / [it comes back older | the stones say it back | the <garden> <garden_v:s>]",
+      "[the first | the last] <letter> [came | burned] — / [outside | above us], the <vast> / went on being <look>"
+    ],
+    "tanka_turn": [
+      "I [would have | could have] <trans:pp> you [as | the way] / the <mass> [loves | keeps] the <adj> <ruin>",
+      "tell me again [how | that] the <thing> / [loved | knew | kept] the <adj> <place> and the <thing>",
+      "[tonight | again] I [write | sing | call] to you, as / <mass> [falls on | calls to | waits for] the <adj> <vast>",
+      "if you [come back | return], come as <mass> / over the <adj> <garden>",
+      "all my <longing>, all / my <longing>: one <adj> <count>"
+    ],
+    "cinquain": [
+      "<longing>: / the <adj> <ruin>, / the <garden> <garden_v:ing>, / and your <part>, <adj> as the <vast>, / [in mine | near mine | long gone | still warm]",
+      "[Come back. | Be still. | My love,] / the <adj> <garden> / is [filling | waking | burning] with <mass>, / and I <intrans> [beside | below | beyond] the <vast>: / [come back | still here | yours, yours].",
+      "[Your name — | Your voice — | Your hand —] / the <adj> <vast>, / the <storm> <storm_v:ing>, / one <adj> <letter> kept from the <mass>, / your <thing>.",
+      "<mass>, / and the <garden>, / the <storm> [on | past] the <ruin>, / and I, who <trans:ed> your <adj> <part>, / <intrans:ing>."
+    ],
+    "invoke": [
+      "O <adj> <power>, O <adj> <thing>, / [come back | be still | return], and teach me how to <intrans>.",
+      "O <power>, when you <intrans>, I <intrans>, / and when you <intrans>, I am <mood>.",
+      "how long, O <power>, how long, O <thing>, / before I <trans> the <adj> <thing>?",
+      "I [call | sing | write] to you across the <place>, / O <adj> <power>, O <adj> <thing>.",
+      "O <thing> of mine, O <adj> <thing>, / how <look> you are $at the <place>!",
+      "come, <adj> <storm>, come, <adj> <thing>, / and [break | burn | drown] [my heart | my name | my sleep] $at the <place>.",
+      "O <power>, when you <intrans>, I <intrans>, / and when you <intrans>, I <intrans>.",
+      "how long, O <power>, how long, O <thing>, / until I <trans> the [| <adj>] <thing>?",
+      "O <thing> of mine, O <adj> <thing>, / how <look> you are, how <look>."
+    ],
+    "scene": [
+      "the <storm> <storm_v:s> $at the [| <adj>] <place>,",
+      "the <adj> <storm> <storm_v:s> $at the <place>,",
+      "the <vast> <vast_v:s> $at the [| <adj>] <place>,",
+      "the <ruin> <vast_v:s> $at the [| <adj>] <place>,",
+      "the <garden> <garden_v:s> $at the [| <adj>] <place>,",
+      "I <intrans> for you $at the [| <adj>] <place>,",
+      "I [kept | burned | lost | found] your <letter> $at the <place>,",
+      "how <look> the <thing>, how <look> the <thing>,",
+      "my <longing> <vast_v:s> $at the <place>,",
+      "there is a <place> inside your <body>,",
+      "your <body> is like the <adj> <place>,",
+      "I <trans> your <body> $at the <place>,",
+      "your <body> was once the <adj> <place>,",
+      "how <look> the <adj> <thing>,",
+      "I <trans> the <adj> <thing>,"
+    ],
+    "pair": [
+      "I stood alone $at the <place> / and [heard | watched] the <storm> <storm_v> $at the <place>.",
+      "the <storm> <storm_v:s>, the <vast> <vast_v:s>, / and I am <mood>, and you are <mood>.",
+      "there is a <adj> [| and <adj>] <garden> / where no one <intrans:s> $at the <place>.",
+      "if I could <trans> you like the <thing>, / I would not [fear | miss | mourn | need] the <adj> <thing>.",
+      "you came like <mass> $at the <place>, / and [left | went] like <mass> $at the <place>.",
+      "what is the <vast> to the <place>, / or what the <thing> is to the <thing>?",
+      "the <ruin> has forgot the <thing>, / but I remember still your <body>.",
+      "you [wrote | sang | spoke] of <longing> and of <thing>, / and I of [only | nothing but] the <thing>.",
+      "your <body> is all the <adj> <place>, / your <body> is all the <thing> and <thing>.",
+      "I stood alone $at the <place> / and [heard | watched | loved] the <adj> <thing>.",
+      "you came like <mass> $at the <place>, / and [left | went] like <adj> <mass>.",
+      "there is a <adj> [| and <adj>] <garden> / where no one <trans:s> the [| <adj>] <thing>.",
+      "if I could <trans> you like the <thing>, / I'd <trans> the [| <adj>] <thing>.",
+      "the <ruin> has forgot the <thing>, / but I recall your [| <adj>] <body>.",
+      "what is the <vast> to the <place>, / or <longing> to the <thing>?",
+      "you [wrote | sang | spoke] of <longing> and of <thing>, / and I of <mass>, of <mass>."
+    ],
+    "turn": [
+      "but [still | now] the <storm> <storm_v:s> $at the <place>,",
+      "but you are [gone | far] $at the <place>,",
+      "and yet I <trans> the <adj> <thing>,",
+      "then all at once the <thing> is <look>,",
+      "and no one <intrans:s> $at the <place>,",
+      "until the <garden> <garden_v:s> $at the <place>,"
+    ],
+    "close": [
+      "and I am <mood>, and you are <mood>.",
+      "and I [will | shall] <trans> you like the <thing>.",
+      "and all my <longing> is the <thing>.",
+      "and still I <trans> your <adj> <body>.",
+      "and [every | not one] <thing> [is like | becomes] your <body>.",
+      "and I was yours $at the <place>.",
+      "and I am <mood>, and <mood>.",
+      "and you became the [| <adj>] <thing>.",
+      "and <look> is all the <thing>."
+    ],
+    "close2": [
+      "I love you as the <storm> the <place>, / I love you as the <ruin> the <thing>.",
+      "[come back | return], and I will <trans> the <thing>; / be gone, and I will <trans> the <thing>.",
+      "let <storm:pl> <storm_v> $at the <place>: / I have your <thing>, I have your <thing>.",
+      "and [when | if] you <intrans> $at the <place>, / I'll be the <thing>, I'll be the <thing>.",
+      "and I, who <trans:ed> the <adj> <thing>, / have only ever <trans:pp> the <thing>.",
+      "[forget | forgive | remember] me $at the <place>, / as [every | the] <vast> [forgets | forgives] the <thing>.",
+      "the <ruin> falls, the <garden> <garden_v:s>, / and I am <mood>, and I am <mood>.",
+      "I gave my <body> to every <place>, / and [now | still] I have the [| <adj>] <thing>.",
+      "so <trans> me, love, $at the <place>, / and <trans> the [| <adj>] <thing>.",
+      "you are the <adj> <thing> I <trans>, / and I the <adj> <thing>."
+    ],
+    "long_invoke": [
+      "O <adj> <power>, O <adj> and <adj> <thing>, / [come back | be still | return], and teach [me how to | my heart to] <intrans> and <intrans>.",
+      "O <power>, when you <intrans> $at the <place>, / I <intrans> like the <adj> and <adj> <thing>.",
+      "how long, O <adj> <power>, how long, O <thing>, / before I <trans> the <adj> and <adj> <thing>?",
+      "I [call | sing | write] to you across the <adj> <place>, / O <adj> <power>, O <adj> and <adj> <thing>.",
+      "O <adj> <thing> of mine, O <adj> <thing>, / how <look> you are, how <look> $at the <place>!",
+      "come, <adj> <storm>, come, <adj> and <adj> <thing>, / and [break | burn | drown] [my heart | my name | my sleep] $at the <adj> <place>."
+    ],
+    "long_scene": [
+      "the <adj> <storm> <storm_v:s> $at the <adj> <place>,",
+      "the <adj> <vast> <vast_v:s> $at the <adj> <place>,",
+      "the <adj> <ruin> <vast_v:s> $at the <place>,",
+      "the <adj> <garden> <garden_v:s> $at the <place>,",
+      "I <intrans> and <intrans> for you $at the <place>,",
+      "I [kept | burned | lost | found] your <adj> <letter> $at the <place>,",
+      "how <look> the <adj> <thing>, how <look> the <thing>,",
+      "my <longing> <vast_v:s> $at the <adj> <place>,",
+      "there is a <adj> <place> inside your <body>,",
+      "I <trans> your <adj> <body> $at the <place>,"
+    ],
+    "long_pair": [
+      "I stood alone $at the <adj> <place> / and [heard | watched] the <storm> <storm_v> $at the <adj> <place>.",
+      "the <adj> <storm> <storm_v:s>, the <vast> <vast_v:s>, / and I am <mood> and <mood>, and you are <mood>.",
+      "there is a <adj> and <adj> <garden> / where no one <intrans:s> $at the <adj> <place>.",
+      "if I could <trans> you like the <adj> <thing>, / I would not [fear | miss | mourn | need] the <adj> and <adj> <thing>.",
+      "you came like <mass> $at the <adj> <place>, / and [left | went] like <adj> <mass> $at the <place>.",
+      "what is the <adj> <vast> to the <place>, / or what the <adj> <thing> is to the <thing>?",
+      "the <adj> <ruin> has forgot the <thing>, / but I remember still your <adj> <body>.",
+      "you [wrote | sang | spoke] of <longing> and the <adj> <thing>, / and I of nothing but the <adj> <thing>."
+    ],
+    "long_turn": [
+      "but [still | now] the <adj> <storm> <storm_v:s> $at the <place>,",
+      "but you are [gone | far] $at the <adj> <place>,",
+      "until the <adj> <garden> <garden_v:s> $at the <place>,",
+      "and no one <intrans:s> $at the <adj> <place>,"
+    ],
+    "volta": [
+      "and yet I <trans> the <adj> and <adj> <thing>;",
+      "and yet your <body> is all the <adj> <thing>;",
+      "but love, the <adj> <thing> is not so <look>;",
+      "yet what is <longing> to the <adj> <thing>?",
+      "but I have <trans:pp> the <adj> and <adj> <thing>;"
+    ],
+    "long_close": [
+      "and I am <mood> and <mood>, and you are <mood>.",
+      "and I [will | shall] <trans> you like the <adj> <thing>.",
+      "and all my <longing> is the <adj> <thing>.",
+      "and still I <trans> your <adj> and <adj> <body>.",
+      "and I was yours $at the <adj> <place>."
+    ],
+    "long_close2": [
+      "I love you as the <adj> <storm> the <place>, / I love you as the <adj> <ruin> the <thing>.",
+      "[come back | return], and I will <trans> the <adj> <thing>; / be gone, and I will <trans> the <adj> <thing>.",
+      "let <storm:pl> <storm_v> $at the <adj> <place>: / I have your <thing>, I have your <adj> <thing>.",
+      "and [when | if] you <intrans> $at the <adj> <place>, / I'll be the <thing>, I'll be the <adj> <thing>.",
+      "[forget | forgive | remember] me $at the <adj> <place>, / as [every | the] <adj> <vast> [forgets | forgives] the <thing>.",
+      "so long as <storm:pl> <storm_v> $at the <place>, / so long [am I | I am] the <adj> and <adj> <thing>."
+    ],
+    "lim_open": [
+      "There once was a <lover=who> [from | by | near] the <place> / whose [sonnets | love letters | whiskers] were [dreadfully | awfully | frightfully | rather too | always too] <state>;",
+      "There once was a <lover=who> [from | by | near] the <place> / whose [swooning | sighing | moustache | handwriting | weeping | cravat] was [terribly | dreadfully | awfully | frightfully | rather too | always too] <state>;",
+      "A <funny> [old | young] <lover=who> [from | of | by] the <place> / [was certain | had noticed | was told | had written] that the [tempest | moonlight | ruin | mountain | evening | nightingale] was <state>;",
+      "A <lover=who> who [sighed | wept | swooned] [by | near] the <place> / [declared to the moon | remarked to a rose] it was <state>;"
+    ],
+    "lim_middle": [
+      "they [sighed | swooned | pined | wept | brooded | moped | knelt] [in | on | by] the <place> / and [sighed | swooned | pined | wept | brooded | moped | knelt] [in | on | by] the <place>,",
+      "they [wrote to | proposed to | sang to | wept for | sighed for | fainted on] a <toy> / and [wrote to | proposed to | sang to | wept for | sighed for | fainted on] a <toy>,"
+    ],
+    "lim_end": [
+      "that [ridiculous | impossible | remarkable | unfortunate | passionate] <lover=who> [of | from | by] the <place>.",
+      "that <funny> [old | young] <lover=who> [of | from | by] the <place>.",
+      "[and | till] the <lover:pl> all [agreed | complained | declared] [it was | they were] <state>."
+    ],
+    "free_open": [
+      "[Love, | Listen, love:] the <storm> / has [found | crossed | forgotten] the <adj> <garden>,",
+      "I [kept | folded | buried] your <letter> / [in | under | beside] the <adj> <ruin>,",
+      "O <adj> <power>, / you [asked | gave | sang] me only <longing>,",
+      "[All night | All winter | Since you left] the <vast> / [has carried | has worn | has practised] your <part>,"
+    ],
+    "free_mid": [
+      "and <longing> [came in | sat down | stood up] like <mass>.",
+      "and I <trans:ed> you [as if | as though] the <thing> [were | was] [a letter | a harbor | listening | mine].",
+      "the way <mass> [remembers | forgives | keeps | enters] the <ruin>.",
+      "past the <garden>, past the last <adj> <count>."
+    ],
+    "free_end": [
+      "[Nothing | No one] [asks | answers | returns]. / The <thing> [goes on | stays | waits], <look>.",
+      "[Come back. | Come down. | Stay.] Even the <vast> / [is only | was only] [a kind of <longing> | <mass> and <mass>].",
+      "[This is | It is] [enough: | all I have: | what you left:] / your <part>, the <garden>, the <adj> <thing>.",
+      "[Tell me again | Say it again]: / your <part>, the <vast>, the <mass>."
+    ]
+  }
+}

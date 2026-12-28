@@ -5,7 +5,7 @@
 //        "the <bird> <bird_v:s> over the <water>,"
 //   2. Each line is filled so its syllables fit the form exactly. Every way of filling the slots is weighed at once
 //      (backwards over the line, then a weighted pick forwards), so a line either fits or its wording can't.
-//   3. If it can't fit, or nothing rhymes, another wording is tried, and after many tries the poem starts over.
+//   3. If it can't fit, or nothing rhymes, another wording is tried, and after many tries the stanza starts over.
 // Expanding is the slow part, so each rule is expanded once into a stock of wordings that lines are drawn from.
 //
 // Slots: <pool>, <pool:form>, <pool:form=name>. Forms: a (a heron), pl (herons), s (sings), ed, ing, pp.
@@ -22,10 +22,12 @@ const TOKEN = /<([a-z_]\w*)(?::([a-z]+))?(?:=(\w+))?>|['’]?[A-Za-z][A-Za-z'’
 const STOCK = 30; // expansions of each alternative of a rule
 const WORDINGS = 8; // tries at one alternative before moving on, so the easy ones don't crowd out the rest
 const UNIT_TRIES = 160;
-const POEM_TRIES = 25;
+const STANZA_TRIES = 25;
 const PICKY = 4; // how strongly a smoother rhythm is preferred
 const SLANT = 78; // lowest near-rhyme score that counts as a slant rhyme
 const ARTICLES = new Set(['a', 'an', 'the']);
+const CLIPPED = new Set(['every']); // said with a syllable fewer than the dictionary gives: ev'ry
+const PEOPLE = { medium: 'mediums' }; // not "media": pools mean the person
 const PLAIN = new Set(`a an the and or but nor so yet as at by for from in into of off on onto out over past through to toward under up upon with
 i you he she it we they me my your his her its our their this that these those who what when where how all no not is are was were be been has have had
 do does did will would can could than then there here one still again now only every each if while after before between beneath beside beyond above across
@@ -62,7 +64,7 @@ function measureWord(text, base = text) {
     const lower = p.text.toLowerCase();
     letters.push(lower);
     // an article on the beat ("in THE cold") sounds wrong, so treat it like an unstressed syllable
-    kinds.push(...(ARTICLES.has(lower) ? ['weak'] : s.kinds.length > s.e.n ? s.short : s.kinds));
+    kinds.push(...(ARTICLES.has(lower) ? ['weak'] : s.kinds.length > s.e.n || CLIPPED.has(lower) ? s.short : s.kinds));
     last = s.e;
   }
   if (!last) return null;
@@ -72,7 +74,7 @@ function measureWord(text, base = text) {
 const single = (phrase, tag) => { // herons, water lilies; verbs change their first word: leans into
   const at = tag === 'nns' ? phrase.lastIndexOf(' ') + 1 : 0;
   const stop = tag === 'nns' ? phrase.length : (phrase.indexOf(' ') < 0 ? phrase.length : phrase.indexOf(' '));
-  return phrase.slice(0, at) + inflect(phrase.slice(at, stop), tag) + phrase.slice(stop);
+  return phrase.slice(0, at) + (tag === 'nns' && PEOPLE[phrase.slice(at)] || inflect(phrase.slice(at, stop), tag)) + phrase.slice(stop);
 };
 const an = word => { const s = soundOf(wordsOf(word)[0]?.text || word); return s && isVowel(s.ph[0]) ? 'an' : 'a'; };
 
@@ -325,17 +327,19 @@ function layout(form, stanzas) {
   return out;
 }
 
-function tryPoem(writer, form, rows, stanzas, slant) {
+/**
+ * One go at a stanza. before: what the stanza ahead of it used, so the two don't repeat each other.
+ * Returns { lines, used, said, bound } or null.
+ */
+function tryStanza(writer, form, rows, before, isLast, slant) {
   const { mode } = writer;
-  const plans = mode.plans[form.plan];
   const soft = mode.soften || {};
-  const units = [];
-  for (let s = 0; s < stanzas; s++) units.push(...RiTa.random(plans).map(u => (s < stanzas - 1 ? soft[u] || u : u)));
+  const units = RiTa.random(mode.plans[form.plan]).map(u => (isLast ? u : soft[u] || u));
   const endings = endingsFor(writer, form);
   const need = new Map();
   for (const r of rows) if (r.letter) need.set(r.letter, (need.get(r.letter) ?? -1) + 1);
 
-  let state = { used: new Set(), bound: {}, said: new Set(), lines: [], rhymes: {} };
+  let state = { used: before.used, bound: before.bound, said: before.said, lines: [], rhymes: {} };
   for (let u = 0; u < units.length; u++) {
     let done = null;
     let wordings = null;
@@ -370,7 +374,10 @@ function tryPoem(writer, form, rows, stanzas, slant) {
     if (!done) return null;
     state = done;
   }
-  return state.lines.length === rows.length ? state.lines : null;
+  if (state.lines.length !== rows.length) return null;
+  // remember only this stanza's words: a long poem would run out of them otherwise
+  const own = (all, old) => new Set([...all].filter(w => !old.has(w)));
+  return { lines: state.lines, bound: state.bound, used: own(state.used, before.used), said: own(state.said, before.said) };
 }
 
 function endingsFor(writer, form) {
@@ -380,7 +387,7 @@ function endingsFor(writer, form) {
 }
 
 // How a new statement may follow a comma; the rest get a full stop before them
-const JOINS = /^(and|but|then|until|till|yet|or|so|while|that|the way|past)\b/i;
+const JOINS = /^(and|but|for|then|until|till|yet|or|so|while|that|the way|past)\b/i;
 const upper = s => s.replace(/[a-z]/i, c => c.toUpperCase());
 
 /** Join the lines: capitals, a full stop at the end of each stanza, and gaps between stanzas. */
@@ -423,17 +430,23 @@ export function makePoem(writer, form, { seed, vars = {}, stanzas = 1, slant = f
   RiTa.randomSeed(seed);
   const rows = layout(form, form.stanzas ? Math.max(1, Math.min(form.stanzas, stanzas)) : 1);
   const count = form.stanzas ? rows.length / form.lines.length : 1;
-  // perfect rhymes first; slant ones if you asked for them, or if nothing else works
-  for (const loose of slant ? [true] : [false, true]) {
-    for (let i = 0; i < POEM_TRIES; i++) {
-      const lines = tryPoem(writer, form, rows, count, loose);
-      if (!lines) continue;
-      const mates = new Map();
-      lines.forEach((l, j) => { const x = rows[j].letter; if (x) (mates.get(x) || mates.set(x, []).get(x)).push(l.end); });
-      const slanted = [...mates.values()].some(m => m.some(w => w.key !== m[0].key));
-      return { text: layOut(lines, rows, form), seed, vars: chosen, lines: lines.map(({ text, n, beats }) => ({ text, n, beats })), slant: slanted };
+  const size = form.lines.length;
+  let before = { used: new Set(), said: new Set(), bound: {} };
+  const lines = [];
+  for (let s = 0; s < count; s++) {
+    const part = rows.slice(s * size, (s + 1) * size);
+    let done = null;
+    // perfect rhymes first; slant ones if you asked for them, or if nothing else works
+    for (const loose of slant ? [true] : form.scheme ? [false, true] : [false]) {
+      for (let i = 0; i < STANZA_TRIES && !done; i++) done = tryStanza(writer, form, part, before, s === count - 1, loose);
+      if (done) break;
     }
-    if (!form.scheme) break;
+    if (!done) return null;
+    lines.push(...done.lines);
+    before = done;
   }
-  return null;
+  const mates = new Map();
+  lines.forEach((l, j) => { const x = rows[j].letter; if (x) (mates.get(x) || mates.set(x, []).get(x)).push(l.end); });
+  const slanted = [...mates.values()].some(m => m.some(w => w.key !== m[0].key));
+  return { text: layOut(lines, rows, form), seed, vars: chosen, lines: lines.map(({ text, n, beats }) => ({ text, n, beats })), slant: slanted };
 }

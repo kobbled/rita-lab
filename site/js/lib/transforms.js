@@ -177,7 +177,7 @@ export const LAB_TRANSFORMS = [
   { name: 'third', group: 'Grammar', example: '[she sing].third()', does: 'Present tense, he/she/it (sing → sings)', fn: verb(w => inflect(w, 'vbz')) },
   { name: 'ing', group: 'Grammar', example: '[sing].ing()', does: 'Present participle (sing → singing)', fn: verb(w => inflect(w, 'vbg')) },
   { name: 'pp', group: 'Grammar', example: '[sing].pp()', does: 'Past participle (sing → sung)', fn: verb(w => inflect(w, 'vbn')) },
-  { name: 'plural', group: 'Grammar', example: '[the wolf].plural()', does: 'Plural of the last word (same as built-in .s())', fn: s => onLastWord(s, w => RiTa.pluralize(w)) },
+  { name: 'plural', group: 'Grammar', example: '[the wolf].plural()', does: 'Plural of the last word (built-in .s(), with a few of its mistakes fixed)', fn: s => onLastWord(s, w => inflect(w, 'nns')) },
   { name: 'a', group: 'Grammar', example: '[owl].a()', does: 'Adds a/an (same as built-in .art())', fn: s => RiTa.articlize(String(s)) },
 ];
 
