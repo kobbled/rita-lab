@@ -13,6 +13,7 @@ site/
   js/app.js             hash router (#/tools/word/light, #/workbench, #/library ...)
   js/tools/             search, sound and scansion tools (M6, M7), one module per page: #/tools/<tool>/<args>
   js/poems/             the Poems page (M10): #/poems/<mode>/<form>
+  js/gen/erase.js       erasure poems: which words of a passage to keep
   js/gen/song.js        songs for the Lyrics page: #/poems/lyric/<shape>
   js/gen/engine-poem.js poem engine: fills a mode's lines to fit a form
   js/pools/             word pools: browse, one list, builder (M9)
@@ -26,7 +27,7 @@ site/
   js/lib/moresounds.js  sounds for pool words RiTa's lexicon lacks (from CMUdict)
   js/lib/mosaic.js      two-word rhyme search
   js/lib/phrases.js     alliteration/assonance phrases from a tag pattern
-  js/lib/render.js      visual poems: staircase and scatter layouts, SVG and PNG
+  js/lib/render.js      visual poems: staircase, scatter and covered pages, SVG and PNG
   js/lib/scan.js        scansion: syllable stress, feet, meter of a line and of a verse
   js/lib/fit.js         lyric fitter: targets, measuring a line, swap suggestions
   js/lib/pronounceable.js  how easy an invented word is to say (0-100)
@@ -183,6 +184,14 @@ A mode's `kinds` says what its pools hold, so your words know where to go: `noun
 - **Saving:** PNG or SVG, dark on light paper. Copying gives plain text spaced out to match, in a code block for Markdown so Obsidian keeps the gaps.
 - Letter widths are estimated and each piece is fitted to its estimate, so every device shows the same layout.
 
+**Erasure poems (M10.8c).** `#/poems/erasure/blake` covers most of a passage and leaves a poem. The passage comes from any text on the Texts page, or one you paste (up to 300 words). The page is `js/poems/erasure.js`, the word choosing `js/gen/erase.js`, and the drawing `pageSvg()` in `js/lib/render.js`.
+
+- **How it chooses:** the passage is split into one stretch per line of the poem. In each, it finds the best path through the words, in order, that makes a small sentence or phrase ("the" + noun + verb, and so on), with verbs that agree. `FAMILIES` lists the shapes. "Single words" skips the grammar.
+- **About** finds a passage with words near yours in meaning and leans towards keeping them. Near words need wordtools; without it, only the ones you typed count. **Sounds** leans towards a sound palette.
+- **Choose words** shows the whole passage: tap a word to keep or cover it (arrow keys and space work too).
+- **Covers:** blacked out, faded or rubbed out. Saved pictures don't contain the covered words, except when faded.
+- "Erase again" keeps the passage and goes to the next version. The same text, settings, seed and version always give the same poem.
+
 **Refrain forms.** The villanelle, pantoum and ghazal are written in one go, because their lines depend on each other.
 
 - **Villanelle:** `refrains` marks the lines that repeat (`1` and `2`). The engine writes each once and copies it.
@@ -232,7 +241,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode and visual layouts; shape poems, erasure and ekphrastic poems are next.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and erasure; shape poems and ekphrastic poems are next.
 
 ## Licences
 

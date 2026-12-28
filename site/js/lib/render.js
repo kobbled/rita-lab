@@ -17,7 +17,7 @@ export const LAYOUTS = {
 };
 
 /** Small, fast random numbers from a seed (mulberry32). */
-function dice(seed) {
+export function dice(seed) {
   let a = Math.imul(seed >>> 0, 0x9E3779B1) >>> 0;
   return () => {
     a = (a + 0x6D2B79F5) >>> 0;
@@ -240,6 +240,71 @@ function spaced(items, size) {
   });
   const edge = Math.min(...lines.filter(Boolean).map(l => l.length - l.trimStart().length));
   return lines.map(l => l.slice(edge)).join('\n').trimEnd();
+}
+
+// ---------- a page with words covered ----------
+
+const PAGE = { narrow: 300, wide: 380, margin: 20, size: 17, row: 1.75 }; // verse widens the page to fit its lines, as far as it can
+/** How the words that go are shown. */
+export const COVERS = { black: 'Blacked out', faded: 'Faded', gone: 'Rubbed out' };
+
+/**
+ * Lay a passage out as a page. tokens: from tokensOf(), each with its line. prose: run the lines on as a paragraph.
+ * Returns { width, height, size, words: [{ i, x (left), y (middle), w, row }] }; words are in the tokens' order.
+ */
+export function layPage(tokens, { prose = false } = {}) {
+  const { size } = PAGE;
+  const space = 0.27 * size;
+  const long = new Map();
+  if (!prose) for (const t of tokens) long.set(t.line, (long.get(t.line) || 0) + emsOf(t.text) * size + space);
+  const width = prose ? 330 : Math.round(Math.min(PAGE.wide, Math.max(PAGE.narrow, ...long.values())));
+  const words = [];
+  let x = 0, row = 0;
+  tokens.forEach((t, i) => {
+    const w = emsOf(t.text) * size;
+    const fresh = i > 0 && !prose && t.line !== tokens[i - 1].line;
+    if (fresh || (x > 0 && x + w > width)) { row += 1; x = fresh || prose ? 0 : size * 1.2; } // the rest of a long line of verse is set in
+    words.push({ i, x: PAGE.margin + x, y: PAGE.margin + (row + 0.5) * PAGE.row * size, w: Math.min(w, width), row });
+    x += w + space;
+  });
+  return { width: width + 2 * PAGE.margin, height: Math.ceil(2 * PAGE.margin + (row + 1) * PAGE.row * size), size, words };
+}
+
+/**
+ * SVG source of a page. keep: Set of token numbers. cover: a key of COVERS. picking: every word is shown and can be pressed.
+ * Covered words aren't in the file at all when they're blacked or rubbed out.
+ */
+export function pageSvg(page, tokens, keep, { cover = 'black', picking = false, ink = '#1d1d1b', paper = '#fafaf7', label = '' } = {}) {
+  const { size } = page;
+  const parts = [];
+  const word = (p, text, x, w, attrs = '') => `<text x="${r1(x)}" y="${r1(p.y + size * 0.32)}" textLength="${r1(w)}" lengthAdjust="spacingAndGlyphs"${attrs}>${esc(text)}</text>`;
+  const coreOf = (p, t) => { const from = emsOf(t.before) * size; return [p.x + from, emsOf(t.core) * size]; };
+  if (cover === 'black' && !picking) {
+    // one bar for each run of covered words on a row
+    let bar = null;
+    const flush = () => { if (bar) parts.push(`<rect x="${r1(bar.x - 2)}" y="${r1(bar.y - size * 0.66)}" width="${r1(bar.end - bar.x + 4)}" height="${r1(size * 1.32)}" rx="1.5"/>`); bar = null; };
+    for (const p of page.words) {
+      if (keep.has(p.i) || (bar && bar.row !== p.row)) flush();
+      if (keep.has(p.i)) continue;
+      bar ??= { x: p.x, y: p.y, row: p.row };
+      bar.end = p.x + p.w;
+    }
+    flush();
+  }
+  for (const p of page.words) {
+    const t = tokens[p.i];
+    const kept = keep.has(p.i);
+    if (picking) {
+      const high = PAGE.row * size;
+      parts.push(`<g data-i="${p.i}" class="pick${kept ? ' kept' : ''}" role="button" tabindex="-1" aria-pressed="${kept}" aria-label="${esc(t.core || t.text)}">`
+        + `<rect x="${r1(p.x - 3)}" y="${r1(p.y - high / 2)}" width="${r1(p.w + 6)}" height="${r1(high)}" rx="4" fill="${kept ? '#ffe08a' : 'transparent'}"/>${word(p, t.text, p.x, p.w, kept ? '' : ' fill-opacity="0.62"')}</g>`);
+    } else if (kept) {
+      const [x, w] = coreOf(p, t);
+      parts.push(word(p, t.core, x, w));
+    } else if (cover === 'faded') parts.push(word(p, t.text, p.x, p.w, ' fill-opacity="0.2"'));
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${page.width} ${page.height}" width="${page.width}" height="${page.height}" role="${picking ? 'group' : 'img'}" aria-label="${esc(label).replace(/\n/g, '&#10;')}" font-family="${esc(FONT)}" font-size="${size}" fill="${ink}">`
+    + `<rect width="100%" height="100%" fill="${paper}"/>${parts.join('')}</svg>`;
 }
 
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

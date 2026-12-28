@@ -4,5 +4,6 @@
   { "id": "romantic", "title": "Romantic" },
   { "id": "surreal", "title": "Surrealist" },
   { "id": "lyric", "title": "Lyrics" },
-  { "id": "visual", "title": "Visual" }
+  { "id": "visual", "title": "Visual" },
+  { "id": "erasure", "title": "Erasure" }
 ]

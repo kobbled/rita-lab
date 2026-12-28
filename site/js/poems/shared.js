@@ -1,5 +1,6 @@
 // Pieces shared by the Poems and Lyrics pages.
-import { h } from '../lib/dom.js';
+import { h, download, toast } from '../lib/dom.js';
+import { toPng } from '../lib/render.js';
 import { measure } from '../lib/fit.js';
 import { checkGuesses } from '../lib/lookup.js';
 import { wordsOf } from '../lib/scan.js';
@@ -22,7 +23,18 @@ export function linesOf(poem) {
 }
 
 /** Modes with a page of their own instead of forms. */
-export const OWN_PAGE = new Set(['lyric', 'visual']);
+export const OWN_PAGE = new Set(['lyric', 'visual', 'erasure']);
+
+/** Save buttons for a picture. source(): its SVG. size: { width, height }. */
+export function saveButtons(source, size, stem) {
+  const png = async () => {
+    try { download(`${stem}.png`, await toPng(source(), size)); } catch (e) { toast(e.message); }
+  };
+  return [
+    h('button', { type: 'button', class: 'linkish', title: 'Save as a picture', onclick: png }, 'Save PNG'),
+    h('button', { type: 'button', class: 'linkish', title: 'Save as a drawing that stays sharp at any size', onclick: () => download(`${stem}.svg`, source(), 'image/svg+xml') }, 'Save SVG'),
+  ];
+}
 
 /** Links to the other modes. A form is kept when the mode has it. */
 export const modePills = (modes, id, formId) => h('div', { class: 'row', role: 'group', style: 'margin-bottom:12px', 'aria-label': 'Mode' },

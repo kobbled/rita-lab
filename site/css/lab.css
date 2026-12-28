@@ -118,6 +118,9 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
 }
 .picture { padding: 8px; color: var(--fg); }
 .picture svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+svg .pick { cursor: pointer; outline: none; }
+svg .pick:hover rect { fill: #f3e3ad; }
+svg .pick:focus-visible rect { stroke: #3b5bdb; stroke-width: 1.5; }
 .picturesave { padding: 0 8px 8px; align-items: baseline; }
 .result .actions { display: flex; justify-content: flex-end; gap: 2px; padding: 0 4px 4px; }
 .result .meta { color: var(--muted); font-size: 12px; padding: 0 12px; }

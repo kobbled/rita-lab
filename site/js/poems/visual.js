@@ -1,11 +1,11 @@
 // Visual poems (M10.8a): a poem, or your own text, set out as a staircase or a scatter.   #/poems/visual/<layout>
-import { h, download, route, toast } from '../lib/dom.js';
+import { h, route } from '../lib/dom.js';
 import { load, save } from '../lib/store.js';
 import { nextSeed, seedBar } from '../lib/seed.js';
 import { outputPanel } from '../lib/output.js';
-import { arrange, countWords, LAYOUTS, PIECES, svgNode, toPng, toSvg } from '../lib/render.js';
+import { arrange, countWords, LAYOUTS, PIECES, svgNode, toSvg } from '../lib/render.js';
 import { canWrite, loadForms, loadMode, makePoem, prepare, stanzasOf } from '../gen/engine-poem.js';
-import { cap, field, modePills, options, OWN_PAGE } from './shared.js';
+import { cap, field, modePills, options, OWN_PAGE, saveButtons } from './shared.js';
 
 const COUNTS = [1, 2, 3, 6];
 const MOST_WORDS = 300;
@@ -132,13 +132,8 @@ export async function render([layoutId] = []) {
   }
 
   function saveRow(pic, poem, stem) {
-    const source = () => toSvg(pic, { ...PAPER, label: poem.text });
-    const png = async () => {
-      try { download(`${stem}.png`, await toPng(source(), pic)); } catch (e) { toast(e.message); }
-    };
     return h('div', { class: 'row picturesave' },
-      h('button', { type: 'button', class: 'linkish', title: 'Save as a picture', onclick: png }, 'Save PNG'),
-      h('button', { type: 'button', class: 'linkish', title: 'Save as a drawing that stays sharp at any size', onclick: () => download(`${stem}.svg`, source(), 'image/svg+xml') }, 'Save SVG'),
+      saveButtons(() => toSvg(pic, { ...PAPER, label: poem.text }), pic, stem),
       h('details', {}, h('summary', {}, 'Read it plain'), h('pre', {}, poem.text)));
   }
 
