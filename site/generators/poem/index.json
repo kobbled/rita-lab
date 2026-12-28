@@ -1,5 +1,6 @@
 [
   { "id": "nature", "title": "Nature" },
   { "id": "mystic", "title": "Mystic" },
-  { "id": "romantic", "title": "Romantic" }
+  { "id": "romantic", "title": "Romantic" },
+  { "id": "surreal", "title": "Surrealist" }
 ]

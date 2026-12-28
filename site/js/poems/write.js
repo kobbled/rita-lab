@@ -1,10 +1,14 @@
 // Poems (M10): pick a mode and a form, and write.   #/poems/<mode>/<form>
-import { h } from '../lib/dom.js';
+// Modes with cut-up rules can also write from the scraps of a text:   #/poems/<mode>/<form>/<text>
+import { h, route } from '../lib/dom.js';
 import { load, save } from '../lib/store.js';
 import { nextSeed, seedBar } from '../lib/seed.js';
 import { outputPanel } from '../lib/output.js';
 import { measure } from '../lib/fit.js';
 import { markedLine } from '../lib/verse.js';
+import { readCorpus } from '../lib/corpora.js';
+import { fillPicker } from '../corpora/shared.js';
+import { cutMode } from '../gen/cutup.js';
 import { canWrite, loadForms, loadMode, makePoem, prepare } from '../gen/engine-poem.js';
 
 const COUNTS = [1, 3, 6, 12];
@@ -22,7 +26,7 @@ function linesOf(poem) {
   return box;
 }
 
-export async function render([modeId, formId] = []) {
+export async function render([modeId, formId, textId] = []) {
   const [{ forms }, modes] = await Promise.all([loadForms(), fetch('generators/poem/index.json').then(r => r.json())]);
   const set = { form: 'haiku', count: 3, stanzas: 1, slant: false, vars: {}, ...load('poems', {}) };
   const id = modeId || modes[0].id;
@@ -33,7 +37,9 @@ export async function render([modeId, formId] = []) {
   // switching modes can land on a form this one doesn't have; only an unknown form is an error
   if (formId && !forms.some(f => f.id === formId)) return { title: 'Poems', el: h('p', {}, `The ${mode.title} mode has no form called “${formId}”. `, h('a', { href: `#/poems/${id}` }, 'Poems')) };
   let form = pick(formId) || pick(set.form) || writable[0];
-  const writer = await prepare(mode);
+  let writer = await prepare(mode);
+  const wordWriter = writer;
+  let text = null; // the text being cut up, or null for the mode's own words
 
   const out = outputPanel({ generator: '', emptyText: 'Press Write.' });
   const formSel = h('select', {}, options(writable.map(f => [f.id, f.title]), form.id));
@@ -46,7 +52,25 @@ export async function render([modeId, formId] = []) {
   const about = h('p', { class: 'small muted' });
   const varSels = Object.entries(mode.vars || {}).map(([name, v]) => ({
     name, title: v.title, el: h('select', {}, options([['', 'Any'], ...v.values.map(x => [x, cap(x)])], set.vars[name] || '')),
-  }));
+  })).map(v => ({ ...v, field: field(v.title, v.el) }));
+
+  const textSel = mode.cut ? h('select', {}) : null;
+  if (textSel) await fillPicker(textSel, textId, { none: 'Nothing: use the word lists' });
+  const missing = textId && textSel?.value !== textId ? 'That text isn’t here, so these use the word lists.' : '';
+  const textField = textSel && field('Cut up', textSel);
+  const status = h('p', { class: 'small muted', 'aria-live': 'polite', hidden: !missing }, missing);
+  const address = () => route('poems', mode.id, form.id, ...(textSel?.value ? [textSel.value] : []));
+  /** Get the words ready for the chosen text. Cutting one up takes a moment, so it's only done when it changes. */
+  async function openText() {
+    const id = textSel?.value || '';
+    if ((text?.id || '') === id) return;
+    if (!id) { text = null; writer = wordWriter; return; }
+    const opened = await readCorpus(id);
+    const cut = await prepare(cutMode(mode, opened.lines));
+    if (textSel.value !== id) return; // another was picked meanwhile
+    text = opened;
+    writer = cut;
+  }
 
   function keep() {
     set.form = form.id;
@@ -60,6 +84,7 @@ export async function render([modeId, formId] = []) {
     about.textContent = `${form.title}: ${form.about}.`;
     stanzaField.hidden = !form.stanzas;
     slantField.hidden = !form.scheme;
+    for (const v of varSels) v.field.hidden = !!textSel?.value;
     stanzaSel.replaceChildren(...options(Array.from({ length: form.stanzas || 1 }, (_, i) => [i + 1, i + 1]), Math.min(set.stanzas, form.stanzas || 1)));
   }
 
@@ -72,6 +97,8 @@ export async function render([modeId, formId] = []) {
     const poems = [];
     button.textContent = 'Writing…';
     try {
+      await openText();
+      if (mine !== run) return;
       // each poem has its own seed, counting up, so any one of them can be written again
       for (let i = 0; i < set.count; i++) {
         await new Promise(r => setTimeout(r)); // let the page repaint
@@ -79,12 +106,12 @@ export async function render([modeId, formId] = []) {
         const p = makePoem(writer, form, { seed: seed + i, vars: set.vars, stanzas: set.stanzas, slant: set.slant });
         if (p) poems.push(p);
       }
-      out.setGenerator(`${mode.title}: ${form.title}`);
-      if (!poems.length) { out.error('No poem fit this form. Try another seed, or allow slant rhymes.'); return; }
+      out.setGenerator(`${mode.title}: ${form.title}${text ? `, cut from ${text.name}` : ''}`);
+      if (!poems.length) { out.error(text ? `Couldn’t make this form from ${text.name}. Try another seed, a shorter form or a longer text.` : 'No poem fit this form. Try another seed, or allow slant rhymes.'); return; }
       out.show(poems.map(p => p.text), {
         seed, seeds: poems.map(p => p.seed),
-        params: { mode: mode.id, form: form.id, ...set.vars, ...(form.stanzas && set.stanzas > 1 ? { stanzas: set.stanzas } : {}), ...(form.scheme && set.slant ? { slant: 'yes' } : {}) },
-        notes: poems.map(p => [...Object.values(p.vars), p.slant ? 'has slant rhymes' : '', `seed ${p.seed}`].filter(Boolean).join(' · ')),
+        params: { mode: mode.id, form: form.id, ...(text ? { text: text.name } : set.vars), ...(form.stanzas && set.stanzas > 1 ? { stanzas: set.stanzas } : {}), ...(form.scheme && set.slant ? { slant: 'yes' } : {}) },
+        notes: poems.map(p => [text ? `cut from ${text.name}` : '', ...Object.values(p.vars), p.slant ? 'has slant rhymes' : '', `seed ${p.seed}`].filter(Boolean).join(' · ')),
         extras: poems.map(linesOf),
       });
     } catch (e) {
@@ -97,7 +124,13 @@ export async function render([modeId, formId] = []) {
 
   formSel.addEventListener('change', () => {
     form = pick(formSel.value);
-    history.replaceState(null, '', `#/poems/${mode.id}/${form.id}`);
+    history.replaceState(null, '', address());
+    paintForm();
+    write();
+  });
+  textSel?.addEventListener('change', () => {
+    history.replaceState(null, '', address());
+    status.hidden = true;
     paintForm();
     write();
   });
@@ -108,7 +141,7 @@ export async function render([modeId, formId] = []) {
     title: `${mode.title}: ${form.title}`,
     cleanup: () => { run += 1; },
     mounted: () => {
-      if (formId && formId !== form.id) history.replaceState(null, '', `#/poems/${id}/${form.id}`);
+      if (formId && formId !== form.id) history.replaceState(null, '', address());
       write();
     },
     el: h('div', {},
@@ -116,8 +149,8 @@ export async function render([modeId, formId] = []) {
       h('p', { class: 'lede' }, mode.note),
       modes.length > 1 ? h('div', { class: 'row', role: 'group', style: 'margin-bottom:12px', 'aria-label': 'Mode' }, modes.map(m => h('a', { class: `pill${m.id === id ? ' on' : ''}`, 'aria-current': m.id === id ? 'page' : null, href: `#/poems/${m.id}/${form.id}` }, m.title))) : null,
       h('section', { class: 'card' },
-        h('div', { class: 'fields' }, field('Form', formSel), varSels.map(v => field(v.title, v.el)), stanzaField, field('How many', countSel)),
-        about,
+        h('div', { class: 'fields' }, field('Form', formSel), textField, varSels.map(v => v.field), stanzaField, field('How many', countSel)),
+        about, status,
         h('div', { class: 'row', style: 'margin-bottom:10px' }, button, slantField),
         seedBar({ onRun: write }).el),
       writer.problems.length ? h('p', { class: 'warn-text small' }, `Some words didn’t load: ${writer.problems.join('; ')}`) : null,

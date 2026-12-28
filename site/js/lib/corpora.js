@@ -90,13 +90,19 @@ async function store(doc) {
   } catch { /* it will be built again next time */ }
 }
 
-/** Load a text and its model: { ...entry, model, lines }. lines are its lines or sentences. */
-export async function openCorpus(id) {
+/** A text's entry with its lines or sentences: { ...entry, lines }. */
+export async function readCorpus(id) {
   const c = (await listCorpora()).find(x => x.id === id);
   if (!c) throw new Error('That text isn’t here any more.');
   const lines = pieces(await textOf(c), c.unit);
   if (!lines.length) throw new Error(`${c.name} is empty.`);
-  return { ...c, lines, model: await modelOf(lines) };
+  return { ...c, lines };
+}
+
+/** The same with its model: { ...entry, lines, model }. */
+export async function openCorpus(id) {
+  const c = await readCorpus(id);
+  return { ...c, model: await modelOf(c.lines) };
 }
 
 export const rawText = async id => textOf((await listCorpora()).find(x => x.id === id));

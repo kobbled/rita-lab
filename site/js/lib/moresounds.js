@@ -37,6 +37,7 @@ birdsong B ER1 D S AO2 NG
 blackbird B L AE1 K B ER0 D
 bluebell B L UW1 B EH2 L
 boathouse B OW1 T HH AW1 S
+boneless B OW1 N L AH0 S
 bookshop B UH1 K SH AA2 P
 bouncer B AW1 N S ER0
 bowler B OW1 L ER0
@@ -173,6 +174,7 @@ holly HH AA1 L IY0
 hologram HH AA1 L AH0 G R AE2 M
 holographic HH AA2 L AH0 G R AE1 F IH0 K
 honeysuckle HH AH1 N IY0 S AH2 K AH0 L
+housemaid HH AW1 S M EY2 D
 hydra HH AY1 D R AH0
 icicle AY1 S IH0 K AH0 L
 id IH1 D
@@ -183,6 +185,7 @@ inbox IH1 N B AA2 K S
 incinerate IH2 N S IH1 N ER0 EY2 T
 incubator IH1 NG K Y AH0 B EY2 T ER0
 indigo IH1 N D AH0 G OW2
+inflatable IH0 N F L EY1 T AH0 B AH0 L
 innkeeper IH1 N K IY2 P ER0
 insomniac IH2 N S AA1 M N IY0 AE2 K
 internship IH1 N T ER0 N SH IH2 P
@@ -202,6 +205,7 @@ lander L AE1 N D ER0
 landlady L AE1 N D L EY2 D IY0
 larch L AA1 R CH
 larva L AA1 R V AH0
+latin L AE1 T AH0 N
 lea L IY1
 leafless L IY1 F L AH0 S
 levitate L EH1 V IH0 T EY2 T
@@ -211,6 +215,7 @@ limerick L IH1 M ER0 IH0 K
 liner L AY1 N ER0
 locket L AA1 K IH0 T
 lodestar L OW1 D S T AA2 R
+lodger L AA1 JH ER0
 login L AO1 G IH2 N
 longhouse L AO1 NG HH AW2 S
 lovelorn L AH1 V L AO0 R N
@@ -222,6 +227,7 @@ mead M IY1 D
 meltwater M EH1 L T W AA2 T ER0
 mesa M EY1 S AH0
 meteorite M IY1 T IY0 AO0 R AY2 T
+metronome M EH1 T R AH0 N OW2 M
 mid M IH1 D
 milkman M IH1 L K M AE2 N
 minnow M IH1 N OW0
@@ -266,6 +272,7 @@ prism P R IH1 Z AH0 M
 promontory P R AA1 M AH0 N T AO0 R IY0
 prosthesis P R AO2 S TH EH1 S IH0 S
 pulsar P UH1 L S ER0
+punctual P AH1 NG K CH UW0 AH0 L
 quartermaster K W AO1 R T ER0 M AE2 S T ER0
 quasar K W EY1 Z AA0 R
 raven R EY1 V AH0 N
@@ -273,6 +280,7 @@ ravine R AH0 V IY1 N
 reboot R IY0 B UW1 T
 rewire R IY0 W AY1 ER0
 rivulet R IH1 V Y AH0 L AH0 T
+rome R OW1 M
 ronin R OW1 N IH0 N
 rosebud R OW1 Z B AH0 D
 rosehip R OW1 Z HH IH0 P
@@ -381,6 +389,7 @@ visor V AY1 Z ER0
 voicemail V OY1 S M EY2 L
 volta V OW1 L T AH0
 warlock W AO1 R L AO2 K
+watchmaker W AA1 CH M EY2 K ER0
 watchtower W AA1 CH T AW0 ER0
 waxen W AE1 K S AH0 N
 weightless W EY1 T L AH0 S

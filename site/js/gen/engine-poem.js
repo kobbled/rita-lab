@@ -10,6 +10,7 @@
 //
 // Slots: <pool>, <pool:form>, <pool:form=name>. Forms: a (a heron), pl (herons), s (sings), ed, ing, pp.
 //   =name remembers the word: any later line that has a slot with the same name gets the same word.
+// A pool can also be a list of scraps cut from a text (gen/cutup.js): [{ text, from }]. A poem uses one scrap from a line, at most.
 // All randomness is RiTa.random, so a seed gives the same poem (while the word lists stay the same).
 import { beatCost, sylsOf, wordsOf } from '../lib/scan.js';
 import { distance, isVowel, score, soundOf } from '../lib/sound.js';
@@ -68,7 +69,7 @@ function measureWord(text, base = text) {
     last = s.e;
   }
   if (!last) return null;
-  return { text, base, kinds, sig: kinds.join(), words: letters, key: last.key, end: last };
+  return { text, base, kinds, sig: kinds.join(), words: letters, key: last.key, end: last, sound: last.ph.join() };
 }
 
 const single = (phrase, tag) => { // herons, water lilies; verbs change their first word: leans into
@@ -87,7 +88,7 @@ function inForm(word, form) {
 
 /** Rhymes, and isn't the same sound again (sea / see, leaf / belief). */
 function rhymesWith(a, b, slant) {
-  if (a.end.ph.join() === b.end.ph.join()) return false;
+  if (a.sound === b.sound) return false;
   if (a.key === b.key) return a.end.stressedOnset !== b.end.stressedOnset;
   return slant && a.end.rhyme.v.length === b.end.rhyme.v.length && score(distance(a.end.rhyme, b.end.rhyme)) >= SLANT;
 }
@@ -124,7 +125,7 @@ export async function prepare(mode) {
     problems.push(...errors);
     lists.set(key, words);
   };
-  await Promise.all(Object.entries(mode.pools).flatMap(([name, def]) => (typeof def === 'string' ? [read(name, def)]
+  await Promise.all(Object.entries(mode.pools).filter(([, def]) => !Array.isArray(def)).flatMap(([name, def]) => (typeof def === 'string' ? [read(name, def)]
     : Object.entries(def.of).map(([value, text]) => read(`${name}/${value}`, [def.all, text].filter(Boolean).join(', '))))));
   // words you've added to a list may have no known sound yet; ask CMUdict if wordtools is there
   await checkGuesses([...lists.values()].flat().flatMap(w => wordsOf(w).map(x => x.text.toLowerCase())));
@@ -164,8 +165,11 @@ export async function prepare(mode) {
   function words(pool, form = '') {
     const def = mode.pools[pool];
     if (!def) throw new Error(`The mode “${mode.id}” uses <${pool}>, but has no pool with that name.`);
-    const key = typeof def === 'string' ? pool : `${pool}/${vars[def.by]}`;
+    const key = typeof def === 'string' || Array.isArray(def) ? pool : `${pool}/${vars[def.by]}`;
     const id = `${key}:${form}`;
+    if (!measured.has(id) && Array.isArray(def)) {
+      measured.set(id, def.map(s => { const w = measureWord(s.text); return w && { ...w, from: `#${s.from}` }; }).filter(Boolean));
+    }
     if (!measured.has(id)) measured.set(id, (lists.get(key) || []).map(w => measureWord(inForm(w, form), w)).filter(Boolean));
     return measured.get(id);
   }
@@ -192,6 +196,9 @@ function literalWord(w) {
   if (!literal.has(w)) literal.set(w, measureWord(w));
   return literal.get(w);
 }
+
+/** A scrap that comes from a line already cut, or repeats a word that matters. */
+const sharesScrap = (w, used, own) => used.has(w.from) || w.words.some(x => !PLAIN.has(x) && (used.has(x) || own.has(x)));
 
 /** Pick from [value, weight] pairs with RiTa's random numbers. */
 function weighted(pairs) {
@@ -221,18 +228,19 @@ function fillLine(writer, { items, gaps }, line, state, allowed) {
   const own = new Set(items.filter(it => it.word).map(it => it.word.toLowerCase()));
   // candidates for each item, grouped by stress signature
   const slots = [];
-  for (let k = 0; k < items.length; k++) {
+  // the last word first: it has to rhyme, so it's the likeliest to rule the wording out
+  for (let k = items.length - 1; k >= 0; k--) {
     const it = items[k];
     let list;
     if (it.word) { const w = literalWord(it.word); list = w ? [w] : []; } else {
       const bound = it.name && state.bound[it.name];
-      list = writer.words(it.pool, it.form).filter(w => (bound ? w.base === bound : !state.used.has(w.base) && !w.words.some(x => own.has(x) && !PLAIN.has(x))));
+      list = writer.words(it.pool, it.form).filter(w => (w.from ? !sharesScrap(w, state.used, own) : bound ? w.base === bound : !state.used.has(w.base) && !w.words.some(x => own.has(x) && !PLAIN.has(x))));
     }
     if (k === items.length - 1 && allowed) list = list.filter(allowed);
     if (!list.length) return null;
     const groups = new Map();
     for (const w of list) (groups.get(w.sig) || groups.set(w.sig, []).get(w.sig)).push(w);
-    slots.push([...groups.values()]);
+    slots[k] = [...groups.values()];
   }
 
   // back[k][i]: total weight of filling items k.. from syllable i to the end
@@ -269,6 +277,7 @@ function fillLine(writer, { items, gaps }, line, state, allowed) {
     const group = weighted(pairs);
     const word = RiTa.random(group);
     if (!items[k].word && taken.has(word.base)) return null; // the same word twice in a line: try other wording
+    if (word.from && picks.some(p => p.from && sharesScrap(word, new Set([p.from, ...p.words]), own))) return null;
     picks.push(word);
     i += word.kinds.length;
   }
@@ -362,6 +371,7 @@ function tryStanza(writer, form, rows, before, isLast, slant) {
           const it = filled.items[j];
           if (it.word) return;
           next.used.add(p.base);
+          if (p.from) next.used.add(p.from);
           for (const w of p.words) if (!PLAIN.has(w)) next.used.add(w);
           if (it.name) next.bound[it.name] = p.base;
         });

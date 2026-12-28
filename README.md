@@ -127,14 +127,14 @@ In a grammar's Pools tab, a line is `name: item, item`, where an item is:
 
 ## Poems (M10)
 
-`#/poems/nature/haiku` writes poems in a mode and a form. Modes: **nature** (pick a season), **mystic** (invocation, vision, revelation; pick a path of light or shadow) and **romantic** (storms, ruins, gardens, love letters; pick a subject: beloved, absence, sublime or ruins). Forms: haiku, tanka, cinquain, couplet, quatrain (ABAB, AABB, ABBA), ballad stanza, limerick, ode stanza (romantic only so far), sonnet and free verse. Each poem has its own seed, which gives the same poem again as long as the word lists and rules haven't changed.
+`#/poems/nature/haiku` writes poems in a mode and a form. Modes: **nature** (pick a season), **mystic** (invocation, vision, revelation; pick a path of light or shadow), **romantic** (storms, ruins, gardens, love letters; pick a subject: beloved, absence, sublime or ruins) and **surrealist** (impossible comparisons; pick a dream: house, sea, feast or machine). Forms: haiku, tanka, cinquain, couplet, quatrain (ABAB, AABB, ABBA), ballad stanza, limerick, ode stanza (romantic only so far), sonnet and free verse. Each poem has its own seed, which gives the same poem again as long as the word lists and rules haven't changed.
 
 RiScript decides what a line says; `js/gen/engine-poem.js` decides which words go in it:
 
 1. A mode's **plan** for the form names the rules to use in order, e.g. `["scene", "turn", "close2"]`.
 2. Each rule expands to one or more lines split by ` / `, with slots left in: `the <bird> <bird_v:s> over the <water>,`
 3. The slots are filled so the line has exactly the right syllables, its stresses suit the meter, and its last word rhymes. Rhymes come from the mode's own words.
-4. If a wording can't fit, another is tried, then a fresh poem. Slant rhymes are used if you allow them or if nothing else fits; the poem is then marked.
+4. If a wording can't fit, another is tried, then a fresh stanza. Slant rhymes are used if you allow them or if nothing else fits; the poem is then marked.
 
 | Slot | Gives |
 | --- | --- |
@@ -146,6 +146,19 @@ RiScript decides what a line says; `js/gen/engine-poem.js` decides which words g
 **Adding a mode.** Write `site/generators/poem/<id>.json` and add it to `index.json` there. It holds `pools` (written like a grammar's Pools tab, or `{"by": "season", "all": …, "of": {…}}` to depend on a variable), `vars` (pickers such as season), `plans` (for each form's `plan`, one or more lists of rules whose lines add up to the form's) and `rules`. A mode only offers the forms it has plans for. `soften` swaps closing rules for others in every stanza but the last.
 
 A wording that can never fit a form's syllables or meter is skipped silently, so check that each one turns up. Words outside RiTa's lexicon need a line in `js/lib/moresounds.js`, or their stress is a guess.
+
+**Cut-ups.** `#/poems/surreal/haiku/blake` writes from scraps of a text (any on the Texts page) instead of the word lists. `js/gen/cutup.js` snips the text into whole phrases and sorts them by the part they can play:
+
+| Pool | Example |
+| --- | --- |
+| `what` `whats` | an infant crown, the steps of the sun |
+| `where` `when` | upon clouds, when the meadows laugh |
+| `says` | the mire was deep |
+| `does` | is healthy, hid from him (follows one thing) |
+| `did` | hid from him (follows one thing or many) |
+| `doing` | walking round the fold |
+
+A mode's `cut` section has its own `plans`, `rules` and `soften` that use those pools; the engine then fits syllables, beats and rhymes as usual. Two scraps from one line never meet in a stanza, and a whole line of the text is never a scrap. Words whose sound would be a guess are left out, so a seed gives the same poem with or without wordtools. Texts under about 2,000 words are too short for sonnets.
 
 **Adding a form.** Add it to `site/generators/forms.json`; its `note` explains the fields.
 
@@ -188,7 +201,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic and romantic modes; refrain forms, the other modes and lyric mode are next.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes; refrain forms, the other modes and lyric mode are next.
 
 ## Licences
 
