@@ -11,6 +11,7 @@ import { cap, field, linesOf, modePills, options, wordsBox } from './shared.js';
 import * as song from './song.js';
 import * as visual from './visual.js';
 import * as erasure from './erasure.js';
+import * as ekphrastic from './ekphrastic.js';
 import { canWrite, loadForms, loadMode, makePoem, prepare, stanzasOf } from '../gen/engine-poem.js';
 
 const COUNTS = [1, 3, 6, 12];
@@ -18,6 +19,7 @@ export async function render([modeId, formId, textId] = []) {
   if (modeId === 'lyric') return song.render([formId]);
   if (modeId === 'visual') return visual.render([formId]);
   if (modeId === 'erasure') return erasure.render([formId]);
+  if (modeId === 'ekphrastic') return ekphrastic.render([formId]);
   const [{ forms }, modes] = await Promise.all([loadForms(), fetch('generators/poem/index.json').then(r => r.json())]);
   const set = { form: 'haiku', count: 3, stanzas: 1, slant: false, vars: {}, words: '', kinds: {}, lengths: {}, ...load('poems', {}) };
   const id = modeId || modes[0].id;

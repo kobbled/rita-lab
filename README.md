@@ -14,6 +14,7 @@ site/
   js/tools/             search, sound and scansion tools (M6, M7), one module per page: #/tools/<tool>/<args>
   js/poems/             the Poems page (M10): #/poems/<mode>/<form>
   js/gen/erase.js       erasure poems: which words of a passage to keep
+  js/gen/scene.js       ekphrastic poems: reads a description of a picture
   js/gen/song.js        songs for the Lyrics page: #/poems/lyric/<shape>
   js/gen/engine-poem.js poem engine: fills a mode's lines to fit a form
   js/pools/             word pools: browse, one list, builder (M9)
@@ -192,6 +193,12 @@ A mode's `kinds` says what its pools hold, so your words know where to go: `noun
 - **Covers:** blacked out, faded or rubbed out. Saved pictures don't contain the covered words, except when faded.
 - "Erase again" keeps the passage and goes to the next version. The same text, settings, seed and version always give the same poem.
 
+**Ekphrastic poems (M10.9a).** `#/poems/ekphrastic/free` writes about a picture you describe (up to 300 words). The page is `js/poems/ekphrastic.js`, the lines `generators/poem/ekphrastic.json`, and the reading `js/gen/scene.js`.
+
+- `readScene(text)` sorts the description into the figure and its pronoun, things, places, what the figure is doing, and what else is going on. It's a small parser over RiTa's part-of-speech tags, so it misreads some sentences: the page shows what it found, and tapping an item leaves it out.
+- `sceneMode(mode, scene, { medium, artist })` puts those words into the mode's pools. `{they}`, `{is}`, `{s}`, `{frame}` and so on in a rule are written in to agree with the figure and the medium; rules that need something the picture hasn't got are dropped. `{paint}` marks a line only for paintings.
+- A mode's `arc` gives each form a list of stages (what the eye sees, the figure, outside the frame, the artist). A poem of several stanzas goes through them in order. `apart` keeps a word from turning up twice in a line, and `again` lets the picture's own words return in the next stanza.
+
 **Refrain forms.** The villanelle, pantoum and ghazal are written in one go, because their lines depend on each other.
 
 - **Villanelle:** `refrains` marks the lines that repeat (`1` and `2`). The engine writes each once and copies it.
@@ -241,7 +248,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and erasure; shape poems and ekphrastic poems are next.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts, erasure and ekphrastic poems from a description; shape poems, and ekphrastic poems from Wikipedia articles, are next.
 
 ## Licences
 

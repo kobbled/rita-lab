@@ -26,6 +26,7 @@ const SECTIONS = [
   { href: '#/poems/lyric', title: 'Lyrics', ms: 'M10', done: true, text: 'Songs with verses, a chorus built on a hook, and a bridge. Bring your own hook, and set the syllables to fit a tune.' },
   { href: '#/poems/visual', title: 'Visual poems', ms: 'M10', done: true, text: 'Set a poem out as a staircase or scatter it across the page, then save it as a picture. Use a written one or your own.' },
   { href: '#/poems/erasure', title: 'Erasure poems', ms: 'M10', done: true, text: 'Black out a page of Blake, Shakespeare or your own text until a poem is left. Then tap words to change it.' },
+  { href: '#/poems/ekphrastic', title: 'Ekphrastic poems', ms: 'M10', done: true, text: 'Describe a painting, photo or statue. The poem looks at it, wonders what’s outside the frame, and talks to the artist.' },
   { href: '#/stories', title: 'Stories', ms: 'M11–M12', text: 'Premises, characters, scenes; literary, contemporary, historical, SF; TTRPG kits.' },
 ];
 

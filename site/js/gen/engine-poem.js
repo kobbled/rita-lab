@@ -331,6 +331,7 @@ export function fillLine(writer, { items, gaps }, line, state, allowed) {
     const group = weighted(pairs);
     const word = RiTa.random(group);
     if (!items[k].word && taken.has(word.base)) return null; // the same word twice in a line: try other wording
+    if (writer.mode.apart && !items[k].word && word.words.some(x => !PLAIN.has(x) && picks.some((p, j) => !items[j].word && p.words.includes(x)))) return null; // "the wheat field through the field"
     if (word.from && !word.mine && picks.some(p => p.from && sharesScrap(word, new Set([p.from, ...p.words]), own))) return null;
     picks.push(word);
     i += word.kinds.length;
@@ -463,7 +464,7 @@ export function tryStanza(writer, form, rows, before, isLast, slant, mine) {
   const { mode } = writer;
   const soft = mode.soften || {};
   const parts = partsOf(form, form.chain ? 1 + Math.max(...rows.map(r => r.stanza)) + (form.chain === 'pantoum' ? 1 : 0) : 1);
-  const units = parts.flatMap(p => RiTa.random(mode.plans[p])).map(u => (isLast ? u : soft[u] || u));
+  const units = parts.flatMap(p => RiTa.random(before.stage?.length ? before.stage : mode.plans[p])).map(u => (isLast ? u : soft[u] || u));
   const endings = endingsFor(writer, form);
   const need = new Map();
   for (const r of rows) if (r.letter) need.set(r.letter, (need.get(r.letter) ?? -1) + 1);
@@ -556,7 +557,7 @@ function placeAll(writer, texts, now, words, bound) {
 export function endingsFor(writer, form) {
   if (form.units) return endingsOf(writer, form.units);
   const soft = writer.mode.soften || {};
-  const units = [...new Set(partsOf(form).flatMap(p => writer.mode.plans[p]).flat().flatMap(u => [u, soft[u] || u]))];
+  const units = [...new Set(partsOf(form).flatMap(p => [...writer.mode.plans[p], ...(writer.mode.arc?.[p] || []).flat()]).flat().flatMap(u => [u, soft[u] || u]))];
   return endingsOf(writer, units);
 }
 
@@ -583,6 +584,15 @@ function layOut(lines, rows, form) {
     t = t.replace(/(^|[^A-Za-z'’])i(?=$|[^A-Za-z])/g, '$1I');
     return t + ((ends || rows[i].gap) && i < lines.length - 1 ? '\n' : '');
   }).join('\n');
+}
+
+/**
+ * A mode's arc for a form is a list of stages, each with plans of its own. A poem of several stanzas goes through
+ * them in order, first stage first and last stage last; one stanza uses the ordinary plans, which cover the whole arc.
+ */
+function stageOf(mode, form, s, count) {
+  const stages = mode.arc?.[form.plan];
+  return stages?.length > 1 && count > 1 ? stages[Math.round((s * (stages.length - 1)) / (count - 1))] : null;
 }
 
 /** Can this mode write this form? */
@@ -623,6 +633,7 @@ export function makePoem(writer, form, { seed, vars = {}, stanzas = 1, slant = f
   const lines = [];
   for (let s = 0; s < count; s++) {
     const part = rows.slice(s * size, (s + 1) * size).filter(r => r.copy === undefined);
+    if (writer.mode.arc) before = { ...before, stage: stageOf(writer.mode, form, s, count) };
     const todo = share.filter(([w, at]) => at <= s && !placed.has(w)).map(p => p[0]);
     let done = null;
     // perfect rhymes first; slant ones if you asked for them, or if nothing else works
@@ -641,6 +652,8 @@ export function makePoem(writer, form, { seed, vars = {}, stanzas = 1, slant = f
       for (const r of rows) lines.push(r.copy === undefined ? fresh.shift() : { ...lines[r.copy], opens: true });
     } else lines.push(...done.lines);
     done.placed.forEach(w => placed.add(w));
+    // what a picture shows can come back in the next stanza, but not the same wording
+    if (writer.mode.again) done = { ...done, said: new Set([...before.said, ...done.said]), used: new Set([...done.used].filter(w => !w.split(' ').every(x => writer.mode.again.has(x)))) };
     before = reserved.length ? { ...done, used: new Set([...done.used, ...reserved]) } : done;
   }
   const mates = new Map();

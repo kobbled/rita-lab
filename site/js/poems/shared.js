@@ -23,7 +23,7 @@ export function linesOf(poem) {
 }
 
 /** Modes with a page of their own instead of forms. */
-export const OWN_PAGE = new Set(['lyric', 'visual', 'erasure']);
+export const OWN_PAGE = new Set(['lyric', 'visual', 'erasure', 'ekphrastic']);
 
 /** Save buttons for a picture. source(): its SVG. size: { width, height }. */
 export function saveButtons(source, size, stem) {

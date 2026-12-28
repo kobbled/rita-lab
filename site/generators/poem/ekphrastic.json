@@ -1,0 +1,530 @@
+{
+ "id": "ekphrastic",
+ "title": "Ekphrastic",
+ "apart": true,
+ "note": "Describe a picture, real or imagined. The poem starts with what the eye sees, turns to the figure in it, wonders what’s outside the frame, and ends by talking to the artist.",
+ "pools": {
+  "end": "light, night, sight, white, height, kite, room, gloom, bloom, broom, wall, hall, fall, shawl, scrawl, air, stair, hair, chair, glare, prayer, stare, square, door, floor, shore, roar, core, blue, hue, view, dew, shoe, sky, eye, sigh, lie, goodbye, day, spray, way, grey, hay, clay, bay, gold, cold, fold, line, sign, shine, design, vine, wine, stone, bone, tone, phone, throne, face, lace, space, place, grace, trace, hand, sand, land, band, glass, grass, brass, rain, stain, lane, grain, pane, plain, chain, frame, name, flame, shame, game, dust, rust, trust, crust, snow, glow, bow, crow, ground, sound, mound, stream, dream, gleam, beam, tree, sea, knee, key, bread, thread, bed, red, head, dread, leaf, grief, belief, tide, side, pride, street, heat, sheet, feet, seat, moon, noon, spoon, tune, cloud, crowd, shroud, edge, hedge, ledge, year, fear, tear, ear, heart, art, part, cart, brown, crown, gown, town, smoke, cloak, oak, joke, bell, shell, smell, green, queen, wing, ring, spring, string, sleep, deep, boat, coat, throat, note, black, crack, track, back, lamp, damp, smile, mile, while, fire, choir, wire, sail, veil, trail, nail, flower, hour, tower, shower",
+  "feeling": "@feelings, patience, silence, hunger, sadness, boredom, mercy, distance, stillness",
+  "tone": "quiet, pale, small, patient, low, late, thin, slow, bare, cold, warm, soft, bright, dim, faded, lonely, silent, tender, heavy, hollow, distant, ordinary, borrowed, careful, unfinished, familiar, solemn, plain, strange, steady, weightless, ancient, narrow, broken, open, empty, gentle, secret, weary, faithful, sudden, forgotten, delicate, remembered",
+  "part": "face, hand, mouth, shoulder, sleeve, back, breath, wrist, shadow, throat, silence, forehead, elbow, attention",
+  "keeps": "hold, keep, darken, follow, face, touch, frame, answer, soften, guard, remember, carry, cross, divide, repeat, interrupt",
+  "gleams": "gleam, wait, glow, lean, shine, listen, linger, hesitate, darken, tremble, brighten, remain",
+  "moves": "move, stir, change, end",
+  "feels": "feel, fear, know, want, love, need, remember, carry, imagine, follow",
+  "leave": "leave, forget, follow, forgive, lose, miss, love, refuse, abandon, remember",
+  "waits": "wait, listen, linger, hesitate, breathe, remain, whisper, wonder",
+  "wait": "wait, move, speak, fall, leave, sing, turn, listen",
+  "weather": "rain, wind, snow, traffic, thunder, evening, winter, birdsong, morning, weather, music, darkness",
+  "starts": "start, wait, go on, begin, gather, continue, arrive"
+ },
+ "plans": {
+  "haiku": [
+   [
+    "haiku"
+   ]
+  ],
+  "tanka": [
+   [
+    "haiku",
+    "tanka_turn"
+   ]
+  ],
+  "cinquain": [
+   [
+    "cinquain"
+   ]
+  ],
+  "couplet": [
+   [
+    "Lsee2"
+   ],
+   [
+    "Lsee2"
+   ],
+   [
+    "Lask2"
+   ],
+   [
+    "Lfeel2"
+   ]
+  ],
+  "quatrain": [
+   [
+    "see",
+    "see",
+    "ask2"
+   ],
+   [
+    "see2",
+    "ask2"
+   ],
+   [
+    "see",
+    "feel",
+    "ask2"
+   ],
+   [
+    "see",
+    "feel",
+    "out",
+    "ask"
+   ],
+   [
+    "see2",
+    "feel",
+    "ask"
+   ],
+   [
+    "see2",
+    "out",
+    "ask"
+   ]
+  ],
+  "sonnet": [
+   [
+    "Lsee",
+    "Lsee",
+    "Lsee2",
+    "Lfeel",
+    "Lfeel",
+    "Lfeel2",
+    "Lout2",
+    "Lout2",
+    "Lask2"
+   ],
+   [
+    "Lsee2",
+    "Lsee",
+    "Lsee",
+    "Lfeel2",
+    "Lfeel",
+    "Lfeel",
+    "Lout2",
+    "Lout2",
+    "Lask2"
+   ]
+  ],
+  "free": [
+   [
+    "f_see",
+    "f_feel",
+    "f_ask"
+   ],
+   [
+    "f_see",
+    "f_out",
+    "f_ask",
+    "f_out"
+   ],
+   [
+    "f_feel",
+    "f_see",
+    "f_ask"
+   ]
+  ]
+ },
+ "arc": {
+  "couplet": [
+   [
+    [
+     "Lsee2"
+    ],
+    [
+     "Lsee",
+     "Lsee"
+    ]
+   ],
+   [
+    [
+     "Lfeel2"
+    ],
+    [
+     "Lfeel",
+     "Lfeel"
+    ]
+   ],
+   [
+    [
+     "Lout2"
+    ]
+   ],
+   [
+    [
+     "Lask2"
+    ]
+   ]
+  ],
+  "quatrain": [
+   [
+    [
+     "see",
+     "see",
+     "see2"
+    ],
+    [
+     "see2",
+     "see",
+     "see"
+    ],
+    [
+     "see",
+     "see",
+     "see",
+     "see"
+    ]
+   ],
+   [
+    [
+     "feel",
+     "feel",
+     "feel2"
+    ],
+    [
+     "feel2",
+     "feel",
+     "feel"
+    ],
+    [
+     "see",
+     "feel",
+     "feel2"
+    ]
+   ],
+   [
+    [
+     "out",
+     "out",
+     "out2"
+    ],
+    [
+     "out2",
+     "out",
+     "out"
+    ],
+    [
+     "out2",
+     "out2"
+    ]
+   ],
+   [
+    [
+     "ask",
+     "ask",
+     "ask2"
+    ],
+    [
+     "feel",
+     "ask",
+     "ask2"
+    ],
+    [
+     "feel2",
+     "ask2"
+    ]
+   ]
+  ],
+  "free": [
+   [
+    [
+     "f_see",
+     "f_see",
+     "f_out"
+    ],
+    [
+     "f_see",
+     "f_feel",
+     "f_out"
+    ]
+   ],
+   [
+    [
+     "f_feel",
+     "f_feel",
+     "f_out"
+    ],
+    [
+     "f_see",
+     "f_feel",
+     "f_out"
+    ]
+   ],
+   [
+    [
+     "f_feel",
+     "f_out",
+     "f_ask",
+     "f_ask"
+    ],
+    [
+     "f_see",
+     "f_feel",
+     "f_ask"
+    ]
+   ]
+  ]
+ },
+ "rules": {
+  "haiku": [
+   "<doing> — / the <thing> <where> / [and no other sound | and nobody asks | still holds its colour | and all afternoon]",
+   "<where> / the <one> [keeps | holds] its <tone> <end> — / {they} {do} not look up",
+   "the <one>, the <thing> — / {they} {have} not moved [for a hundred | in three hundred] years / [and still the <end> | nor has the <end> | but the light has moved]",
+   "<color> [first | again], then <color> — / the <thing> <where> / [is all we are told | goes on drying | and no one enters]",
+   "the <tone> <thing> — / [just | only] outside the {frame} someone / [puts down the <one> | is calling {them} home | turns off the light]",
+   "the <tone> <one> — / just outside the {frame} someone / [turns off the light | has said your name twice | is already late]",
+   "the <one> <where> / [is always about to <wait> | has nearly begun to <wait>] — / [the paint stays awake | nobody breathes out | the museum shuts]",
+   "[one | the] <one> — the rest / [is only <tone> <end> | is <stuff> and the <tone> <end>] / [holding its breath still | with nowhere to go]",
+   "the <many> <where>, / <tone> as the hour before <end> — / [nobody breathes out | the museum shuts]",
+   "[a room | a wall] of strangers / [leans in | bends down] to look at the <thing> — / [it does not look back | the <end> looks back]",
+   "<artist>, the <one> / is still [warm | bright] where you left the <end> — / [the museum shuts | we are whispering | the guard looks away]",
+   "<artist>, the <many> / are still [warm | bright] where you left the <end> — / [the museum shuts | we are whispering | the guard looks away]",
+   "<event> — / [still | even now], somewhere in the <end>, / [nobody has moved | it is afternoon]",
+   "<act> — / {they} {have} not looked up from the <tone> <end> / [for three hundred years | since it was {made}]"
+  ],
+  "tanka_turn": [
+   "[what would {they} say | what do {they} want] if the <end> / [let go of | gave back] the <tone> <thing>?",
+   "[you made the | you gave us the] <thing>, <artist>, / [and kept the <tone> <end> for yourself | but where did you put the <end>?]",
+   "[beyond | outside] the {frame} it is <tone> / somebody <waits:s> for the <end>",
+   "no one can tell what the <end> / [is saying to | is asking of] the <thing>",
+   "and still nobody [has seen | can say] / what the <tone> <end> is for",
+   "I [stand | wait] so long that the <one> / begins to look at my <feeling>",
+   "I have stood so long that the <one> / knows my <feeling> [by heart | by name]"
+  ],
+  "cinquain": [
+   "[Look close: | Stand here:] / the <thing>, / [the | and] <tone> <thing> <where>, / and nothing in the <end> has moved / [since then | for years]",
+   "<color>: / the <one>, / the <tone> <end>, the <thing>, / and [just | far] outside the {frame} the <end>, / [waiting | breathing | wide awake]",
+   "[Hold still. | Don't move.] / {their} <tone> <part> / is all the <end> there is, / and [no one | nobody] <where> has asked / [{them} why | {their} name]",
+   "[Look close: | Stand here:] / the <tone> / <one> has kept its <end>, / and [all we have | all I know] is the <tone> <thing>, / [held still | right here]",
+   "[Tell me, | Maker,] / [was the <one> | did you see the <one>] / as <tone> as the <end>, / or did you [only want | only need] the <thing> / to stay?"
+  ],
+  "see": [
+   "<act> near the <end>,",
+   "<act> [beneath | beside | behind] the <end>,",
+   "{they} {are} <deed> [near | in] the <end>,",
+   "{they} {are} <deed> [beneath | beside] the <end>,",
+   "<who> {is} <deed> near the <end>,",
+   "the [| <tone>] <one> <keeps:s> the <end>,",
+   "the [| <tone>] <many> <keeps> the <end>,",
+   "a <count>, a <count>, and the <end>,",
+   "a <count> [near | beside | against] the <end>,",
+   "the <thing>, the <thing>, the [| <tone>] <end>,",
+   "the <thing>, the <thing>, and the <end>,",
+   "in <color>, and in <color>, and in <end>,",
+   "the <color> and the <color> of the <end>,",
+   "the <thing> <where>, [| and] the <end>,",
+   "the <one> has [caught | kept | found | lost] the [| <tone>] <end>,",
+   "the <many> have [caught | kept | found | lost] the [| <tone>] <end>,",
+   "[here is | we see] the <one>, [here is | we see] the <end>,",
+   "we see the <many>, [here is | we see] the <end>,",
+   "how <tone> the <one> [| looks] [near | in] the <end>,",
+   "{paint}the <stuff> has dried around the <end>,",
+   "<where>, the <tone> <end>,",
+   "[| and] <where> the <tone> <end>,",
+   "{theyre} <deed> [near | in] the <end>,",
+   "{theyre} <deed> [near | in] the <tone> <end>,"
+  ],
+  "see2": [
+   "the eye is drawn toward the <end>, / the <thing>, and then the [| <tone>] <end>.",
+   "at first you see the <tone> <end>, / and then the <thing>, [and then | and] the <end>.",
+   "{they} {are} <deed> near the <end>, / and nothing <moves:s> except the <end>.",
+   "<who> {is} <deed> near the <end>, / and nothing <moves:s> except the <end>.",
+   "<act> near the <end>, / and no one [sees | hears] the <tone> <end>.",
+   "there is a <count> near the <end>, / [there is | and then] a <count>, and the <end>.",
+   "somebody {did} the <thing>, the <end>, / and no one {did} the <tone> <end>.",
+   "the <one> was only <stuff> and <end> / until it <keeps:ed> the [| <tone>] <end>.",
+   "at first you see the <thing>, the <thing>, / and only then the <end>.",
+   "at first you see the <tone> <thing>, / and after that the <end>.",
+   "{theyre} <deed> beside the <one> / as if it were the <end>.",
+   "<act> beside the <thing>, / and no one sees the <end>.",
+   "{theyre} <deed> near the <tone> <end>, / and nothing <moves:s> except the <end>.",
+   "there is a <count>, there is a <count>, / and then there is the <end>."
+  ],
+  "feel": [
+   "{they} <feels{s}> the <thing> and the <end>,",
+   "{they} <feels{s}> the <feeling> [of | in] the <end>,",
+   "{they} {do} not [know | hear | see] the <end>,",
+   "{they} {do} not <leave> the <thing>, the <end>,",
+   "perhaps {they} [would | could | will] <leave> the <end>,",
+   "{they} {have} [| already] <leave:pp> the <end>,",
+   "what {they} <feels{s}> is [| like] the <end>,",
+   "{they} <waits{s}> beside the [| <tone>] <end>,",
+   "and no one asks {them} for the <end>,",
+   "there's <feeling> in {their} <part>, the <end>,",
+   "I <feels> the <feeling> [of | in] the <end>,",
+   "and <feeling> <waits:s> [in | near] the <end>,",
+   "I <feels> the <thing> and the <end>,",
+   "there's <feeling> in the <thing>, the <end>,",
+   "there's <feeling> in the [| <tone>] <end>,",
+   "I [want | need] the <thing>, I [want | need] the <end>,",
+   "it [hurts | helps] to look upon the <end>,",
+   "I could have <leave:pp> the <end>,"
+  ],
+  "feel2": [
+   "{they} {do} not <leave> the <tone> <end>. / {they} <waits{s}>, and <feels{s}> the <end>.",
+   "what {do} {they} want? the <tone> <end>? / the <feeling> of the <thing>, the <end>?",
+   "if {they} looked up {they}'d see the <end>, / but still {they} <feels{s}> the <tone> <end>.",
+   "I came to see the <thing>, the <end>, / and stayed here for the [| <tone>] <end>.",
+   "I know the <feeling> of the <end>; / I <feels> it in the <thing>, the <end>.",
+   "I <feels> the <tone> and <tone> <end>, / the <feeling> in the <thing>, the <end>."
+  ],
+  "out": [
+   "beyond the {frame} there is the <end>,",
+   "[outside | beyond] the {frame}, the <tone> <end>,",
+   "beyond the [{frame} | edge], the <end>,",
+   "and someone <waits:s> beyond the <end>,",
+   "the <weather> <starts:s> beyond the <end>,",
+   "the <weather> <starts:s> past the <end>,",
+   "we [never | cannot] see the <end>,",
+   "we are not shown the <tone> <end>,",
+   "and no one [saw | kept | knows] the <tone> <end>,",
+   "the {frame} [cuts off | cuts short | leaves out] the <end>,"
+  ],
+  "out2": [
+   "beyond the edge there is the <end> / we [never | cannot] see, the <tone> <end>.",
+   "the {frame} cuts off the <tone> <end>, / the <weather>, and the [| <tone>] <end>.",
+   "beyond the {frame}, the <thing>, the <end> / go on and on beyond the <end>.",
+   "and someone <waits:s> beyond the <end> / with all the <weather> and the <end>.",
+   "the <weather> <starts:s> past the <end>, / and someone <waits:s> beside the <end>.",
+   "beyond the edge there is a <count> / we cannot see, the <end>.",
+   "and someone <waits:s> beyond the <thing> / with <weather> and the <end>.",
+   "the {frame} cuts off the <tone> <thing>, / the <weather>, and the <end>."
+  ],
+  "ask": [
+   "and, <artist>, did you [love | know | see] the <end>?",
+   "why, <artist>, keep the <end>?",
+   "why, <artist>, did you leave the <end>?",
+   "<artist>, did you see the [| <tone>] <end>?",
+   "<artist>, you [left | kept | knew] the [| <tone>] <end>.",
+   "you kept the <thing>, and hid the <end>.",
+   "you knew the <feeling> of the <end>.",
+   "you set the <thing> [beside | against | near] the <end>.",
+   "where did you [find | see] the [| <tone>] <end>?",
+   "who stood with you beside the <end>?",
+   "was there a <count> near the <end>?",
+   "what did you do with all the <end>?"
+  ],
+  "ask2": [
+   "so, <artist>, did you know the <end>, / or did you only see the <end>?",
+   "you gave us all the <tone> <end>, / but, <artist>, where's the <tone> <end>?",
+   "come back and see the <thing>, the <end>, / still waiting, <artist>, in the <end>.",
+   "<artist>, come and see the <end>, / the <thing> still waiting in the <end>.",
+   "I leave the <thing> beside the <end> / and take away the <tone> <end>.",
+   "I leave the <thing>, I leave the <end>, / and take away the <tone> <end>.",
+   "I thank you for the <tone> <end>, / the <thing>, the <feeling>, and the <end>.",
+   "you kept the <thing>, you kept the <end>: / now who will keep the <tone> <end>?",
+   "so, <artist>, did you know the <thing>, / or only see the <end>?",
+   "I leave you, <artist>, with the <thing> / and take away the <end>.",
+   "I leave the <thing> beside the <end> / and take away the <end>.",
+   "you gave us all the <tone> <thing>, / but where is all the <end>?",
+   "<artist>, thank you for the <thing>, / the <feeling>, and the <end>."
+  ],
+  "Lsee": [
+   "<act> near the <tone> <end>,",
+   "<act> beneath the <tone> <end>,",
+   "{they} {are} <deed> near the <tone> <end>,",
+   "{they} {are} <deed> beside the <tone> <end>,",
+   "<who> {is} <deed> near the <tone> <end>,",
+   "the <tone> <one> <keeps:s> the <tone> <end>,",
+   "the <tone> <many> <keeps> the <tone> <end>,",
+   "the <one> <where> <keeps:s> the [| <tone>] <end>,",
+   "the <many> <where> <keeps> the [| <tone>] <end>,",
+   "a <count>, a <count>, and the <tone> <end>,",
+   "a <count>, and a <count>, and the <end>,",
+   "the <thing>, the <thing>, the <tone> and <tone> <end>,",
+   "in <color>, and in <color>, and in <end>,",
+   "the <one> has [caught | kept | found | lost] the <tone> <end>,",
+   "the <many> have [caught | kept | found | lost] the <tone> <end>,",
+   "{paint}the <stuff> has dried around the <tone> <end>,",
+   "how <tone> the <one> looks beside the <end>,",
+   "how <tone> the <many> look beside the <end>,",
+   "the <thing> <where>, the <tone> <end>,",
+   "{theyre} <deed> [near | in] the <tone> and <tone> <end>,",
+   "{theyre} <deed> beside the <thing>, the <end>,"
+  ],
+  "Lsee2": [
+   "the eye is drawn at first toward the <end>, / the <thing>, and [then | next] toward the <tone> <end>.",
+   "at first you see the <thing> and the <end>, / and only after that the <tone> <end>.",
+   "{they} {are} <deed> near the <tone> <end>, / and nothing <moves:s> except the <tone> <end>.",
+   "<who> {is} <deed> near the <tone> <end>, / and nothing <moves:s> except the <tone> <end>.",
+   "<act> near the <tone> <end>, / and no one [sees | hears] the <tone> and <tone> <end>.",
+   "there is a <count> near the <tone> <end>, / a <tone> <count>, and the <tone> <end>.",
+   "the <one> was only <stuff> and <tone> <end> / until it <keeps:ed> the <tone> <end>.",
+   "{theyre} <deed> near the <tone> and <tone> <end>, / and nothing <moves:s> except the <tone> <end>."
+  ],
+  "Lfeel": [
+   "{they} <feels{s}> the <tone> <thing> and the <end>,",
+   "{they} <feels{s}> the <feeling> of the <tone> <end>,",
+   "and no one asks {them} for the <tone> <end>,",
+   "{they} {do} not [know | hear | see] the <tone> <end>,",
+   "{they} might have <leave:pp> the <thing> for the <end>,",
+   "there's <feeling> in {their} <part> and in the <end>,",
+   "I <feels> the <feeling> of the <tone> <end>,",
+   "there's <feeling> in the <thing> and in the <end>,",
+   "I <feels> the <tone> <thing> and the <end>,",
+   "it [hurts | helps] to look upon the <tone> <end>,",
+   "I could have <leave:pp> the <thing> for the <end>,"
+  ],
+  "Lfeel2": [
+   "{they} {do} not <leave> the <thing> for the <end>. / {they} <waits{s}>, and <feels{s}> the <tone> <end>.",
+   "what {do} {they} want? the <tone> and <tone> <end>? / the <feeling> of the <thing> and the <end>?",
+   "if {they} looked up, {they} might have seen the <end>, / but still {they} <feels{s}> the <tone> <end>.",
+   "I only came to see the <tone> <end>, / and stayed because of <feeling>, and the <end>.",
+   "I know the <feeling> of the <tone> <end>; / I <feels> it in the <thing> and the <end>."
+  ],
+  "Lout2": [
+   "beyond the edge there is the <tone> <end> / we [never | cannot] see, the <tone> and <tone> <end>.",
+   "the {frame} cuts off the <tone> and <tone> <end>, / the <weather>, and the <feeling>, and the <end>.",
+   "beyond the {frame}, the <thing> and the <end> / go on and on into the <tone> <end>.",
+   "and someone <waits:s> beyond the <tone> <end> / with all the <weather>, <feeling>, and the <end>.",
+   "the <weather> <starts:s> beyond the <tone> <end>, / and someone <waits:s> beside the <tone> <end>."
+  ],
+  "Lask2": [
+   "so, <artist>, did you know the <tone> <end>, / or did you only see the <tone> <end>?",
+   "you gave us all the <tone> and <tone> <end>, / but, <artist>, where is all the <tone> <end>?",
+   "come back and see the <thing>, the <tone> <end>, / still waiting, <artist>, in the <tone> <end>.",
+   "I leave the <thing> beside the <tone> <end> / and take away the <feeling> and the <end>.",
+   "I thank you for the <thing> and the <end>, / the <feeling> in the <tone> and <tone> <end>.",
+   "so, <artist>, did you know the <thing>, the <end>, / or did you only see the <tone> <end>?",
+   "you kept the <thing>, the <thing>, the <tone> <end>: / now who will keep the <feeling> and the <end>?"
+  ],
+  "f_see": [
+   "[First | At first], the <thing>. / Then, <where>, the <tone> <thing>.",
+   "look: <where>, the <one>, / and beyond it the <end>.",
+   "look: a <count>, / a <count>, [and | then] all that <color>.",
+   "[Look: | Here:] <who> {is} <doing> / and [will be | has been] forever.",
+   "{paint}[someone | someone once] mixed <color> / until it [became | turned into] the <one>.",
+   "[In the {work} | In the picture] <event> / [and always will be | and nobody minds].",
+   "Here are the <many>, / [and | then] the <tone> silence <where>.",
+   "[Here is | This is] the <one>, / [and | then] the <tone> silence <where>.",
+   "The <thing> <where>: / only the <end>, and nobody to [ask | thank].",
+   "[As usual, | Meanwhile] <event>, / and [behind | beyond] it all the <tone> <end>.",
+   "[Everything | All of it] is <stuff>: / the <thing>, the <end>, the <tone> <thing>.",
+   "Here are the <many>, / <tone> as [the inside of a <count> | a held breath].",
+   "[Here is | This is] the <one>, / <tone> as [the inside of a <count> | a held breath]."
+  ],
+  "f_feel": [
+   "{they} {are} not <tone>. / {they} {are} [listening for | thinking about] the <end>.",
+   "[What {they} <feels{s}> | What {they} <feels{s}> most] is <feeling> / [and the weight of | then the edge of] the <thing>.",
+   "[Nobody | No one] told {them} / [about | to expect] the <feeling>.",
+   "I have [stood | been] here so long / [my <part> is <tone> | the <one> knows my <part>].",
+   "There is a kind of <feeling> / [that only looks like | the size of] a <count>.",
+   "[There is | I know] a kind of <feeling> / that only looks like the <end>.",
+   "I [came | come] here for the <thing>. / I [stayed | stay] for the <tone> <end>.",
+   "[Look long enough | Look away] / and the <one> [moves | breathes | forgives you].",
+   "[Everyone | Someone] beside me [says | whispers] <feeling>. / I say <end>."
+  ],
+  "f_out": [
+   "[Outside | Beyond] the {frame} [somebody | someone] <waits:s>.",
+   "[Past the edge | Outside the {frame}] there is only <weather>.",
+   "[We are not shown | You can't see] the <end>.",
+   "[Past the edge | Outside the {frame}], a ladder, the <end>, a [car | dog | kettle | radio]."
+  ],
+  "f_ask": [
+   "<artist>, [who | what] did you leave out?",
+   "<artist>, [was it | were you] ever this <tone>?",
+   "<artist>, I would have [kept | saved | wanted] the <thing> too.",
+   "[Tell me | Say], <artist>, [when | how] you knew to stop.",
+   "<artist>, [come and see: | look:] the <one> is still <tone>."
+  ]
+ }
+}

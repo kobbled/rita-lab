@@ -297,3 +297,11 @@ button.word.cut:hover, button.word.cut:focus-visible { border-color: var(--bad);
 .poemlines { padding: 0 12px 6px; font-size: 14px; }
 .poemlines .vline { justify-content: space-between; padding: 4px 0; }
 @media (max-width: 760px) { .seedbar button, .seedbar input:not([type=checkbox]) { min-height: 44px; } }
+
+/* what an ekphrastic poem found in your description */
+.found { margin-bottom: 10px; }
+.found .row { margin-bottom: 6px; gap: 6px; }
+.found .muted { min-width: 58px; }
+.found button.pill.on { background: var(--chip); color: var(--chip-fg); border-color: transparent; }
+.found button.pill:not(.on) { text-decoration: line-through; color: var(--muted); }
+.found button.pill { white-space: normal; text-align: left; }

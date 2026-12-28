@@ -9,20 +9,20 @@ export const KINDS = { noun: 'thing', being: 'person or animal', name: 'name', v
 
 const set = s => new Set(s.trim().split(/\s+/));
 // verbs that don't act on anything; every other verb is taken to ("she forgives the river")
-const ALONE = set(`ache agree appear apologize arise arrive ascend awaken beckon bleed blink bloom blossom blush boil breathe bow collapse come crawl creep cry cough
+export const ALONE = set(`ache agree appear apologize arise arrive ascend awaken beckon bleed blink bloom blossom blush boil breathe bow collapse come crawl creep cry cough
 crumble dance daydream depart descend die disappear dissolve doze dream drift droop drown echo emerge evaporate exist fade fall falter flicker flinch float flourish flutter
 fly gleam glide glimmer glisten glitter glow go grieve growl hesitate hover howl hum hurry kneel languish laugh lean leap leave lie linger listen live loiter march matter
 meander melt meditate moan multiply murmur nod pause persist pray quiver rage rain rejoice remain rest retreat return rise roam roar rot run rust sag scream shimmer shine
 shiver shrivel shudder sigh sing sink sit sleep slide slip slumber smile smolder smoulder snarl sneeze snore snow soar sob sparkle speak sprout stand stare starve stay stir
 stumble subside swarm sway sweat swim swoon talk thaw thrive throb tingle tiptoe toil travel tremble trudge vanish vibrate wait wake walk waltz wander wane weep whimper
 whisper whistle wilt wither wobble wonder work yawn yearn yell`);
-const EITHER = set('begin bend boil break burn change close drown echo end follow grow leave melt move open read remember rest ring sing swim turn wake whisper write');
+export const EITHER = set('begin bend boil break burn change close drown echo end follow grow leave melt move open read remember rest ring sing swim turn wake whisper write');
 // nouns without "a" or a plural
-const MASS = set(`air anger arithmetic ash blood bread butter chaos clay coal confetti coffee cotton courage darkness daylight despair dew dirt dust electricity envy faith fire fog
+export const MASS = set(`air anger arithmetic ash blood bread butter chaos clay coal confetti coffee cotton courage darkness daylight despair dew dirt dust electricity envy faith fire fog
 forgiveness frost gold gossip grace grammar grass gravity grief guilt happiness hair hail homework honey hope hunger ice ink insomnia iron ivy jazz joy justice kindness laughter lead lightning
 linen loneliness longing love luck magic marble mercy milk mist money moonlight moss mud music nostalgia nothing oil oxygen paper patience peace petrichor plastic poetry rage rain regret rice
 rust sadness salt sand shade silence silk silver sleep smoke snow solitude sorrow soup starlight static steam steel sugar sunlight sunshine tea thunder time truth velvet water weather wine wisdom wonder wool`);
-const BEINGS = set(`angel aunt baby bear bee bird boy brother cat child cousin cow crow dad daughter deer doctor dog dragon father fox friend ghost girl god goddess grandfather grandma
+export const BEINGS = set(`angel aunt baby bear bee bird boy brother cat child cousin cow crow dad daughter deer doctor dog dragon father fox friend ghost girl god goddess grandfather grandma
 grandmother grandpa hero horse husband king kid lover man mom moth mother mum neighbour neighbor nurse owl poet prince princess queen rabbit raven robot sailor saint sister soldier son
 spider stranger swan teacher thief uncle whale widow wife witch wizard wolf woman`);
 const THE = set('the my your his her its our their this that no all any some');

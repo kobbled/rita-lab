@@ -9,6 +9,7 @@
 //   #/poems/lyric/<shape>  song lyrics (M10.10)
 //   #/poems/visual/<layout>  poems set out as pictures (M10.8)
 //   #/poems/erasure/<text>   a passage with most of its words covered (M10.8c)
+//   #/poems/ekphrastic/<form>   poems about a picture you describe (M10.9)
 //   #/stories              planned
 //   #/library              saved grammars and favourites
 import { h } from './lib/dom.js';
@@ -71,6 +72,7 @@ const NAV = [
   { id: 'poems/lyric', label: 'Lyrics', sub: true },
   { id: 'poems/visual', label: 'Visual', sub: true },
   { id: 'poems/erasure', label: 'Erasure', sub: true },
+  { id: 'poems/ekphrastic', label: 'Ekphrastic', sub: true },
   { id: 'stories', label: 'Stories' },
   { head: 'Corpora' },
   { id: 'corpora/texts', label: 'Texts', sub: true },
@@ -123,7 +125,7 @@ let cleanup = null;
 async function navigate() {
   const { section, args } = parse();
   const view = ROUTES[section] || (() => h('p', {}, 'Not found. ', h('a', { href: '#/' }, 'Home')));
-  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section === 'corpora' ? `corpora/${args[0] || 'texts'}` : section === 'pools' && ['build', 'edit'].includes(args[0]) ? 'pools/build' : section === 'poems' && ['lyric', 'visual', 'erasure'].includes(args[0]) ? `poems/${args[0]}` : section);
+  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section === 'corpora' ? `corpora/${args[0] || 'texts'}` : section === 'pools' && ['build', 'edit'].includes(args[0]) ? 'pools/build' : section === 'poems' && ['lyric', 'visual', 'erasure', 'ekphrastic'].includes(args[0]) ? `poems/${args[0]}` : section);
 
   if (typeof cleanup === 'function') cleanup();
   releaseSeedBars();
