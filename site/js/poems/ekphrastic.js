@@ -23,8 +23,17 @@ const EXAMPLES = [
 ];
 const DEFAULTS = { text: EXAMPLES[0].text, artist: EXAMPLES[0].artist, medium: EXAMPLES[0].medium, form: 'free', count: 3, stanzas: 3, slant: false, off: [], pronoun: '' };
 
+/** Is this still the example, with a few changes? At least half of its words are there. */
+function stillAbout(example, text) {
+  const words = s => new Set(s.toLowerCase().match(/\p{L}+/gu) || []);
+  const now = words(text);
+  const then = [...words(example.text)];
+  return then.filter(w => now.has(w)).length >= then.length / 2;
+}
+
 export async function render([formId] = []) {
   const set = { ...DEFAULTS, ...load('ekphrastic', {}) };
+  set.from ??= EXAMPLES.find(x => x.text === set.text)?.id || ''; // the example the artist came from, if it did
   const [{ forms }, modes, mode] = await Promise.all([loadForms(), fetch('generators/poem/index.json').then(r => r.json()), loadMode('ekphrastic')]);
   const writable = forms.filter(f => canWrite(mode, f));
   const pick = x => writable.find(f => f.id === x);
@@ -145,12 +154,14 @@ export async function render([formId] = []) {
     box.value = x?.text || '';
     artistInput.value = x?.artist || '';
     if (x) mediumSel.value = x.medium;
-    Object.assign(set, { off: [], pronoun: '' });
+    Object.assign(set, { off: [], pronoun: '', from: x?.id || '' });
     readBox();
     if (x) write(); else { run += 1; keep(); box.focus(); }
   });
   box.addEventListener('change', () => {
     exampleSel.value = EXAMPLES.find(x => x.text === box.value.trim())?.id || '';
+    const from = EXAMPLES.find(x => x.id === set.from);
+    if (from && box.value.trim() && !stillAbout(from, box.value)) { artistInput.value = ''; set.from = ''; } // your own picture: not by the example's artist
     const was = scene?.figure?.head;
     readBox();
     if (scene?.figure?.head !== was) set.pronoun = ''; // someone else now
@@ -163,6 +174,7 @@ export async function render([formId] = []) {
     paintForm();
     write();
   });
+  artistInput.addEventListener('change', () => { set.from = ''; }); // you've named the artist, so it stays
   for (const el of [mediumSel, artistInput, countSel, stanzaSel, slantBox]) el.addEventListener('change', () => write());
   paintForm();
   readBox();
