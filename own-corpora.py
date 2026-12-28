@@ -1,28 +1,33 @@
 #!/usr/bin/env python3
-"""Turn your own vault writing into texts for RiTa Lab's Corpora pages.
+"""Turn your own vault writing, and poems you've saved, into texts for RiTa Lab's Corpora pages.
 
-  ./own-corpora.py            make site/corpora/own/ on this computer (git-ignored) and list what went in
+  ./own-corpora.py            make site/corpora/own/ and poets/ on this computer (git-ignored) and list what went in
   ./own-corpora.py --list     only list what would go in and what's left out, and why
-  ./own-corpora.py --push     also copy it to wikipi
+  ./own-corpora.py --push     also copy own/ to wikipi (never poets/)
 
 The files are never committed: this repo is public. On wikipi they sit in the same git-ignored folder, so anyone
 on the home network can read them, like the rest of the site.
 
-Left out: anything under a Covers folder, notes whose `author:` isn't you, and notes with `corpus: false`.
+Other poets: notes in Topics/Poetry whose `author:` is someone else become one text per poet in site/corpora/poets/.
+Poems from a book you own can go in as plain text: poets/books/<Poet's name>.txt, joined with that poet's notes.
+They're usually under copyright, so that folder stays on this computer: never committed, never pushed.
+
+Left out: anything under a Covers folder, songs whose `author:` isn't you, and notes with `corpus: false`.
 Song notes use only what's under a "lyrics" heading, if they have one. Chord lines, embeds and code are dropped.
 """
 import argparse
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 VAULT = Path(os.environ.get("VAULT", "~/Documents/personal_vault")).expanduser()
-OUT = Path(__file__).resolve().parent / "site" / "corpora" / "own"
+REPO = Path(__file__).resolve().parent
+OUT = REPO / "site" / "corpora" / "own"
+POETS = REPO / "site" / "corpora" / "poets"
+BOOKS = POETS / "books"  # only read, never changed
 HOST = os.environ.get("RITA_HOST", "wikipi@wikipi.local")
 DEST = os.environ.get("RITA_DEST", "/srv/sites/rita-lab")
 ME = {a.strip().lower() for a in os.environ.get("RITA_ME", "me,kobbled").split(",")}
@@ -34,6 +39,7 @@ SOURCES = [
     ("writing", "My writing", "Spaces/kobbled/writing", "sentences"),
 ]
 MIN_WORDS = 4
+THIN = 1500  # words; below this, generated lines mostly repeat the source
 
 CHORD = re.compile(r"[A-G](?:#|b)?(?:maj|min|m|M|dim|aug|Aug|sus|Sus|add|Add)*\d*(?:(?:sus|add|b|#)\d*)*(?:/[A-G](?:#|b)?)?\.?")
 FRONT = re.compile(r"\A---\n(.*?)\n---\s*(?:\n|\Z)", re.S)
@@ -91,8 +97,8 @@ def body(text: str, songs: bool) -> str:
 
 
 def collect():
-    """[(source, [(name, text)], [(name, reason)])]"""
-    result = []
+    """([(source, [(name, text)], [(name, reason)])], {poet: [(name, text)]})"""
+    result, poets = [], {}
     for source in SOURCES:
         folder, kept, left = VAULT / source[2], [], []
         for p in sorted(folder.rglob("*.md")) if folder.is_dir() else []:
@@ -106,6 +112,10 @@ def collect():
                 left.append((name, "corpus: false"))
             elif author and not all(a.strip("[]").lower() in ME for a in author):
                 left.append((name, f"by {', '.join(author)}"))
+                text = body(text, songs=False)
+                if source[0] == "poems" and len(text.split()) >= MIN_WORDS:
+                    poet = " and ".join(a.strip("[]").split("|")[-1] for a in author)
+                    poets.setdefault(poet, []).append((name, text))
             else:
                 text = body(text, songs=source[0] == "lyrics")
                 if len(text.split()) < MIN_WORDS:
@@ -113,7 +123,41 @@ def collect():
                 else:
                     kept.append((name, text))
         result.append((source, kept, left))
-    return result
+    for p in sorted(BOOKS.glob("*.txt")):
+        text = p.read_text("utf-8").strip()
+        poet = next((k for k in poets if k.lower() == p.stem.lower()), p.stem)
+        plain = lambda t: {re.sub(r"\W+", " ", line).strip().lower() for line in t.split("\n")} - {""}
+        book, notes = plain(text), []
+        for name, poem in poets.get(poet, []):                                      # a saved poem that's also in the book counts once
+            lines = plain(poem)
+            if len(lines & book) < 0.7 * len(lines):
+                notes.append((name, poem))
+        poets[poet] = [*notes, (f"books/{p.name}", text)]
+    return result, poets
+
+
+def origin(notes: list) -> str:
+    saved = sum(not n.startswith("books/") for n, _ in notes)
+    parts = [f"{saved} poem{'s' if saved != 1 else ''} saved in your vault"] if saved else []
+    return " and ".join(parts + (["your book"] if saved < len(notes) else []))
+
+
+def ignored(folder: Path) -> bool:
+    return subprocess.run(["git", "check-ignore", "-q", str(folder / "index.json")], cwd=REPO).returncode == 0
+
+
+def write(folder: Path, texts: list):
+    """texts: [(index entry, text)]. Replaces what an earlier run left in the folder."""
+    files = {e["file"]: t + "\n" for e, t in texts}
+    if texts:
+        files["index.json"] = json.dumps([e for e, _ in texts], indent=1, ensure_ascii=False)
+        folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.iterdir() if folder.is_dir() else []:
+        if old.suffix in (".txt", ".json") and old.name not in files:
+            old.unlink()
+    for name, text in files.items():
+        (folder / name).write_text(text, "utf-8")
+    print(f"Wrote {len(texts)} text{'s' if len(texts) != 1 else ''} to {folder}")
 
 
 def main():
@@ -124,38 +168,39 @@ def main():
     if not VAULT.is_dir():
         sys.exit(f"No vault at {VAULT}. Set VAULT=/path/to/vault.")
 
-    found = collect()
+    found, poets = collect()
     for (_, name, folder, _), kept, left in found:
         print(f"\n{name} ({folder}): {sum(len(t.split()) for _, t in kept)} words from {len(kept)} notes")
         for n, t in kept:
             print(f"  + {n} ({len(t.split())} words)")
         for n, why in left:
             print(f"  - {n}: {why}")
+    for poet, notes in sorted(poets.items()):
+        words = sum(len(t.split()) for _, t in notes)
+        print(f"\n{poet} (another poet, stays on this computer): {words} words")
+        for n, t in notes:
+            print(f"  + {n} ({len(t.split())} words)")
+        if words < THIN:
+            print(f"    Too little to imitate well yet; {THIN} words or more works better.")
     if args.list:
         return
 
     # refuse to write where git would pick the files up
-    if subprocess.run(["git", "check-ignore", "-q", str(OUT / "index.json")], cwd=OUT.parent.parent.parent).returncode != 0:
-        sys.exit(f"\n{OUT} isn't git-ignored, so your writing could end up in a public repo. Nothing written.")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    tmp = Path(tempfile.mkdtemp(prefix="own-corpora-"))
-    index = []
-    for (cid, name, _, unit), kept, _ in found:
-        if kept:
-            (tmp / f"{cid}.txt").write_text("\n\n".join(t for _, t in kept) + "\n", "utf-8")
-            index.append({"id": cid, "name": name, "file": f"{cid}.txt", "unit": unit, "note": f"From {len(kept)} of your notes."})
-    if not index:
-        shutil.rmtree(tmp)
-        sys.exit("\nNothing to write.")
-    (tmp / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False), "utf-8")
-    OUT.mkdir(exist_ok=True)
-    for old in OUT.iterdir():
-        if old.suffix in (".txt", ".json") and not (tmp / old.name).exists():
-            old.unlink()
-    for f in tmp.iterdir():
-        shutil.copyfile(f, OUT / f.name)
-    shutil.rmtree(tmp)
-    print(f"\nWrote {len(index)} text{'s' if len(index) != 1 else ''} to {OUT}")
+    for folder in (OUT, POETS):
+        if not ignored(folder):
+            sys.exit(f"\n{folder} isn't git-ignored, so these texts could end up in a public repo. Nothing written.")
+    print()
+    write(OUT, [({"id": cid, "name": name, "file": f"{cid}.txt", "unit": unit, "note": f"From {len(kept)} of your notes."},
+                 "\n\n".join(t for _, t in kept)) for (cid, name, _, unit), kept, _ in found if kept])
+    taken = {}
+    for poet, notes in sorted(poets.items()):
+        slug = re.sub(r"[^a-z0-9]+", "-", poet.lower()).strip("-") or "poet"
+        while slug in taken:
+            slug += "-2"
+        taken[slug] = ({"id": slug, "name": poet, "file": f"{slug}.txt", "unit": "lines",
+                        "note": f"From {origin(notes)}. Probably under copyright: kept on this computer only."},
+                       "\n\n".join(t for _, t in notes))
+    write(POETS, list(taken.values()))
 
     if args.push:
         ssh = "ssh -o HostKeyAlias=192.168.1.65"

@@ -5,7 +5,7 @@
 //  - prompts must be the start of a sentence in the source;
 //  - it can't mix two texts.
 const START = '<s>', END = '</s>';
-export const VERSION = 1; // bump when tokenizing or the stored shape changes, so cached models are rebuilt
+export const VERSION = 2; // bump when tokenizing or the stored shape changes, so cached models are rebuilt
 
 /** 53-bit string hash, for cache keys (crypto.subtle needs HTTPS). */
 export function hash(text) {
@@ -40,7 +40,7 @@ export function pieces(text, unit) {
 }
 
 // quotes and brackets are left out: a generated line would open them and never close them
-const words = piece => RiTa.tokenize(piece.replace(/["()[\]{}<>*_#|]/g, ' ').replace(/(^|\s)'+(?=\s|$)/g, ' ').replace(/(^|\s)-{1,3}(?=\s|$)/g, ' —').replace(/--+/g, ' — ').trim()).filter(t => t && t.trim());
+const words = piece => RiTa.tokenize(piece.replace(/["()[\]{}<>*_#|]/g, ' ').replace(/(^|\s)'+(?=\s|$)/g, ' ').replace(/([.,;:!?])'+(?=\s|-|—|$)/g, '$1').replace(/(^|\s)-{1,3}(?=\s|$)/g, ' —').replace(/--+/g, ' — ').trim()).filter(t => t && t.trim());
 const letters = name => [...name.trim().toLowerCase()];
 
 /** Counts of what follows a run of tokens, kept for a while: generation asks the same questions often. */
@@ -184,7 +184,9 @@ export function generate(sources, { n = 3, temp = 1, copyLimit = Infinity, min =
       let ends = null;
       const allowed = t => {
         if (t === END) return length >= min && !until && (ends ??= sources.some(s => s.model.after(line.slice(-ending))?.has(END)));
-        return (length < max || !isWord(t)) && !copies(t);
+        // at the word limit only punctuation is left, so it has to really follow the last word somewhere
+        if (!isWord(t)) return sources.some(s => s.model.after(line.slice(-1))?.has(t)) && !copies(t);
+        return length < max && !copies(t);
       };
       const next = options(sources, line, n, allowed);
       if (!next.size) break;

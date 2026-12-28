@@ -5,3 +5,5 @@
 
 # Your own writing, made by own-corpora.py. This repo is public: never commit it.
 site/corpora/own/
+# Other poets' poems from the vault: under copyright, so never commit them either
+site/corpora/poets/

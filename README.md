@@ -37,10 +37,11 @@ site/
   js/lib/cheatsheet.js  tested RiScript examples
   pools/                starter word lists
   corpora/              public-domain texts + index.json; names/ has the name forge's lists
+  corpora/poets/        poems by others saved in the vault, one text per poet. Git-ignored, never pushed
   corpora/own/          your own writing, made by own-corpora.py. Git-ignored: this repo is public
   vendor/rita-4.1.0/    rita.min.js (+ .map) and RiTa's GPL-3.0 LICENSE
 deploy/Caddyfile.snippet   how Caddy serves it
-own-corpora.py          turn vault writing into corpora/own/ (--list, --push)
+own-corpora.py          turn vault writing into corpora/own/ and poets/ (--list, --push)
 deploy.sh               make wikipi pull the pushed commit (see below)
 ```
 
@@ -87,7 +88,9 @@ Added texts and built models live in IndexedDB, per browser and per address. Mod
 
 `js/lib/markov.js` is the lab's own sampler rather than `RiTa.markov`, whose temperature works on raw counts (an 80/20 choice becomes 99.75/0.25), whose prompt has to start a sentence, and which can't blend two models. It uses RiTa's random numbers, so seeds work as usual.
 
-**Your own writing.** `./own-corpora.py --list` shows what would go in; `./own-corpora.py` writes `site/corpora/own/`; `--push` also copies it to the Pi, where anyone on the home network can read it. It skips `Covers/` folders, notes whose `author:` isn't in `RITA_ME`, and notes with `corpus: false`, and won't write unless git ignores the folder.
+**Your own writing.** `./own-corpora.py --list` shows what would go in; `./own-corpora.py` writes `site/corpora/own/`; `--push` also copies it to the Pi, where anyone on the home network can read it. It skips `Covers/` folders, songs whose `author:` isn't in `RITA_ME`, and notes with `corpus: false`, and won't write unless git ignores the folder.
+
+**Other poets.** Save poems as notes in the vault's `Topics/Poetry` with an `author:`, and the same script makes one text per poet in `site/corpora/poets/`. They're usually under copyright, so they stay on the desktop: git-ignored, and `--push` leaves them out. Poems from a book you own can be added as plain text in `site/corpora/poets/books/<Poet's name>.txt`; the script joins them with that poet's notes. Only public-domain texts belong in `site/corpora/` itself.
 
 **A new name list** is a text file in `site/corpora/names/` with one name per line, plus a line in its `index.json`. Around 60 names or more work well.
 

@@ -4,7 +4,7 @@ import { load, save } from './store.js';
 import { VERSION, Model, clean, guessUnit, hash, pieces } from './markov.js';
 
 export const MAX_CHARS = 4_000_000; // about 700,000 words; more would stall a phone
-const GROUPS = { own: 'Your writing', mine: 'Added in this browser', ready: 'Ready-made' };
+const GROUPS = { own: 'Your writing', poets: 'Poets you’ve collected', mine: 'Added in this browser', ready: 'Ready-made' };
 export { GROUPS };
 
 const listing = new Map();
@@ -19,9 +19,10 @@ function folder(dir) {
 
 /** Every text: [{ id, name, group, unit, note }]. */
 export async function listCorpora() {
-  const [own, ready, mine] = await Promise.all([folder('corpora/own'), folder('corpora'), db.all('corpora').catch(() => [])]);
+  const [own, poets, ready, mine] = await Promise.all([folder('corpora/own'), folder('corpora/poets'), folder('corpora'), db.all('corpora').catch(() => [])]);
   return [
     ...own.map(c => ({ ...c, id: `own-${c.id}`, path: `corpora/own/${c.file}`, group: 'own' })),
+    ...poets.map(c => ({ ...c, id: `poet-${c.id}`, path: `corpora/poets/${c.file}`, group: 'poets' })),
     ...mine.sort((a, b) => a.name.localeCompare(b.name)).map(({ text, ...c }) => ({ ...c, group: 'mine' })),
     ...ready.map(c => ({ ...c, path: `corpora/${c.file}`, group: 'ready' })),
   ];
