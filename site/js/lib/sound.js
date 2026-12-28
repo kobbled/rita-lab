@@ -142,8 +142,10 @@ function finish(w, { syl, ph, st }, pos) {
   };
 }
 
-// Entries that are malformed in RiTa 4.1.0 (stray spaces, a syllable with no vowel)
-const REPAIRS = { doer: 'd-uw1 er', jagged: 'jh-ae1 g-ah-d', fritter: 'f-r-ih1 t-er', protract: 'p-r-ow t-r-ae1-k-t' };
+// Entries that are malformed in RiTa 4.1.0 (stray spaces, a syllable with no vowel) or give the rarer of two sounds
+const REPAIRS = { doer: 'd-uw1 er', jagged: 'jh-ae1 g-ah-d', fritter: 'f-r-ih1 t-er', protract: 'p-r-ow t-r-ae1-k-t',
+  // the noun, not the verb: a gust, an injury
+  wind: 'w-ih1-n-d', winds: 'w-ih1-n-d-z', wound: 'w-uw1-n-d', wounds: 'w-uw1-n-d-z' };
 
 let index = null;
 /** Every lexicon word (letters only, two or more unless a/I), built once in about 0.1 s. */

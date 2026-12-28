@@ -11,7 +11,7 @@
   "pools": {
     "feeling": "@feelings",
     "longing": "@romantic-longing",
-    "body": "arm, breast, breath, brow, cheek, eye, face, hair, hand, heart, heartbeat, kiss, laughter, lip, mouth, name, palm, pulse, shadow, shoulder, sigh, silence, skin, sleep, smile, tear, throat, touch, voice, wrist",
+    "body": "arm, breast, breath, brow, cheek, eye, face, hair, hand, heart, heartbeat, kiss, laughter, lip, mouth, name, palm, pulse, shadow, shoulder, sigh, silence, skin, sleep, smile, throat, touch, voice, wrist",
     "letter": "@romantic-letters",
     "garden": "@romantic-garden",
     "vast": "@romantic-sublime",
@@ -45,7 +45,7 @@
     },
     "thing": {
       "by": "subject",
-      "all": "air, breath, dark, dawn, dream, fire, flame, heart, light, moon, name, night, rain, rose, sea, sky, song, soul, star, storm, sun, tide, vow, wave, wind, word, world, ash, bell, bloom, bough, bower, clay, cloud, crown, day, deep, dew, dust, eye, flood, flower, foam, ghost, gleam, gloom, glow, grain, ground, hill, hour, key, kiss, leaf, moss, noon, pain, shade, shore, sleep, snow, spark, spell, spring, stone, stream, tear, thorn, tree, vine, wine, wing, year, youth, truth",
+      "all": "air, breath, dark, dawn, dream, fire, flame, heart, light, moon, name, night, rain, rose, sea, sky, song, soul, star, storm, sun, tide, vow, wave, wind, word, world, ash, bell, bloom, bough, bower, clay, cloud, crown, day, deep, dew, dust, eye, flood, flower, foam, ghost, gleam, gloom, glow, grain, ground, hill, hour, key, kiss, leaf, moss, noon, pain, shade, shore, sleep, snow, spark, spell, spring, stone, stream, thorn, tree, vine, wine, wing, year, youth, truth",
       "of": {
         "beloved": "bliss, grace, gold, lark, hand",
         "absence": "ache, frost, grief",
@@ -63,7 +63,7 @@
         "ruins": "dust, ivy, moss, rust, shade, smoke"
       }
     },
-    "count": "bell, bird, book, cloud, dream, flame, ghost, grave, hand, heart, key, kiss, lamp, leaf, name, rose, sea, ship, song, star, stone, storm, sword, tear, thorn, tree, vow, wave, wing, word, world",
+    "count": "bell, bird, book, cloud, dream, flame, ghost, grave, hand, heart, key, kiss, lamp, leaf, name, rose, sea, ship, song, star, stone, storm, sword, thorn, tree, vow, wave, wing, word, world",
     "look": {
       "by": "subject",
       "all": "bare, bright, cold, dark, deep, dim, far, high, lone, low, pale, still, strange, vast, wide, wild",
