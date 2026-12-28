@@ -9,6 +9,9 @@
 // (.syn() .ant() .broader() .narrower()) need wordtools: on a cache miss they return the word
 // unchanged and record the lookup; riscript.run() fetches the misses and re-runs with the same seed.
 import { api } from './api.js';
+import { inflect } from './morph.js';
+import { PALETTES, eyeRhymes, hasPos, lexicon, palette, sharesSound } from './sound.js';
+import { mosaicRhymes } from './mosaic.js';
 
 const TAGS = new Set(['nn', 'nns', 'vb', 'vbd', 'vbg', 'vbn', 'vbp', 'vbz', 'jj', 'jjr', 'jjs', 'rb', 'rbr', 'rbs']);
 const memo = new Map();
@@ -34,20 +37,6 @@ function onLastWord(s, f) {
 const posFor = (lower, tag) => (tag === null ? lower : tag);
 const simplePos = tag => ({ n: 'nn', v: 'vb', j: 'jj', r: 'rb' }[tag?.[0]] || 'nn');
 
-/** Re-inflect a base word to match the original tag (nights -> plural, drifted -> past...). */
-function inflect(base, tag) {
-  try {
-    switch (tag) {
-      case 'nns': return RiTa.pluralize(base);
-      case 'vbd': return RiTa.conjugate(base, { tense: RiTa.PAST, person: RiTa.THIRD, number: RiTa.SINGULAR });
-      case 'vbg': return RiTa.presentPart(base);
-      case 'vbn': return RiTa.pastPart(base);
-      case 'vbz': return RiTa.conjugate(base, { tense: RiTa.PRESENT, person: RiTa.THIRD, number: RiTa.SINGULAR });
-      default: return base;
-    }
-  } catch { return base; }
-}
-
 // ---------- sound ----------
 
 function rhyme(w, tag) {
@@ -70,6 +59,23 @@ function allit(w, tag) {
   const list = cached(`al:${onset}:${pos}`, () => RiTa.searchSync(new RegExp(`^${onset}(?=[aeiouy])`), { pos, limit: BIG }));
   return pick(list.filter(x => x !== w));
 }
+
+/** Pick from lexicon entries, same part of speech when there are any. */
+function pickEntry(entries, w, tag) {
+  const others = entries.filter(e => e.w !== w);
+  const same = others.filter(e => hasPos(e.pos.slice(0, 1), simplePos(tag)));
+  return pick((same.length ? same : others).map(e => e.w));
+}
+const eye = (w, tag) => pickEntry(cached(`eye:${w}`, () => eyeRhymes(w)), w, tag);
+const asson = (w, tag) => pickEntry(cached(`as:${w}`, () => lexicon().filter(sharesSound(w, 'assonance'))), w, tag);
+const mosaic = w => pick(cached(`mo:${w}`, () => mosaicRhymes(w, { limit: 12 }).results.map(r => r.text)));
+
+/** A word in one of the sound palettes; takes a part-of-speech tag, or a word to copy its POS. */
+const tone = name => s => onLastWord(s, (w, tag) => {
+  const pos = simplePos(posFor(w, tag));
+  return pick(cached(`tone:${name}:${pos}`, () => palette(PALETTES[name].phones, { min: 0.6, filter: e => hasPos(e.pos.slice(0, 1), pos) })
+    .filter(x => x.hits > 1).slice(0, 150).map(x => x.entry.w)));
+});
 
 // ---------- meter and syllables ----------
 
@@ -150,6 +156,13 @@ export const LAB_TRANSFORMS = [
   { name: 'rhyme', group: 'Sound', example: '[the dark night].rhyme()', does: 'A perfect rhyme for the last word, same part of speech when possible', fn: s => onLastWord(s, rhyme) },
   { name: 'slant', group: 'Sound', example: '[night].slant()', does: 'A near (slant) rhyme: sounds similar but isn’t a perfect rhyme', fn: s => onLastWord(s, slant) },
   { name: 'allit', group: 'Sound', example: '[silver].allit()', does: 'Same opening consonants and part of speech (silver → sullen)', fn: s => onLastWord(s, allit) },
+  { name: 'eye', group: 'Sound', example: '[love].eye()', does: 'An eye rhyme: spelled alike, sounds different (love → move)', fn: s => onLastWord(s, eye) },
+  { name: 'asson', group: 'Sound', example: '[silver].asson()', does: 'Same stressed vowel and part of speech (silver → mint)', fn: s => onLastWord(s, asson) },
+  { name: 'mosaic', group: 'Sound', example: '[orange].mosaic()', does: 'A two-word rhyme for the last word (orange → door hinge). Needs two or more syllables', fn: s => onLastWord(s, mosaic) },
+  ...Object.entries(PALETTES).map(([name, p]) => ({
+    name, group: 'Sound', example: `[${name === 'harsh' ? 'jj' : 'nn'}].${name}()`,
+    does: `A word from the ${name} palette (${p.hint}). Give a POS tag or a word to copy its POS`, fn: tone(name),
+  })),
   ...Object.entries(METERS).map(([name, p]) => ({
     name, group: 'Meter', example: name === 'iamb' ? '[vb].iamb()' : name === 'dactyl' ? '[jj].dactyl()' : `[nn].${name}()`,
     does: `A word stressed exactly ${p}${name === 'mono' ? ' (one stressed syllable)' : ''}. Give a POS tag (nn, vb, jj, rb…) or a word to copy its POS`, fn: meter(p),
@@ -160,10 +173,10 @@ export const LAB_TRANSFORMS = [
   { name: 'ant', group: 'Meaning (WordNet)', example: '[light].ant()', does: 'A WordNet antonym (needs wordtools)', fn: wordnet('ant') },
   { name: 'broader', group: 'Meaning (WordNet)', example: '[oak].broader()', does: 'A broader term: oak → tree (needs wordtools)', fn: wordnet('broader') },
   { name: 'narrower', group: 'Meaning (WordNet)', example: '[bird].narrower()', does: 'A narrower term: bird → wren (needs wordtools)', fn: wordnet('narrower') },
-  { name: 'past', group: 'Grammar', example: '[the river drift].past()', does: 'Past tense of the last word (drift → drifted)', fn: verb(w => RiTa.conjugate(w, { tense: RiTa.PAST, person: RiTa.THIRD, number: RiTa.SINGULAR })) },
-  { name: 'third', group: 'Grammar', example: '[she sing].third()', does: 'Present tense, he/she/it (sing → sings)', fn: verb(w => RiTa.conjugate(w, { tense: RiTa.PRESENT, person: RiTa.THIRD, number: RiTa.SINGULAR })) },
-  { name: 'ing', group: 'Grammar', example: '[sing].ing()', does: 'Present participle (sing → singing)', fn: verb(w => RiTa.presentPart(w)) },
-  { name: 'pp', group: 'Grammar', example: '[sing].pp()', does: 'Past participle (sing → sung)', fn: verb(w => RiTa.pastPart(w)) },
+  { name: 'past', group: 'Grammar', example: '[the river drift].past()', does: 'Past tense of the last word (drift → drifted)', fn: verb(w => inflect(w, 'vbd')) },
+  { name: 'third', group: 'Grammar', example: '[she sing].third()', does: 'Present tense, he/she/it (sing → sings)', fn: verb(w => inflect(w, 'vbz')) },
+  { name: 'ing', group: 'Grammar', example: '[sing].ing()', does: 'Present participle (sing → singing)', fn: verb(w => inflect(w, 'vbg')) },
+  { name: 'pp', group: 'Grammar', example: '[sing].pp()', does: 'Past participle (sing → sung)', fn: verb(w => inflect(w, 'vbn')) },
   { name: 'plural', group: 'Grammar', example: '[the wolf].plural()', does: 'Plural of the last word (same as built-in .s())', fn: s => onLastWord(s, w => RiTa.pluralize(w)) },
   { name: 'a', group: 'Grammar', example: '[owl].a()', does: 'Adds a/an (same as built-in .art())', fn: s => RiTa.articlize(String(s)) },
 ];

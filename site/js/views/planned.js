@@ -3,11 +3,9 @@ import { h } from '../lib/dom.js';
 
 const PLANS = {
   tools: {
-    title: 'Writer’s search tools',
-    intro: 'Coming in M6 (sound and meter) and M7 (letter-to-sound and scansion).',
-    items: ['Rhyme Finder Pro: perfect, slant and eye rhymes', 'Rhymes-that-mean: rhymes filtered by WordNet meaning', 'Meter Matcher: words that fit a stress pattern',
-      'Alliteration & assonance builder', 'Sound palette: soft, harsh, dark, bright', 'Mosaic (multi-word) rhyme finder', 'Word ladder / spells-like', 'Inflector',
-      'Scansion and syllable fitter for lyrics', 'Letter-to-sound inspector for invented words'],
+    title: 'Letter-to-sound and scansion',
+    intro: 'Coming in M7. The other search tools are in the sidebar.',
+    items: ['Scansion and syllable fitter for lyrics', 'Letter-to-sound inspector for invented words', 'Pronounceability score', '“Say it” with the browser’s speech'],
   },
   poems: {
     title: 'Poems',

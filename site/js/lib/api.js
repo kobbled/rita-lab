@@ -26,9 +26,11 @@ export const api = {
   health: () => get('health', null, 3000),
   pronounce: word => get('pronounce', { word }),
   rhymes: word => get('rhymes', { word }),
+  nearRhymes: (word, limit = 1000) => get('rhymes', { word, type: 'near', limit }),
   thesaurus: word => get('thesaurus', { word }),
   define: word => get('define', { word }, 25000), // Wiktionary can be slow on a cold disk
-  related: (word, rel = 'synonyms') => get('related', { word, rel }, 20000),
+  // rel: synonyms, antonyms, related, broader, narrower, sisters. depth 2-4 follows the relation further out
+  related: (word, rel = 'synonyms', depth = 1) => get('related', depth > 1 ? { word, rel, depth } : { word, rel }, 20000),
   // Shared library (/srv/apps/wordtools/library on wikipi)
   libList: kind => get('library', kind ? { kind } : null, 5000),
   libGet: id => get(`library/${encodeURIComponent(id)}`),

@@ -1,15 +1,23 @@
 // RiTa Lab shell: hash router, sidebar, header status.
 //   #/                     home
-//   #/tools/word/<word>    word lookup (more tools in M6/M7)
-//   #/workbench            RiScript grammar expander (full workbench in M5)
+//   #/tools/<tool>/<args>  search tools: word, rhymes, meaning, mosaic, meter, alliteration, palette, ladder, inflect
+//   #/workbench            RiScript workbench
 //   #/poems #/stories #/corpora   planned
-//   #/library              favourites
+//   #/library              saved grammars and favourites
 import { h } from './lib/dom.js';
 import { checkWordtools } from './lib/api.js';
 import { releaseSeedBars } from './lib/seed.js';
 import { registerTransforms } from './lib/transforms.js';
 import * as home from './views/home.js';
 import * as word from './views/word.js';
+import * as rhymes from './tools/rhymes.js';
+import * as meaning from './tools/meaning.js';
+import * as mosaic from './tools/mosaic.js';
+import * as meter from './tools/meter.js';
+import * as alliteration from './tools/alliteration.js';
+import * as palette from './tools/palette.js';
+import * as ladder from './tools/ladder.js';
+import * as inflect from './tools/inflect.js';
 import * as workbench from './views/workbench.js';
 import * as library from './views/library.js';
 import { planned } from './views/planned.js';
@@ -17,12 +25,21 @@ import { planned } from './views/planned.js';
 RiTa.SILENCE_LTS = true; // don't log "Used LTS-rules" for every invented word
 registerTransforms();    // .rhyme() .syn() .iamb() ... available in every grammar
 
+const TOOLS = { word, rhymes, meaning, mosaic, meter, alliteration, palette, ladder, inflect };
+
 // Sidebar. `todo` entries are shown greyed out as a roadmap.
 const NAV = [
   { id: '', label: 'Home' },
   { head: 'Tools' },
   { id: 'tools/word', label: 'Word', sub: true },
-  { todo: 'Rhymes, meter, sound', ms: 'M6', sub: true },
+  { id: 'tools/rhymes', label: 'Rhymes', sub: true },
+  { id: 'tools/meaning', label: 'Rhymes that mean', sub: true },
+  { id: 'tools/mosaic', label: 'Mosaic rhymes', sub: true },
+  { id: 'tools/meter', label: 'Meter', sub: true },
+  { id: 'tools/alliteration', label: 'Alliteration', sub: true },
+  { id: 'tools/palette', label: 'Sound palette', sub: true },
+  { id: 'tools/ladder', label: 'Word ladder', sub: true },
+  { id: 'tools/inflect', label: 'Inflector', sub: true },
   { todo: 'Letter-to-sound, scansion', ms: 'M7', sub: true },
   { head: 'Write' },
   { id: 'workbench', label: 'Workbench' },
@@ -35,7 +52,7 @@ const NAV = [
 
 const ROUTES = {
   '': args => home.render(args),
-  tools: ([tool = 'word', ...rest]) => (tool === 'word' ? word.render(rest) : planned('tools')),
+  tools: ([tool = 'word', ...rest]) => (Object.hasOwn(TOOLS, tool) ? TOOLS[tool].render(rest) : planned('tools')),
   workbench: args => workbench.render(args),
   poems: () => planned('poems'),
   stories: () => planned('stories'),
@@ -51,12 +68,16 @@ function parse() {
 }
 
 function renderNav(active) {
-  document.getElementById('nav').replaceChildren(...NAV.map(n => {
+  const nav = document.getElementById('nav');
+  nav.replaceChildren(...NAV.map(n => {
     if (n.head) return h('div', { class: 'navhead' }, n.head);
     if (n.todo) return h('span', { class: `todo${n.sub ? ' sub' : ''}` }, n.todo, ' ', h('small', {}, `(${n.ms})`));
     const on = n.id === active || (n.id && active.startsWith(n.id + '/'));
     return h('a', { href: `#/${n.id}`, class: `${n.sub ? 'sub ' : ''}${on ? 'active' : ''}`, 'aria-current': on ? 'page' : null }, n.label);
   }));
+  // on phones the nav is a sideways strip: bring the current page into view
+  const on = nav.querySelector('.active');
+  if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
 }
 
 let cleanup = null;

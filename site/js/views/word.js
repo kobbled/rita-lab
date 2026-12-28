@@ -1,6 +1,7 @@
 // Tools → Word: the v0 playground's word lookup, plus WordNet senses from wordtools.
 import { h, route } from '../lib/dom.js';
 import { api, wordToolsUrl } from '../lib/api.js';
+import { alsoTry } from '../lib/toolkit.js';
 
 const wordLinks = words => (words.length
   ? h('span', { class: 'words' }, words.map(w => h('a', { href: route('tools', 'word', w) }, w)))
@@ -71,6 +72,7 @@ export async function render([raw = 'light']) {
     h('h1', {}, 'Word'),
     h('p', { class: 'lede' }, 'Sound and sense for any word. Try an invented one, like “glimmerous”.'),
     form,
+    w ? alsoTry(w, 'word') : null,
     w ? await lexiconPanel(w) : null,
     w ? wordnetPanel(w) : null,
   );

@@ -15,6 +15,7 @@ export const CHEATS = [
 
   { group: 'Transforms', title: 'Built-in transforms', code: '[owl].art() · [wolf].s() · [hello world].ucf() · [loud].uc() · [hi].qq()', note: 'art, s/pluralize, ucf/cap, uc, qq. Chain them: [owl].s().uc()' },
   { group: 'Transforms', title: 'Lab: rhyme and sound', code: 'the [night].rhyme() and the [night].slant(), a [soft].allit() [sea]', note: 'Lab transforms work on the last word. See the Transforms tab.' },
+  { group: 'Transforms', title: 'Lab: sound palettes and mosaics', code: 'a [nn].soft() and a [jj].harsh() [nn].dark(); [orange].mosaic()', note: '.soft() .harsh() .dark() .bright() pick words by sound. .eye(), .asson() and .mosaic() give eye rhymes, assonance and two-word rhymes.' },
   { group: 'Transforms', title: 'Lab: meter and syllables', code: 'I [vb].iamb() the [jj].dactyl() [nn].trochee()', note: 'Give a part-of-speech tag (nn vb jj rb, or nns vbd vbg…) or a word.' },
   { group: 'Transforms', title: 'Lab: meaning (WordNet)', code: 'the [dark].syn() [night].syn(), never [light].ant()', note: 'Needs wordtools. Looked up, then re-run with the same seed.' },
   { group: 'Transforms', title: 'Lab: verb forms', code: 'the river [drift].past(), the birds [sing].ing(), she [rise].third()', note: '.past() .third() .ing() .pp() .plural() .a()' },

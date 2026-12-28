@@ -11,11 +11,18 @@ site/
   index.html            shell: header, sidebar, <main id="view">
   css/lab.css           light/dark tokens and shared components
   js/app.js             hash router (#/tools/word/light, #/workbench, #/library ...)
+  js/tools/             search tools (M6), one module per page: #/tools/<tool>/<args>
   js/lib/               dom helpers, localStorage, seed bar, output panel,
                         favourites, Markdown export, wordtools client
   js/views/             one module per page; render(args) -> { el, title, cleanup?, mounted? }
   js/lib/riscript.js    run grammars/scripts (seeded, multi-pass), analysis, JSON <-> script
   js/lib/transforms.js  lab transforms registered with RiTa.addTransform
+  js/lib/sound.js       sound index over RiTa's lexicon, near-rhyme scoring, palettes
+  js/lib/mosaic.js      two-word rhyme search
+  js/lib/phrases.js     alliteration/assonance phrases from a tag pattern
+  js/lib/ladder.js      one-letter neighbours, anagrams, word ladders
+  js/lib/morph.js       verb and noun forms
+  js/lib/toolkit.js     shared widgets: word lists, filters, click mode, draft pad
   js/lib/pools.js       word pools -> RiScript context
   js/lib/library.js     grammar library (localStorage + wordtools /api/library)
   js/lib/cheatsheet.js  tested RiScript examples
@@ -25,13 +32,30 @@ deploy/Caddyfile.snippet   how Caddy serves it
 deploy.sh               make wikipi pull the pushed commit (see below)
 ```
 
+## Search tools (M6)
+
+| Page | Does |
+|---|---|
+| `#/tools/rhymes/light` | Perfect, slant (scored 0–100) and eye rhymes, with part-of-speech, syllable and stress filters. Merges RiTa's lexicon with CMUdict |
+| `#/tools/meaning/night/fear` | Words that rhyme with one word and are near another in WordNet. Needs wordtools |
+| `#/tools/mosaic/orange` | Two-word rhymes for a word or phrase of 2+ syllables |
+| `#/tools/meter/01/night` | Words with a stress pattern (`01`, `x/`, `da DUM`), optionally rhyming |
+| `#/tools/alliteration/silver` | Seeded phrases from a pattern (`the jj nn vbz`): same first letter, same stressed sound, or same stressed vowel |
+| `#/tools/palette/soft` | Words rich in soft, harsh, dark, bright or chosen sounds (`palette/sh-l-m`) |
+| `#/tools/ladder/cold/warm` | One-letter changes, anagrams, near spellings, shortest ladder between two words |
+| `#/tools/inflect/sing%20wolf` | Verb and noun forms, copied singly, as `[a \| b]` choices, or as grammar rules |
+
+A click on a word copies it, looks it up, or adds it to a **draft pad** that follows you between tools (kept in `localStorage`).
+
+Slant scores come from phoneme features (vowel height and backness; consonant manner, place and voicing). `js/lib/sound.js` and wordtools' `app/near.py` hold the same model, so keep their numbers in step. The lab uses wordtools' larger CMUdict list when it's online and its own index otherwise.
+
 ## Workbench (M5)
 
 `#/workbench` is a RiScript editor:
 
 - **Two modes:** Grammar (a JSON object of rules, expanded from `start`) and Script (plain RiScript with `$name=[…]` lines). Switching converts between them.
 - **Runs** ×1–250 with unique and sort options. **Trace** shows how the first result was built; the **Rules** tab flags undefined names and rules that `start` never reaches.
-- **Lab transforms** (`js/lib/transforms.js`): `.rhyme() .slant() .allit()`, meter (`.iamb() .trochee() .dactyl() .anapest() .amphibrach() .spondee() .mono()`), syllables (`.syl1()`–`.syl4()`, `.word()`), WordNet (`.syn() .ant() .broader() .narrower()`, via wordtools `/api/related`) and verb forms (`.past() .third() .ing() .pp() .plural() .a()`). They act on the last word of their input. WordNet misses are fetched between passes and the run repeats with the same seed, so results stay reproducible.
+- **Lab transforms** (`js/lib/transforms.js`): `.rhyme() .slant() .allit() .eye() .asson() .mosaic()`, sound palettes (`.soft() .harsh() .dark() .bright()`), meter (`.iamb() .trochee() .dactyl() .anapest() .amphibrach() .spondee() .mono()`), syllables (`.syl1()`–`.syl4()`, `.word()`), WordNet (`.syn() .ant() .broader() .narrower()`, via wordtools `/api/related`) and verb forms (`.past() .third() .ing() .pp() .plural() .a()`). They act on the last word of their input. WordNet misses are fetched between passes and the run repeats with the same seed, so results stay reproducible.
 - **Word pools** (`site/pools/*.txt`, listed in `pools/index.json`): `bird: @birds` or `color: red, amber` in the Pools tab gives `$bird`, `$color`.
 - **Library:** saved grammars go to this browser and to wikipi (wordtools `/api/library`, files in `/srv/apps/wordtools/library`, included in the nightly backup), so every device sees them. Newest `updated` wins. Import/export as JSON.
 - **Cheat sheet:** examples tested against RiTa 4.1.0, including what doesn't work in this version (comparison gates like `$lt`, transform arguments, gating a dynamic `$variable`).
@@ -64,7 +88,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell) and M5 (RiScript workbench) are done; M6 is the writer's search tools.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench) and M6 (search tools) are done; M7 is the letter-to-sound and scansion lab.
 
 ## Licences
 
