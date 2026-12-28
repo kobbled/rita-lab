@@ -13,6 +13,7 @@ site/
   js/app.js             hash router (#/tools/word/light, #/workbench, #/library ...)
   js/tools/             search, sound and scansion tools (M6, M7), one module per page: #/tools/<tool>/<args>
   js/poems/             the Poems page (M10): #/poems/<mode>/<form>
+  js/gen/song.js        songs for the Lyrics page: #/poems/lyric/<shape>
   js/gen/engine-poem.js poem engine: fills a mode's lines to fit a form
   js/pools/             word pools: browse, one list, builder (M9)
   js/corpora/           texts, Markov generator, next word, concordance, name forge (M8)
@@ -164,6 +165,14 @@ A mode's `cut` section has its own `plans`, `rules` and `soften` that use those 
 
 A mode's `kinds` says what its pools hold, so your words know where to go: `noun`, `being`, `place`, `adj` (before a noun), `pred` (after "is"), `mod` (other words that can stand before a noun), `alone` (verbs like sleep) and `acts` (verbs like carry). Your words never go in pools that aren't listed.
 
+**Lyrics (M10.10).** `#/poems/lyric/full` writes songs. The page is `js/poems/song.js`, the song engine `js/gen/song.js`, and the words and lines are in `generators/poem/lyric.json`.
+
+- **Shapes:** verse/chorus/bridge, verse and chorus, chorus first, with a pre-chorus, or three verses. The chorus and pre-chorus are written once and come back word for word.
+- **Hook:** yours or a written one. It starts the chorus, ends it, or both, and gives the song its title. If your hook has too few rhymes to end the chorus, it starts it instead, and the note says so.
+- **Lines:** verse, chorus and bridge each take a target as in the Lyric fitter: syllables (`8 6 8 6`, 4 to 11 a line, up to 8 lines) or a stress grid (`x X x X | x X x`). Plain counts get a steady beat that ends strong. Lines of 6 to 8 syllables have the most to choose from.
+- **Moods:** heartbreak, love, road, city, home. Each has its own words and its own rules, named `verse1_road` and so on. `verse1` is one line and `verse2` two that belong together; the same goes for `chorus`, `pre` and `bridge`.
+- **Rhyme words** come in three pools: `end` (after "the"), `cend` (after "a", "my", "one more") and `mend` (no article: rain, gold, tears).
+
 **Refrain forms.** The villanelle, pantoum and ghazal are written in one go, because their lines depend on each other.
 
 - **Villanelle:** `refrains` marks the lines that repeat (`1` and `2`). The engine writes each once and copies it.
@@ -213,7 +222,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups and your own words; the other modes and lyric mode are next.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words and lyric mode; visual and ekphrastic poems are next.
 
 ## Licences
 

@@ -50,8 +50,9 @@ export function beatsFor({ meter, feet }) {
   throw new Error(`The engine doesn’t know the meter “${meter}”.`);
 }
 
-/** What a form asks of a line: [{ n, beats?, weight }]. A line is { syllables }, { min, max } or { meter, feet }. */
+/** What a form asks of a line: [{ n, beats?, weight }]. A line is { syllables }, { min, max }, { meter, feet } or { beats: '0101' }. */
 function targets(line) {
+  if (line.beats) return [{ beats: line.beats, n: line.beats.length, weight: 1 }];
   if (line.meter) return beatsFor(line).map(b => ({ ...b, n: b.beats.length }));
   if (line.syllables) return [{ n: line.syllables, weight: 1 }];
   return Array.from({ length: line.max - line.min + 1 }, (_, i) => ({ n: line.min + i, weight: 1 }));
@@ -60,7 +61,7 @@ function targets(line) {
 // ---------- words ----------
 
 /** { text, base, kinds, words, key, ... } for a word or phrase, or null if a part of it has no sound. */
-function measureWord(text, base = text) {
+export function measureWord(text, base = text) {
   const parts = wordsOf(text);
   const kinds = [];
   const letters = [];
@@ -247,7 +248,7 @@ function bySound(list) {
 }
 
 /** A whole number from 0 to n - 1. (RiTa.random(n) can give fractions.) */
-const below = n => Math.floor(RiTa.random() * n);
+export const below = n => Math.floor(RiTa.random() * n);
 
 /** Pick from [value, weight] pairs with RiTa's random numbers. */
 function weighted(pairs) {
@@ -272,7 +273,7 @@ function fit(kinds, beats, i) {
  * Fill one line. state: { used: Set, bound: {name: word} }. rule(word) says if a last word is allowed.
  * Returns { text, n, end, picks } or null if the wording can't fit.
  */
-function fillLine(writer, { items, gaps }, line, state, allowed) {
+export function fillLine(writer, { items, gaps }, line, state, allowed) {
   if (!items.length) return null;
   writer.fills += 1;
   const own = new Set(items.filter(it => it.word).map(it => it.word.toLowerCase()));
@@ -379,7 +380,7 @@ function canEnd(writer, items, state, { letter }) {
 
 /** Different-sounding partners a word has among the endings, up to need. */
 const partners = new WeakMap(); // endings -> word and need -> answer
-function hasPartners(word, endings, need) {
+export function hasPartners(word, endings, need) {
   if (!partners.has(endings)) partners.set(endings, new Map());
   const known = partners.get(endings);
   const id = `${word.key}|${word.sound}|${word.end.stressedOnset}|${need}`;
@@ -453,11 +454,12 @@ function layout(form, stanzas) {
 }
 
 /**
- * One go at a stanza. before: what the stanza ahead of it used, so the two don't repeat each other.
+ * One go at a stanza. before: what the stanza ahead of it used, so the two don't repeat each other;
+ * rhymes: ends of lines already written that these must rhyme with, by letter.
  * mine: { words, todo } if some of your own words (by number) have to go in this stanza.
  * Returns { lines, used, said, bound, placed } or null.
  */
-function tryStanza(writer, form, rows, before, isLast, slant, mine) {
+export function tryStanza(writer, form, rows, before, isLast, slant, mine) {
   const { mode } = writer;
   const soft = mode.soften || {};
   const parts = partsOf(form, form.chain ? 1 + Math.max(...rows.map(r => r.stanza)) + (form.chain === 'pantoum' ? 1 : 0) : 1);
@@ -466,12 +468,12 @@ function tryStanza(writer, form, rows, before, isLast, slant, mine) {
   const need = new Map();
   for (const r of rows) if (r.letter) need.set(r.letter, (need.get(r.letter) ?? -1) + 1);
 
-  let state = { used: before.used, bound: before.bound, said: before.said, lines: [], rhymes: {}, yours: mine?.words };
+  let state = { used: before.used, bound: before.bound, said: before.said, lines: [], rhymes: { ...before.rhymes }, yours: mine?.words };
   // spread your words over the stanza; one that doesn't fit where it was meant to go moves on to the next rule
   const plan = mine && mine.todo.map(w => [w, below(units.length)]);
   let placed = new Set();
   const trail = []; // the way each rule was entered, to step back to
-  const linked = !!(form.refrains || form.chain);
+  const linked = !!(form.refrains || form.chain || form.linked);
   let steps = linked ? STEPS_BACK : 0;
   for (let u = 0; u < units.length; u++) {
     trail[u] = { state, placed: new Set(placed) };
@@ -480,7 +482,7 @@ function tryStanza(writer, form, rows, before, isLast, slant, mine) {
     const want = plan ? plan.filter(([w, at]) => at <= u && !placed.has(w)).map(p => p[0]) : [];
     const extra = want.length * PLACE_TRIES; // tries spent on your words, asking for one fewer each time round
     for (let i = -extra; i < UNIT_TRIES && !done; i++) {
-      if (!wordings || i % (i < 0 ? 3 : WORDINGS) === 0) wordings = RiTa.random(writer.stock(units[u]));
+      if (!wordings || i % (i < 0 ? 3 : WORDINGS) === 0) wordings = RiTa.random(writer.stock(units[u], state.lines.length));
       let texts = RiTa.random(wordings);
       const now = i < 0 ? some(want, Math.ceil(-i / PLACE_TRIES)) : [];
       const at = state.lines.length;
@@ -551,7 +553,8 @@ function placeAll(writer, texts, now, words, bound) {
   return out;
 }
 
-function endingsFor(writer, form) {
+export function endingsFor(writer, form) {
+  if (form.units) return endingsOf(writer, form.units);
   const soft = writer.mode.soften || {};
   const units = [...new Set(partsOf(form).flatMap(p => writer.mode.plans[p]).flat().flatMap(u => [u, soft[u] || u]))];
   return endingsOf(writer, units);
@@ -585,6 +588,16 @@ function layOut(lines, rows, form) {
 /** Can this mode write this form? */
 export const canWrite = (mode, form) => partsOf(form).every(p => mode.plans[p]);
 
+/** Pick the variables you left open (season, mood). Returns them all. */
+export function settle(writer, seed, vars) {
+  RiTa.randomSeed(seed);
+  for (const [k, v] of Object.entries(writer.mode.vars || {})) {
+    const roll = RiTa.random(v.values); // always roll, so choosing the season it picked gives the same poem
+    writer.vars[k] = v.values.includes(vars[k]) ? vars[k] : roll;
+  }
+  return { ...writer.vars };
+}
+
 /**
  * Write one poem. vars: { season: 'autumn' }; anything left out is picked at random.
  * words: your own, from readWords(); as many as fit go in, and missed lists the rest.
@@ -592,12 +605,7 @@ export const canWrite = (mode, form) => partsOf(form).every(p => mode.plans[p]);
  */
 export function makePoem(writer, form, { seed, vars = {}, stanzas = 1, slant = false, words = [] }) {
   if (!canWrite(writer.mode, form)) throw new Error(`${writer.mode.title} can’t write a ${form.title.toLowerCase()} yet.`);
-  RiTa.randomSeed(seed);
-  for (const [k, v] of Object.entries(writer.mode.vars || {})) {
-    const roll = RiTa.random(v.values); // always roll, so choosing the season it picked gives the same poem
-    writer.vars[k] = v.values.includes(vars[k]) ? vars[k] : roll;
-  }
-  const chosen = { ...writer.vars };
+  const chosen = settle(writer, seed, vars);
   endingsFor(writer, form); // fills the stock, which uses its own seed, so get it out of the way first
   RiTa.randomSeed(seed);
   const echoes = !!(form.refrains || form.chain); // written in one go, since its lines repeat all through it

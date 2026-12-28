@@ -18,7 +18,9 @@ function grid(text) {
 export function parseTarget(text) {
   const out = [];
   for (const part of String(text).split(/[|,;\n]/).map(p => p.trim()).filter(Boolean)) {
-    const isGrid = !/[2-9]/.test(part) && (/^0/.test(part) || /[xX/]|d(a|um)/i.test(part) || /^[01]{3,}$/.test(part.replace(/\s/g, '')));
+    // "10 10 10 10" and "11 10 11 10" are syllable counts, though 1s and 0s could be a grid too
+    const counts = /^1[01](\s+1[01])+$/.test(part);
+    const isGrid = !counts && !/[2-9]/.test(part) && (/^0/.test(part) || /[xX/]|d(a|um)/i.test(part) || /^[01]{3,}$/.test(part.replace(/\s/g, '')));
     if (isGrid) {
       const beats = grid(part);
       if (!beats) return null;
