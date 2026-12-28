@@ -65,7 +65,7 @@ export function chorusRows(n, at) {
 const SMALL = new Set('a an the and but or nor for of on in to at by with from'.split(' '));
 export const titleOf = hook => hook.replace(/[.,;:!]+$/, '').split(' ').map((w, i, all) => (i && i < all.length - 1 && SMALL.has(w.toLowerCase()) ? w.toLowerCase() : w.replace(/[a-z]/i, c => c.toUpperCase()))).join(' ');
 /** Lyrics have a capital on each line and no stops at the ends. */
-const tidy = s => s.replace(/[.,;:]+$/, '').replace(/^[^a-z]*[a-z]/i, c => c.toUpperCase()).replace(/(^|[^A-Za-z'’])i(?=$|[^A-Za-z])/g, '$1I');
+export const tidy = s => s.replace(/[.,;:]+$/, '').replace(/^[^a-z]*[a-z]/i, c => c.toUpperCase()).replace(/(^|[^A-Za-z'’])i(?=$|[^A-Za-z])/g, '$1I');
 
 /** Read a hook you typed: { text, n, beats, end } or null if part of it has no sound. */
 export function readHook(text) {

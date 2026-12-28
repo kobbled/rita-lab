@@ -169,6 +169,7 @@ A mode's `kinds` says what its pools hold, so your words know where to go: `noun
 
 - **Shapes:** verse/chorus/bridge, verse and chorus, chorus first, with a pre-chorus, or three verses. The chorus and pre-chorus are written once and come back word for word.
 - **Hook:** yours or a written one. It starts the chorus, ends it, or both, and gives the song its title. If your hook has too few rhymes to end the chorus, it starts it instead, and the note says so.
+- **Suggest hooks:** say what the hook is about, and a sound to rhyme with if you like, and tap one of the lines. The words come from Rhymes that mean (`js/lib/meaning.js`, so this needs wordtools); `js/gen/hooks.js` puts them at the end of the mode's hook lines and of `idea_noun`, `idea_verb` and `idea_adj`, which suit any noun, verb or adjective.
 - **Lines:** verse, chorus and bridge each take a target as in the Lyric fitter: syllables (`8 6 8 6`, 4 to 11 a line, up to 8 lines) or a stress grid (`x X x X | x X x`). Plain counts get a steady beat that ends strong. Lines of 6 to 8 syllables have the most to choose from.
 - **Moods:** heartbreak, love, road, city, home. Each has its own words and its own rules, named `verse1_road` and so on. `verse1` is one line and `verse2` two that belong together; the same goes for `chorus`, `pre` and `bridge`.
 - **Rhyme words** come in three pools: `end` (after "the"), `cend` (after "a", "my", "one more") and `mend` (no article: rain, gold, tears).

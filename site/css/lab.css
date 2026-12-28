@@ -244,6 +244,7 @@ input[type=range] { padding: 0; border: 0; background: none; accent-color: var(-
 textarea.paste { min-height: 130px; font: 15px/1.5 Georgia, "Iowan Old Style", serif; }
 pre.peek { white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.5 Georgia, "Iowan Old Style", serif; max-height: 320px; overflow: auto; margin: 8px 0; }
 details summary { cursor: pointer; color: var(--accent); padding: 6px 0; }
+.hookideas { margin-bottom: 14px; }
 .result .note { color: var(--muted); font-size: 12px; margin-right: auto; padding-left: 8px; align-self: center; }
 a.word { background: var(--chip); color: var(--chip-fg); border: 1px solid transparent; border-radius: 999px; padding: 3px 11px; min-height: 32px; display: inline-flex; gap: 5px; align-items: center; text-decoration: none; }
 a.word:hover, a.word:focus-visible { border-color: var(--accent); }
