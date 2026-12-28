@@ -1,0 +1,51 @@
+# Household objects
+apron
+ashtray
+bathrobe
+bookshelf
+breadboard
+button
+calendar
+casserole
+chipped mug
+clothesline
+cookbook
+couch
+crossword
+cupboard
+curtain
+doorbell
+drawer
+dresser
+driveway
+fridge magnet
+garage
+grocery list
+hallway
+hearing aid
+kettle
+kitchen table
+lamp
+lawn mower
+laundry basket
+mailbox
+mirror
+napkin
+pantry
+photo album
+piano
+pill bottle
+porch
+quilt
+radio
+recipe
+screen door
+sink
+spare key
+spare room
+suitcase
+teapot
+toothbrush
+wardrobe
+wedding dress
+windowsill

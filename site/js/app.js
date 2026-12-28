@@ -4,6 +4,7 @@
 //                         sound, scansion, fitter
 //   #/workbench            RiScript workbench
 //   #/corpora/<page>/<args>  texts, generate, next, concordance, names (M8)
+//   #/pools/theme/<id>, #/pools/list/<list>, #/pools/build   word pools (M9)
 //   #/poems #/stories      planned
 //   #/library              saved grammars and favourites
 import { h } from './lib/dom.js';
@@ -28,6 +29,9 @@ import * as generate from './corpora/generate.js';
 import * as next from './corpora/next.js';
 import * as concordance from './corpora/concordance.js';
 import * as names from './corpora/names.js';
+import * as poolBrowse from './pools/browse.js';
+import * as poolList from './pools/list.js';
+import * as poolBuild from './pools/build.js';
 import * as workbench from './views/workbench.js';
 import * as library from './views/library.js';
 import { planned } from './views/planned.js';
@@ -56,6 +60,8 @@ const NAV = [
   { id: 'tools/fitter', label: 'Lyric fitter', sub: true },
   { head: 'Write' },
   { id: 'workbench', label: 'Workbench' },
+  { id: 'pools', label: 'Word pools' },
+  { id: 'pools/build', label: 'Pool builder', sub: true },
   { id: 'poems', label: 'Poems' },
   { id: 'stories', label: 'Stories' },
   { head: 'Corpora' },
@@ -75,6 +81,13 @@ const ROUTES = {
   poems: () => planned('poems'),
   stories: () => planned('stories'),
   corpora: ([page = 'texts', ...rest]) => (Object.hasOwn(CORPORA, page) ? CORPORA[page].render(rest) : h('p', {}, 'No such page. ', h('a', { href: '#/corpora' }, 'Corpora'))),
+  pools: ([page = 'theme', ...rest]) => {
+    if (page === 'theme') return poolBrowse.render(rest);
+    if (page === 'list') return poolList.render(rest);
+    if (page === 'build') return poolBuild.render();
+    if (page === 'edit') return poolBuild.render(['edit', ...rest]);
+    return h('p', {}, 'No such page. ', h('a', { href: '#/pools' }, 'Word pools'));
+  },
   library: args => library.render(args),
 };
 
@@ -90,7 +103,7 @@ function renderNav(active) {
   nav.replaceChildren(...NAV.map(n => {
     if (n.head) return h('div', { class: 'navhead' }, n.head);
     if (n.todo) return h('span', { class: `todo${n.sub ? ' sub' : ''}` }, n.todo, ' ', h('small', {}, `(${n.ms})`));
-    const on = n.id === active || (n.id && active.startsWith(n.id + '/'));
+    const on = n.id === active;
     return h('a', { href: `#/${n.id}`, class: `${n.sub ? 'sub ' : ''}${on ? 'active' : ''}`, 'aria-current': on ? 'page' : null }, n.label);
   }));
   // on phones the nav is a sideways strip: bring the current page into view
@@ -102,7 +115,7 @@ let cleanup = null;
 async function navigate() {
   const { section, args } = parse();
   const view = ROUTES[section] || (() => h('p', {}, 'Not found. ', h('a', { href: '#/' }, 'Home')));
-  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section === 'corpora' ? `corpora/${args[0] || 'texts'}` : section);
+  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section === 'corpora' ? `corpora/${args[0] || 'texts'}` : section === 'pools' && ['build', 'edit'].includes(args[0]) ? 'pools/build' : section);
 
   if (typeof cleanup === 'function') cleanup();
   releaseSeedBars();

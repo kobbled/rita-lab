@@ -1,0 +1,33 @@
+# Rome: people
+actor
+architect
+augur
+baker
+barber
+centurion
+charioteer
+consul
+emperor
+engineer
+freedman
+general
+gladiator
+governor
+innkeeper
+legionary
+matron
+merchant
+moneylender
+orator
+philosopher
+physician
+plebeian
+poet
+praetorian
+senator
+slave
+soothsayer
+tax collector
+tribune
+vestal
+veteran

@@ -1,0 +1,54 @@
+# Fantasy people
+apothecary
+archer
+assassin
+bard
+beggar
+blacksmith
+bounty hunter
+cartographer
+chieftain
+cleric
+court jester
+cultist
+druid
+exile
+falconer
+gravedigger
+guard captain
+healer
+herald
+hermit
+hunter
+innkeeper
+king
+knight
+mercenary
+merchant
+minstrel
+monk
+necromancer
+oracle
+outlaw
+paladin
+pilgrim
+prince
+queen
+ranger
+scholar
+scribe
+seer
+shepherd
+smuggler
+sorcerer
+spy
+squire
+stable boy
+steward
+swordsman
+thief
+usurper
+warlock
+warrior
+witch
+wizard

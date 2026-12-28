@@ -1,0 +1,54 @@
+# Mismatched things
+accordion
+anvil
+aquarium
+armchair
+avalanche
+bathtub
+birdcage
+bishop
+bowler hat
+cathedral
+chandelier
+chess piece
+clock
+cloud
+compass
+dentist
+doorknob
+egg
+elevator
+escalator
+eyeball
+fishbone
+giraffe
+glove
+grand piano
+keyhole
+ladder
+lobster
+locomotive
+mannequin
+metronome
+milk tooth
+mirror
+moustache
+octopus
+onion
+parachute
+pocket watch
+postage stamp
+sewing machine
+spoon
+staircase
+suitcase
+tax inspector
+teacup
+telephone
+thimble
+tuba
+typewriter
+umbrella
+violin
+wardrobe
+zipper

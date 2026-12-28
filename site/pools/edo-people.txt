@@ -1,0 +1,33 @@
+# Edo Japan: people
+actor
+apprentice
+archer
+courtesan
+daimyo
+farmer
+firefighter
+fishmonger
+gambler
+geisha
+innkeeper
+kimono maker
+lantern maker
+magistrate
+monk
+moneylender
+ninja
+nun
+palanquin bearer
+peddler
+poet
+potter
+puppeteer
+ronin
+sake brewer
+samurai
+shogun
+storyteller
+swordsmith
+tea master
+woodblock printer
+wrestler

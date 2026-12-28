@@ -1,0 +1,36 @@
+# Ruins
+abbey
+arch
+archway
+battlement
+broken column
+broken stair
+buttress
+castle
+chapel
+cloister
+colonnade
+column
+crypt
+empty hall
+epitaph
+fallen tower
+fortress
+fragment
+grave
+headstone
+inscription
+monument
+nave
+pedestal
+pillar
+rampart
+relic
+ruin
+sepulcher
+shipwreck
+statue
+temple
+tomb
+tower
+vault

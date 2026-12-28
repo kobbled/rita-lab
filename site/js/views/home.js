@@ -19,8 +19,10 @@ const SECTIONS = [
   { href: '#/corpora/concordance', title: 'Concordance', ms: 'M8', done: true, text: 'How a text uses a word: every line it’s in, and the company it keeps.' },
   { href: '#/corpora/names', title: 'Name forge', ms: 'M8', done: true, text: 'Invent sayable names for people, places and companies.' },
   { href: '#/workbench', title: 'Workbench', ms: 'M5', done: true, text: 'Write, debug and save RiScript grammars: trace, cheat sheet, word pools and transforms for rhyme, meter and meaning.' },
+  { href: '#/pools', title: 'Word pools', ms: 'M9', done: true, text: 'Themed word lists, from nature to cyberpunk. Check, trim and add to them.' },
+  { href: '#/pools/build', title: 'Pool builder', ms: 'M9', done: true, text: 'Make your own list from WordNet meanings, sounds and typed words.' },
   { href: '#/library', title: 'Library', ms: 'M4', done: true, text: 'Your starred results. Copy or download them as Markdown for the vault.' },
-  { href: '#/poems', title: 'Poems', ms: 'M9–M10', text: 'Nature, mystic, romantic, surrealist, visual and ekphrastic modes in forms from haiku to sonnet.' },
+  { href: '#/poems', title: 'Poems', ms: 'M10', text: 'Nature, mystic, romantic, surrealist, visual and ekphrastic modes in forms from haiku to sonnet.' },
   { href: '#/stories', title: 'Stories', ms: 'M11–M12', text: 'Premises, characters, scenes; literary, contemporary, historical, SF; TTRPG kits.' },
 ];
 

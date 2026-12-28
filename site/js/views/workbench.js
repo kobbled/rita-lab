@@ -9,7 +9,7 @@ import { nextSeed, seedBar } from '../lib/seed.js';
 import { outputPanel } from '../lib/output.js';
 import { run, analyze, jsonToScript, scriptToJson, LabError } from '../lib/riscript.js';
 import { LAB_TRANSFORMS, BUILTIN_TRANSFORMS } from '../lib/transforms.js';
-import { buildContext, poolIndex, poolNames } from '../lib/pools.js';
+import { allPools, buildContext, poolNames, poolVar } from '../lib/pools.js';
 import { CHEATS } from '../lib/cheatsheet.js';
 import * as lib from '../lib/library.js';
 
@@ -290,7 +290,7 @@ export function render(args = []) {
   const poolsBox = h('textarea', { spellcheck: 'false', class: 'pools', 'aria-label': 'Word pools', placeholder: 'color: crimson, amber, slate\nbird: @birds' });
   poolsBox.value = doc.pools || '';
   const poolInfo = h('div');
-  const poolFiles = h('div', { class: 'chips' });
+  const poolFiles = h('div');
   let poolTimer;
   poolsBox.addEventListener('input', () => { doc.pools = poolsBox.value; persist(); clearTimeout(poolTimer); poolTimer = setTimeout(() => { refreshPools(); refreshRules(); }, 400); });
   async function refreshPools() {
@@ -301,19 +301,26 @@ export function render(args = []) {
         h('td', {}, h('code', {}, `$${p.name}`)), h('td', { class: 'muted' }, `${p.count} words`), h('td', { class: 'small muted' }, `${p.sample.join(', ')}…`))))) : h('p', { class: 'empty' }, 'No pools yet.'),
     );
   }
-  poolIndex().then(idx => poolFiles.replaceChildren(...idx.pools.map(p => h('a', {
-    href: '#', title: `Add a pool that loads pools/${p.file}.txt`,
-    onclick: e => {
-      e.preventDefault();
-      const name = p.file.replace(/s$/, '').replace(/[^A-Za-z_]/g, '_');
-      poolsBox.value = `${poolsBox.value.replace(/\s*$/, '')}${poolsBox.value.trim() ? '\n' : ''}${name}: @${p.file}`;
-      poolsBox.dispatchEvent(new Event('input'));
-    },
-  }, `+ ${p.title}`))));
+  /** Add "bird: @birds" to the pools, unless a line already uses that list. */
+  function addPool(file) {
+    if (new RegExp(`@${file}\\s*(,|#|$)`, 'm').test(poolsBox.value)) { toast(`@${file} is already here`); return; }
+    const taken = new Set(poolNames(poolsBox.value));
+    let name = poolVar(file);
+    for (let i = 2; taken.has(name); i++) name = `${poolVar(file)}${i}`;
+    poolsBox.value = `${poolsBox.value.replace(/\s*$/, '')}${poolsBox.value.trim() ? '\n' : ''}${name}: @${file}`;
+    poolsBox.dispatchEvent(new Event('input'));
+    toast(`Added $${name}`);
+  }
+  allPools().then(({ themes, pools }) => {
+    const group = (title, list, open = false) => (list.length ? h('details', { open }, h('summary', {}, `${title} (${list.length})`),
+      h('div', { class: 'chips' }, list.map(p => h('a', { href: '#', title: `Add @${p.file}`, onclick: e => { e.preventDefault(); addPool(p.file); } }, `+ ${p.title}`)))) : '');
+    poolFiles.replaceChildren(group('Yours', pools.filter(p => p.own), true), ...themes.map(t => group(t.title, pools.filter(p => !p.own && p.theme === t.id))));
+  });
   const poolsTab = h('div', {},
-    h('p', { class: 'small muted', style: 'margin-top:0' }, 'Named word lists your grammar can use as ', h('code', {}, '$name'), '. One per line: ', h('code', {}, 'name: word, word'), ' or ', h('code', {}, 'name: @file'), '. Saved with the grammar.'),
+    h('p', { class: 'small muted', style: 'margin-top:0' }, 'Named word lists your grammar can use as ', h('code', {}, '$name'), '. One per line: ', h('code', {}, 'name: word, word'), ' or ', h('code', {}, 'name: @list'), '. Also ', h('code', {}, '@nature:nn'), ' (all of a theme’s nouns), ', h('code', {}, '@wordnet:bird.n.01'), ' and ', h('code', {}, '@search:pos=jj&stress=10'), '. Saved with the grammar.'),
     poolsBox,
-    h('h3', {}, 'Starter pools'), poolFiles,
+    h('h3', {}, 'Lists to add'), poolFiles,
+    h('p', { class: 'small muted' }, h('a', { href: '#/pools' }, 'Browse and edit the lists'), ' · ', h('a', { href: '#/pools/build' }, 'Build a new one')),
     h('h3', {}, 'Loaded'), poolInfo,
   );
 
@@ -416,6 +423,11 @@ export function render(args = []) {
       history.replaceState(null, '', '#/workbench');
       refreshList();
     });
+  }
+
+  // #/workbench/pool/<list> (from the word pool pages)
+  if (args[0] === 'pool' && args[1]) {
+    setTimeout(() => { addPool(args[1]); showTab('pools'); history.replaceState(null, '', '#/workbench'); });
   }
 
   const beforeUnload = e => { if (dirty() && doc.id) { e.preventDefault(); e.returnValue = ''; } };

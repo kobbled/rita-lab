@@ -1,0 +1,42 @@
+# Cyberpunk tech
+access code
+augment
+black market chip
+burner phone
+camera
+chrome arm
+cloaking field
+credit chip
+cyberdeck
+data shard
+data spike
+deepfake
+drone
+encryption key
+exosuit
+eye implant
+firewall
+hologram
+hoverbike
+implant
+jammer
+keycard
+memory chip
+motorcycle
+neural jack
+neural lace
+power cell
+proxy
+railgun
+scanner
+server
+smart gun
+stim
+stun baton
+surveillance drone
+taser
+terminal
+tracker
+trojan
+virus
+visor

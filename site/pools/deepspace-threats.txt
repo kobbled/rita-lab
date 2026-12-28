@@ -1,0 +1,47 @@
+# Sci-fi horror: threats
+alarm
+blackout
+boarding party
+breach
+carcass
+chemical leak
+chrysalis
+claw
+contagion
+corpse
+cracked visor
+distress call
+egg sac
+false reading
+fever
+fire
+fungus
+hallucination
+host
+hive
+infection
+larva
+leak
+lifeform
+malfunction
+missing crewman
+mutation
+nest
+outbreak
+override
+oxygen leak
+parasite
+predator
+quarantine
+radiation leak
+scream
+shadow
+signal
+silent beacon
+specimen
+spore
+stowaway
+swarm
+tremor
+unknown signal
+wound

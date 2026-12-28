@@ -1,0 +1,41 @@
+# Sci-fi horror: crew
+android
+biologist
+captain
+chaplain
+chemist
+colonist
+comms officer
+company agent
+contractor
+cook
+corporate lawyer
+cryo technician
+doctor
+drill operator
+electrician
+engineer
+executive
+first mate
+geologist
+janitor
+marine
+mechanic
+medic
+miner
+navigator
+new recruit
+pilot
+prisoner
+psychologist
+quartermaster
+radio operator
+salvager
+scientist
+security chief
+sole survivor
+stowaway
+surgeon
+technician
+warden
+welder

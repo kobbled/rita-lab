@@ -1,0 +1,42 @@
+# Cyberpunk places
+alley
+arcade
+arcology
+back room
+black clinic
+bridge
+bunker
+capsule hotel
+casino
+chop shop
+corporate tower
+data center
+dead mall
+dockyard
+elevator
+flooded street
+food stall
+freeway
+high-rise
+landfill
+loading dock
+megablock
+monorail
+neon district
+night market
+nightclub
+noodle bar
+parking garage
+pawnshop
+penthouse
+power plant
+rooftop
+safe house
+server room
+sewer
+skyway
+slum
+squat
+subway
+tenement
+warehouse

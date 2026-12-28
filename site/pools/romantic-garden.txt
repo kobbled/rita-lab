@@ -1,0 +1,36 @@
+# Gardens
+arbor
+balcony
+bench
+birdbath
+bower
+courtyard
+fountain
+garden
+garden wall
+gate
+greenhouse
+hedge
+honeysuckle
+iron gate
+ivy
+jasmine
+lawn
+lilac
+lily
+nightingale
+orchard
+path
+pavilion
+petal
+pond
+rose
+rosebush
+statue
+stone bench
+sundial
+terrace
+thorn
+trellis
+vine
+willow

@@ -1,0 +1,54 @@
+# Fantasy objects
+amulet
+armor
+arrow
+axe
+banner
+battle standard
+bow
+broadsword
+broken crown
+candle
+cauldron
+chalice
+cloak
+compass
+crossbow
+crown
+crystal
+crystal ball
+dagger
+drinking horn
+elixir
+enchanted mirror
+gauntlet
+gemstone
+grimoire
+harp
+helm
+holy relic
+horn
+idol
+key
+lantern
+locket
+lute
+map
+mask
+potion
+quill
+ring
+rune
+scepter
+scroll
+shield
+skeleton key
+spellbook
+staff
+sword
+talisman
+throne
+tome
+treasure chest
+wand
+warhammer

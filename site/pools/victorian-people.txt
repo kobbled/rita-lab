@@ -1,0 +1,37 @@
+# Victorian London: people
+actress
+banker
+barrister
+butler
+cabman
+chimney sweep
+clergyman
+clerk
+coachman
+coroner
+costermonger
+detective
+dockworker
+engineer
+factory girl
+flower seller
+footman
+governess
+housemaid
+inspector
+inventor
+lamplighter
+laundress
+matchgirl
+medium
+mudlark
+naturalist
+orphan
+pawnbroker
+photographer
+physician
+pickpocket
+scullery maid
+seamstress
+undertaker
+widow

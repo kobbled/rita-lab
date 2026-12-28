@@ -1,0 +1,40 @@
+# Rome: things and places
+amphitheater
+amphora
+aqueduct
+arena
+basilica
+bathhouse
+brazier
+catacomb
+chariot
+circus
+coin
+colonnade
+couch
+courtyard
+forum
+fresco
+garrison
+laurel wreath
+legion
+litter
+marketplace
+milestone
+mosaic
+oil lamp
+sandal
+scroll
+signet ring
+standard
+stylus
+sundial
+tavern
+temple
+tenement
+toga
+triumph
+tunic
+villa
+vineyard
+wax tablet

@@ -29,6 +29,7 @@ export const CHEATS = [
 
   { group: 'Grammar JSON', title: 'Rules object', code: '{\n  "start": "$greeting, $name.",\n  "greeting": "[Hello | Hi | Welcome]",\n  "#name": "[Ava | Bo]"\n}', mode: 'json', note: 'Keys are rule names, start is where expansion begins. A key starting with # is a static rule.' },
   { group: 'Grammar JSON', title: 'Pools', code: '$color $bird', note: 'Names from the Pools tab (e.g. "bird: @birds") work like rules.', pools: 'color: @colors\nbird: @birds' },
+  { group: 'Grammar JSON', title: 'Pools: themes, meanings and searches', code: 'the $adj $noun, the $gem', note: '@theme:pos uses all of a theme’s lists. @wordnet: takes words under one meaning (needs wordtools; add &rare for uncommon words, &depth=1 for direct kinds). @search: takes pos, stress, syl, like, sound and palette.', pools: 'adj: @search:pos=jj&palette=soft&syl=2\nnoun: @mystic:nn\ngem: @wordnet:gem.n.02' },
 
   { group: 'Doesn’t work in RiTa 4.1.0', works: false, title: 'Comparison gates', code: '{#hp=3}[ @{ $hp: { $lt: 5 } } wounded || fine ]', note: '$lt $gt $gte $lte $ne $in $nin $exists $or all evaluate as false. Use equality, regex, or word buckets.' },
   { group: 'Doesn’t work in RiTa 4.1.0', works: false, title: 'Transform arguments', code: '[la].echo(3)', note: 'Arguments are a parse error. The lab uses separate names instead (.syl2(), .iamb()…).' },

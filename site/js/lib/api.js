@@ -31,6 +31,9 @@ export const api = {
   define: word => get('define', { word }, 25000), // Wiktionary can be slow on a cold disk
   // rel: synonyms, antonyms, related, broader, narrower, sisters. depth 2-4 follows the relation further out
   related: (word, rel = 'synonyms', depth = 1) => get('related', depth > 1 ? { word, rel, depth } : { word, rel }, 20000),
+  // WordNet senses of a word, each with a root (tree.n.01), and every word under one root: {word, depth, main}
+  senses: word => get('senses', { word }),
+  branch: (root, depth = 12) => get('branch', { root, depth }, 30000),
   // Text of a Wikipedia article or Wiktionary entry. The Pi's disk can take 15 s to find a page the first time
   wiki: (title, book = 'wikipedia') => get('corpus/wiki', { title, book }, 90000),
   // Shared library (/srv/apps/wordtools/library on wikipi)

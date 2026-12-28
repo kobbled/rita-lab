@@ -1,0 +1,29 @@
+# Bronze Age: people
+bard
+boatbuilder
+bronzesmith
+captive
+charioteer
+chieftain
+farmer
+fisherman
+goatherd
+herder
+high priest
+king
+merchant
+midwife
+miner
+oarsman
+potter
+priestess
+queen
+scribe
+seafarer
+shepherd
+slave
+spearman
+stonecutter
+trader
+warrior
+weaver

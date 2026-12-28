@@ -1,0 +1,51 @@
+# Fantasy places
+abbey
+barrow
+battlefield
+bazaar
+bog
+bridge
+castle
+catacomb
+cave
+citadel
+city wall
+crossroads
+crypt
+dungeon
+enchanted wood
+fairy ring
+forge
+fortress
+garrison
+guildhall
+haunted mill
+hidden valley
+inn
+keep
+labyrinth
+library
+lighthouse
+marketplace
+marsh
+mine
+monastery
+moor
+mountain pass
+observatory
+palace
+ruin
+sanctuary
+sewer
+shrine
+standing stone
+tavern
+temple
+throne room
+tomb
+tower
+treasury
+tunnel
+village
+watchtower
+wizard's tower

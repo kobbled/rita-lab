@@ -1,0 +1,33 @@
+# Renaissance Italy: people
+ambassador
+apothecary
+apprentice
+architect
+assassin
+astronomer
+banker
+cardinal
+condottiere
+courtesan
+courtier
+duchess
+duke
+engraver
+friar
+glassblower
+goldsmith
+gondolier
+heretic
+humanist
+lute maker
+merchant
+notary
+painter
+patron
+plague doctor
+poet
+pope
+printer
+sculptor
+spy
+wool merchant

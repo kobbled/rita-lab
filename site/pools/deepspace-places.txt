@@ -1,0 +1,42 @@
+# Sci-fi horror: ship and station
+air duct
+airlock
+bridge
+brig
+cargo hold
+cold storage room
+colony
+command deck
+control room
+corridor
+crawlspace
+crew quarters
+cryo bay
+decontamination chamber
+derelict
+docking bay
+drill site
+engine room
+escape pod
+freight elevator
+galley
+hangar
+hull breach
+incinerator
+infirmary
+laboratory
+launch bay
+listening post
+maintenance shaft
+medical bay
+mess hall
+mine shaft
+morgue
+observation deck
+outpost
+quarantine ward
+reactor core
+server room
+shuttle
+storage locker
+ventilation shaft

@@ -1,0 +1,23 @@
+# Light and dark
+afterglow
+candlelight
+darkness
+daybreak
+daylight
+dusk
+firelight
+first light
+gloom
+lamplight
+light
+moonlight
+moonrise
+morning
+radiance
+shade
+shimmer
+starlight
+sunlight
+sunset
+sunshine
+twilight

@@ -1,0 +1,33 @@
+# Viking Age: people
+berserker
+blacksmith
+boatbuilder
+bondsman
+chieftain
+explorer
+farmer
+fisherman
+fur trader
+helmsman
+hostage
+housecarl
+hunter
+jarl
+king
+lawspeaker
+mercenary
+missionary
+navigator
+oarsman
+outlaw
+raider
+seeress
+settler
+shieldmaiden
+shipwright
+skald
+thrall
+trader
+warrior
+weaver
+widow

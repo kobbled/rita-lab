@@ -1,0 +1,48 @@
+# Cosmic horror: things
+altar
+appendage
+artifact
+astrolabe
+black mirror
+bone flute
+carving
+chant
+coffin
+cult
+cylinder
+diary
+dream
+effigy
+eldritch sign
+eye
+forbidden book
+formula
+fossil
+fragment
+idol
+incantation
+journal
+lantern
+ledger
+letter
+manuscript
+map
+mask
+meteorite
+monolith
+music box
+newspaper clipping
+obelisk
+photograph
+prophecy
+relic
+scripture
+sculpture
+sigil
+specimen
+star chart
+stone tablet
+telescope
+tentacle
+tome
+whisper

@@ -1,0 +1,45 @@
+# Cosmic horror: places
+abandoned church
+abyss
+asylum
+attic
+basalt temple
+bookshop
+boarding house
+burial ground
+cavern
+cellar
+coastal village
+crypt
+decaying port
+drowned city
+excavation
+fishing village
+frozen plain
+hidden stair
+hillside
+hospital ward
+island
+lighthouse
+locked room
+manor
+marsh
+mausoleum
+mine
+moor
+museum
+observatory
+ocean trench
+old mill
+quarry
+reef
+sanatorium
+sealed vault
+stone circle
+sunken city
+swamp
+tomb
+tunnel
+university library
+well
+wharf

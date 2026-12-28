@@ -1,0 +1,35 @@
+# Family and neighbours
+aunt
+bachelor
+brother-in-law
+carpenter
+caretaker
+cousin
+daughter
+divorcee
+dentist
+father
+godmother
+grandfather
+grandmother
+housekeeper
+landlady
+librarian
+lodger
+mother
+neighbor
+nephew
+nurse
+only child
+pastor
+piano teacher
+schoolteacher
+sister
+stepbrother
+stepmother
+tenant
+twin
+uncle
+widow
+widower
+younger son

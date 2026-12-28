@@ -1,0 +1,43 @@
+# City places and things
+airport
+alley
+apartment
+balcony
+basement flat
+bike lane
+bus stop
+cafe
+car park
+construction site
+convenience store
+courtyard
+crosswalk
+elevator
+fire escape
+food truck
+gym
+high-rise
+intersection
+laundromat
+lobby
+night bus
+office tower
+overpass
+park bench
+parking ticket
+pharmacy
+playground
+rooftop
+scooter
+shopping cart
+sidewalk
+station
+stairwell
+streetlight
+subway
+supermarket
+taxi
+traffic light
+underpass
+vending machine
+waiting room

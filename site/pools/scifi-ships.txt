@@ -1,0 +1,44 @@
+# Ships and stations
+airlock
+ansible
+ark
+beacon
+bridge
+bulkhead
+cargo bay
+colony ship
+cryopod
+docking ring
+drone
+engine room
+escape pod
+freighter
+fusion drive
+generation ship
+gunship
+habitat
+hangar
+heat shield
+hull
+hydroponics bay
+lander
+launchpad
+life support
+moon base
+navigation console
+observatory
+orbital station
+probe
+reactor
+rover
+satellite
+scout ship
+shipyard
+shuttle
+solar sail
+space elevator
+spacesuit
+starship
+thruster
+viewport
+warp drive

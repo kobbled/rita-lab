@@ -12,6 +12,7 @@ site/
   css/lab.css           light/dark tokens and shared components
   js/app.js             hash router (#/tools/word/light, #/workbench, #/library ...)
   js/tools/             search, sound and scansion tools (M6, M7), one module per page: #/tools/<tool>/<args>
+  js/pools/             word pools: browse, one list, builder (M9)
   js/corpora/           texts, Markov generator, next word, concordance, name forge (M8)
   js/lib/               dom helpers, localStorage, seed bar, output panel,
                         favourites, Markdown export, wordtools client
@@ -32,10 +33,12 @@ site/
   js/lib/ladder.js      one-letter neighbours, anagrams, word ladders
   js/lib/morph.js       verb and noun forms
   js/lib/toolkit.js     shared widgets: word lists, filters, click mode, draft pad
-  js/lib/pools.js       word pools -> RiScript context
-  js/lib/library.js     grammar library (localStorage + wordtools /api/library)
+  js/lib/pools.js       word pools: lists, your changes to them, and pools text -> RiScript context
+  js/lib/poolsources.js @wordnet: and @search: words for pools
+  js/lib/docs.js        documents kept in localStorage and wordtools /api/library (grammars, pools)
+  js/lib/library.js     grammar library, on top of docs.js
   js/lib/cheatsheet.js  tested RiScript examples
-  pools/                starter word lists
+  pools/                96 themed word lists + index.json
   corpora/              public-domain texts + index.json; names/ has the name forge's lists
   corpora/poets/        poems by others saved in the vault, one text per writer. Git-ignored
   corpora/own/          your own writing, made by own-corpora.py. Git-ignored: this repo is public
@@ -94,6 +97,30 @@ Added texts and built models live in IndexedDB, per browser and per address. Mod
 
 **A new name list** is a text file in `site/corpora/names/` with one name per line, plus a line in its `index.json`. Around 60 names or more work well.
 
+## Word pools (M9)
+
+| Page | What it does |
+| --- | --- |
+| `#/pools/theme/nature` | Every list in a theme: counts per part of speech, random samples |
+| `#/pools/list/nature-flora` | One list. Click a word to remove it, add words, see the ones worth a second look (unusual part of speech, guessed pronunciation) |
+| `#/pools/build` | Make a list from WordNet meanings, RiTa searches, typed words and other lists; filter, prune, save |
+
+There are 12 themes: nature, mystic, romantic, surreal, literary, contemporary, historical (nine eras), scifi, fantasy, cyberpunk, cosmic and deepspace (sci-fi horror).
+
+In a grammar's Pools tab, a line is `name: item, item`, where an item is:
+
+| Item | Means |
+| --- | --- |
+| `heron` | the word itself |
+| `@nature-flora` | a list, ready-made or yours |
+| `@nature:nn` | every list in a theme with that part of speech (`nn vb jj ph`) |
+| `@wordnet:bird.n.01` | common words under one WordNet sense. Add `&rare`, `&phrases`, `&main` (main meanings only) or `&depth=1`. Needs wordtools |
+| `@search:pos=jj&stress=10` | words from RiTa's lexicon by `pos stress syl like sound palette` |
+
+**Where changes go.** Lists you make, and your changes to ready-made ones, are documents of kind `pool` in wordtools' `/api/library` and in the browser. The files in `site/pools/` stay as shipped. A change applies to every grammar that uses the list, so an old seed can then give a different result.
+
+**Adding a ready-made list.** Put `<theme>-<name>.txt` in `site/pools/` (one entry per line, `#` for comments; the builder's *Download .txt* writes this format) and add a line to `index.json`. Use base forms for verbs and singulars for nouns. `noun` says whether entries take "a": `count`, `mass` or `mixed`.
+
 ## Workbench (M5)
 
 `#/workbench` is a RiScript editor:
@@ -101,7 +128,7 @@ Added texts and built models live in IndexedDB, per browser and per address. Mod
 - **Two modes:** Grammar (a JSON object of rules, expanded from `start`) and Script (plain RiScript with `$name=[…]` lines). Switching converts between them.
 - **Runs** ×1–250 with unique and sort options. **Trace** shows how the first result was built; the **Rules** tab flags undefined names and rules that `start` never reaches.
 - **Lab transforms** (`js/lib/transforms.js`): `.rhyme() .slant() .allit() .eye() .asson() .mosaic()`, sound palettes (`.soft() .harsh() .dark() .bright()`), meter (`.iamb() .trochee() .dactyl() .anapest() .amphibrach() .spondee() .mono()`), syllables (`.syl1()`–`.syl4()`, `.word()`), WordNet (`.syn() .ant() .broader() .narrower()`, via wordtools `/api/related`) and verb forms (`.past() .third() .ing() .pp() .plural() .a()`). They act on the last word of their input. WordNet misses are fetched between passes and the run repeats with the same seed, so results stay reproducible.
-- **Word pools** (`site/pools/*.txt`, listed in `pools/index.json`): `bird: @birds` or `color: red, amber` in the Pools tab gives `$bird`, `$color`.
+- **Word pools:** `bird: @birds` or `color: red, amber` in the Pools tab gives `$bird`, `$color`. See "Word pools" above.
 - **Library:** saved grammars go to this browser and to wikipi (wordtools `/api/library`, files in `/srv/apps/wordtools/library`, included in the nightly backup), so every device sees them. Newest `updated` wins. Import/export as JSON.
 - **Cheat sheet:** examples tested against RiTa 4.1.0, including what doesn't work in this version (comparison gates like `$lt`, transform arguments, gating a dynamic `$variable`).
 
@@ -133,7 +160,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion) and M8 (corpora and Markov) are done; M9 is word pools.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done; M10 is poem generators.
 
 ## Licences
 

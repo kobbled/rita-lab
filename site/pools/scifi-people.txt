@@ -1,0 +1,39 @@
+# Science fiction: people
+android
+archivist
+astronaut
+asteroid miner
+biologist
+captain
+castaway
+clone
+colonist
+cosmonaut
+cryptographer
+defector
+delegate
+diplomat
+engineer
+envoy
+exile
+first officer
+geneticist
+governor
+linguist
+mechanic
+medic
+navigator
+physicist
+pilot
+pioneer
+refugee
+robot repairer
+salvager
+scientist
+settler
+smuggler
+stowaway
+surveyor
+terraformer
+time traveler
+xenobiologist

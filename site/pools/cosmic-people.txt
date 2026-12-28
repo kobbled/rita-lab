@@ -1,0 +1,42 @@
+# Cosmic horror: people
+antiquarian
+archaeologist
+archivist
+astronomer
+bookseller
+coroner
+cultist
+curator
+deckhand
+detective
+doctor
+dreamer
+dying uncle
+fisherman
+folklorist
+gravedigger
+heir
+hermit
+high priest
+innkeeper
+inmate
+journalist
+librarian
+lighthouse keeper
+missing brother
+night watchman
+nurse
+occultist
+painter
+professor
+psychiatrist
+reclusive scholar
+sailor
+sculptor
+sea captain
+sole survivor
+stranger
+student
+surveyor
+translator
+violinist

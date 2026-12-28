@@ -1,0 +1,40 @@
+# Places between
+abyss
+altar
+bridge
+cave
+causeway
+cemetery
+chapel
+corridor
+crossroads
+crypt
+doorway
+ferry
+ford
+gate
+grotto
+grove
+harbor
+hermitage
+island
+ladder
+lighthouse
+mirror
+oracle
+passage
+pilgrim road
+ruined temple
+sanctuary
+shore
+shrine
+stairway
+standing stone
+temple
+threshold
+tomb
+tower
+tunnel
+veil
+well
+window

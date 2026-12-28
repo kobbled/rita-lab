@@ -1,0 +1,37 @@
+# Sacred geometry and signs
+arch
+axis
+circle
+cipher
+compass
+crescent
+cross
+cube
+diamond
+glyph
+helix
+hexagon
+knot
+labyrinth
+lattice
+mandala
+maze
+mosaic
+octagon
+pentagram
+pillar
+prism
+pyramid
+ring
+rune
+seal
+serpent
+seven-pointed star
+sigil
+spiral
+square
+star
+symbol
+threshold
+triangle
+wheel

@@ -1,0 +1,33 @@
+# Tang China: people
+abbot
+astronomer
+calligrapher
+camel driver
+concubine
+courier
+courtesan
+dancer
+emperor
+envoy
+eunuch
+examination candidate
+falconer
+farmer
+ferryman
+general
+herbalist
+imperial guard
+innkeeper
+lute player
+magistrate
+merchant
+monk
+nun
+painter
+papermaker
+poet
+polo player
+potter
+silk weaver
+swordsman
+tea merchant

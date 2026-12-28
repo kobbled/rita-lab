@@ -269,3 +269,19 @@ button.word.at { background: var(--accent); color: var(--accent-fg); }
   .name a { padding: 13px 0; }
   .fields { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
 }
+
+/* ---- word pools (M9) ---- */
+a.pill { color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; min-height: 34px; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+a.pill.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+a.pill small { opacity: .7; font-size: 11px; }
+.poolrow { border-top: 1px solid var(--line); padding: 9px 0; }
+.poolrow:first-child { border-top: 0; padding-top: 0; }
+.sample { font: 15px/1.5 Georgia, "Iowan Old Style", serif; color: var(--muted); }
+button.word.cut small[aria-hidden] { opacity: .45; }
+button.word.cut:hover, button.word.cut:focus-visible { border-color: var(--bad); }
+.segs.wrap { flex-wrap: wrap; }
+@media (max-width: 760px) {
+  a.pill { min-height: 44px; padding: 4px 14px; }
+  .poolrow .row a, .back a { display: inline-flex; align-items: center; min-height: 44px; }
+  .chips a { min-height: 40px; display: inline-flex; align-items: center; padding: 1px 13px; }
+}

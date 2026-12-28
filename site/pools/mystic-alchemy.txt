@@ -1,0 +1,31 @@
+# Alchemy: tools and substances
+alembic
+antimony
+cauldron
+copper
+crucible
+distillate
+elixir
+essence
+flask
+furnace
+gold
+lead
+mercury
+mortar
+philosopher's stone
+phosphorus
+potion
+quicksilver
+residue
+retort
+salt
+silver
+solvent
+sulfur
+tincture
+tin
+transmutation
+vapor
+vessel
+vitriol
