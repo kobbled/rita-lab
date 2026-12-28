@@ -13,7 +13,7 @@ import { KINDS, MOST_WORDS, readWords } from '../gen/yourwords.js';
 import { checkGuesses } from '../lib/lookup.js';
 import { wordsOf } from '../lib/scan.js';
 import { textInput } from '../lib/toolkit.js';
-import { canWrite, loadForms, loadMode, makePoem, prepare } from '../gen/engine-poem.js';
+import { canWrite, loadForms, loadMode, makePoem, prepare, stanzasOf } from '../gen/engine-poem.js';
 
 const COUNTS = [1, 3, 6, 12];
 const field = (label, control) => h('label', { class: 'field' }, h('span', {}, label), control);
@@ -32,7 +32,7 @@ function linesOf(poem) {
 
 export async function render([modeId, formId, textId] = []) {
   const [{ forms }, modes] = await Promise.all([loadForms(), fetch('generators/poem/index.json').then(r => r.json())]);
-  const set = { form: 'haiku', count: 3, stanzas: 1, slant: false, vars: {}, words: '', kinds: {}, ...load('poems', {}) };
+  const set = { form: 'haiku', count: 3, stanzas: 1, slant: false, vars: {}, words: '', kinds: {}, lengths: {}, ...load('poems', {}) };
   const id = modeId || modes[0].id;
   if (!modes.some(m => m.id === id)) return { title: 'Poems', el: h('p', {}, `There’s no poem mode called “${id}”. `, h('a', { href: '#/poems' }, 'Poems')) };
   const mode = await loadMode(id);
@@ -72,6 +72,8 @@ export async function render([modeId, formId, textId] = []) {
   const slantBox = h('input', { type: 'checkbox' });
   slantBox.checked = !!set.slant;
   const stanzaField = field('Stanzas', stanzaSel);
+  // chained forms keep their own length, so a long ghazal doesn't mean long ballads
+  const length = () => stanzasOf(form, form.chain ? set.lengths[form.id] : set.stanzas);
   const slantField = h('label', { class: 'check' }, slantBox, 'Allow slant rhymes');
   const about = h('p', { class: 'small muted' });
   const varSels = Object.entries(mode.vars || {}).map(([name, v]) => ({
@@ -99,7 +101,8 @@ export async function render([modeId, formId, textId] = []) {
   function keep() {
     set.form = form.id;
     set.count = Number(countSel.value);
-    if (form.stanzas) set.stanzas = Number(stanzaSel.value);
+    if (form.chain) set.lengths = { ...set.lengths, [form.id]: Number(stanzaSel.value) };
+    else if (form.stanzas) set.stanzas = Number(stanzaSel.value);
     set.slant = slantBox.checked;
     set.words = wordsBox.value.trim();
     set.kinds = Object.fromEntries(Object.entries(set.kinds).filter(([k]) => mine.some(w => w.text.toLowerCase() === k)));
@@ -111,7 +114,9 @@ export async function render([modeId, formId, textId] = []) {
     stanzaField.hidden = !form.stanzas;
     slantField.hidden = !form.scheme;
     for (const v of varSels) v.field.hidden = !!textSel?.value;
-    stanzaSel.replaceChildren(...options(Array.from({ length: form.stanzas || 1 }, (_, i) => [i + 1, i + 1]), Math.min(set.stanzas, form.stanzas || 1)));
+    stanzaField.firstChild.textContent = form.count || 'Stanzas';
+    const least = form.least || 1;
+    stanzaSel.replaceChildren(...options(Array.from({ length: (form.stanzas || 1) - least + 1 }, (_, i) => [i + least, i + least]), length()));
   }
 
   let run = 0;
@@ -131,14 +136,14 @@ export async function render([modeId, formId, textId] = []) {
       for (let i = 0; i < set.count; i++) {
         await new Promise(r => setTimeout(r)); // let the page repaint
         if (turn !== run) return;
-        const p = makePoem(writer, form, { seed: seed + i, vars: set.vars, stanzas: set.stanzas, slant: set.slant, words: mine });
+        const p = makePoem(writer, form, { seed: seed + i, vars: set.vars, stanzas: length(), slant: set.slant, words: mine });
         if (p) poems.push(p);
       }
       out.setGenerator(`${mode.title}: ${form.title}${text ? `, cut from ${text.name}` : ''}`);
       if (!poems.length) { out.error(text ? `Couldn’t make this form from ${text.name}. Try another seed, a shorter form or a longer text.` : 'No poem fit this form. Try another seed, or allow slant rhymes.'); return; }
       out.show(poems.map(p => p.text), {
         seed, seeds: poems.map(p => p.seed),
-        params: { mode: mode.id, form: form.id, ...(text ? { text: text.name } : set.vars), ...(form.stanzas && set.stanzas > 1 ? { stanzas: set.stanzas } : {}), ...(form.scheme && set.slant ? { slant: 'yes' } : {}), ...(mine.length ? { words: mine.map(w => w.text).join(', ') } : {}) },
+        params: { mode: mode.id, form: form.id, ...(text ? { text: text.name } : set.vars), ...(length() > 1 ? { stanzas: length() } : {}), ...(form.scheme && set.slant ? { slant: 'yes' } : {}), ...(mine.length ? { words: mine.map(w => w.text).join(', ') } : {}) },
         notes: poems.map(p => [text ? `cut from ${text.name}` : '', ...Object.values(p.vars), p.slant ? 'has slant rhymes' : '', p.missed.length ? `didn’t fit: ${p.missed.join(', ')}` : '', `seed ${p.seed}`].filter(Boolean).join(' · ')),
         extras: poems.map(linesOf),
       });

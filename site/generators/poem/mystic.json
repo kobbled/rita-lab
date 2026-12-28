@@ -9,6 +9,7 @@
     }
   },
   "pools": {
+    "end": "light, night, height, rite, flight, sight, knight, day, way, clay, ray, play, sway, sea, key, tree, plea, bee, knee, sky, eye, sigh, cry, lie, bay, spray, clay, decree, flea, lea, spy, fly, stone, bone, throne, tone, crone, moan, cone, loan, flame, name, shame, game, frame, claim, aim, ring, king, string, wing, spring, thing, sting, swing, air, prayer, stair, chair, snare, lair, bear, glare, year, seer, sphere, ear, fear, spear, tear, pier, sleep, deep, keep, leap, door, floor, shore, core, war, lore, hall, wall, fall, call, shawl, squall, well, bell, spell, shell, cell, knell, swell, veil, tale, grail, scale, trail, pail, vale, sail, wine, sign, shrine, line, vine, mine, face, grace, place, space, trace, lace, soul, whole, bowl, coal, scroll, toll, goal, wheel, seal, steel, meal, heel, gold, fold, cold, mold, rain, grain, pain, chain, lane, vein",
     "sky": "@mystic-heavens",
     "element": "@mystic-elements",
     "sign": "@mystic-geometry",
@@ -93,7 +94,7 @@
     "toy": "bean, bell, bone, bowl, broom, bun, cat, chair, cheese, clock, crow, crown, cup, door, dove, duck, frog, goat, goose, hat, hen, key, kite, lamp, loaf, map, pear, pie, plum, rope, rose, shoe, sign, snail, snake, spoon, stone, tree, wheel"
   },
   "kinds": {
-    "noun": ["thing", "sign", "element", "vessel", "dark", "lamp", "count", "toy", "coming", "body", "virtue"],
+    "noun": ["end", "thing", "sign", "element", "vessel", "dark", "lamp", "count", "toy", "coming", "body", "virtue"],
     "being": ["seeker"],
     "place": ["place", "liminal", "sky"],
     "adj": ["adj", "funny"],
@@ -102,7 +103,14 @@
     "alone": ["body_v", "rite_v"],
     "acts": ["act"]
   },
+  "radifs": ["again", "tonight", "in me", "at last", "unseen", "in you", "alone", "by night"],
   "plans": {
+    "villanelle": [["refrain", "echo", "refrain2", "echo", "long_vision", "long_vision", "echo", "echo", "echo", "long_vision", "echo", "echo", "echo"], ["refrain", "long_vision", "refrain2", "echo", "echo", "echo", "long_vision", "long_vision", "echo", "echo", "echo", "echo", "echo"]],
+    "pantoum": [["vision", "vision", "vision", "vision"]],
+    "pantoum_next": [["vision", "vision"], ["turn", "vision"]],
+    "ghazal": [["echo4", "echo4"]],
+    "ghazal_next": [["long_vision", "echo4"], ["refrain", "echo4"]],
+    "ghazal_end": [["refrain2", "echo4"]],
     "haiku": [
       ["haiku"]
     ],
@@ -165,6 +173,49 @@
     "long_reveal": "long_pair"
   },
   "rules": {
+    "refrain": [
+      "be still, and let the <thing> become the <end>,",
+      "what you have lost is hidden in the <end>,",
+      "there is no door except the <adj> <end>,",
+      "go down, go down, and open every <end>,",
+      "I was a <count> before I was the <end>,",
+      "the <dark> was always only one more <end>,",
+      "come in, come in. The <thing> is now the <end>,"
+    ],
+    "refrain2": [
+      "and no one comes back from the <adj> <end>,",
+      "and all I am is <element> and <end>,",
+      "and I am not the one who lit the <end>,",
+      "but say my name, and I will be the <end>,",
+      "and every <adj> <thing> becomes the <end>,",
+      "and we shall all be <look> within the <end>,"
+    ],
+    "echo": [
+      "a <adj> <seeker> <rite_v:s> before the <end>,",
+      "the <body> <body_v:s>, and no one knows the <end>,",
+      "I saw a <sign> of <element> on the <end>,",
+      "the <adj> <thing> is older than the <end>,",
+      "I drew a <sign> in <element> for the <end>,",
+      "<num> <seeker:pl> <rite_v> to [wake | praise | find | become] the <end>,",
+      "and in the <dark> there is a <adj> <end>,",
+      "the <thing> is only <element> and <end>,",
+      "I asked the <seeker>, who became the <end>,",
+      "the <lamp> is not the <lamp>. It is the <end>,"
+    ],
+    "echo4": [
+      "the <seeker> <rite_v:s> before the <end>,",
+      "the <body> <body_v:s> within the <end>,",
+      "I drew a <sign> to [find | wake | hold] the <end>,",
+      "the <thing> is older than the <end>,",
+      "and in the <dark> there is a <end>,",
+      "the <seeker> [was | became] the <adj> <end>,",
+      "I knew the <thing> within the <end>,",
+      "<num> <seeker:pl> [wake | guard | hear] the <adj> <end>,",
+      "there is no <adj> <end>,",
+      "I lit the <lamp> to find the <end>,",
+      "the <adj> <thing> [is | was] the <end>,",
+      "all night the <seeker> [kept | sang] the <end>,"
+    ],
     "at": "at | at | by | by | before | before | beyond | beneath | behind | within",
     "by_": "by | before | beside | behind | beyond",
     "haiku": [

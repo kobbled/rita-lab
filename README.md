@@ -127,7 +127,7 @@ In a grammar's Pools tab, a line is `name: item, item`, where an item is:
 
 ## Poems (M10)
 
-`#/poems/nature/haiku` writes poems in a mode and a form. Modes: **nature** (pick a season), **mystic** (invocation, vision, revelation; pick a path of light or shadow), **romantic** (storms, ruins, gardens, love letters; pick a subject: beloved, absence, sublime or ruins) and **surrealist** (impossible comparisons; pick a dream: house, sea, feast or machine). Forms: haiku, tanka, cinquain, couplet, quatrain (ABAB, AABB, ABBA), ballad stanza, limerick, ode stanza (romantic only so far), sonnet and free verse. Each poem has its own seed, which gives the same poem again as long as the word lists and rules haven't changed.
+`#/poems/nature/haiku` writes poems in a mode and a form. Modes: **nature** (pick a season), **mystic** (invocation, vision, revelation; pick a path of light or shadow), **romantic** (storms, ruins, gardens, love letters; pick a subject: beloved, absence, sublime or ruins) and **surrealist** (impossible comparisons; pick a dream: house, sea, feast or machine). Forms: haiku, tanka, cinquain, couplet, quatrain (ABAB, AABB, ABBA), ballad stanza, limerick, ode stanza (romantic only so far), sonnet, villanelle, pantoum, ghazal and free verse. Each poem has its own seed, which gives the same poem again as long as the word lists and rules haven't changed.
 
 RiScript decides what a line says; `js/gen/engine-poem.js` decides which words go in it:
 
@@ -163,6 +163,14 @@ A mode's `cut` section has its own `plans`, `rules` and `soften` that use those 
 **Your words.** Up to five words of yours go into every poem, in whatever form the line needs (forgive → forgives, forgiven). The page guesses what each one is (thing, person or animal, name, verb, adjective, adverb), and you can change it. A capital means a name. `js/gen/yourwords.js` finds the slots a word can take: "a" needs something you can count, a name takes the place of "the gate", and an adverb follows a verb. The engine spreads the words over the poem and tries again until they fit; any that don't are listed under the poem. With no words, seeds give the same poems as before.
 
 A mode's `kinds` says what its pools hold, so your words know where to go: `noun`, `being`, `place`, `adj` (before a noun), `pred` (after "is"), `mod` (other words that can stand before a noun), `alone` (verbs like sleep) and `acts` (verbs like carry). Your words never go in pools that aren't listed.
+
+**Refrain forms.** The villanelle, pantoum and ghazal are written in one go, because their lines depend on each other.
+
+- **Villanelle:** `refrains` marks the lines that repeat (`1` and `2`). The engine writes each once and copies it.
+- **Pantoum** (3–6 stanzas): lines 2 and 4 come back as 1 and 3 of the next stanza, and the last stanza ends on the first line. Plans: `pantoum` for the first stanza, `pantoum_next` for the new lines of each one after. The last stanza is all repeats.
+- **Ghazal** (3–7 couplets): the rhyme comes just before the refrain words, picked from the mode's `radifs`. Those are two syllables with the beat on the second ("again", "in vain"). Plans: `ghazal`, `ghazal_next`, `ghazal_end`.
+
+A villanelle needs seven words on one rhyme, so each mode has an `end` pool of words picked for their rhymes, and `echo` rules that end in it. If a line can't be finished, the engine steps back a few lines and picks again. Cut-ups can write these forms too, but a short text may not have enough rhymes.
 
 **Adding a form.** Add it to `site/generators/forms.json`; its `note` explains the fields.
 
@@ -205,7 +213,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, cut-ups and your own words; refrain forms, the other modes and lyric mode are next.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups and your own words; the other modes and lyric mode are next.
 
 ## Licences
 

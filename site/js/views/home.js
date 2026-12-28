@@ -22,7 +22,7 @@ const SECTIONS = [
   { href: '#/pools', title: 'Word pools', ms: 'M9', done: true, text: 'Themed word lists, from nature to cyberpunk. Check, trim and add to them.' },
   { href: '#/pools/build', title: 'Pool builder', ms: 'M9', done: true, text: 'Make your own list from WordNet meanings, sounds and typed words.' },
   { href: '#/library', title: 'Library', ms: 'M4', done: true, text: 'Your starred results. Copy or download them as Markdown for the vault.' },
-  { href: '#/poems', title: 'Poems', ms: 'M10', done: true, text: 'Nature, mystic, romantic and surrealist poems in forms from haiku to sonnet, with real rhyme and meter. Or cut up a text. More modes are coming.' },
+  { href: '#/poems', title: 'Poems', ms: 'M10', done: true, text: 'Nature, mystic, romantic and surrealist poems in forms from haiku to villanelle, with real rhyme and meter. Or cut up a text. More modes are coming.' },
   { href: '#/stories', title: 'Stories', ms: 'M11–M12', text: 'Premises, characters, scenes; literary, contemporary, historical, SF; TTRPG kits.' },
 ];
 

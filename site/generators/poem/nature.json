@@ -9,6 +9,7 @@
     }
   },
   "pools": {
+    "end": "light, night, height, flight, sight, kite, bite, day, way, clay, bay, spray, ray, hay, jay, sleigh, sea, tree, bee, lea, key, flea, scree, snow, glow, crow, doe, sloe, flow, sky, eye, fly, sigh, cry, rye, stone, bone, cone, tone, moan, rain, plain, grain, lane, vein, crane, chain, train, mane, spring, wing, ring, king, string, thing, sting, swing, air, hare, bear, lair, stair, pear, glare, prayer, deer, year, spear, ear, pier, weir, steer, sleep, sheep, deep, leap, keep, shore, oar, core, floor, door, roar, store, fall, wall, squall, call, hall, sprawl, crawl, hill, rill, mill, sill, chill, quill, krill, vale, trail, gale, whale, snail, quail, sail, rail, shell, well, bell, dell, swell, smell, spell, knell, pine, vine, line, shine, brine, mine, sign, lake, drake, snake, wake, ache, flake, cold, gold, fold, mold",
     "bird": "@birds",
     "tree": "alder, ash, aspen, birch, cedar, elm, hawthorn, hemlock, juniper, larch, oak, pine, rowan, spruce, willow, yew",
     "flower": {
@@ -151,7 +152,7 @@
     "state": "absurd, bad, bland, bleak, bright, clear, crude, dry, dull, frail, free, good, grand, gray, high, ill, late, long, loud, low, meek, odd, pale, plain, polite, poor, profound, proud, rich, round, rude, sad, severe, shrill, shy, sly, small, sore, sound, stale, still, strange, tall, unwell, vain, warm, weak, worn"
   },
   "kinds": {
-    "noun": ["thing", "flower", "tree", "light", "weather", "falling", "coming", "feeling", "kigo"],
+    "noun": ["end", "thing", "flower", "tree", "light", "weather", "falling", "coming", "feeling", "kigo"],
     "being": ["bird", "beast", "bug"],
     "place": ["place", "land", "water", "roof"],
     "adj": ["adj", "sadj", "trait", "funny"],
@@ -159,7 +160,14 @@
     "mod": ["season", "month", "time"],
     "alone": ["bird_v", "voice", "beast_v", "bug_v", "grow_v", "tree_v", "water_v", "weather_v", "light_v"]
   },
+  "radifs": ["again", "tonight", "at dusk", "at dawn", "alone", "at last", "till dawn", "for you"],
   "plans": {
+    "villanelle": [["refrain", "echo", "refrain2", "echo", "long_scene", "long_scene", "echo", "echo", "echo", "long_scene", "echo", "echo", "echo"], ["refrain", "long_scene", "refrain2", "echo", "echo", "echo", "long_scene", "long_scene", "echo", "echo", "echo", "echo", "echo"]],
+    "pantoum": [["scene", "scene", "scene", "scene"]],
+    "pantoum_next": [["scene", "scene"], ["turn", "scene"]],
+    "ghazal": [["echo4", "echo4"]],
+    "ghazal_next": [["long_scene", "echo4"], ["refrain", "echo4"]],
+    "ghazal_end": [["refrain2", "echo4"]],
     "haiku": [
       ["haiku"]
     ],
@@ -220,6 +228,46 @@
     "long_close2": "long_pair"
   },
   "rules": {
+    "refrain": [
+      "be quiet now, and listen to the <end>,",
+      "there is no <adj> road beyond the <end>,",
+      "go slowly, for the <thing> is like the <end>,",
+      "the <adj> <thing> will take you to the <end>,",
+      "all night the <adj> <weather> has kept the <end>,",
+      "come out and see how <look> it is, the <end>,",
+      "I left the <land>, but never left the <end>,",
+      "the <season> <light> is coming for the <end>,"
+    ],
+    "refrain2": [
+      "and still I love the <adj> and <adj> <end>,",
+      "and I must go beyond the <adj> <end>,",
+      "and no one has a better word for <end>,",
+      "and all the world is <look> beside the <end>,",
+      "but nothing lasts, not even <adj> <end>,",
+      "and I have only come to hear the <end>,"
+    ],
+    "echo": [
+      "a <trait> <bird> <bird_v:s> beside the <end>,",
+      "the <adj> <water> <water_v:s> beyond the <end>,",
+      "and <light> <light_v:s> above the <adj> <end>,",
+      "the <weather> <weather_v:s>, and with it goes the <end>,",
+      "a <trait> <beast> has [found | left | known] the <adj> <end>,",
+      "the <flower:pl> <grow_v>, and dream about the <end>,",
+      "the <thing> remembers nothing but the <end>,",
+      "and what the <thing> forgot, it told the <end>,",
+      "the <month> <thing> is [older | colder | nearer] than the <end>,",
+      "I ask the <tree:pl>. They answer with the <end>,"
+    ],
+    "echo4": [
+      "the <bird> <bird_v:s> beside the <end>,",
+      "the <water> <water_v:s> beyond the <end>,",
+      "and <light> <light_v:s> above the <end>,",
+      "the <thing> remembers all the <end>,",
+      "a <beast> has [found | left | known] the <adj> <end>,",
+      "I ask the <tree:pl> about the <end>,",
+      "the <weather> [carries | covers | follows] all the <end>,",
+      "and I have [heard | seen | lost] the <adj> <end>,"
+    ],
     "where": "above | across | along | beside | beside | beyond | beyond | behind | near | near | past | by",
     "over": "over | across | above | beyond | past",
     "and": "and | and | while | as",

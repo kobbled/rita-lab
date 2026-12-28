@@ -9,6 +9,7 @@
     }
   },
   "pools": {
+    "end": "light, night, sight, height, flight, blight, knight, day, way, clay, bay, ray, play, spray, sea, key, tree, plea, knee, sky, eye, sigh, cry, lie, stone, bone, throne, tone, moan, flame, name, shame, blame, game, heart, art, dart, part, start, chart, face, grace, place, lace, trace, vase, space, rain, pain, lane, plain, vein, chain, train, stain, shore, door, floor, core, war, moor, roar, air, hair, stair, prayer, chair, snare, glare, year, ear, fear, spear, tear, sphere, sleep, deep, keep, leap, hall, wall, fall, call, shawl, squall, bell, shell, spell, well, swell, knell, gold, cold, fold, hold, bed, thread, head, bread, dead, dread, tomb, gloom, bloom, room, loom, doom, veil, tale, gale, sail, trail, vow, brow, bough, wine, vine, line, shrine, sign, spring, ring, king, wing, string, thing",
     "feeling": "@feelings",
     "longing": "@romantic-longing",
     "body": "arm, breast, breath, brow, cheek, eye, face, hair, hand, heart, heartbeat, kiss, laughter, lip, mouth, name, palm, pulse, shadow, shoulder, sigh, silence, skin, sleep, smile, throat, touch, voice, wrist",
@@ -91,7 +92,7 @@
     "part": "@romantic-body"
   },
   "kinds": {
-    "noun": ["thing", "body", "part", "letter", "count", "mass", "longing", "storm", "power", "toy"],
+    "noun": ["end", "thing", "body", "part", "letter", "count", "mass", "longing", "storm", "power", "toy"],
     "being": ["lover"],
     "place": ["place", "garden", "vast", "ruin"],
     "adj": ["adj", "funny"],
@@ -99,7 +100,14 @@
     "alone": ["intrans", "storm_v", "vast_v", "garden_v"],
     "acts": ["trans"]
   },
+  "radifs": ["again", "tonight", "for you", "my love", "with you", "alone", "in vain", "too late"],
   "plans": {
+    "villanelle": [["refrain", "echo", "refrain2", "echo", "long_scene", "long_scene", "echo", "echo", "echo", "long_scene", "echo", "echo", "echo"], ["refrain", "long_scene", "refrain2", "echo", "echo", "echo", "long_scene", "long_scene", "echo", "echo", "echo", "echo", "echo"]],
+    "pantoum": [["scene", "scene", "scene", "scene"]],
+    "pantoum_next": [["scene", "scene"], ["turn", "scene"]],
+    "ghazal": [["echo4", "echo4"]],
+    "ghazal_next": [["long_scene", "echo4"], ["refrain", "echo4"]],
+    "ghazal_end": [["refrain2", "echo4"]],
     "haiku": [
       ["haiku"]
     ],
@@ -181,6 +189,45 @@
     "long_close2": "long_pair"
   },
   "rules": {
+    "refrain": [
+      "come back, come back across the <adj> <end>,",
+      "I love you as the <storm> loves the <end>,",
+      "do not forget the <adj> and <adj> <end>,",
+      "there is no <adj> word to name the <end>,",
+      "O <power>, you have left me with the <end>,",
+      "how long the night, how far away the <end>,",
+      "your <body> was the <adj> and <adj> <end>,"
+    ],
+    "refrain2": [
+      "and I am yours, and I am only <end>,",
+      "and still I keep the <adj> and <adj> <end>,",
+      "but you are gone, and gone is all the <end>,",
+      "and I will wait beside the <adj> <end>,",
+      "and all my <longing> is the <adj> <end>,",
+      "and every <adj> <ruin> knows the <end>,"
+    ],
+    "echo": [
+      "the <adj> <storm> <storm_v:s> upon the <end>,",
+      "I <trans> your <body> beside the <adj> <end>,",
+      "I [kept | burned | lost | found] your <letter>, and with it went the <end>,",
+      "how <look> the <thing>, how <look> and <look> the <end>,",
+      "my <longing> <vast_v:s> beyond the <adj> <end>,",
+      "your <body> is like the <adj> <end>,",
+      "the <garden> <garden_v:s>, and dreams about the <end>,",
+      "I <intrans> for you, and only for the <end>,",
+      "the <vast> has no <adj> word for <end>,",
+      "I gave you all the <thing> and all the <end>,"
+    ],
+    "echo4": [
+      "the <storm> <storm_v:s> upon the <end>,",
+      "I <trans> your <body> beside the <end>,",
+      "I [kept | burned | lost | found] your <letter> and the <end>,",
+      "my <longing> <vast_v:s> beyond the <end>,",
+      "your <body> is like the <adj> <end>,",
+      "I <trans> the <adj> <end>,",
+      "the <garden> <garden_v:s> beside the <end>,",
+      "I gave you all the <adj> <end>,"
+    ],
     "at": "by | by | before | beside | beside | beyond | beyond | above | near | along",
     "haiku": [
       "one <adj> <letter> — / [all night | at dawn | at dusk] the <garden> keeps / [your name to itself | what you didn't say | the shape of your hand]",

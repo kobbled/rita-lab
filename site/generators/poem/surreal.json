@@ -9,6 +9,7 @@
     }
   },
   "pools": {
+    "end": "light, night, kite, knight, fight, height, bite, day, tray, bay, clay, sleigh, way, play, sea, key, tree, bee, knee, flea, pea, tea, sky, eye, pie, fly, tie, lie, spy, stone, bone, throne, phone, loan, cone, tone, rain, train, brain, crane, grain, pane, chain, plane, lane, ring, king, string, wing, thing, swing, chair, stair, bear, hair, air, pear, hare, prayer, ear, deer, year, pier, beer, spear, door, floor, shore, oar, store, war, drawer, hall, wall, fall, ball, shawl, call, bell, shell, well, spell, smell, cell, bed, bread, head, thread, sled, shed, hat, cat, bat, mat, rat, gnat, spoon, moon, tune, prune, balloon, lagoon, snail, whale, tail, mail, scale, nail, wine, vine, line, sign, mine, shrine, face, lace, place, space, vase, case, soup, loop, hoop, soap, rope, hope, pope, coat, goat, boat, note, throat, moat, clock, sock, rock, lock, flock, cake, lake, snake, rake, steak",
     "object": "@surreal-nouns",
     "swap": "@surreal-swaps",
     "link": "according to the furniture, after the clocks melted, as if by appointment, as the ceiling recommends, because it was Tuesday, before anyone was born, by order of the moon, despite the arithmetic, every time a door forgets, in place of a face, in the language of spoons, instead of an answer, once the sea had left the room, provided no one is awake, since the stairs stopped, unless the mirror objects, until the wallpaper wakes, whenever the piano is hungry, where the floor used to be, while the soup considers, with the patience of teeth, without asking the river",
@@ -55,7 +56,7 @@
     "toy": "bean, bell, bone, bowl, broom, bun, cake, chair, cheese, clock, coat, crow, crumb, dove, duck, fork, frog, goat, goose, ham, hat, hen, key, kite, lamp, loaf, map, mouse, pea, pear, pie, plum, rope, shoe, snail, spoon, stone, toad, train, tree, vet, wheel, wig"
   },
   "kinds": {
-    "noun": ["object", "thing", "count", "body", "abst", "toy"],
+    "noun": ["end", "object", "thing", "count", "body", "abst", "toy"],
     "being": ["who"],
     "place": ["place"],
     "adj": ["swap", "funny"],
@@ -64,7 +65,14 @@
     "alone": ["intrans"],
     "acts": ["trans"]
   },
+  "radifs": ["again", "tonight", "on time", "in French", "by mail", "asleep", "at noon", "in hats", "on loan"],
   "plans": {
+    "villanelle": [["refrain", "echo", "refrain2", "echo", "long_scene", "long_scene", "echo", "echo", "echo", "long_scene", "echo", "echo", "echo"], ["refrain", "long_scene", "refrain2", "echo", "echo", "echo", "long_scene", "long_scene", "echo", "echo", "echo", "echo", "echo"]],
+    "pantoum": [["scene", "scene", "scene", "scene"]],
+    "pantoum_next": [["scene", "scene"], ["turn", "scene"]],
+    "ghazal": [["echo4", "echo4"]],
+    "ghazal_next": [["long_scene", "echo4"], ["refrain", "echo4"]],
+    "ghazal_end": [["refrain2", "echo4"]],
     "haiku": [
       ["haiku"]
     ],
@@ -127,6 +135,44 @@
     "long_reveal": "long_compare"
   },
   "rules": {
+    "refrain": [
+      "do not awake the <object> in the <end>,",
+      "the <object> knows exactly who is <end>,",
+      "it is not raining. It is only <end>,",
+      "there was a <swap> <object> in the <end>,",
+      "I never meant to <trans> the <swap> <end>,",
+      "my mother is a <object> and a <end>,",
+      "please tell the <who> the <thing> is now a <end>,"
+    ],
+    "refrain2": [
+      "and that is why I <trans> the <swap> <end>,",
+      "and no one asked the <object> for the <end>,",
+      "and by the time you read this, I am <end>,",
+      "but none of us could find the <swap> <end>,",
+      "and <num> <swap> <object:pl> own the <end>,",
+      "and I am still the <object> in the <end>,"
+    ],
+    "echo": [
+      "the <who> <trans:s> the <swap> and <swap> <end>,",
+      "a <swap> <object> <intrans:s> inside the <end>,",
+      "<num> <swap> <object:pl> <intrans> beneath the <end>,",
+      "my <body> <intrans:s>, and so does every <end>,",
+      "it [rains | snows] <swap> <object:pl> on the <end>,",
+      "I <trans> a <count>, and then I <trans> a <end>,",
+      "the <who> has <trans:pp> all my <thing> and <end>,",
+      "I found the <object>, but I lost the <end>,",
+      "the <who> who <trans:ed> my <body> is now a <end>,"
+    ],
+    "echo4": [
+      "the <who> <trans:s> the <swap> <end>,",
+      "a <object> <intrans:s> inside the <end>,",
+      "<num> <object:pl> <intrans> beneath the <end>,",
+      "my <body> <intrans:s> upon the <end>,",
+      "it [rains | snows] <object:pl> on the <end>,",
+      "I <trans> a <count>, I <trans> a <end>,",
+      "the <who> has <trans:pp> the <swap> <end>,",
+      "I lost the <object> and the <end>,"
+    ],
     "at": "in | in | inside | inside | behind | beneath | below | above | upon | beside | under",
     "haiku": [
       "the <object> [dreams | thinks] of / [one | a] <swap> <object>. Outside, / the <thing> <intrans:s>",
@@ -292,6 +338,12 @@
   },
   "cut": {
     "plans": {
+      "villanelle": [["cut1", "cut1", "cut1", "cut2", "cut1", "cut1", "cut2", "cut1", "cut1", "cut2"], ["cut1", "cut1", "cut1", "cut1", "cut1", "cut2", "cut2", "cut1", "cut1", "cut2"], ["cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1"]],
+      "pantoum": [["cut1", "cut1", "cut1", "cut1"], ["cut2", "cut2"]],
+      "pantoum_next": [["cut1", "cut1"], ["cut2"]],
+      "ghazal": [["cut1", "cut1"], ["cut2"]],
+      "ghazal_next": [["cut1", "cut1"], ["cut2"]],
+      "ghazal_end": [["cut2"], ["cut1", "cut_end"]],
       "haiku": [
         ["cut2", "cut1"],
         ["cut1", "cut2"]
