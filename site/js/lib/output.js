@@ -10,7 +10,7 @@ export function outputPanel({ generator, emptyText = 'Nothing generated yet.' } 
   const el = h('section', { class: 'card output' }, head, list);
   let current = { texts: [], seed: null };
 
-  function starButton(text, seed) {
+  function starButton(text, seed, fixed) {
     const b = h('button', { class: 'icon', type: 'button' });
     const paint = () => {
       const on = isFavourite(text, seed);
@@ -20,7 +20,7 @@ export function outputPanel({ generator, emptyText = 'Nothing generated yet.' } 
       b.setAttribute('aria-label', b.title);
     };
     b.addEventListener('click', () => {
-      toast(toggleFavourite({ text, seed, generator }) ? 'Added to favourites' : 'Removed from favourites');
+      toast(toggleFavourite({ text, seed, generator, fixed }) ? 'Added to favourites' : 'Removed from favourites');
       paint();
     });
     paint();
@@ -30,12 +30,13 @@ export function outputPanel({ generator, emptyText = 'Nothing generated yet.' } 
   /**
    * notes: one short remark per text, shown under it. seeds: each text's own seed, if they differ.
    * params: settings to record in the Markdown. extras: a node to show under each text.
+   * pictures: a node to show in place of each text, which is then its spaced-out plain version for copying.
    */
-  function show(texts, { seed, seeds = [], notes = [], params, extras = [] } = {}) {
+  function show(texts, { seed, seeds = [], notes = [], params, extras = [], pictures = [] } = {}) {
     current = { texts, seed };
     const meta = { generator, seed, params };
     const metaOf = i => ({ ...meta, seed: seeds[i] ?? seed });
-    const items = texts.map((text, i) => ({ text, seed: seeds[i] ?? seed, generator }));
+    const items = texts.map((text, i) => ({ text, seed: seeds[i] ?? seed, generator, fixed: !!pictures[i] }));
     head.replaceChildren(...[
       h('span', { class: 'meta' }, `${texts.length} result${texts.length === 1 ? '' : 's'} · seed ${seed}`),
       h('button', { class: 'ghost', type: 'button', onclick: () => copyWithToast(texts.join('\n\n'), 'Copied all') }, 'Copy all'),
@@ -44,12 +45,12 @@ export function outputPanel({ generator, emptyText = 'Nothing generated yet.' } 
       texts.length > 1 ? h('button', { class: 'linkish', type: 'button', title: 'Download as Markdown with frontmatter', onclick: () => download(`${fileStem()}.md`, toMarkdown(items, meta)) }, '.md') : null,
     ].filter(Boolean));
     list.replaceChildren(...texts.map((text, i) => h('div', { class: 'result' },
-      h('pre', {}, text),
+      pictures[i] ? h('div', { class: 'picture' }, pictures[i]) : h('pre', {}, text),
       h('div', { class: 'actions' },
         notes[i] ? h('span', { class: 'note' }, notes[i]) : null,
         h('button', { class: 'icon', type: 'button', title: 'Copy', onclick: () => copyWithToast(text) }, '⧉'),
-        h('button', { class: 'icon', type: 'button', title: 'Copy as Markdown', onclick: () => copyWithToast(toMarkdown([{ text }], metaOf(i)), 'Copied as Markdown') }, 'MD'),
-        starButton(text, seeds[i] ?? seed),
+        h('button', { class: 'icon', type: 'button', title: 'Copy as Markdown', onclick: () => copyWithToast(toMarkdown([{ text, fixed: !!pictures[i] }], metaOf(i)), 'Copied as Markdown') }, 'MD'),
+        starButton(text, seeds[i] ?? seed, !!pictures[i]),
       ),
       extras[i],
     )));

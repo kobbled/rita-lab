@@ -7,6 +7,7 @@
 //   #/pools/theme/<id>, #/pools/list/<list>, #/pools/build   word pools (M9)
 //   #/poems/<mode>/<form>  poem generators (M10)
 //   #/poems/lyric/<shape>  song lyrics (M10.10)
+//   #/poems/visual/<layout>  poems set out as pictures (M10.8)
 //   #/stories              planned
 //   #/library              saved grammars and favourites
 import { h } from './lib/dom.js';
@@ -67,6 +68,7 @@ const NAV = [
   { id: 'pools/build', label: 'Pool builder', sub: true },
   { id: 'poems', label: 'Poems' },
   { id: 'poems/lyric', label: 'Lyrics', sub: true },
+  { id: 'poems/visual', label: 'Visual', sub: true },
   { id: 'stories', label: 'Stories' },
   { head: 'Corpora' },
   { id: 'corpora/texts', label: 'Texts', sub: true },
@@ -119,7 +121,7 @@ let cleanup = null;
 async function navigate() {
   const { section, args } = parse();
   const view = ROUTES[section] || (() => h('p', {}, 'Not found. ', h('a', { href: '#/' }, 'Home')));
-  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section === 'corpora' ? `corpora/${args[0] || 'texts'}` : section === 'pools' && ['build', 'edit'].includes(args[0]) ? 'pools/build' : section === 'poems' && args[0] === 'lyric' ? 'poems/lyric' : section);
+  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section === 'corpora' ? `corpora/${args[0] || 'texts'}` : section === 'pools' && ['build', 'edit'].includes(args[0]) ? 'pools/build' : section === 'poems' && ['lyric', 'visual'].includes(args[0]) ? `poems/${args[0]}` : section);
 
   if (typeof cleanup === 'function') cleanup();
   releaseSeedBars();

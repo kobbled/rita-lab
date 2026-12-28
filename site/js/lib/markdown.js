@@ -4,7 +4,7 @@ import { today } from './dom.js';
 const yaml = v => (/^[\w .\-/]+$/.test(String(v)) ? String(v) : JSON.stringify(String(v)));
 
 /**
- * items: [{text, seed?, generator?}], meta: {generator, seed, params?}
+ * items: [{text, seed?, generator?, fixed?}] (fixed: spacing matters, so it goes in a code block), meta: {generator, seed, params?}
  * One item -> frontmatter + text. Several -> frontmatter + texts separated by "* * *".
  */
 export function toMarkdown(items, meta = {}) {
@@ -15,7 +15,7 @@ export function toMarkdown(items, meta = {}) {
   fm.push('---', '');
   const body = items.map(it => {
     const own = it.seed != null && it.seed !== meta.seed ? `\n\n<small>${it.generator || ''} · seed ${it.seed}</small>` : '';
-    return it.text.trim() + own;
+    return (it.fixed ? `\`\`\`\n${it.text.trimEnd()}\n\`\`\`` : it.text.trim()) + own;
   }).join('\n\n* * *\n\n');
   return fm.join('\n') + '\n' + body + '\n';
 }

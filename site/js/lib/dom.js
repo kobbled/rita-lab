@@ -45,9 +45,9 @@ export async function copyWithToast(text, what = 'Copied') {
   toast(await copyText(text) ? what : 'Copy failed. Select the text and copy it by hand');
 }
 
-/** Save text as a file (works over plain HTTP). */
+/** Save text, or a blob, as a file (works over plain HTTP). */
 export function download(filename, text, type = 'text/markdown') {
-  const url = URL.createObjectURL(new Blob([text], { type: `${type};charset=utf-8` }));
+  const url = URL.createObjectURL(text instanceof Blob ? text : new Blob([text], { type: `${type};charset=utf-8` }));
   const a = h('a', { href: url, download: filename });
   document.body.append(a);
   a.click();

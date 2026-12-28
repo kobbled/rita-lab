@@ -26,6 +26,7 @@ site/
   js/lib/moresounds.js  sounds for pool words RiTa's lexicon lacks (from CMUdict)
   js/lib/mosaic.js      two-word rhyme search
   js/lib/phrases.js     alliteration/assonance phrases from a tag pattern
+  js/lib/render.js      visual poems: staircase and scatter layouts, SVG and PNG
   js/lib/scan.js        scansion: syllable stress, feet, meter of a line and of a verse
   js/lib/fit.js         lyric fitter: targets, measuring a line, swap suggestions
   js/lib/pronounceable.js  how easy an invented word is to say (0-100)
@@ -174,6 +175,14 @@ A mode's `kinds` says what its pools hold, so your words know where to go: `noun
 - **Moods:** heartbreak, love, road, city, home. Each has its own words and its own rules, named `verse1_road` and so on. `verse1` is one line and `verse2` two that belong together; the same goes for `chorus`, `pre` and `bridge`.
 - **Rhyme words** come in three pools: `end` (after "the"), `cend` (after "a", "my", "one more") and `mend` (no article: rain, gold, tears).
 
+**Visual poems (M10.8a).** `#/poems/visual/stairs` and `/scatter` set a poem out as a picture: one written in any mode and form, or your own text (up to 300 words). The page is `js/poems/visual.js`; the layouts and drawing are in `js/lib/render.js`.
+
+- **Pieces:** words, phrases or whole lines move together. Phrases never end on a word like "the" or "of".
+- **Staircase:** going down, climbing, or there and back. A line of the poem is one flight.
+- **Scatter:** drifting keeps the reading order, blown apart doesn't. Pieces never overlap, even tilted. "Scatter again" goes to the next arrangement; the same seed and arrangement always give the same picture.
+- **Saving:** PNG or SVG, dark on light paper. Copying gives plain text spaced out to match, in a code block for Markdown so Obsidian keeps the gaps.
+- Letter widths are estimated and each piece is fitted to its estimate, so every device shows the same layout.
+
 **Refrain forms.** The villanelle, pantoum and ghazal are written in one go, because their lines depend on each other.
 
 - **Villanelle:** `refrains` marks the lines that repeat (`1` and `2`). The engine writes each once and copies it.
@@ -223,7 +232,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words and lyric mode; visual and ekphrastic poems are next.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode and visual layouts; shape poems, erasure and ekphrastic poems are next.
 
 ## Licences
 

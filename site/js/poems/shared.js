@@ -21,9 +21,12 @@ export function linesOf(poem) {
   return box;
 }
 
+/** Modes with a page of their own instead of forms. */
+export const OWN_PAGE = new Set(['lyric', 'visual']);
+
 /** Links to the other modes. A form is kept when the mode has it. */
 export const modePills = (modes, id, formId) => h('div', { class: 'row', role: 'group', style: 'margin-bottom:12px', 'aria-label': 'Mode' },
-  modes.map(m => h('a', { class: `pill${m.id === id ? ' on' : ''}`, 'aria-current': m.id === id ? 'page' : null, href: `#/poems/${m.id}${formId && m.id !== 'lyric' ? `/${formId}` : ''}` }, m.title)));
+  modes.map(m => h('a', { class: `pill${m.id === id ? ' on' : ''}`, 'aria-current': m.id === id ? 'page' : null, href: `#/poems/${m.id}${formId && !OWN_PAGE.has(m.id) ? `/${formId}` : ''}` }, m.title)));
 
 /**
  * The "Your words" box. set.words is what was typed, set.kinds the kinds you've corrected; onchange runs when either changes.

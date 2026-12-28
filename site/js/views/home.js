@@ -24,6 +24,7 @@ const SECTIONS = [
   { href: '#/library', title: 'Library', ms: 'M4', done: true, text: 'Your starred results. Copy or download them as Markdown for the vault.' },
   { href: '#/poems', title: 'Poems', ms: 'M10', done: true, text: 'Nature, mystic, romantic and surrealist poems in forms from haiku to villanelle, with real rhyme and meter. Or cut up a text. More modes are coming.' },
   { href: '#/poems/lyric', title: 'Lyrics', ms: 'M10', done: true, text: 'Songs with verses, a chorus built on a hook, and a bridge. Bring your own hook, and set the syllables to fit a tune.' },
+  { href: '#/poems/visual', title: 'Visual poems', ms: 'M10', done: true, text: 'Set a poem out as a staircase or scatter it across the page, then save it as a picture. Use a written one or your own.' },
   { href: '#/stories', title: 'Stories', ms: 'M11–M12', text: 'Premises, characters, scenes; literary, contemporary, historical, SF; TTRPG kits.' },
 ];
 
