@@ -21,6 +21,10 @@ site/
   js/stories/           the Stories pages (M11): whole stories, one kind of card, voice lines
   js/gen/engine-story.js  story engine: linked cards from shared facts, with locks and genres
   js/gen/voice.js       a character's lines: Markov, bent by a way of speaking
+  js/ttrpg/             the game table (M12): dice tables, their editor, NPC cards
+  js/gen/engine-table.js  dice tables: reading, rolling, checking, Markdown
+  js/gen/npc.js         NPC cards, line by line
+  js/lib/tables.js      sets of dice tables: ready-made and your own
   js/pools/             word pools: browse, one list, builder (M9)
   js/corpora/           texts, Markov generator, next word, concordance, name forge (M8)
   js/lib/               dom helpers, localStorage, seed bar, output panel,
@@ -47,7 +51,7 @@ site/
   js/lib/toolkit.js     shared widgets: word lists, filters, click mode, draft pad
   js/lib/pools.js       word pools: lists, your changes to them, and pools text -> RiScript context
   js/lib/poolsources.js @wordnet: and @search: words for pools
-  js/lib/docs.js        documents kept in localStorage and wordtools /api/library (grammars, pools)
+  js/lib/docs.js        documents kept in localStorage and wordtools /api/library (grammars, pools, dice tables)
   js/lib/library.js     grammar library, on top of docs.js
   js/lib/cheatsheet.js  tested RiScript examples
   generators/           poem forms (forms.json) and modes (poem/<mode>.json), as data
@@ -247,6 +251,33 @@ A genre is one file in `generators/story/`, listed in `index.json` and laid over
 
 **Locks.** A locked card holds every fact it was written from, so the cards that change still agree with it. Some cards come entirely from others (a mystery's clues from its culprit); re-rolling one says which card to re-roll instead. The main character's name and pronoun are yours to change even in locked cards. Once cards are locked or re-rolled one by one, the seed alone no longer brings the story back, and the Markdown says so.
 
+## Game table (M12)
+
+**Dice tables.** `#/ttrpg/tables` rolls on random tables that lead to other tables, and shows every die. Three sets for play are ready-made (a fantasy road, slow horror, any game), and a fourth holds the lines of the NPC cards. *Write your own* starts a new set or copies a ready-made one, and checks it as you type. The engine is `js/gen/engine-table.js`, and a set is a text file in `site/generators/ttrpg/tables/`, listed in `index.json`:
+
+```
+gate: Threat 0-6, start 0
+
+# Encounters (d12 + threat)
+1-3: {a @fantasy-people}, going the same way
+4-9 (threat 3+): {d4+1} {Beasts}, hungry {threat +1}
+
+# Beasts
+- wolves (x3)
+- wild pigs
+```
+
+- **Dice:** `d4` to `d100`, `2d6`, `d6 * 10`, `d66`, and a gate's name added on. Without dice or numbers, a die is chosen that gives every row its fair share; what's left over is rolled again.
+- **`{ }`:** another table (`{Beasts}`, `{a Beast}`, `{2 Beast}` for two different ones, `{=Beast}` for the one already rolled), dice, a gate's number, or a word pool (`{@fantasy-things}`). `[rain | hail]` picks one.
+- **Gates** are numbers kept during play, such as party level, threat or sanity. They open and close rows and move the dice. A single roll changes them by itself; a handful to choose from doesn't. The *Chance* column follows them.
+- A table can lead to itself ("roll twice"), but a row can't land on itself, and one result never takes more than 400 rolls.
+
+**Markdown.** *Copy as Markdown* gives the table and every table and word list it leads to, with `[[#heading]]` links, to roll with real dice. The headings are found in the note you paste into. The same Markdown can be pasted back into *Write your own*, and so can most `| d6 | … |` tables.
+
+Your own sets are saved like grammars, in this browser and on wikipi. That needs a wordtools that knows the kind `table`; an older one refuses, and the set stays in the browser.
+
+**NPCs.** `#/ttrpg/npc` writes somebody to meet, for fantasy, cyberpunk, cosmic horror, deep space or modern games: name, who they are, look, voice, want, secret, and how they stand with the party. Lock or re-roll any line; locked lines survive a change of setting. A group of 3–10 never shares a line. Names are forged from the name forge's lists, voices link to Voice lines, and the rest comes from `tables/people.txt` (half from anywhere, half from the setting). The settings are under `npcs` in `index.json`. The engine is `js/gen/npc.js`.
+
 ## Workbench (M5)
 
 `#/workbench` is a RiScript editor:
@@ -286,7 +317,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine and NPC cards.
 
 ## Licences
 

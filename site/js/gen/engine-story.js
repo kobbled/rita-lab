@@ -28,7 +28,7 @@ const tidy = s => s.replace(/\s+/g, ' ').replace(/ ([,.;:!?])/g, '$1').replace(/
   .replace(/(^|[.!?][”’]?\s+)([“‘]?)(\p{Ll})/gu, (_, a, q, c) => a + q + c.toUpperCase());
 
 /** A number from a seed and a name: every card and fact has random numbers of its own. */
-function mix(seed, name) {
+export function mix(seed, name) {
   let n = 2166136261 ^ seed;
   for (const c of name) n = Math.imul(n ^ c.codePointAt(0), 16777619);
   // stir well, so that seeds next to each other tell different stories

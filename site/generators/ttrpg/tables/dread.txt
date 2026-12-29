@@ -1,0 +1,84 @@
+gate: Sanity 0-10, start 8
+
+# Something’s wrong (d12)
+> Roll when it has been quiet for too long. The keeper rolls, and doesn’t explain.
+1-2: {In the room}
+3-4: {A sound}
+5: {In the room}. When anyone else looks, it isn’t so
+6: {Somebody}. {sanity -1}
+7: {The time}
+8: {A sound}. It stops when it’s mentioned {sanity -1}
+9: {On paper}
+10 (sanity 6+): For a moment, nothing at all is wrong. It’s a nice evening. Everyone notices.
+10 (sanity 5-): {The mind slips}
+11 (sanity 6+): {In the room}, and {A sound}
+11 (sanity 5-): {The thing itself} {sanity -1}
+12: {2 Something’s wrong} {sanity -1}
+
+# In the room
+- there’s one more chair than there was
+- all the pictures have been turned to the wall, neatly
+- the door’s on the other side
+- the mirror is a little slow
+- the wallpaper has a seam in it, and the seam is breathing
+- there’s a wet handprint on the inside of the window, with [six fingers | no palm | a ring on it]
+- the stairs go down one more step than they go up
+- the clock is running, and it has no hands
+- somebody has laid the table for {d4+4}, and all of the knives are on the left
+- {a @cosmic-things} is on the shelf, and it’s dusty, and it wasn’t there
+
+# A sound
+- somebody is moving furniture upstairs, in a house with no upstairs
+- a telephone, or a bell, two rooms further off than the house goes
+- your own voice, in the next room, being reasonable
+- a child is counting. It has got to {d100*10}
+- something large is being careful
+- dripping, in time with somebody’s pulse
+- a hymn, sung by people who’ve only had it described to them
+- all the dogs in the town, and then none of them
+
+# Somebody (d8)
+1: The {@cosmic-people} answers a question that nobody has asked yet
+2: The {@cosmic-people} hasn’t blinked since supper
+3: The {@cosmic-people} waves from the garden, and is also sitting next to you
+4: The {@cosmic-people} says goodnight to each of you by name, and to one more
+5: The {@cosmic-people} has the same scar as you. It’s a little fresher
+6: The {@cosmic-people} can’t remember any word for the sea
+7: The {@cosmic-people} died in the spring, and everybody’s too polite to say so
+8: The {@cosmic-people} is explaining something, very well, and the words have stopped being words
+
+# The time (d6)
+1: It’s twenty past three. It has been twenty past three for {d4+1} hours.
+2: The sun comes up. It’s the wrong way round, and no one outside looks surprised.
+3: You’ve just arrived. Your coats are dry, and the ash in the grate is yours.
+4: The newspaper has tomorrow’s date, and somebody has already done the crossword.
+5: Everybody’s watch has stopped, at a different time. In order, they make {a @cosmic-things}, if you join them up on a map.
+6: It’s your birthday. You’re almost sure that it’s your birthday.
+
+# On paper (d6)
+1: {a @cosmic-things}, drawn {2d10} times in the margin, by {a @cosmic-people}. It gets better.
+2: A letter in your own hand: [“Don’t let me in.” | “It’s all right. It doesn’t hurt.” | “Count the stairs.”]
+3: A photograph of this room, taken from the corner where there’s nobody standing. {sanity -1}
+4: A list of names. Yours is crossed out, and has been written in again.
+5: A page of sums that’s right, all the way down, until it isn’t numbers.
+6: A map of the house, and the house on the map is bigger.
+
+# The mind slips (d6)
+> For whoever has the least left. It passes, at {d6*10} minutes to the hour.
+1: You know what’s behind the door. You’d rather not say how.
+2: You laugh, once, and it isn’t your laugh. {sanity -1}
+3: You’ve been writing. You don’t know for how long. The word is [“under” | “soon” | your mother’s name].
+4: Everybody here is an actor. They’re very good.
+5: You can’t find the edge of your own hand. {sanity -1}
+6: It’s quite all right. You can see now that it was always quite all right. {sanity +1}
+
+# The thing itself (d8)
+> Never all of it. One thing, and then the light goes.
+1: An angle that has no business being indoors.
+2: A great many hands, folded, like somebody waiting for a train.
+3: A colour. People will ask you which one.
+4: It’s much further away than it looks, and it’s touching the glass.
+5: It has your {@cosmic-people}’s face, worn the way a hat’s worn.
+6: The hill gets up.
+7: It isn’t interested in you. That’s what you’ll dream about.
+8: There’s only the place where it was, and the floor there is {d4*100} years older. {sanity -d3}

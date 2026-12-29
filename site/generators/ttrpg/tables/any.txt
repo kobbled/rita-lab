@@ -1,0 +1,108 @@
+gate: Welcome 1-5, start 3
+gate: Odds 1-5, start 3
+
+# First reaction (2d6 + welcome)
+> How somebody takes the party, before anyone has said much. Welcome: 1 is a grudge, 3 is a stranger, 5 is a friend.
+3-4: Shuts the door, and there’s the sound of something heavy being moved behind it.
+5-6: Wants them gone, and says so, and says who to thank for it.
+7-8: Answers, but not the question. {Tell}
+9-10: Wary, and polite. Would trade a little for a little.
+11-12: Friendly enough, and curious. {Tell}
+13-14: Glad they’ve come. Has been hoping that somebody would.
+15-17: Far too glad. {Tell}
+
+# Tell (d12)
+> What gives them away.
+1: looks at the back door
+2: says “we”, and there’s only one of them
+3: has washed one hand
+4: laughs before the end of the joke
+5: knows a name that they haven’t been told
+6: never once asks what it’s about
+7: puts something in a drawer, without hurrying
+8: asks how many of you there are, and then counts
+9: speaks to the one who isn’t in charge
+10: is wearing somebody else’s shoes
+11: goes on tidying a tidy table
+12: thanks you, too early
+
+# Yes or no (d6 + odds)
+> Ask a question. Odds: 1 is hardly likely, 3 is even, 5 is nearly sure.
+2: No, and {Twist}.
+3-4: No.
+5-6: No, but {Mercy}.
+7-8: Yes, but {Twist}.
+9-10: Yes.
+11: Yes, and {Mercy}.
+
+# Twist (d10)
+1: somebody saw
+2: it’s already too late for one of them
+3: it’s the wrong one
+4: it makes a noise
+5: it’ll have to be paid for by tomorrow
+6: somebody else has just asked the same thing
+7: it can only be done once
+8: they’d have to leave something behind
+9: the person who helped is sorry now
+10: it’s nearer than they thought
+
+# Mercy (d8)
+1: there’s a way round
+2: somebody owes them a favour here
+3: nobody has noticed yet
+4: there’s one of them left over
+5: it’ll keep until morning
+6: a child knows the answer
+7: they have what they need already, and haven’t looked at it properly
+8: the other side is just as tired
+
+# What it cost (d8)
+> When a roll nearly works: it does, and this happens too.
+1: Something breaks. It wasn’t yours.
+2: It takes {d4+1} times as long, and somebody has been waiting.
+3: You drop {Pockets}.
+4: Now they know your name.
+5: You’re in the right place, and on the wrong side of it.
+6: Somebody has to be thanked, at length.
+7: It works so well that you’ll be asked to do it again.
+8: {2 What it cost}
+
+# Pockets (d66)
+> Roll two six-sided dice, and read them as tens and ones.
+11: a key with a paper label, and the label’s blank
+12: {2d6} teeth, all different
+13: a ticket for tomorrow
+14: half of a photograph, or a drawing
+15: a very small book of rules, with one crossed out
+16: string
+21: a list of names, the last two underlined
+22: somebody else’s glasses
+23: a button that matches nothing they’re wearing
+24: a love letter, corrected in red
+25: a bird’s egg, warm
+26: more money than you’d expect, folded very small
+31: a whistle that makes no sound
+32: a spare glove, for the left hand, and they’re wearing two
+33: a map of a room
+34: sand
+35: a receipt for {a @literary-home}
+36: a dead beetle in a good box
+41: {d6} dice, and one of them always comes up {d6}
+42: a child’s drawing of the party, quite recent
+43: a ring that’s been cut off
+44: a card with a time on it, and no place
+45: bread, wrapped in a page of somebody’s accounts
+46: a medal, and the pawn ticket for the same medal
+51: a small knife, very clean
+52: a candle end and {d4+1} matches
+53: a lock of hair with a number on it
+54: a note: [“Not him.” | “After dark.” | “Tell her yes.”]
+55: the same key, again, with no label
+56: a sweet, with some fluff on it
+61: a tin of ointment for a rash that isn’t from here
+62: a stone with a hole in it
+63: a bill, long overdue, for {d6*10} candles
+64: a wedding ring, and no mark on the finger
+65: a list of questions. You’re about to ask the third
+66: nothing at all, and they’re as surprised as you are

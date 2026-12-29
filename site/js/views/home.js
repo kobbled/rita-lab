@@ -28,6 +28,8 @@ const SECTIONS = [
   { href: '#/poems/erasure', title: 'Erasure poems', ms: 'M10', done: true, text: 'Black out a page of Blake, Shakespeare or your own text until a poem is left. Then tap words to change it.' },
   { href: '#/poems/ekphrastic', title: 'Ekphrastic poems', ms: 'M10', done: true, text: 'Pick a famous artwork, look one up on Wikipedia, or describe a picture. The poem looks at it, wonders what’s outside the frame, and talks to the artist.' },
   { href: '#/stories', title: 'Stories', ms: 'M11', done: true, text: 'A premise, its people and its beats as linked cards. Lock the ones you like and re-roll the rest. Everyday, literary, historical or science fiction, in three acts, as a mystery and more.' },
+  { href: '#/ttrpg/tables', title: 'Dice tables', ms: 'M12', done: true, text: 'Random tables for the game table, that lead to each other and change with the party’s level, the threat or their sanity. Write your own, and copy any of them as Markdown.' },
+  { href: '#/ttrpg/npc', title: 'NPCs', ms: 'M12', done: true, text: 'Somebody to meet: a name, a look, a voice, what they want, what they’re hiding, and what they think of the party. Lock a line and re-roll the rest.' },
 ];
 
 export function render() {

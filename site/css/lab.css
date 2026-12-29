@@ -320,3 +320,39 @@ button.word.cut:hover, button.word.cut:focus-visible { border-color: var(--bad);
 .storytitle { margin: 6px 0; }
 .storytitle h2 { font: 600 1.6rem/1.25 Georgia, "Iowan Old Style", serif; }
 @media (max-width: 480px) { .story dl.kv { grid-template-columns: 92px minmax(0, 1fr); } .story .hear a { padding: 13px 0; } }
+
+/* ---- game table (M12) ---- */
+table.dice td:first-child, table.dice th:first-child { width: 1%; }
+table.dice td:nth-child(2) { width: 100%; overflow-wrap: anywhere; }
+table.dice td:last-child, table.dice th:last-child { text-align: right; white-space: nowrap; }
+table.dice tr.closed td { opacity: .5; }
+table.dice tr.hit td { background: var(--chip); }
+table.dice td em { font-style: normal; color: var(--muted); }
+.stepper button { min-width: 38px; padding: 4px 10px; }
+.stepper input.num { flex: 1 1 40px; text-align: center; }
+textarea.paste.tall { min-height: 340px; font: 14px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; margin: 10px 0; }
+.problem { margin: 4px 0; }
+.problem .linkish { padding-left: 0; }
+.tryrow { border-top: 1px solid var(--line); padding: 8px 0; align-items: baseline; }
+.tryrow:first-child { border-top: 0; }
+.tryrow > span { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+dl.howto { margin: 8px 0 0; }
+dl.howto dt { margin-top: 10px; overflow-wrap: anywhere; }
+dl.howto dd { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.npcline { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; border-top: 1px solid var(--line); padding: 4px 0; }
+.npcline .what { color: var(--muted); font-size: 14px; }
+.npcline .said { font: 16px/1.45 Georgia, "Iowan Old Style", serif; overflow-wrap: anywhere; }
+.npcline.first .said { font-size: 1.5rem; font-weight: 600; }
+.npcline.kept { box-shadow: -4px 0 0 var(--card, transparent), -6px 0 0 var(--accent); }
+.npcline .acts { display: flex; }
+@media (max-width: 760px) {
+  .stepper button { min-width: 44px; }
+  table.dice td a { display: inline-block; padding: 12px 0; }
+  .npcline .said a { display: inline-block; padding: 13px 0; }
+}
+@media (max-width: 480px) {
+  .npcline { grid-template-columns: minmax(0, 1fr) auto; }
+  .npcline .what { grid-column: 1; grid-row: 1; font-size: 12px; padding-top: 4px; }
+  .npcline .said { grid-column: 1; grid-row: 2; padding-bottom: 6px; }
+  .npcline .acts { grid-column: 2; grid-row: 1 / span 2; }
+}

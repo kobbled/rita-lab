@@ -1,0 +1,208 @@
+{
+ "tables": [
+  {
+   "id": "road",
+   "title": "On the road",
+   "about": "A fantasy journey: encounters that get worse as the threat rises, weather, camps, and things left by the way."
+  },
+  {
+   "id": "dread",
+   "title": "Something’s wrong",
+   "about": "Slow horror for any age. Rolls cost sanity, and the less there is, the worse the rolls."
+  },
+  {
+   "id": "any",
+   "title": "Any game",
+   "about": "For any setting: first reactions, yes or no, what it cost, and what’s in their pockets."
+  },
+  {
+   "id": "people",
+   "title": "People",
+   "about": "What the NPC cards are written from: how somebody looks and sounds, what they want, what they’re hiding, and how they stand with the party."
+  }
+ ],
+ "npcs": [
+  {
+   "id": "fantasy",
+   "title": "Fantasy",
+   "word": "Fantasy",
+   "forge": [
+    "old-english",
+    "norse",
+    "elvish",
+    "welsh"
+   ],
+   "notVoices": [
+    "talks to the kettle, the dog or the car, never to the person",
+    "talks to the ship, the door or the drone, never to the person",
+    "never raises a voice, or a glass",
+    "ends emails with “Thoughts?”",
+    "says “no worries” when there are worries",
+    "gives everything a percentage",
+    "says “to be fair” before being unfair"
+   ],
+   "story": "historical"
+  },
+  {
+   "id": "cyberpunk",
+   "title": "Cyberpunk",
+   "word": "Cyberpunk",
+   "forge": [
+    "latin",
+    "japanese",
+    "norse"
+   ],
+   "surnames": [
+    "old-english",
+    "japanese"
+   ],
+   "handles": [
+    "Static",
+    "Receipt",
+    "Nine",
+    "Halfway",
+    "Sunday",
+    "Minus",
+    "Birdie",
+    "Lost Property",
+    "Ohm",
+    "Second Hand",
+    "Tuesday",
+    "Deposit",
+    "Glass",
+    "Overdue",
+    "Mother",
+    "Pixel",
+    "Soft Reset",
+    "Quiet",
+    "Tax",
+    "Error",
+    "Velvet",
+    "Low Battery"
+   ],
+   "notVoices": [
+    "talks to the kettle, the dog or the car, never to the person",
+    "talks to the fire, the dog or the mule, never to the person",
+    "never raises a voice, or a cup"
+   ],
+   "story": "scifi"
+  },
+  {
+   "id": "horror",
+   "title": "Cosmic horror",
+   "word": "Horror",
+   "given": [
+    "Ambrose",
+    "Clara",
+    "Cornelius",
+    "Edith",
+    "Ephraim",
+    "Esther",
+    "Harriet",
+    "Hiram",
+    "Ida",
+    "Jasper",
+    "Lavinia",
+    "Leopold",
+    "Mabel",
+    "Miriam",
+    "Obadiah",
+    "Phineas",
+    "Rufus",
+    "Silas",
+    "Winifred",
+    "Zillah"
+   ],
+   "surnames": [
+    "english-places"
+   ],
+   "notVoices": [
+    "talks to the kettle, the dog or the car, never to the person",
+    "talks to the ship, the door or the drone, never to the person",
+    "never raises a voice, or a glass",
+    "ends emails with “Thoughts?”",
+    "says “no worries” when there are worries",
+    "gives everything a percentage"
+   ],
+   "skip": [
+    "missing brother",
+    "dying uncle"
+   ],
+   "story": "historical"
+  },
+  {
+   "id": "deepspace",
+   "title": "Deep space",
+   "word": "Deep space",
+   "given": [
+    "Abel",
+    "Anouk",
+    "Chidi",
+    "Dina",
+    "Elio",
+    "Ines",
+    "Jun",
+    "Kemal",
+    "Lucia",
+    "Mara",
+    "Noor",
+    "Oskar",
+    "Petra",
+    "Rafa",
+    "Sefa",
+    "Tove",
+    "Uma",
+    "Viktor",
+    "Wen",
+    "Zora"
+   ],
+   "surnames": [
+    "norse",
+    "latin",
+    "japanese"
+   ],
+   "notVoices": [
+    "talks to the kettle, the dog or the car, never to the person",
+    "talks to the fire, the dog or the mule, never to the person",
+    "never raises a voice, or a cup"
+   ],
+   "story": "scifi"
+  },
+  {
+   "id": "modern",
+   "title": "Modern",
+   "word": "Modern",
+   "given": [
+    "Ada",
+    "Bea",
+    "Callum",
+    "Dev",
+    "Esme",
+    "Farida",
+    "Gwen",
+    "Hassan",
+    "Imogen",
+    "Jonah",
+    "Kit",
+    "Leila",
+    "Marcus",
+    "Nadia",
+    "Owen",
+    "Priya",
+    "Rosa",
+    "Sam",
+    "Tomasz",
+    "Yusuf"
+   ],
+   "surnames": [
+    "english-places"
+   ],
+   "notVoices": [
+    "talks to the fire, the dog or the mule, never to the person",
+    "talks to the ship, the door or the drone, never to the person",
+    "never raises a voice, or a cup"
+   ],
+   "story": "contemporary"
+  }
+ ]
+}

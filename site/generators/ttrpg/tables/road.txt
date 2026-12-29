@@ -1,0 +1,157 @@
+gate: Party level 1-10, start 3
+gate: Threat 0-6, start 0
+
+# Encounters (d12 + threat)
+> Add 1 to the threat for every night in the wild, and take it back to 0 in a safe bed.
+1: nobody, for hours. {Weather}
+2: {a Traveller}. They’re going the same way, and they [talk too much | won’t say where they’ve been | are glad of the company]
+3: From the other direction, {a Traveller}. “{News}”
+4: {Left by the way}
+5: {Signs}
+6: {a Traveller}. They want {Wants}
+7: {Trouble}
+8: {Left by the way}. Not far behind, {a Traveller}
+9: {d4+1} {Beasts}, {Mood}
+10: {Signs} {threat +1}
+11: {d6+1} {Bandits}, {Mood}
+12: {Trouble}. There’s also {a Traveller}. They [saw it happen | caused it | can’t be left there]
+13: {2d4} {Beasts}, {Mood}, and the light is going
+14 (party level 4-): {a Big one}, a long way off. It hasn’t seen anyone yet {threat +1}
+14 (party level 5+): {a Big one}, {Mood}
+15: Two things at once. {2 Encounters}
+16-18: {a Big one}, {Mood}, and {d6+1} {Bandits}, running from it {threat -2}
+
+# Traveller (d20)
+1: pedlar with a mule and one of everything
+2: knight on foot, leading a lame horse
+3: midwife in a hurry
+4: tax collector, travelling under another name
+5: boy with a goose
+6: pair of sisters carrying a door
+7: gravedigger looking for work
+8: pilgrim, walking backwards, for a vow
+9: tinker who can’t mend the thing that matters
+10: retired adventurer, very happy to give advice
+11: company of actors, short of a villain
+12: priest whose god has stopped answering
+13: messenger who has lost the message
+14: woman driving nine pigs, and counting eight
+15: bard who’s been thrown out of the next town
+16: soldier going home, whichever way that is
+17: apprentice wizard, singed
+18: old man who says he’s waiting for the bridge to be built
+19: prisoner and a guard, both tired of it
+20: child in very good clothes, alone
+
+# Wants
+- a letter read out loud
+- company as far as the next lit window
+- somebody to say that it wasn’t their fault
+- to buy one sword, for one day
+- directions to a village that burned down {2d6} years ago
+- to be hidden, quickly
+- to sell a map, very cheap
+- a witness
+- dry socks, and will pay well
+- to know which of the party is in charge
+
+# News (d10)
+1: The bridge is out. Or they say it is, and they’re charging for the ferry.
+2: There’s a new lord, and he’s counting the chimneys.
+3: They’ve stopped burying people at the crossroads. They won’t say why.
+4: Don’t drink at the second well.
+5: Somebody’s been asking for you. By name, more or less.
+6: The inn’s under new management. The food’s much better, and nobody’s seen the cook.
+7: The wolves have gone. All of them, in one night, and going the same way.
+8: There’s a wedding, and everybody’s invited. That’s what worries me.
+9: They’ve found a door in the quarry.
+10: War’s over. Don’t ask me who won.
+
+# Beasts
+> Plurals, for a number in front.
+- wolves, thin ones (x3)
+- wild pigs (x2)
+- crows the size of dogs
+- dogs gone wild, one with a collar (x2)
+- giant rats in a line, nose to tail
+- stags with moss on their antlers
+- things like badgers, but with hands
+- hares that don’t run
+
+# Bandits
+- deserters in good boots
+- farmers with their faces covered, and one voice you know
+- children, with a very old crossbow
+- bandits who are new to this
+- bandits who have a list
+- soldiers, collecting for a war that’s finished
+
+# Mood (2d6)
+2: already dying of something else
+3-4: more frightened than you are
+5-6: hungry
+7: watching, for now
+8-9: in the way, and not moving
+10-11: angry about something that happened before you came
+12: pleased to see you, which is worse
+
+# Big one
+- {a @fantasy-creatures}, old, and with one eye (x3)
+- troll, mending the road
+- giant asleep across both sides of the valley
+- {a @fantasy-creatures} with somebody’s saddle on it (x2)
+- dragon, too fat to fly, and touchy about it
+
+# Trouble (d8)
+1: the road has gone. There’s only a drop, and a rope that somebody has left
+2: a toll gate, with nobody in it and the money still on the table
+3: a wheel comes off, or a strap breaks, or a knee does
+4: the ford is up to the waist, and there’s something pale on the bottom
+5: a crossroads that isn’t on the map, with {d4+2} ways to go
+6: fog, and the sound of [a bell | a cart | somebody calling a dog]
+7: a dead horse, still warm, in the middle of the road
+8: one of the packs is lighter than it was this morning
+
+# Left by the way (d12)
+1: {a @fantasy-things}, wrapped in a baby’s blanket
+2: one boot, full of coins
+3: a camp fire, still warm, and supper for {d4+1}
+4: a grave, freshly dug and empty, the right size for one of you
+5: a cart with no horse and no driver, and {2d6} barrels of vinegar
+6: {a @fantasy-things} on a stone, and a note: [“Sorry.” | “Not here.” | “Take it.”]
+7: a gallows with a swing on it
+8: a milestone, with the number scratched out and a bigger one put in
+9: a locked chest in a ditch. It’s {d6*10} years since the ditch was dug
+10: a shrine to a god with no face, and fresh flowers
+11: a tree hung with shoes
+12: somebody’s diary. The last page is about you
+
+# Signs (d8)
+1: hoofprints that stop in the middle of a field
+2: smoke, straight up, from where there’s no village
+3: every bird in the wood goes quiet, and then starts again
+4: a trail of blood, going round in a circle
+5: claw marks on a tree, higher than you’d like
+6: someone has walked in your footprints, since this morning
+7: a light on the hill, that goes out when you look at it
+8: the dog, or the horse, won’t go on
+
+# Weather (2d6)
+2: Snow, whatever the season.
+3-4: Rain, all day, sideways.
+5-6: Low cloud, and mud.
+7: Dry, and dull, and good for walking.
+8-9: Sun, and a wind that gets into everything.
+10-11: Hot, and no water till evening.
+12: A green sky, and no wind at all. {threat +1}
+
+# Camp for the night (d10)
+> One roll at the end of the day.
+1-4: A quiet night. {Weather} {threat -1}
+5: The fire won’t light. Everything’s cold, including the talk.
+6: Somebody tells a story about the last place, and somebody else knows a different ending.
+7: The one on watch falls asleep. In the morning there’s [a footprint by every head | one blanket too many | nothing missing, and that’s the odd thing].
+8: Someone asks to share the fire: {a Traveller}. By the end of the evening it’s clear what they’re after: {Wants}.
+9 (threat 2-): {Signs}. It’s nothing. It’s probably nothing. {threat +1}
+9 (threat 3+): {d4+1} {Beasts}, {Mood}, at the edge of the light.
+10: Everyone has the same dream. It has {a @fantasy-things} in it. {threat +1}

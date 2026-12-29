@@ -1,0 +1,312 @@
+# Look
+> For anyone, anywhere. The NPC cards are written from these tables.
+- a broken nose, and very clean hands
+- one sleeve longer than the other
+- a face that’s hard to remember, and works at it
+- dressed for better weather
+- big, and careful with it
+- a limp that changes legs
+- somebody’s hair, cut by somebody else
+- a very good coat, and no socks
+- ink on the lip
+- younger than the voice
+- eyes that arrive a moment after the smile
+- three rings, all on one finger
+- a scar that has been given a story, and then another
+- grey, all over, like something left on a windowsill
+- a bandaged hand. It isn’t always the same hand
+- stands as if there’s a wall behind
+- a sunburn, in the wrong season
+- mended everywhere, and beautifully
+- so thin that the pockets look heavy
+- the calmest face in the room, and a knee that won’t keep still
+
+# Sound
+> How the voice sounds. The cards add a way of speaking from the Voice lines page.
+- low, and a little hoarse
+- quick and light
+- much too loud for indoors
+- soft, so that people lean in
+- flat, as if reading it out
+- warm, like a good salesman
+- high, and tired
+- careful, with every word put down separately
+- an accent from two places at once
+- cracked, from shouting or from singing
+- cheerful, whatever the news is
+- slow, and never interrupted
+- through the nose
+- almost a whisper
+- deep, and out of practice
+- bright and hard, like cutlery
+
+# Want
+> What they’re after today. It’s something the party could help with, or get in the way of.
+- to be paid what the last lot still owe
+- to get one letter to somebody who doesn’t open letters
+- an apology, in front of people
+- to be somewhere else before [it’s dark | the end of the week | anyone counts the money]
+- to win an argument that began {d10+4} years ago
+- to find whoever sold them [the map | the medicine | the story]
+- a night’s sleep
+- to be asked to stay
+- to keep a promise made to the wrong person
+- to see somebody fail, politely
+- a way to give it back without saying who took it
+- to make one thing that lasts
+- to be let off, just this once
+- somebody to take the blame, who won’t mind much
+- to get a brother out of trouble, again
+- to stop hearing about the good old days
+- a second opinion, and for it to be the same as the first
+- to be bought out, and to have been too expensive
+
+# Secret
+> What they won’t say. Let the party earn it.
+- has already sold the party’s names, and got a poor price
+- can’t read, and has signed something
+- isn’t the first person to use that name
+- was there on the night, and has told everybody otherwise
+- is being paid by both sides, and is late with both reports
+- knows where it’s buried, because of having buried it
+- has {d4+1} weeks to live, and is spending them badly
+- took the money. It’s all still there, untouched, under the floor
+- is in love with the person who’s ruining them
+- did it, and somebody else is being punished for it
+- has a child, two streets away, who thinks they’re dead
+- lost the thing that everyone’s looking for, and has made a copy
+- is frightened of the dark, and has a reason
+- writes the anonymous letters
+- was supposed to stop the party, and hasn’t made up their mind
+- isn’t ill at all
+- has been answering the dead man’s post
+- could end the whole trouble with one sentence, and knows it
+
+# Party
+> How they stand with the party before anyone says a word.
+- owes one of you money, and thinks it’s the wrong one
+- has heard about you, and it was mostly wrong
+- mistakes one of you for somebody who died
+- needs you, and hates that
+- was hired to do this job before you were
+- is a cousin of one of you. Nobody’s sure how
+- watched you arrive, and has told someone
+- would like to come along, and shouldn’t
+- was on the other side, last time
+- saved one of you once, and hasn’t mentioned it yet
+- thinks that you’re much better at this than you are
+- wants you gone by [morning | the end of the week | the time the others get back]
+- likes the quietest one of you, and nobody else
+- has something of yours, and hasn’t noticed whose it is
+- has been told to be nice to you
+- was promised that you’d never come back here
+- is the only one who didn’t laugh at you
+- will help, and will keep count
+
+# Standing
+- and good at it
+- out of work since the spring
+- by night, anyway
+- and the third to have the job this year
+- and sorry about it
+- well known for one mistake
+- nearly retired
+- and new to it
+- without any of the papers for it
+- because somebody has to be
+- in the family business, and against it
+- famous, about {d6+2} miles from here
+- and not allowed to be, any more
+- who has never once been thanked
+
+# Fantasy look
+- a crown of old burns
+- moss on the boots that wasn’t there this morning
+- a cloak pinned with somebody else’s badge
+- silver in the hair, and more of it sewn in the hem
+- one eye the colour of a pond, and one like a cat’s
+- tattooed with the names of rivers
+- armour that was made for a bigger person
+- no shadow until about noon
+- a hawk’s glove, and no hawk
+- salt in every crease, a week from the sea
+
+# Fantasy want
+- to be buried in a place that isn’t on the king’s side of the river
+- {a @fantasy-things} back, whatever it’s been used for since
+- a curse moved on to someone who deserves it
+- to hear that song all the way through
+- {a @fantasy-creatures} to be left alone this winter
+- to pay the ferryman in something other than years
+- the old road opened again
+- a name for the baby that nothing in the wood knows already
+
+# Fantasy secret
+- gave their true name away for {a @fantasy-things}
+- hasn’t aged since the bridge was built
+- feeds {a @fantasy-creatures} in the cellar, and has grown fond of it
+- was the last to see the king alive, and the first to wear his ring
+- is under an oath, and it comes due at the next full moon
+- took the arrow out, and kept it, because it had writing on it
+- prays to the old one, under the floor of the new one’s temple
+- was a goose for {d6+1} years, and misses it
+
+# Fantasy role
+- {a @fantasy-people}, {Standing}
+
+# Cyberpunk look
+- a new arm, and an old jacket cut to show it off
+- eyes with a company’s logo in them, very small
+- a rain cape, indoors
+- a port behind the ear, taped over
+- the same face as an advert, {d10+5} years on
+- fingernails that keep changing colour, a little behind the mood
+- a mask with somebody else’s mouth on it
+- burn marks in a neat grid
+- no labels on anything, cut out with care
+- last year’s body, with this year’s debts
+
+# Cyberpunk want
+- a debt wiped, before it’s sold on to somebody worse
+- one clean copy of a memory
+- to be offline for a whole day, and still have a job
+- the arm’s next payment
+- to get a sister out of a contract with {d10+10} years to run
+- the building’s lights back on
+- a song taken down
+- to be nobody again
+
+# Cyberpunk secret
+- has rented out {d4+1} hours of every night, and doesn’t know who to
+- is the backup
+- hears an advert that nobody else can hear, and has started to like it
+- built the lock that you’re trying to get through
+- was declared dead for the insurance, and spent it
+- has a passenger: somebody else’s mind, a very polite one
+- still works for them. They don’t know that it counts as working
+- wiped it, all of it, and has been making it up since
+
+# Cyberpunk role
+- {a @cyberpunk-people}, {Standing}
+
+# Horror look
+- a good suit, slept in
+- salt water in the turn-ups
+- a smile with one tooth too many, if you count
+- hands that are drawing while the rest talks
+- spectacles mended with wire, and never looked through
+- a mourning band, worn thin
+- the hair gone white, and only on one side
+- buttoned up to the chin, in August
+- chalk on the knees
+- a watch chain with nothing on the end
+
+# Horror want
+- a book burned, by somebody who hasn’t read it
+- to be told that it was only a dream
+- the cellar filled in
+- somebody to sit up with them until it’s light
+- the last page
+- to go back, just once, to be sure
+- a photograph explained
+- the professor’s good name kept out of it
+
+# Horror secret
+- wrote back
+- has {a @cosmic-things}, wrapped in a towel, in the bath
+- hasn’t slept since the {@cosmic-things} came, and doesn’t miss it
+- came home from the expedition alone, and so did someone else with the same face
+- can read it now
+- has been setting a place for it at dinner
+- knows the date, and has bought no groceries for the day after
+- locked somebody in, for everyone’s good, and it has gone quiet
+
+# Horror role
+- {a @cosmic-people}, {Standing}
+
+# Deep space look
+- a pressure suit with another name on it
+- frost scars on one cheek
+- pale, like everyone who was born out here
+- a sleeve of patches from ships that don’t fly now
+- red eyes, and a badge that says to report red eyes
+- boots magnetised, always, even in gravity
+- hair floating a little. There’s gravity
+- grease to the elbow, and a clean square where a badge was
+- a cough, held in
+- company overalls, with the company’s name picked out, thread by thread
+
+# Deep space want
+- the last {d4+1} days of the log deleted
+- off at the next stop, whatever’s there
+- one more seat in the lifeboat
+- somebody else to go down and look at it
+- the back pay for {d6*10} months asleep
+- the door kept shut
+- a message home that isn’t read by the company first
+- to know who has been using the lift at night
+
+# Deep space secret
+- woke up {d6+1} weeks before everybody else, and has been tidying since
+- let it on board, as a favour
+- isn’t on the crew list, and has stopped waiting to be asked
+- has the order to leave everyone behind, signed, and in a pocket
+- isn’t human, and thinks that you’ve all noticed
+- has been turning the oxygen down, a very little, to make it last
+- heard them on the radio for {d10+2} days, and logged it as noise
+- has been bitten
+
+# Deep space role
+- {a @deepspace-people}, {Standing}
+
+# Modern look
+- a lanyard from a job that ended
+- a very old phone, and a very new watch
+- gym clothes, and no sign of a gym
+- paint on the glasses
+- an umbrella, always, and usually it’s right
+- a suit jacket over a football shirt
+- headphones round the neck, still playing
+- dog hair, and no dog
+
+# Modern want
+- {d10+2} minutes with somebody who can actually change it
+- the neighbour’s cameras to point somewhere else
+- to get the deposit back
+- one photograph taken off the internet
+- not to be the one who tells the family
+- a parking space, and by now it’s not about the parking
+- the shop to last until the lease is up
+- a witness statement, slightly rewritten
+
+# Modern secret
+- hasn’t told anybody that the job’s gone, and still leaves at eight
+- has read every one of the messages
+- owns the building
+- was driving
+- is the one who leaves the bad reviews
+- isn’t on the lease, or on any list at all
+- has {d4+1} phones, and is always waiting for the wrong one
+- changed the will. Nobody has asked yet
+
+# Modern role
+- a night porter, {Standing}
+- a locksmith, {Standing}
+- a paramedic, {Standing}
+- a landlord, {Standing}
+- an estate agent, {Standing}
+- a courier, {Standing}
+- a private detective, {Standing}
+- a pharmacist, {Standing}
+- a pub landlord, {Standing}
+- a local reporter, {Standing}
+- a school caretaker, {Standing}
+- a taxi driver, {Standing}
+- a funeral director, {Standing}
+- a hotel cleaner, {Standing}
+- a pawnbroker, {Standing}
+- a parish priest, {Standing}
+- a security guard, {Standing}
+- a hairdresser, {Standing}
+- a parking warden, {Standing}
+- a councillor, {Standing}
