@@ -1,0 +1,72 @@
+{
+  "note": "Structure presets. kind: drama (somebody wants something and somebody is in the way), quiet (kishōtenketsu: no conflict) or mystery. cards: card types from cards.json in story order, with a title and note of their own where the structure has its own names. act: a heading over a run of cards.",
+  "structures": [
+    {
+      "id": "three-act", "title": "Three acts", "kind": "drama",
+      "about": "Set it up, make it worse, settle it. The all-purpose shape.",
+      "cards": [
+        { "id": "premise", "act": "The idea" }, { "id": "protagonist", "act": "People and place" }, { "id": "antagonist" }, { "id": "setting" },
+        { "id": "incident", "act": "Act one: setup", "note": "The day that’s different." },
+        { "id": "commit", "title": "First turning point", "note": "No going back after this." },
+        { "id": "midpoint", "act": "Act two: confrontation", "note": "New information changes what the fight is about." },
+        { "id": "low", "note": "The flaw comes due." },
+        { "id": "climax", "act": "Act three: resolution", "note": "The flaw meets its test." },
+        { "id": "ending" }
+      ]
+    },
+    {
+      "id": "beats", "title": "Beat sheet", "kind": "drama",
+      "about": "A light version of the screenwriter’s beat sheet: more steps, and a first and last picture that answer each other.",
+      "cards": [
+        { "id": "premise", "act": "The idea" }, { "id": "protagonist", "act": "People and place" }, { "id": "antagonist" }, { "id": "setting" },
+        { "id": "opening", "title": "Opening image", "act": "Beginning", "note": "A snapshot of before." },
+        { "id": "incident", "title": "Catalyst", "note": "Something lands that can’t be sent back." },
+        { "id": "commit", "title": "Break into two", "note": "A choice, not an accident." },
+        { "id": "progress", "title": "Fun and games", "act": "Middle", "note": "The part the poster promises." },
+        { "id": "midpoint", "note": "The stakes go up." },
+        { "id": "low", "title": "All is lost", "note": "The flaw comes due." },
+        { "id": "climax", "title": "Finale", "act": "End", "note": "The flaw meets its test." },
+        { "id": "lastimage", "note": "The opening image, answered." }
+      ]
+    },
+    {
+      "id": "kishotenketsu", "title": "Kishōtenketsu", "kind": "quiet",
+      "about": "Four parts, from Chinese and Japanese storytelling: introduce, develop, turn, bring together. The turn is a surprise, not a fight.",
+      "cards": [
+        { "id": "premise", "act": "The idea" }, { "id": "protagonist", "act": "People and place" }, { "id": "other" }, { "id": "setting" },
+        { "id": "ki", "title": "Ki: introduction", "act": "Four parts", "note": "An ordinary thing, looked at." },
+        { "id": "sho", "title": "Shō: development", "note": "More of the same, a little deeper." },
+        { "id": "ten", "title": "Ten: the turn", "note": "Somewhere else entirely." },
+        { "id": "ketsu", "title": "Ketsu: together", "note": "The two halves in one picture. Leave the last step to the reader." }
+      ]
+    },
+    {
+      "id": "journey", "title": "Hero’s journey (light)", "kind": "drama",
+      "about": "Out of the ordinary world and back again, changed. Six steps instead of the usual twelve.",
+      "cards": [
+        { "id": "premise", "act": "The idea" }, { "id": "protagonist", "act": "People and place" }, { "id": "antagonist", "title": "The shadow" }, { "id": "setting" },
+        { "id": "opening", "title": "The ordinary world", "act": "Departure", "note": "What there is to leave." },
+        { "id": "call", "title": "The call, refused", "note": "The first answer is no." },
+        { "id": "threshold", "title": "Crossing the threshold", "note": "The last familiar thing goes out of sight." },
+        { "id": "trials", "title": "Trials and helpers", "act": "The other world", "note": "Three tests, and somebody who helps." },
+        { "id": "low", "title": "The ordeal", "note": "The worst of it, and the flaw is to blame." },
+        { "id": "climax", "title": "The last test", "note": "The flaw meets its match." },
+        { "id": "return", "act": "The way back", "note": "Home, with something worth having." }
+      ]
+    },
+    {
+      "id": "mystery", "title": "Mystery", "kind": "mystery",
+      "about": "A crime, three clues that really do point to the culprit, a red herring and a reveal. The culprit card is for you, not the reader.",
+      "cards": [
+        { "id": "premise", "act": "The idea" }, { "id": "protagonist", "title": "The one who asks", "act": "People and place" }, { "id": "victim" }, { "id": "setting" }, { "id": "culprit" },
+        { "id": "crime", "act": "The question" },
+        { "id": "clue1", "act": "The search", "note": "About the person." },
+        { "id": "herring", "note": "It has an innocent explanation. Give that to the reader too, later." },
+        { "id": "clue2", "note": "About the method." },
+        { "id": "clue3", "note": "About the reason." },
+        { "id": "reveal", "act": "The answer", "note": "Every clue again, in the right order." },
+        { "id": "ending" }
+      ]
+    }
+  ]
+}

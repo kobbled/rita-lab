@@ -18,6 +18,8 @@ site/
   js/gen/artwork.js     ekphrastic poems: finds the description in an artwork's Wikipedia article
   js/gen/song.js        songs for the Lyrics page: #/poems/lyric/<shape>
   js/gen/engine-poem.js poem engine: fills a mode's lines to fit a form
+  js/stories/           the Stories page (M11): #/stories/<structure>, #/stories/card/<type>
+  js/gen/engine-story.js  story engine: linked cards from shared facts, with locks
   js/pools/             word pools: browse, one list, builder (M9)
   js/corpora/           texts, Markov generator, next word, concordance, name forge (M8)
   js/lib/               dom helpers, localStorage, seed bar, output panel,
@@ -220,6 +222,18 @@ A villanelle needs seven words on one rhyme, so each mode has an `end` pool of w
 
 **Adding a form.** Add it to `site/generators/forms.json`; its `note` explains the fields.
 
+## Stories (M11)
+
+`#/stories/three-act` writes a story as a set of linked cards, to write from: premise, protagonist, antagonist, setting, then the beats and an ending. Lock (🔓) the cards you like and *Re-roll the rest*, or re-roll (🎲) one card. The structures are three acts, a beat sheet, kishōtenketsu, a light hero's journey, and a mystery whose clues point to its culprit. Scenes, lines of dialogue and plot twists can be added. `#/stories/card/scene` and the other pills write several of one kind of card. It works without wordtools.
+
+The page is `js/stories/write.js` and the engine `js/gen/engine-story.js`. The words are in `generators/story/`:
+
+- `everyday.json`: the world. A rule starting `#` is a **fact**: picked once per story and shared, so names, wants and places agree. Other rules are picked wherever they're used. A list can depend on a fact (`"by": "aim"`), and a choice can carry fields that go with it (a goal's stake, and how it's won or lost). A fact can only use facts above it in the file.
+- `cards.json`: the card types. `owns` lists the facts picked with a card, so re-rolling it changes them and other cards are written again to match. `lines` are RiScript.
+- `structures.json`: which cards, in what order, with titles and notes of their own.
+
+**Locks.** A locked card holds every fact it was written from, so the cards that change still agree with it. Some cards come entirely from others (a mystery's clues from its culprit); re-rolling one says which card to re-roll instead. The main character's name and pronoun are yours to change even in locked cards. Once cards are locked or re-rolled one by one, the seed alone no longer brings the story back, and the Markdown says so.
+
 ## Workbench (M5)
 
 `#/workbench` is a RiScript editor:
@@ -259,7 +273,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types and structures; its genres are still to come.
 
 ## Licences
 

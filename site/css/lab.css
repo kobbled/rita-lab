@@ -305,3 +305,16 @@ button.word.cut:hover, button.word.cut:focus-visible { border-color: var(--bad);
 .found button.pill.on { background: var(--chip); color: var(--chip-fg); border-color: transparent; }
 .found button.pill:not(.on) { text-decoration: line-through; color: var(--muted); }
 .found button.pill { white-space: normal; text-align: left; }
+
+/* ---- stories (M11) ---- */
+.cardhead { display: flex; align-items: flex-start; gap: 2px; }
+.cardhead h2 { margin: 4px auto 4px 0; min-width: 0; overflow-wrap: anywhere; }
+.cardnote { margin: 0 0 8px; }
+.story .card > :last-child { margin-bottom: 0; }
+.story .card.kept { border-color: var(--accent); }
+.story .prose { font: 16px/1.55 Georgia, "Iowan Old Style", serif; margin: 0 0 8px; }
+.story dl.kv { margin-bottom: 8px; }
+.story dl.kv + .cardnote { margin-top: 8px; }
+.storytitle { margin: 6px 0; }
+.storytitle h2 { font: 600 1.6rem/1.25 Georgia, "Iowan Old Style", serif; }
+@media (max-width: 480px) { .story dl.kv { grid-template-columns: 92px minmax(0, 1fr); } }

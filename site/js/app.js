@@ -10,7 +10,8 @@
 //   #/poems/visual/<layout>  poems set out as pictures (M10.8)
 //   #/poems/erasure/<text>   a passage with most of its words covered (M10.8c)
 //   #/poems/ekphrastic/<form>/<article>   poems about a picture you describe, or an artwork on Wikipedia (M10.9)
-//   #/stories              planned
+//   #/stories/<structure>  a story as linked cards (M11)
+//   #/stories/card/<type>  several of one kind of card
 //   #/library              saved grammars and favourites
 import { h } from './lib/dom.js';
 import { checkWordtools } from './lib/api.js';
@@ -38,9 +39,9 @@ import * as poolBrowse from './pools/browse.js';
 import * as poolList from './pools/list.js';
 import * as poolBuild from './pools/build.js';
 import * as poems from './poems/write.js';
+import * as stories from './stories/write.js';
 import * as workbench from './views/workbench.js';
 import * as library from './views/library.js';
-import { planned } from './views/planned.js';
 
 RiTa.SILENCE_LTS = true; // don't log "Used LTS-rules" for every invented word
 registerTransforms();    // .rhyme() .syn() .iamb() ... available in every grammar
@@ -89,7 +90,7 @@ const ROUTES = {
   tools: ([tool = 'word', ...rest]) => (Object.hasOwn(TOOLS, tool) ? TOOLS[tool].render(rest) : h('p', {}, 'No such tool. ', h('a', { href: '#/' }, 'Home'))),
   workbench: args => workbench.render(args),
   poems: args => poems.render(args),
-  stories: () => planned('stories'),
+  stories: args => stories.render(args),
   corpora: ([page = 'texts', ...rest]) => (Object.hasOwn(CORPORA, page) ? CORPORA[page].render(rest) : h('p', {}, 'No such page. ', h('a', { href: '#/corpora' }, 'Corpora'))),
   pools: ([page = 'theme', ...rest]) => {
     if (page === 'theme') return poolBrowse.render(rest);

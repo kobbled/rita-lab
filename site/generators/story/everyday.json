@@ -1,0 +1,435 @@
+{
+  "id": "everyday",
+  "title": "Everyday",
+  "note": "The world the stories happen in: here and now, no particular country. #name is a fact (picked once per story, in this order, so a fact can only use the ones above it); other rules are picked afresh wherever they’re used. by, any, all, unlike and as are explained at the top of js/gen/engine-story.js. Pronouns: $they $them $their $themself for the protagonist, with want$s, go$es, carr$ies, $is, $was, $has, $does; $rthey $rthem $rtheir, want$rs, $ris, $rhas for the antagonist or culprit. After a name, write plain verbs: $hero wants.",
+  "rules": {
+
+    "#tone": ["warm", "dark", "wry"],
+    "#pro": { "as": "", "any": [
+      { "text": "she", "w": 4, "they": "she", "them": "her", "their": "her", "themself": "herself", "theyre": "she’s", "s": "s", "es": "es", "ies": "ies", "is": "is", "was": "was", "has": "has", "does": "does" },
+      { "text": "he", "w": 4, "they": "he", "them": "him", "their": "his", "themself": "himself", "theyre": "he’s", "s": "s", "es": "es", "ies": "ies", "is": "is", "was": "was", "has": "has", "does": "does" },
+      { "text": "they", "they": "they", "them": "them", "their": "their", "themself": "themself", "theyre": "they’re", "s": "", "es": "", "ies": "y", "is": "are", "was": "were", "has": "have", "does": "do" }
+    ] },
+    "#hero": { "by": "pro",
+      "she": ["Mara", "Nell", "Priya", "Ingrid", "Odile", "Tamsin", "Ruth", "Yara", "Bea", "Fumiko", "Leonie", "Sadie", "Amara", "Greta", "Zofia", "Halima", "Carmen", "Dot", "Joan", "Vera"],
+      "he": ["Anton", "Callum", "Desmond", "Emeka", "Felix", "Gil", "Hugo", "Jonah", "Kofi", "Leif", "Mateo", "Nikhil", "Otto", "Piotr", "Rafael", "Stellan", "Teodor", "Victor", "Walter", "Bram"],
+      "they": ["Ash", "Robin", "Quinn", "Sol", "Kit", "Remy", "Marlow", "Noor", "Emerson", "Lane", "Perry", "Sasha", "Tove", "Vesper"] },
+    "#heroSurname": ["Voss", "Okafor", "Lindqvist", "Marsh", "Delgado", "Achterberg", "Pryce", "Nakamura", "Hale", "Osei", "Brandt", "Kaur", "Tully", "Moreau", "Whitlock", "Farrow", "Sorensen", "Adeyemi", "Quill", "Novak"],
+    "#heroAge": ["27", "31", "34", "38", "42", "46", "51", "55", "59"],
+    "#job": [
+      { "text": "locksmith", "does": "opens other people’s doors and never asks why they were shut" },
+      { "text": "piano tuner", "does": "knows which houses still have music in them" },
+      { "text": "school cook", "does": "can tell who’s in trouble by what’s left on the plate" },
+      { "text": "night nurse", "does": "has heard more confessions than most priests" },
+      { "text": "land surveyor", "does": "settles arguments between neighbours by measuring them" },
+      { "text": "court stenographer", "does": "writes down everything and is asked about none of it" },
+      { "text": "beekeeper", "does": "moves slowly on purpose" },
+      { "text": "translator", "does": "spends the day saying things other people mean" },
+      { "text": "bus driver", "does": "knows where everyone gets off" },
+      { "text": "florist", "does": "writes the cards for people who can’t think what to say" },
+      { "text": "tailor", "does": "notices who has lost weight and who has lost hope" },
+      { "text": "radio presenter", "does": "talks to the whole county at five in the morning, alone" },
+      { "text": "swimming teacher", "does": "is paid to stay calm near people who aren’t" },
+      { "text": "clock repairer", "does": "is always early" },
+      { "text": "vet’s assistant", "does": "holds the animals still, and sometimes the owners" },
+      { "text": "crossword setter", "does": "hides things in plain sight for a living" },
+      { "text": "undertaker", "does": "is good at the first thing to say, and the last" },
+      { "text": "delivery driver", "does": "sees one square metre of everybody’s life" },
+      { "text": "proofreader", "does": "finds other people’s mistakes, for money and otherwise" },
+      { "text": "librarian", "does": "remembers what everyone borrowed" },
+      { "text": "optician", "does": "asks people all day long whether it’s better or worse" },
+      { "text": "glazier", "does": "is called when something has already been thrown" },
+      { "text": "driving instructor", "does": "has a second set of brakes and uses it" },
+      { "text": "picture framer", "does": "decides where things stop" }
+    ],
+    "#ally": { "unlike": ["hero"], "apart": true, "any": ["Agnes", "Bilal", "Cleo", "Dario", "Esme", "Farid", "Gwen", "Hamid", "Ivo", "June", "Lotte", "Milo", "Nadia", "Oona", "Pavel", "Roza", "Sunil", "Tilda", "Una", "Wilf"] },
+    "#allyRole": ["the neighbour with the ladder", "a friend from a job they both hated", "$their old teacher", "the cousin everyone forgets to invite", "the person at the next desk", "a friend since the age of six", "$their landlord, against the odds", "the one who drives", "an ex who stayed a friend", "the only other person who comes in early"],
+    "#flaw": [
+      { "text": "can’t ask for help", "need": "to let someone else carry some of it", "ask": "Is it still yours if somebody helped?", "slip": "$hero turns down the one offer of help that would have worked.", "change": "$hero asks for help, out loud, in front of everyone.", "fail": "$hero could ask for help. $they say$s $theyre fine." },
+      { "text": "lies to keep the peace", "need": "to say the hard thing out loud", "ask": "What is kindness worth if it isn’t true?", "slip": "$hero has told everyone what they wanted to hear, and now two of them compare notes.", "change": "$hero tells the truth, the whole of it, to the person it will hurt most.", "fail": "$hero has the truth ready, and tells the kinder lie." },
+      { "text": "has to win every argument", "need": "to be wrong in front of someone", "ask": "Would you rather be right, or be there?", "slip": "$hero wins the argument, and loses the only person on $their side.", "change": "$hero says “I was wrong”, and doesn’t add a “but”.", "fail": "$hero finds one more point to make, and makes it to an empty room." },
+      { "text": "leaves when things get hard", "need": "to stay in the room", "ask": "How do you know when leaving is brave?", "slip": "On the night it matters, $hero gets in the car and drives until the radio changes language.", "change": "$hero gets as far as the door, and stays.", "fail": "$hero is gone before anyone else is awake." },
+      { "text": "trusts nobody with the whole story", "need": "to trust one person with the whole story", "ask": "Can you be known and be safe?", "slip": "$hero goes through $ally’s phone, finds nothing, and gets caught.", "change": "$hero gives $ally everything: the papers, the password, the reason.", "fail": "$hero keeps one thing back, and it’s the one that mattered." },
+      { "text": "makes plans instead of decisions", "need": "to choose before $theyre ready", "ask": "When have you thought about it enough?", "slip": "$hero waits for one more piece of information, and the chance goes by.", "change": "With half the facts and no plan, $hero chooses.", "fail": "$hero is still making the list when it’s decided for $them." },
+      { "text": "can’t let go of a grudge", "need": "to forgive someone who hasn’t earned it", "ask": "Who is a grudge for?", "slip": "$hero stops to settle an old score, and it costs the new one.", "change": "$hero lets it go. It isn’t graceful, but it’s gone.", "fail": "$hero gets even, to the penny, and there’s nobody left to tell." },
+      { "text": "has to be useful to feel wanted", "need": "to be cared for without having earned it", "ask": "Who would come if you had nothing to offer?", "slip": "$hero says yes to one favour too many, and misses the only thing that couldn’t be moved.", "change": "$hero says no, for once, and finds out who stays.", "fail": "$hero says yes again." },
+      { "text": "turns everything into a joke", "need": "to be serious for one whole minute", "ask": "What is the joke standing in front of?", "slip": "$hero makes a joke at the wrong moment, and nobody who hears it forgets.", "change": "$hero stands up with a joke ready, and doesn’t tell it.", "fail": "$hero gets the laugh. That’s all $they get$s." },
+      { "text": "still lives in the year it all went wrong", "need": "to want something new", "ask": "How long is long enough to be sorry?", "slip": "$hero calls $ally by someone else’s name.", "change": "$hero takes the old key off the ring and leaves it on the table.", "fail": "$hero puts the old key back on its hook, where it has always been." },
+      { "text": "takes the blame for everything", "need": "to find out what wasn’t $their fault", "ask": "What do you get out of being guilty?", "slip": "$hero apologises for something $they didn’t do, and the real answer walks out of the door.", "change": "$hero gives the blame back to the person it belongs to.", "fail": "$hero says it was $their fault, and everybody’s relieved." },
+      { "text": "never finishes anything", "need": "to let a thing be finished and imperfect", "ask": "What are you safe from while it isn’t done?", "slip": "With four days left, $hero starts again from the beginning.", "change": "$hero stops, signs it, and walks away from it.", "fail": "$hero asks for one more week." },
+      { "text": "won’t be seen to fail", "need": "to fail where people can see", "ask": "Who are you when it doesn’t work?", "slip": "$hero hides the first mistake, and then has to hide the second.", "change": "$hero shows them the mistake before anyone finds it.", "fail": "$hero smiles, and says it was the plan all along." },
+      { "text": "follows the rules even when they’re wrong", "need": "to break one rule on purpose", "ask": "Who do the rules look after?", "slip": "$hero reports it through the proper channels, and the wrong person reads it.", "change": "$hero breaks the rule, and signs $their name to it.", "fail": "$hero fills in the form." }
+    ],
+    "#heroSecret": { "all": [
+      "$they still ring$s a number that was disconnected years ago", "$they $has been out of work for a month, and still leave$s the house at eight", "$they once took the money, and somebody else was sacked for it",
+      "$they $has a ticket out, dated for next month", "$they wrote the anonymous letter", "$they never took the exam on the certificate", "$they $has been paying $ally’s rent, and $ally thinks it’s a grant", "$they can’t swim, and it has nearly come up twice",
+      "$they read$s other people’s post, and put$s it back", "$they $was married once, for eleven days" ],
+      "by": "tone", "dark": ["$they $was driving", "$they saw it happen, and told the police $they hadn’t", "$they $is ill, and $has told only the dog", "$they promised someone dying that $they would never do this"],
+      "warm": ["$they write$s fan letters to a baker on the radio", "$they $has kept every note anyone ever left on the fridge"], "any": [] },
+    "#heroCarries": ["a key to a house that has been knocked down", "a tape measure, always", "somebody else’s library card", "a photograph with one person folded out of sight", "two phones, one of them switched off", "a penknife with a broken blade", "a list, much crossed out", "peppermints, for other people", "a watch that’s right twice a day", "a train timetable, nine years old", "a stone from a particular beach", "a letter, unopened"],
+    "#image": [
+      { "text": "supper", "open": "$hero eats standing up at the sink.", "good": "$hero sits down to eat. There are two plates.", "bad": "$hero eats standing up at the sink. The second plate stays in the rack." },
+      { "text": "the light", "open": "The bulb in the hall has gone, and $hero has learned to do without it.", "good": "$hero changes the bulb in the hall, and stands there switching it on and off.", "bad": "The bulb in the hall is still gone. $hero doesn’t need it: $they know$s the way." },
+      { "text": "the coat", "open": "$hero keeps $their coat on indoors, as if about to be called away.", "good": "$hero hangs up the coat.", "bad": "$hero does up the coat, all the buttons, and sits down again." },
+      { "text": "the phone", "open": "The phone rings in $hero’s kitchen, and $they watch$es it until it stops.", "good": "The phone rings in $hero’s kitchen. $they pick$s it up on the second ring.", "bad": "$hero sits by the phone. It has stopped ringing, and $they still watch$es it." },
+      { "text": "the window", "open": "$hero cleans the inside of a window whose outside is filthy.", "good": "$hero is up a ladder, doing the outside of the window. $ally is holding the ladder.", "bad": "$hero draws the curtain on the window. It saves cleaning it." },
+      { "text": "the photograph", "open": "$hero turns one photograph to the wall before a visitor comes.", "good": "A visitor comes, and all the photographs are facing out.", "bad": "All the photographs are turned to the wall now. It looks almost deliberate." }
+    ],
+
+    "#aim": ["keep", "find", "truth", "leave", "win", "mend", "hide", "carry"],
+    "#goal": { "by": "aim",
+      "keep": [
+        { "text": "keep the town’s open-air pool from being sold", "thing": "the pool", "stake": "If it goes, so does the only place in town where nobody asks what you do.", "won": "In May the pool opens, cold as ever, and there’s a queue.", "lost": "They fill in the pool on a Tuesday. It takes less time than anyone expected." },
+        { "text": "keep the family bakery open", "thing": "the bakery", "stake": "There are three generations of debt in the flour bins, and $their name is over the door.", "won": "The ovens are lit at four, the same as always.", "lost": "The sign comes down. The smell of bread stays in the walls for a year." },
+        { "text": "stop the last night bus from being cut", "thing": "the night bus", "stake": "Without it, half the night shift walks home.", "won": "The last bus leaves at ten past one, nearly full.", "lost": "The shelter stays. People still wait in it sometimes, out of the rain." },
+        { "text": "save the old cinema from becoming flats", "thing": "the cinema", "stake": "It’s the last thing in the street with a light on after six.", "won": "The first film back is terrible, and nobody leaves.", "lost": "The flats have a framed photograph of the cinema in the lobby." },
+        { "text": "hold on to the orchard behind the school", "thing": "the orchard", "stake": "The trees are older than the deeds, and the deeds are missing.", "won": "In September there are apples on every windowsill in the street.", "lost": "One tree is kept, for the look of it, with a plaque." }
+      ],
+      "find": [
+        { "text": "find $their brother Daniel, who went out for lunch in March and never came back", "thing": "Daniel", "stake": "Everyone else has agreed to call it a choice.", "won": "Daniel opens the door with a tea towel over his shoulder, as if it were any day.", "lost": "There’s a coat on a hook, and the coat is still warm. That’s as near as $they get$s." },
+        { "text": "find the woman who left a baby at the fire station thirty years ago", "thing": "the woman from the fire station", "stake": "Somebody has waited thirty years to ask her one question.", "won": "The woman is shorter than the story made her. The first thing she asks is whether anyone has eaten.", "lost": "The address is a car park now. Somebody has left flowers by the ticket machine." },
+        { "text": "find the stranger who once pulled $them out of a river", "thing": "the stranger", "stake": "$they never said thank you, and it has begun to matter more than anything else.", "won": "The stranger doesn’t remember it. “Was that you?” It’s enough.", "lost": "There’s a name in the parish book, and two dates after it. $hero is a year late." },
+        { "text": "track down Marek, the teacher who vanished with the school trip money", "thing": "Marek", "stake": "If Marek didn’t take it, somebody still at the school did.", "won": "Marek has kept every receipt. He has been waiting for someone to ask.", "lost": "Marek has seen the car coming. The kettle is still hot, and the back door is open." }
+      ],
+      "truth": [
+        { "text": "find out who really set the fire at the dance hall", "thing": "the fire", "stake": "The wrong man did nine years for it.", "won": "The right name goes into the record, spelled correctly.", "lost": "The file is closed for the second time, with a better class of pen." },
+        { "text": "learn who $their mother was before she changed her name", "thing": "the other name", "stake": "There are people still living who would know that name.", "won": "$they say$s the other name aloud, in the right place, and somebody answers.", "lost": "The other name is on a stone, with nobody beside it and no dates." },
+        { "text": "prove that the flood warning was sent, and ignored", "thing": "the flood warning", "stake": "Eleven houses went under while somebody was at lunch.", "won": "The warning is read out in full. It takes nineteen seconds.", "lost": "The report calls it “a failure of communication”, and thanks everyone." },
+        { "text": "find out why nobody in the family will talk about the summer house", "thing": "the summer house", "stake": "It’s about to be sold, with whatever is in it.", "won": "The last door in the summer house opens. It’s a very small room.", "lost": "The new owners paint the summer house white. It looks lovely." }
+      ],
+      "leave": [
+        { "text": "get out of town before the wedding", "thing": "the wedding", "stake": "It’s $their own.", "won": "The train is on time, for once. $hero takes a seat facing forwards.", "lost": "The photographs are lovely. In every one, $hero is looking just past the camera." },
+        { "text": "take a job on the other side of the world", "thing": "the job", "stake": "There are eleven days to say yes, and a father who shouldn’t live alone.", "won": "It’s tomorrow there already. $hero sets $their watch on the plane.", "lost": "The job goes to someone else, who sends a kind postcard." },
+        { "text": "get out of the family business", "thing": "the handover", "stake": "$their name is already painted on the new van.", "won": "The van goes past with the name painted out. $hero waves.", "lost": "$hero signs for the new van. It drives very well." },
+        { "text": "leave the band before the big tour", "thing": "the tour", "stake": "$they wrote the songs. The others have remortgaged.", "won": "The band plays the first night with a gap on the left of the stage. $hero listens from the car park.", "lost": "Forty dates. By the tenth, $hero can play it all without being there." }
+      ],
+      "win": [
+        { "text": "win the brass band contest with half a band", "thing": "the contest", "stake": "The prize is exactly the price of the hole in the roof.", "won": "They read out the name twice, because nobody stands up the first time.", "lost": "They come third. They play all the way home on the bus, much better than they played all day." },
+        { "text": "win a seat that nobody like $them has ever held", "thing": "the election", "stake": "If $they lose$s, it will be another twenty years before anyone tries.", "won": "It’s forty votes. There’s a recount, and then it’s forty-one.", "lost": "The posters stay up until the rain takes them. One child keeps hers." },
+        { "text": "get back the part that was given to someone younger", "thing": "the part", "stake": "It was written for $them, by someone who’s dead now.", "won": "$hero walks on, and the first line is there, waiting.", "lost": "$hero watches the first night from the back row, and is the first to stand." },
+        { "text": "finish the last race they’ll ever let $them enter", "thing": "the race", "stake": "The doctor has already said no.", "won": "The tape has been put away, and the crowd has gone home. $hero crosses the line anyway.", "lost": "Two miles short, $hero sits down on a wall. The view is very good." }
+      ],
+      "mend": [
+        { "text": "get $their sister to speak to $them again", "thing": "the quarrel", "stake": "There’s one chair kept empty at every birthday, and it isn’t always the same person’s.", "won": "“You’re late,” says the voice behind the door. Then the chain comes off.", "lost": "The birthday card comes back. It has been opened, read and sealed again." },
+        { "text": "win back the friend $they gave evidence against", "thing": "the trial", "stake": "What $they said in court was true. That’s the trouble with it.", "won": "They sit on the same bench and watch other people’s dogs. Nobody mentions it.", "lost": "The friend nods from across the street, as you would to anyone." },
+        { "text": "get $their parents into the same room for one evening", "thing": "the divorce", "stake": "There’s one evening left when it could be done, and a doctor who agrees.", "won": "They argue about the parking. They argue all through supper. Nobody leaves.", "lost": "One of them comes at six and the other at nine. $hero serves the same meal twice." },
+        { "text": "be forgiven by the shopkeeper $they robbed at seventeen", "thing": "the robbery", "stake": "The shop closes for good on Saturday.", "won": "The shopkeeper gives $them the exact change, after all these years.", "lost": "“I know who you are,” says the shopkeeper. “We’re closed.”" }
+      ],
+      "hide": [
+        { "text": "keep anyone from finding out that the founder’s letter is a forgery", "thing": "the letter", "stake": "The whole town was rebuilt on what it says.", "won": "The letter goes back behind the glass. It’s a very good letter.", "lost": "The case in the hall is empty now, with a small, polite card." },
+        { "text": "keep a runaway girl hidden until the hearing", "thing": "the hearing", "stake": "It’s nine days. She sings when she’s happy, and the walls are thin.", "won": "On the ninth day the girl walks in through the front door of the court, in somebody’s good coat.", "lost": "They’re very gentle about it. They let the girl finish her toast." },
+        { "text": "stop the gallery from learning who really painted its most famous picture", "thing": "the painting", "stake": "$hero painted it, on a wet weekend, in a borrowed kitchen.", "won": "The queue for the painting goes twice round the block. $hero joins it.", "lost": "They take the painting down at night. The wall behind it is a different colour." },
+        { "text": "hide how little $their father remembers until the house is safe", "thing": "the diagnosis", "stake": "The man who wants the house is coming to lunch.", "won": "The papers are signed. $their father shakes everybody’s hand twice.", "lost": "“And who’s this?” says the old man, quite happily, to $hero, in front of them all." }
+      ],
+      "carry": [
+        { "text": "return a ring to the family it was stolen from", "thing": "the ring", "stake": "It was $their grandfather who stole it.", "won": "The ring fits nobody in the family any more. They pass it round the table.", "lost": "The ring is worth less than the train fare. The family shuts the door gently." },
+        { "text": "deliver a dead stranger’s last letter by hand", "thing": "the envelope", "stake": "The address is thirty years old, and the ink has run.", "won": "A woman reads it standing in the doorway, and then again, out loud, for $hero.", "lost": "There’s no such street. There never was. $hero opens the envelope." },
+        { "text": "take $their grandfather’s ashes back to a village that’s now under a reservoir", "thing": "the ashes", "stake": "It’s against the law, and it was the only thing he ever asked for.", "won": "The water’s so low that the church roof shows. $hero wades.", "lost": "There’s a fence, and a guard, and a very reasonable explanation. The ashes go home on the passenger seat." },
+        { "text": "get an old horse across three counties before the sale", "thing": "the horse", "stake": "The buyer is paying by the kilo.", "won": "The horse stands in the new field for an hour, and then remembers how to run.", "lost": "The lorry is very clean. The horse walks up the ramp without being asked." }
+      ]
+    },
+    "#deadline": ["before the end of the month", "in nine days", "before the week is out", "before the money runs out", "by Saturday", "before anyone thinks to ask", "while there’s still someone who remembers", "in the one week everyone’s looking the other way"],
+
+    "#rpro": { "as": "r", "any": [
+      { "text": "she", "w": 4, "they": "she", "them": "her", "their": "her", "s": "s", "is": "is", "was": "was", "has": "has" },
+      { "text": "he", "w": 4, "they": "he", "them": "him", "their": "his", "s": "s", "is": "is", "was": "was", "has": "has" },
+      { "text": "they", "they": "they", "them": "them", "their": "their", "s": "", "is": "are", "was": "were", "has": "have" }
+    ] },
+    "#rival": { "by": "rpro", "unlike": ["hero", "ally"], "apart": true,
+      "she": ["Adela", "Corinne", "Edith", "Harriet", "Isolde", "Katya", "Lydia", "Marguerite", "Philippa", "Sunniva", "Theodora", "Beatrix"],
+      "he": ["Alistair", "Conrad", "Edmund", "Gideon", "Henrik", "Julian", "Laurence", "Matthew", "Rupert", "Sebastian", "Tobiah", "Bernard"],
+      "they": ["Avery", "Blair", "Darcy", "Frankie", "Hollis", "Jordan", "Morgan", "Shay", "Teal", "Lennox"] },
+    "#rivalSurname": { "unlike": ["heroSurname"], "any": ["Crane", "Halloran", "Vance", "Eberhart", "Sinclair", "Mbeki", "Rusk", "Castellan", "Thorne", "Ferreira", "Lund", "Ashdown", "Pell", "Drummond", "Varga", "Bellamy"] },
+    "#role": { "by": "aim",
+      "keep": [
+        { "text": "a developer who grew up two streets away", "wants": "to close the deal on $goalThing before anyone counts the signatures", "why": "$rthey think$rs the town is dying of fondness for the past" },
+        { "text": "the accountant who has to make the numbers add up", "wants": "to get $goalThing off the books", "why": "somebody has to say the figure out loud, and it’s always $rthem" },
+        { "text": "an old partner with a half share", "wants": "to be paid out, at last", "why": "$rthey waited ten years to be asked nicely" }
+      ],
+      "find": [
+        { "text": "the friend who says there’s nothing to find", "wants": "$hero to stop asking about $goalThing", "why": "$rthey made a promise, and it’s the only one $rthey $rhas ever kept" },
+        { "text": "an investigator working for somebody else", "wants": "to get to $goalThing first", "why": "$rtheir client is frightened, and paying by the day" },
+        { "text": "the last person to have seen $goalThing", "wants": "to be believed, and left alone", "why": "$rthey told the truth once, and nobody wrote it down" }
+      ],
+      "truth": [
+        { "text": "a retired inspector who closed the case", "wants": "$goalThing to stay in its box", "why": "$rthey $rwas told what to write, and $rhas had to live with the pension" },
+        { "text": "the editor of the local paper", "wants": "to choose how $goalThing is remembered", "why": "$rthey think$rs a town can only stand so much news about itself" },
+        { "text": "an aunt or uncle to half the town", "wants": "$hero to let the dead be dead", "why": "somebody living would be ruined, and $rthey $rwas fond of them once" }
+      ],
+      "leave": [
+        { "text": "an old mentor who has already written the speech", "wants": "$hero to stay, and be grateful", "why": "$rthey gave up the same chance, at the same age, and $rhas to believe it was right" },
+        { "text": "the older sibling who stayed", "wants": "$hero to have a turn at staying", "why": "$rthey $rhas been holding up the roof for ten years, with one arm" },
+        { "text": "a partner who hasn’t been told", "wants": "to know what’s wrong, and to be told it’s nothing", "why": "$rthey $rhas already lost one person who said it was nothing" }
+      ],
+      "win": [
+        { "text": "last year’s winner", "wants": "to win $goalThing one more time, and then stop", "why": "$rthey $rhas no idea what $rthey would be if $rthey lost" },
+        { "text": "$their own old teacher", "wants": "to see $hero lose $goalThing and learn something", "why": "$rthey think$rs $hero was ruined by being told $they $was good" },
+        { "text": "a newcomer with sponsors", "wants": "$goalThing, and everything that comes after it", "why": "there are nine people at home living on $rtheir luck" }
+      ],
+      "mend": [
+        { "text": "the relative who passes on the messages, and edits them", "wants": "things to stay as they are", "why": "since $goalThing, everybody has had to talk through $rthem" },
+        { "text": "a lawyer with a stake in the silence", "wants": "nobody to say anything about $goalThing", "why": "$rthey told one lie about it at the time, and it held" },
+        { "text": "the one who took the other side", "wants": "$hero to admit it first", "why": "$rthey lost a great deal over $goalThing, and $hero never asked how much" }
+      ],
+      "hide": [
+        { "text": "a visiting expert with a great many questions", "wants": "to know the truth about $goalThing, for its own sake", "why": "$rthey $rwas fooled once, publicly, and won’t be again" },
+        { "text": "a journalist with a train at six", "wants": "one good story", "why": "$rtheir paper is closing, and this is the last issue" },
+        { "text": "a colleague who keeps a diary", "wants": "to be told, rather than have to find out", "why": "$rthey thought they were friends" }
+      ],
+      "carry": [
+        { "text": "a distant relative with a better claim", "wants": "$goalThing, and will pay for it", "why": "it was promised to $rthem as a child" },
+        { "text": "an official who goes by the book", "wants": "$goalThing handed in, with a form", "why": "the one time $rthey let something go, somebody was hurt" },
+        { "text": "the grandchild who wasn’t told", "wants": "to stop $hero getting there first", "why": "nobody in the family thought to mention $goalThing until it was gone" }
+      ],
+      "any": [""] },
+    "#rivalSoft": ["keeps a very old dog, and carries it upstairs", "can’t refuse a direct question from a child", "is proud of a garden nobody has been asked to see", "still sends money home", "never learned to be thanked", "cries at brass bands", "is afraid of the dark, and knows it’s ridiculous", "has kept every letter $hero ever sent"],
+
+    "#victim": { "unlike": ["hero", "ally", "rival"], "apart": true, "any": ["Aldous", "Blanche", "Cyril", "Dorothea", "Ernest", "Fenella", "Gordon", "Hester", "Ida", "Jasper", "Kenneth", "Lavinia", "Maurice", "Nora", "Oswald", "Prudence", "Roland", "Sybil", "Ursula", "Winifred"] },
+    "#victimSurname": { "unlike": ["heroSurname", "rivalSurname"], "any": ["Appleby", "Birdwood", "Catchpole", "Dunmore", "Entwistle", "Fairweather", "Gage", "Hartnoll", "Ivory", "Kettle", "Lockhart", "Mumford", "Nightingale", "Orchard", "Penhaligon", "Rook"] },
+    "#crime": { "by": "tone",
+      "all": [
+        { "text": "the choir’s silver cup vanishes from a locked case during the anniversary dinner", "thing": "the cup", "question": "who took the cup", "victim": "who runs the choir", "how": "The case was never locked: the key turned, but the catch had been filed away days before.", "clue": "There are fresh metal filings under the case, swept into a neat line." },
+        { "text": "a borrowed violin is swapped for a copy on the night of the concert", "thing": "the violin", "question": "who swapped the violin", "victim": "the soloist", "how": "The swap was made before the concert, not in the interval: the first half was played on the copy.", "clue": "On the recording, the first half sounds thin. One listener wrote in to complain about it." },
+        { "text": "a will is found burned in the grate on the morning it was to be read", "thing": "the will", "question": "who burned the will", "victim": "who expected to inherit", "how": "What burned was a photocopy. The real one was posted the night before.", "clue": "The ash in the grate is the wrong colour for paper that old." },
+        { "text": "the festival money disappears somewhere between the gate and the bank", "thing": "the money", "question": "who took the money", "victim": "who organised the festival, and will be blamed", "how": "The bag that left the gate was already full of cut newspaper.", "clue": "Somebody bought forty copies of last Thursday’s paper." },
+        { "text": "anonymous letters arrive at six houses on the same morning, and every one of them is true", "thing": "the letters", "question": "who wrote the letters", "victim": "who runs the post office, and whom everyone suspects", "how": "They were written months ago, and left with a mailing service to be sent on that day.", "clue": "The stamps are last year’s, and so is some of the gossip." },
+        { "text": "the favourite goes missing from its stable the night before the race", "thing": "the horse", "question": "who took the horse", "victim": "the trainer", "how": "The horse never left. It was dyed, and put in the next stall.", "clue": "The horse in the next stall leaves brown on a wet sleeve." }
+      ],
+      "dark": [
+        { "text": "the boathouse burns down an hour after everyone has gone home", "thing": "the fire", "question": "who set the fire", "victim": "who built the boats", "how": "A candle standing in a saucer of sawdust gave an hour’s start.", "clue": "A saucer is missing from the tea room, and there’s wax in the ashes." },
+        { "text": "a judge at the flower show collapses after tasting the damson jam", "thing": "the jam", "question": "who poisoned the jam", "victim": "the judge, who will live", "how": "The poison was on the spoon, not in the jar.", "clue": "Nobody else who ate from the jar was ill, and there’s one teaspoon too few in the drawer." },
+        { "text": "a landlord is found dead at the foot of the cellar stairs, and the light bulb is missing", "thing": "the light bulb", "question": "who took the light bulb", "fate": "dead", "victim": "the landlord, whom nobody will miss", "how": "The bulb was taken that morning, and the top step loosened at the same time.", "clue": "There’s a clean square in the cellar dust, where a toolbox stood." },
+        { "text": "a novelist is found dead at a desk, with the last chapter missing", "thing": "the last chapter", "question": "who took the last chapter", "fate": "dead", "victim": "the novelist", "how": "The novelist had been dead since the afternoon. The typing everyone heard at nine was a recording.", "clue": "Three people heard typing. None of them heard the bell at the end of a line." }
+      ],
+      "any": [] },
+    "#culprit": ["the treasurer, whose books have always balanced", "the family doctor", "the caretaker, who has every key", "the understudy, always next in line", "the victim’s oldest friend", "the vicar’s right hand", "the solicitor, who was only being helpful", "the one who made the tea", "the volunteer who never misses a meeting"],
+    "#motive": [
+      { "text": "$rival owed money to people who don’t send reminders.", "clue": "A betting slip is being used as a bookmark.", "means": "somebody here is in debt" },
+      { "text": "$rival had been passed over for the third time, with a handshake.", "clue": "A speech of thanks turns up in a waste-paper basket. It was never given.", "means": "somebody expected to win something, and didn’t" },
+      { "text": "$victim had found out that $rival’s qualifications were invented.", "clue": "$victim had written to a university about somebody, and kept the reply.", "means": "somebody isn’t what they say they are" },
+      { "text": "$rival was protecting someone, and still won’t say who.", "clue": "Someone has been paying a nursing home’s bills in cash.", "means": "somebody is being looked after in secret" },
+      { "text": "$rival wanted to be the one who solved it.", "clue": "A notebook describes the whole affair, a day too early.", "means": "somebody knew before it happened" },
+      { "text": "$rival had loved $victim for years, and had just been laughed at.", "clue": "There’s a letter to $victim, torn once across, and then carefully mended.", "means": "somebody loved $victim, and it went badly" }
+    ],
+    "#mark": [
+      { "text": "left-handed", "means": "somebody left-handed", "clue": "The smudge is on the wrong side of the door handle: it was opened by someone left-handed.", "reveal": "$rival is offered a pen, and reaches for it with the left hand." },
+      { "text": "cloves", "means": "somebody with toothache, or a cake in the oven", "clue": "There’s a smell in the corridor, faint and out of place: cloves.", "reveal": "$rival has toothache, and has smelled of cloves all week." },
+      { "text": "the dog", "means": "the dog knew who it was", "clue": "The dog, which barks at everyone, didn’t bark.", "reveal": "The dog crosses the room and puts its head in $rival’s lap." },
+      { "text": "the clock", "means": "somebody who can’t bear the ticking", "clue": "Whoever it was stopped the clock on the way past.", "reveal": "$rival can’t sit in a room with a ticking clock, and has just got up to stop this one." },
+      { "text": "the button", "means": "somebody is missing one, or has sewn it back on", "clue": "A button turns up: grey, four holes, sewn with blue thread.", "reveal": "$rival’s cuff has been mended, and the thread is blue." },
+      { "text": "the pictures", "means": "somebody who can’t leave a crooked thing alone", "clue": "Somebody straightened the pictures on the way out.", "reveal": "$rival, waiting to be asked a question, gets up and straightens a picture." },
+      { "text": "the stairs", "means": "somebody with one stiff leg", "clue": "There are wet footprints on the stairs, always the same foot first.", "reveal": "$rival goes up to fetch a coat, one stair at a time, the same foot first." }
+    ],
+    "#suspect": { "unlike": ["hero", "ally", "rival", "victim"], "apart": true, "any": ["Ambrose", "Bettina", "Clement", "Delphine", "Eustace", "Flora", "Gerald", "Hilda", "Ivan", "Jocelyn", "Lionel", "Mabel", "Norbert", "Olga", "Percy", "Queenie", "Stanley", "Thelma", "Vincent", "Wanda"] },
+    "#suspectRole": ["who had a row with $victim in public", "who came back early and didn’t say so", "the newcomer", "who was heard to say “never again”", "who inherits, or thinks so", "who has a record, long ago, for something small"],
+    "#alibi": [
+      { "text": "was seen burning papers behind the garage.", "truth": "They were love letters, and it was a kindness to whoever wrote them." },
+      { "text": "lied about where the car was that night.", "truth": "It was outside a job interview, in another town." },
+      { "text": "has a cut hand, and three different stories about it.", "truth": "It was a tin of peaches, eaten in secret, at midnight, on a diet." },
+      { "text": "was the last to leave, and says otherwise.", "truth": "There was someone asleep in the back room, and nobody was supposed to know." },
+      { "text": "has been spending money.", "truth": "It was a small win on the lottery, and a great fear of relatives." },
+      { "text": "washed a coat at two in the morning.", "truth": "The coat belongs to a teenager who had been sick on it." }
+    ],
+
+    "#other": { "unlike": ["hero", "ally"], "apart": true, "any": ["Adil", "Benedikta", "Constantin", "Dagny", "Elio", "Frida", "Ginevra", "Hanno", "Ilse", "Joachim", "Kerttu", "Lucio", "Magda", "Nils-Erik", "Orla", "Paloma", "Renzo", "Signe", "Tomasz", "Vilma"] },
+    "#otherSurname": { "unlike": ["heroSurname"], "any": ["Aalto", "Bianchi", "Czerny", "Duarte", "Eklund", "Fontaine", "Grieg", "Horvat", "Ibarra", "Jansen", "Kovac", "Lisboa", "Mori", "Nyberg", "Olsson", "Petrov"] },
+    "#otherRole": ["a retired ship’s cook", "a widowed cartographer", "a night porter", "who used to teach geography", "a dressmaker with one client left", "a lift engineer", "who grades eggs", "a former goalkeeper", "a pharmacist, semi-retired", "who mends umbrellas and gloves"],
+    "#thread": { "by": "kind", "quiet": [
+      { "text": "a red umbrella", "thing": "the red umbrella",
+        "ki": "There’s a red umbrella on the hook by the door where $hero works. It isn’t anyone’s. $hero moves it to sweep, and puts it back.",
+        "sho": "At last it rains, and goes on raining for a week. People borrow the umbrella and return it, and nobody mentions it. $hero begins to notice who dries it first.",
+        "ten": "In another city, eleven years ago, $other buys a red umbrella [on the morning of a funeral, because the black ones have gone | for someone who has always said that umbrellas should be cheerful].",
+        "ketsu": "$other comes in out of the rain, sees the hook, and stands there. “Take it,” says $hero, “if you’re going far.” Outside, it has almost stopped." },
+      { "text": "a wrong number", "thing": "the wrong number",
+        "ki": "At ten past six every evening the phone rings for somebody called Ada. $hero says there’s no Ada here, and the caller says sorry.",
+        "sho": "By winter they talk for a minute or two: the weather, the price of pears. $hero has started getting home by six.",
+        "ten": "In a flat above a chemist’s, $other dials a number that’s written on the wall. The first five figures are clear. The sixth could be a one or a seven.",
+        "ketsu": "One evening the phone doesn’t ring. $hero looks at it for a while, then dials $their own number, with a seven for the one. “Is Ada there?” $they ask$s." },
+      { "text": "a chair with a note on it", "thing": "the chair",
+        "ki": "$hero finds a chair on the pavement with a note on it: “Still good”. $they take$s it home, and it wobbles.",
+        "sho": "$hero shortens one leg, then another. The chair gets lower. $ally comes to look, and sits on the floor to keep it company.",
+        "ten": "$other is emptying a house. There are five chairs round the table, and a gap. $other writes “Still good” on five more pieces of paper.",
+        "ketsu": "There are six chairs round $hero’s table now, one of them much too low. Whoever comes last gets that one, and tonight it’s $other." },
+      { "text": "a tune with a piece missing", "thing": "the tune",
+        "ki": "$hero hums a tune at work. $they $has no idea what it is, or how the middle goes.",
+        "sho": "$ally starts humming it too, and then somebody at the bus stop. They all have the same gap in the middle.",
+        "ten": "Forty years ago, with the window open, $other is playing the piano. The baby always wakes at the same bar, so the tune always stops there.",
+        "ketsu": "$other, much older, hears it in a queue and, without turning round, hums the middle. $hero forgets what $they came in to buy." },
+      { "text": "a plate of bread on a wall", "thing": "the plate",
+        "ki": "$hero puts the old bread out on the garden wall at night. In the morning the plate is empty.",
+        "sho": "$hero starts to put out better bread and, once, cheese. The plate comes back washed.",
+        "ten": "On the other side of the wall, $other is keeping a diary about a fox so clever that it brings supper.",
+        "ketsu": "It rains in the night. In the mud there are two lines of footprints to the wall, one on each side, and no fox. That night $hero puts out two cups." },
+      { "text": "a child’s glove on a railing", "thing": "the glove",
+        "ki": "$hero finds a child’s glove in the road and puts it on a railing, pointing up, where somebody will see it.",
+        "sho": "It’s still there in spring. Somebody has given it a ribbon, then a paper crown. $hero passes it twice a day, and has begun to nod.",
+        "ten": "$other is knitting the same glove again, from memory, for a hand that must be much bigger by now.",
+        "ketsu": "There’s a second glove on the railing, far too large to go with the first. $hero looks at the two of them, and nods to both." },
+      { "text": "a lit window", "thing": "the lit window",
+        "ki": "From the kitchen, $hero can see one lit window across the way. It goes dark at eleven, and then $hero goes to bed.",
+        "sho": "The window stays lit until midnight, then until two. $hero stays up, to keep it company, and starts to read again.",
+        "ten": "$other can’t sleep, and is glad of the light across the way. As long as that one’s on, $other isn’t the last person awake in the world.",
+        "ketsu": "It’s three in the morning and both windows are lit. $hero, feeling foolish, switches the lamp off, and on. After a moment, so does the other." }
+      ], "any": [{ "text": "", "thing": "", "ki": "", "sho": "", "ten": "", "ketsu": "" }] },
+
+    "#thing": { "by": "kind", "quiet": ["$threadThing"], "mystery": ["$crimeThing"], "any": ["$goalThing"] },
+    "#heroVoice": ["answers a question with a question", "never quite finishes a sentence", "counts points off on the fingers of one hand", "says “to be fair” before being unfair", "quotes a grandmother nobody has met", "gets quieter as the anger goes up", "turns formal when frightened", "apologises before, during and after", "talks to the kettle, the dog or the car, never to the person", "understates everything", "repeats the last thing said, to buy time", "gets proverbs slightly wrong"],
+    "#rivalVoice": { "unlike": ["heroVoice"], "any": ["answers a question with a question", "uses people’s full names", "says “with respect” and means none", "leaves long gaps and lets others fill them", "explains things that everybody knows", "is charming, then precise", "talks in the plural: “we feel”", "never raises a voice, or a glass", "remembers what you said, word for word", "laughs a second too late"] },
+
+    "#set": [
+      { "text": "a harbour town out of season", "fixed": "yes", "time": "the second week of November", "in": "In a harbour town out of season", "spot": "the end of the pier", "sense": "[halyards tapping on masts all night | gulls walking about like landlords]", "rule": "people who left and came back are always asked why" },
+      { "text": "a mountain village with one road in", "in": "In a mountain village with one road in", "spot": "the bend where the snowplough turns round", "sense": "[woodsmoke, and one dog that’s everybody’s | the quiet after the last bus]", "rule": "you wave at every car, including the ones you hate" },
+      { "text": "an island of four hundred people", "in": "On an island of four hundred people", "spot": "the ferry slip", "sense": "[wind in everything, even the cutlery drawer | the timetable pinned up in every kitchen]", "rule": "nobody locks a door, and everybody notices if you do" },
+      { "text": "a river city in a heatwave", "fixed": "yes", "time": "the ninth night over thirty degrees", "in": "In a river city in a heatwave", "spot": "the old footbridge", "sense": "[windows open all night, and everyone’s arguments | the river lower every morning, showing things]", "rule": "nothing is decided before dark" },
+      { "text": "the last street before the airport", "in": "In the last street before the airport", "spot": "the gap in the perimeter fence", "sense": "[sentences that stop for planes and carry on | net curtains, all breathing in at once]", "rule": "the people who stay don’t look up" },
+      { "text": "a spa town that has seen better days", "in": "In a spa town that has seen better days", "spot": "the empty bandstand", "sense": "[a smell of eggs and expensive soap | brass plates polished until you can’t read the names]", "rule": "money is never mentioned, and always meant" },
+      { "text": "a tower block due to come down", "in": "In a tower block due to come down", "spot": "the roof, by the water tanks", "sense": "[other people’s cooking, floor by floor | one lift, and the conversations in it]", "rule": "if the lift is broken, you carry somebody’s shopping" },
+      { "text": "a market town on the day after the fair", "in": "In a market town the day after the fair", "spot": "the town hall steps", "sense": "[flattened grass and a smell of burnt sugar | bunting nobody wants to take down]", "rule": "everyone has known everyone’s mother" },
+      { "text": "a university town in August", "fixed": "yes", "time": "the third week of August", "in": "In a university town in August", "spot": "the locked garden", "sense": "[bicycles with nobody on them | bells for services nobody goes to]", "rule": "whoever is still here in August has nowhere else to be" },
+      { "text": "a mining town after the mine", "in": "In a mining town after the mine", "spot": "the old weighbridge", "sense": "[red dust on every windowsill | a siren that still goes off at six, out of habit]", "rule": "you don’t say “closed”; you say “for now”" },
+      { "text": "a suburb that isn’t finished", "in": "In a suburb that isn’t finished", "spot": "the show home", "sense": "[street lamps along a road with no houses | the sound of one lawnmower, for miles]", "rule": "the neighbours’ association meets on Mondays, and remembers" },
+      { "text": "a farming valley in the third dry year", "fixed": "yes", "time": "the last day of a summer that started in April", "in": "In a farming valley in the third dry year", "spot": "the bottom of the empty reservoir", "sense": "[sky the colour of paper | gates left open, with nothing to keep in]", "rule": "you never ask how much anyone has left" },
+      { "text": "a seaside resort in February", "fixed": "yes", "time": "a Tuesday in February", "in": "In a seaside resort in February", "spot": "the shuttered amusement arcade", "sense": "[one café open, with the heating on high | sand in the bus shelters]", "rule": "whoever comes in February is running from something, and is served without questions" },
+      { "text": "a border town with two post offices", "in": "In a border town with two post offices", "spot": "the middle of the bridge", "sense": "[coins from both sides in every till | two church clocks, an hour apart]", "rule": "you know which side someone’s from by how they say goodbye" }
+    ],
+    "#season": { "by": "tone", "warm": ["the first evening warm enough to sit outside", "the week the swifts come back", "early summer, with everyone’s doors open", "a bright, cold morning in December"], "dark": ["the week the clocks go back", "a November that never quite gets light", "the third day of fog", "the dead days after New Year"], "wry": ["a bank holiday, so it’s raining", "the hottest day of the year, and the fridges have failed", "the week of the annual fête", "a Monday that feels like it"] },
+
+    "#ending": { "by": "tone",
+      "warm": [{ "text": "win", "w": 2, "label": "$they get$s it" }, { "text": "trade", "w": 2, "label": "$they get$s something better" }, { "text": "cost", "label": "$they get$s it, at a price" }],
+      "wry": [{ "text": "trade", "w": 2, "label": "$they get$s something better" }, { "text": "cost", "w": 2, "label": "$they get$s it, at a price" }, { "text": "open", "label": "left open" }],
+      "dark": [{ "text": "cost", "w": 2, "label": "$they get$s it, at a price" }, { "text": "lose", "w": 2, "label": "$they lose$s, and know$s why" }, { "text": "open", "label": "left open" }] },
+    "#helper": ["a retired judge with time on her hands", "a twelve-year-old who reads everything", "the man who runs the dump", "a woman who hasn’t agreed with her sister since 1988", "a night porter with a ring of keys", "someone $hero was rude to in the first week", "a priest who’s losing interest", "the town’s only taxi driver"],
+
+    "title": { "by": "kind",
+      "drama": ["$thing", "$hero and $thing", "after $thing", "what $hero kept", "the trouble with $thing", "$setSpot", "everyone but $hero", "the week of $thing", "what $ally knew", "not about $thing"],
+      "mystery": ["the affair of $thing", "$thing", "a question of $thing", "what became of $thing", "nobody at $setSpot", "the wrong side of $thing", "$hero asks"],
+      "quiet": ["$threadThing", "$threadThing, twice", "somebody else’s week", "$hero and $other", "across the way", "a small thing about $threadThing"] },
+    "premise": { "by": "kind",
+      "drama": [
+        "$setIn, $job.art() who $flaw has to $goal. The trouble is $rival, $role.",
+        "$hero $heroSurname, $job.art(), $flaw. Now, $deadline, $they $has to $goal, and $rival, $role, is in the way.",
+        "To $goal, $hero $heroSurname, $job.art(), will have to learn $flawNeed. $rival, $role, is counting on that not happening.",
+        "All $hero $heroSurname wants is to $goal. But $rival, $role, wants something too, and one of them has to lose [| $deadline]."
+      ],
+      "mystery": [
+        "$setIn, $crime. $hero $heroSurname, $job.art() who $flaw, is the only one who thinks it matters how.",
+        "When $crime, everyone $setIn2 has an opinion and nobody has a reason. $hero $heroSurname, $job.art(), starts asking.",
+        "$setIn, $crime. The police have an answer by lunchtime. $hero $heroSurname, $job.art(), has a question."
+      ],
+      "quiet": [
+        "$setIn there’s $thread. It passes through two lives that have never met: $hero $heroSurname, $job.art(), and $other $otherSurname, $otherRole.",
+        "This is a story about $thread, and two people who don’t know they share it: $hero $heroSurname, $job.art(), and $other $otherSurname, $otherRole. Nobody is against anybody."
+      ] },
+    "setIn2": ["for miles around", "at the scene"],
+    "when": { "by": "setFixed", "yes": ["$setTime"], "any": ["$season"] },
+    "want": { "by": "kind", "drama": ["to $goal"], "mystery": ["to know $crimeQuestion, and why nobody else is asking"], "quiet": ["$quietWant"] },
+    "quietWant": ["an ordinary week", "to get to the end of a book", "for things to stay where they’re put", "a little more light in the kitchen", "to be asked how it’s going, and to say “fine”, and mean it", "nothing in particular, and lately that has felt like something"],
+    "leverage": ["knows about the secret, and has said nothing. Yet.", "is owed a favour, and has never mentioned it", "is liked, which is worse than being powerful", "has the only copy", "has time. $hero hasn’t.", "was there the last time $hero failed", "is right about one thing, and they both know which"],
+    "victimBefore": ["had asked to see $hero about something, and didn’t say what", "had changed the locks", "had been unusually cheerful", "had quarrelled with $suspect, and made it up with a cake", "had told three people three different things", "had just refused someone a loan"],
+    "thanker": { "by": "crimeFate", "dead": ["the sergeant"], "any": ["$victim"] },
+    "thankless": { "by": "crimeFate", "dead": ["Nobody says thank you."], "any": ["$victim never says thank you."] },
+    "seems": ["the first to offer to help look", "the only one who cries", "kind, a little slow, and always there", "to have the best alibi in the room", "more upset than the family"],
+
+    "opening": ["$imageOpen $setSpot can be seen from here, if you lean.", "It’s $when. $imageOpen", "$imageOpen Then it’s off to work. $hero $jobDoes."],
+    "incident": { "by": "aim",
+      "keep": ["A notice goes up: $thing has thirty days.", "$rival arrives with a folder, a smile, and a very good reason to be rid of $thing.", "The letter about $thing comes to $hero by mistake. $they open$s it."],
+      "find": ["A photograph turns up in a box of somebody else’s things. $thing is in it, at the back, out of focus.", "$ally rings at midnight: somebody else has been asking about $thing.", "An envelope comes back marked “gone away”, with a new address pencilled underneath."],
+      "truth": ["$hero finds one line about $thing in a place where it has no business being.", "At a funeral, an old man takes $hero for somebody else, and tells $them about $thing.", "In a box labelled “Nothing important”, the first page is about $thing."],
+      "leave": ["Somebody congratulates $hero about $thing, loudly, in front of everyone who hadn’t been told.", "The ticket comes through. It’s for Saturday, and nobody knows but $ally.", "$rival brings $thing forward by a month, as a kindness."],
+      "win": ["$hero’s name is on the list for $thing. $they didn’t put it there.", "The favourite drops out, and suddenly $thing could be anybody’s.", "$rival says, in print, that people like $hero have no place in $thing."],
+      "mend": ["An invitation comes with two names on the envelope. One is a name nobody has said since $thing.", "Everything $hero ever sent comes back, in one box, unopened except for the last.", "There’s going to be a funeral, and a seating plan."],
+      "hide": ["Someone new asks an innocent question about $thing, and writes down the answer.", "The paper wants to run a piece about $thing, with a photograph.", "$ally says, out of nowhere, “I’ve always wondered about $thing.”"],
+      "carry": ["$thing is left with $hero for one night, by someone who doesn’t come back for it.", "The instructions are two lines long. The first says where $thing has to go. The second says not to ask.", "$rival offers to take $thing off $hero’s hands, for more money than makes sense."] },
+    "refuse": ["$hero says no, politely, and can’t sleep.", "$hero gives six good reasons for not going, and hears that there are six of them.", "$hero says it’s somebody else’s business, and waits for somebody else to turn up.", "$hero throws it away, and is up at four going through the bin."],
+    "commit": { "by": "aim",
+      "keep": ["$hero stands up at the meeting and promises to find the money. There’s applause. There’s no plan.", "$hero chains the gate, from the inside, with a borrowed bicycle lock."],
+      "find": ["$hero takes the spare key, the car and the only photograph, and goes.", "$hero tells work it’s a family matter, and doesn’t say whose."],
+      "truth": ["$hero asks the question out loud, at dinner. The table goes quiet one person at a time.", "$hero copies the page, puts back the original, and is seen."],
+      "leave": ["$hero signs the paper, and then has to go home and live with everyone $they $has just left.", "$hero gives $ally the spare key, and all the plants."],
+      "win": ["$hero spends the rent money on it.", "$hero says yes in public, so that $they can’t take it back in private."],
+      "mend": ["$hero writes the letter $they $has been writing for years, and this time posts it.", "$hero drives four hours, and sits outside with the engine running, and then turns it off."],
+      "hide": ["$hero tells the first lie. It goes so well that $they tell$s a second.", "$hero burns the only proof, and then remembers the carbon copy."],
+      "carry": ["$hero sets out before it’s light, with $thing and a map that’s twenty years old.", "$hero turns down the money. $they $is as surprised as anyone."],
+      "all": ["$hero says yes before $they $has thought about it, and then it’s too late to say anything else.", "$hero hands in $their notice, packs one bag, and tells $ally half the reason."] },
+    "threshold": ["The last familiar thing is $setSpot, in the mirror, getting smaller.", "From here on, nobody knows $hero’s name, or how to say it.", "The phone loses its signal. $hero had been about to change $their mind.", "It’s another country, though it’s only forty minutes away: other rules, other bread."],
+    "progress": ["For a while it works. $ally turns out to be good at this, and $hero laughs for the first time in months.", "There’s a small win, then another. People start saying hello to $hero in the street.", "$hero and $ally make a plan on the back of a menu. The first three steps go perfectly.", "Help comes from an odd direction: $helper.", "Doors open. $hero starts to enjoy it, which is the first warning."],
+    "trials": ["Three tests: a door, a bill and a question about $their past. $hero passes two. $helper.cap() helps with the third.", "$hero gets lost, gets robbed and gets lucky, in that order. The luck is $helper.", "Everyone here wants something before they’ll help. $helper.cap() wants only the truth, which is dearer.", "$hero has to do for strangers what $they would never do at home. $helper.cap() watches, and starts to take $them seriously."],
+    "midpoint": { "by": "aim",
+      "keep": ["The money arrives, all of it, from someone who won’t give a name. $hero knows the handwriting. It’s $rival’s.", "It turns out that $thing was never the town’s to save. The papers say it belongs to $hero."],
+      "find": ["There’s an answer, and it’s worse than none: whoever $they $is looking for doesn’t want to be found.", "$hero gets there, two hours late. The bed’s still warm, and there’s a note with $their name on it."],
+      "truth": ["The trail turns round, and leads back to $hero’s own family.", "$hero finds the proof about $thing. It proves the wrong thing."],
+      "leave": ["The way out opens at last. It’s only wide enough for one.", "Someone asks $hero to stay, and it’s the right person."],
+      "win": ["$hero does better than anyone expected, and then learns what it cost $ally.", "$rival comes to $hero with an offer: they could both win, if $hero would lose first."],
+      "mend": ["They talk, finally, for an hour. That’s when $hero learns who kept them apart: it was $rival.", "$hero gets the apology ready, and is given one instead."],
+      "hide": ["Somebody else is about to take the blame.", "$rival has worked it out, and says so, and then asks for help."],
+      "carry": ["$hero finds out whose $thing really is, and it isn’t the person at the end of the road.", "$rival catches up. It turns out that $rthey only want$rs to say goodbye to it."],
+      "all": ["$ally lets something slip, and $hero understands that $ally has known from the start."] },
+    "low": { "by": "aim",
+      "keep": ["The vote goes against $thing, eleven to two.", "$rival signs the papers. There’s a photograph of the handshake."],
+      "find": ["The last lead is a wrong number.", "The trail stops at a bus station, where every bus has already gone."],
+      "truth": ["The one witness changes the story. The one document has been “mislaid”.", "$rival has got there first, and tidied up."],
+      "leave": ["The suitcase has been found, and unpacked. Nobody says a word about it.", "The date goes by. It’s an ordinary day, with a dentist’s appointment in it."],
+      "win": ["$hero is disqualified, on a technicality, by someone who’s sorry about it.", "$ally goes over to $rival’s side, and says so to $hero’s face."],
+      "mend": ["The door is closed, very politely, for the last time.", "It’s all been said again, louder, and this time there were witnesses."],
+      "hide": ["It comes out anyway, at the worst moment, from the wrong mouth.", "$hero hears $their own lie repeated on the radio, as a fact."],
+      "carry": ["In the morning $thing is gone, and so is the car.", "$hero has carried $thing all this way, and there’s nobody there to take it."],
+      "all": ["$ally stops answering the phone."] },
+    "showdown": ["It comes to a head at $setSpot, and $rival is there first.", "$hero and $rival meet at $setSpot, with everyone watching.", "It’s nearly dark at $setSpot. $hero has one thing left to say, and $rival has all night.", "$rival is at $setSpot, waiting to be shouted at. That isn’t what happens."],
+    "turn": { "by": "ending", "lose": ["$flawFail"], "any": ["$flawChange"] },
+    "outcome": { "by": "kind",
+      "drama": ["$dramaEnd"], "mystery": ["$caseEnd"], "any": [""] },
+    "dramaEnd": { "by": "ending",
+      "win": ["$goalWon [$ally cries first. | $hero is the last to leave. | Someone asks $hero for a speech, and gets four words.]"],
+      "cost": ["$goalWon [$ally isn’t there to see it. | The bill comes a week later, and $hero pays it without arguing. | It’s only afterwards that $hero counts up who’s still speaking to $them.]"],
+      "trade": ["$goalLost [But $ally comes round with soup, and stays, and $hero lets it happen. | $hero minds less than $they thought $they would. There’s somebody at the table. | Then $rival asks, awkwardly, if $hero would like a lift. $hero would.]"],
+      "lose": ["$goalLost [$hero knows exactly which day it went wrong. | $hero tells it as a funny story now, and leaves out the end. | $rival sends flowers. The card is blank.]"],
+      "open": ["$hero’s phone rings at $setSpot. It could be $rival, or it could be $ally, and it’s one of two answers. The story stops before $hero picks it up.", "One letter is left. $hero props it against the teapot and looks at it. The kettle boils."] },
+    "caseEnd": { "by": "ending",
+      "win": ["$rival doesn’t deny it. [By evening it’s over, and $hero sleeps for eleven hours. | $thanker shakes $hero’s hand, and forgets to let go.]"],
+      "cost": ["$rival is taken away, and $hero has lost [the best company in town | the only person who ever beat $them at chess]. $thankless"],
+      "trade": ["$hero tells the room it was an accident, and tells $rival, alone, that it wasn’t. $rival has until morning to put it right, and does."],
+      "lose": ["Everybody knows it was $rival. Nobody can prove it. At Christmas there’s a card, with love."],
+      "open": ["Everything fits $rival. It would also fit $ally. $hero writes both names down, seals the envelope, and leaves it on the shelf."] },
+    "closing": { "by": "ending", "lose": ["$imageBad"], "any": ["$imageGood"] },
+    "gift": { "by": "ending", "lose": ["the knowledge of what it would have taken: $flawNeed"], "any": ["more than $they went for: $they know$s how $flawNeed", "a small scar, a good story, and the nerve $flawNeed"] },
+    "gather": ["$hero asks everyone to come to $setSpot, and they do, which is interesting in itself.", "They’re all in one room, waiting for the sergeant to say they can go, when $hero starts at the beginning.", "$hero goes over it one last time, out loud, with $ally listening, and stops in the middle of a sentence."],
+
+    "scene": { "by": "kind",
+      "drama": ["$sceneAny", "$sceneAny", "$sceneRival"], "mystery": ["$sceneAny", "$sceneCase"], "any": ["$sceneAny"] },
+    "sceneAny": [
+      "$hero wants to borrow $ally’s car without saying why. $ally asks why, and then asks again, nicely. [Yes, but: $hero gets the car, and $ally gets into the passenger seat. | No, and: $ally takes back the spare key as well.]",
+      "$hero wants to leave before anyone notices $they came. The one person $theyre avoiding is minding the coats. [Yes, but: $theyre out in the rain in five minutes, in the wrong coat. | No, and: there’s a speech, and $hero is in it.]",
+      "$hero wants to say sorry to $ally without explaining what for. $ally would like to know what for. [Yes, but: the apology is accepted, for something else entirely. | No, and: $ally thanks $them, and means it, and now it can’t be said at all.]",
+      "$hero wants to read one page of a file $theyre not supposed to see. The clerk is lonely, and wants to talk. [Yes, but: the page is about $ally. | No, and: the clerk writes down the time, and the name.]",
+      "$hero wants to get through dinner without anyone mentioning $thing. $ally keeps nearly telling the story. [Yes, but: the story gets told with a different ending, and $hero has to agree with it. | No, and: $hero laughs at the wrong moment, and has to explain.]",
+      "$hero wants to ask for money from someone who’d be glad to give it. The gladness is unbearable. [Yes, but: it comes with a standing invitation to Sunday lunch. | No, and: $hero asks about the garden instead, and goes home with tomatoes.]"
+    ],
+    "sceneRival": [
+      "$hero wants to find out how much $rival knows. $rival is asking $them exactly the same questions. [Yes, but: $rival knew nothing, until now. | No, and: $rival knows everything, and pours the tea.]",
+      "$hero wants to make $rival an offer. $rival has a better one ready. [Yes, but: they shake on it, and $hero’s is the hand that’s shaking. | No, and: $rival shows $them the date on the letter.]",
+      "$hero wants to get to $setSpot before anyone’s up. $rival is already there, feeding the birds. [Yes, but: they have to talk about the birds. | No, and: $rival has been expecting $them, and has brought two cups.]"
+    ],
+    "sceneCase": [
+      "$hero wants $suspect to say where $suspect was that night. $suspect wants to know who’s asking. [Yes, but: it’s the truth, and it ruins somebody else. | No, and: $suspect tells $rival about the question.]",
+      "$hero wants another look at the place where it happened. $rival has the key, and offers to come along. [Yes, but: $rival talks the whole time. | No, and: when they get there it has just been cleaned.]"
+    ],
+    "speech": { "by": "heroVoice",
+      "answers a question with a question": ["“And who told you about $thing?”"],
+      "never quite finishes a sentence": ["“If you’d only asked me about $thing, I’d have—”"],
+      "counts points off on the fingers of one hand": ["“One, it’s late. Two, it’s $thing. There isn’t a three.”"],
+      "says “to be fair” before being unfair": ["“To be fair, you were always going to be wrong about $thing.”"],
+      "quotes a grandmother nobody has met": ["“My grandmother would have dealt with $thing before lunch.”"],
+      "gets quieter as the anger goes up": ["“No. I’m not upset about $thing. Sit down.”"],
+      "turns formal when frightened": ["“I would be obliged if we did not discuss $thing.”"],
+      "apologises before, during and after": ["“Sorry. It’s only about $thing. Sorry.”"],
+      "talks to the kettle, the dog or the car, never to the person": ["“I’m not telling you about $thing. I’m telling the kettle.”"],
+      "understates everything": ["“There’s been a small development with $thing.”"],
+      "repeats the last thing said, to buy time": ["“About $thing. Right. About $thing.”"],
+      "gets proverbs slightly wrong": ["“Well, you can’t have $thing and eat it.”"] },
+    "subtext": ["“I’m frightened, and I’d like you to notice.”", "“Don’t go yet.”", "“I already know.”", "“I’d do it again.”", "“You should have asked me first.”", "“I’m lying, and I’d quite like to be caught.”", "“I’ve missed you.”", "“Please say no.”"],
+    "twist": { "by": "kind",
+      "drama": ["$ally has been talking to $rival since the beginning.", "$rival and $hero want the same thing for the same reason, and neither of them can say so.", "It was $hero who started all this, years ago, and forgot.", "It’s already over. $ally has known for a week, and couldn’t say it.", "$rival is ill, and in a hurry, for a reason nobody thought to ask about.", "The one person who can settle it has been serving the tea in every scene.", "$hero’s secret comes out, and it’s $rival who stands up for $them.", "Two letters were sent. Everyone has been fighting over the wrong one."],
+      "mystery": ["$victim knew it was $rival, and left the window open.", "$ally saw it all, and has been waiting to be asked.", "$suspect confesses, to protect the wrong person.", "There were two crimes that night. $hero has solved the smaller one.", "It was meant for $ally."],
+      "quiet": ["$hero and $other have met before, for a few seconds, and neither of them knows it.", "$ally has known them both all along, and never thought to mention it.", "It isn’t the same one. It never was.", "$other tells this story too, and gets one detail wrong."] }
+  }
+}

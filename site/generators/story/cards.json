@@ -1,0 +1,98 @@
+{
+  "note": "Card types. owns: the facts picked with the card, so re-rolling it changes them. lines: what's on it, in RiScript, from the world's facts and rules; kinds: only for drama, quiet or mystery stories. A line can be empty. alone: can be written on its own (true, or the name it has there), with context as an extra line to say where it’s from. The everyday world is in everyday.json.",
+  "cards": {
+    "title": { "title": "Title", "alone": true, "case": "title", "lines": [{ "text": "$title" }] },
+    "premise": {
+      "title": "Premise", "alone": "Logline", "note": "The story in a sentence or two.",
+      "owns": ["tone", "aim", "goal", "deadline", "thread", "thing"],
+      "lines": [{ "text": "$premise" }, { "label": "At stake", "kinds": ["drama"], "text": "$goalStake" }, { "label": "Underneath", "text": "$flawAsk" }]
+    },
+    "protagonist": {
+      "title": "Protagonist", "alone": "Character", "note": "Who it happens to.",
+      "owns": ["pro", "hero", "heroSurname", "heroAge", "job", "flaw", "heroSecret", "heroVoice", "heroCarries", "ally", "allyRole", "image"],
+      "lines": [
+        { "label": "Who", "text": "$hero $heroSurname, $heroAge, $job.art() who $jobDoes" },
+        { "label": "Wants", "text": "$want" },
+        { "label": "Needs", "text": "$flawNeed" },
+        { "label": "Flaw", "text": "$flaw" },
+        { "label": "Secret", "text": "$heroSecret" },
+        { "label": "Voice", "text": "$heroVoice" },
+        { "label": "Carries", "text": "$heroCarries" },
+        { "label": "Close to", "text": "$ally, $allyRole" }
+      ]
+    },
+    "antagonist": {
+      "title": "Antagonist", "note": "Who stands in the way, and is right about something.",
+      "owns": ["rpro", "rival", "rivalSurname", "role", "rivalVoice", "rivalSoft"],
+      "lines": [
+        { "label": "Who", "text": "$rival $rivalSurname, $role" },
+        { "label": "Wants", "text": "$roleWants" },
+        { "label": "Because", "text": "$roleWhy" },
+        { "label": "Has over $hero", "text": "$leverage" },
+        { "label": "Weak spot", "text": "$rivalSoft" },
+        { "label": "Voice", "text": "$rivalVoice" }
+      ]
+    },
+    "other": {
+      "title": "Someone else", "note": "Somebody with no reason to be in this story. Not an enemy: a second centre.",
+      "owns": ["other", "otherSurname", "otherRole"],
+      "lines": [{ "label": "Who", "text": "$other $otherSurname, $otherRole" }, { "label": "Wants", "text": "$quietWant" }, { "label": "Knows", "text": "something about $threadThing that $hero doesn’t" }]
+    },
+    "victim": {
+      "title": "The wronged party", "owns": ["victim", "victimSurname"],
+      "lines": [{ "label": "Who", "text": "$victim $victimSurname, $crimeVictim" }, { "label": "Before it happened", "text": "$victimBefore" }]
+    },
+    "culprit": {
+      "title": "Culprit", "note": "For the writer only, until the reveal.",
+      "owns": ["rpro", "rival", "rivalSurname", "culprit", "motive", "mark", "rivalVoice"],
+      "lines": [
+        { "label": "Who", "text": "$rival $rivalSurname, $culprit" },
+        { "label": "Seems", "text": "$seems" },
+        { "label": "Why", "text": "$motive" },
+        { "label": "How", "text": "$crimeHow" },
+        { "label": "Mistake", "text": "$markReveal" },
+        { "label": "Voice", "text": "$rivalVoice" }
+      ]
+    },
+    "setting": {
+      "title": "Setting", "alone": true, "note": "Where it is, and what that does to people.",
+      "owns": ["set", "season"],
+      "lines": [{ "label": "Place", "text": "$set" }, { "label": "When", "text": "$when" }, { "label": "You notice", "text": "$setSense" }, { "label": "Rule of the place", "text": "$setRule" }, { "label": "It will matter", "text": "$setSpot" }]
+    },
+    "opening": { "title": "Opening", "lines": [{ "text": "$opening" }] },
+    "incident": { "title": "Inciting incident", "lines": [{ "text": "$incident" }] },
+    "call": { "title": "The call", "lines": [{ "text": "$incident" }, { "text": "$refuse" }] },
+    "commit": { "title": "Commitment", "lines": [{ "text": "$commit" }] },
+    "threshold": { "title": "The threshold", "lines": [{ "text": "$commit" }, { "text": "$threshold" }] },
+    "progress": { "title": "Progress", "owns": ["helper"], "lines": [{ "text": "$progress" }] },
+    "trials": { "title": "Trials", "owns": ["helper"], "lines": [{ "text": "$trials" }] },
+    "midpoint": { "title": "Midpoint", "lines": [{ "text": "$midpoint" }] },
+    "low": { "title": "Low point", "lines": [{ "text": "$flawSlip" }, { "text": "$low" }] },
+    "climax": { "title": "Climax", "lines": [{ "text": "$showdown" }, { "text": "$turn" }] },
+    "ending": { "title": "Ending", "owns": ["ending"], "lines": [{ "label": "Kind", "kinds": ["drama", "mystery"], "text": "$endingLabel" }, { "text": "$outcome" }] },
+    "lastimage": { "title": "Final image", "owns": ["ending"], "lines": [{ "label": "Kind", "text": "$endingLabel" }, { "text": "$outcome" }, { "text": "$closing" }] },
+    "return": { "title": "The return", "owns": ["ending"], "lines": [{ "label": "Kind", "text": "$endingLabel" }, { "text": "$outcome" }, { "label": "Brings back", "text": "$gift" }] },
+    "ki": { "title": "Ki", "lines": [{ "text": "$threadKi" }] },
+    "sho": { "title": "Shō", "lines": [{ "text": "$threadSho" }] },
+    "ten": { "title": "Ten", "lines": [{ "text": "$threadTen" }] },
+    "ketsu": { "title": "Ketsu", "lines": [{ "text": "$threadKetsu" }] },
+    "crime": {
+      "title": "The crime", "owns": ["crime"],
+      "lines": [{ "text": "$crime." }, { "label": "Question", "text": "$crimeQuestion?" }]
+    },
+    "clue1": { "title": "First clue", "lines": [{ "text": "$markClue" }, { "label": "Means", "text": "$markMeans" }] },
+    "clue2": { "title": "Second clue", "lines": [{ "text": "$crimeClue" }, { "label": "Means", "text": "$crimeHow" }] },
+    "herring": {
+      "title": "Red herring", "owns": ["suspect", "suspectRole", "alibi"],
+      "lines": [{ "label": "Who", "text": "$suspect, $suspectRole" }, { "label": "Looks bad", "text": "$suspect $alibi" }, { "label": "In fact", "text": "$alibiTruth" }, { "text": "$hero is certain by supper, and says so in front of everyone." }]
+    },
+    "clue3": { "title": "Third clue", "lines": [{ "text": "$motiveClue" }, { "label": "Means", "text": "$motiveMeans" }] },
+    "reveal": { "title": "The reveal", "lines": [{ "text": "$gather" }, { "text": "$markReveal" }, { "text": "$hero says the name: $rival. $motive $crimeHow" }] },
+    "scene": {
+      "title": "Scene", "alone": true, "note": "Goal, conflict, outcome.", "context": { "label": "From", "text": "$premise" }, "owns": [],
+      "lines": [{ "text": "$scene" }]
+    },
+    "dialogue": { "title": "Line of dialogue", "alone": true, "context": { "label": "From", "text": "$premise" }, "lines": [{ "text": "$speech" }, { "label": "Meaning", "text": "$subtext" }, { "label": "Where", "text": "$setSpot" }] },
+    "twist": { "title": "Plot twist", "alone": true, "context": { "label": "From", "text": "$premise" }, "lines": [{ "text": "$twist" }] }
+  }
+}
