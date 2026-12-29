@@ -276,7 +276,7 @@ gate: Threat 0-6, start 0
 
 Your own sets are saved like grammars, in this browser and on wikipi. That needs a wordtools that knows the kind `table`; an older one refuses, and the set stays in the browser.
 
-**NPCs.** `#/ttrpg/npc` writes somebody to meet, for fantasy, cyberpunk, cosmic horror, deep space or modern games: name, who they are, look, voice, want, secret, and how they stand with the party. Lock or re-roll any line; locked lines survive a change of setting. A group of 3–10 never shares a line. Names are forged from the name forge's lists, voices link to Voice lines, and the rest comes from `tables/people.txt` (half from anywhere, half from the setting). The settings are under `npcs` in `index.json`. The engine is `js/gen/npc.js`.
+**NPCs.** `#/ttrpg/npc` writes somebody to meet, for fantasy, cyberpunk, cosmic horror, deep space or modern games: name, who they are, look, voice, want, secret, and how they stand with the party. Lock or re-roll any line; locked lines survive a change of setting. A group of 3–10 never shares a line. Names are forged from the name forge's lists, voices link to Voice lines (`clashes` in `index.json` keeps apart sounds and ways of speaking that contradict each other), and the rest comes from `tables/people.txt` (half from anywhere, half from the setting). The settings are under `npcs` in `index.json`. The engine is `js/gen/npc.js`.
 
 ## Workbench (M5)
 

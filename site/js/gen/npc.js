@@ -28,7 +28,7 @@ async function forgeOf(id) {
 
 /** Everything one setting needs. style: a name list to use for first names instead of the setting's own. */
 export async function loadNpcs(setting, style = '') {
-  const { npcs } = await gameIndex();
+  const { npcs, clashes } = await gameIndex();
   const world = npcs.find(s => s.id === setting) || npcs[0];
   const [set, book] = await Promise.all([openSet('people'), loadVoices()]);
   const { words } = await wordsFor(set);
@@ -36,7 +36,7 @@ export async function loadNpcs(setting, style = '') {
   const need = [...new Set([...(style ? [style] : world.forge || []), ...(world.surnames || [])])];
   const lists = new Map(await Promise.all(need.map(async id => [id, await forgeOf(id)])));
   const table = name => set.tables.find(t => t.name === name);
-  return { world, style, set, words, lists, table, voices: Object.keys(book.voices).filter(v => !world.notVoices.includes(v)) };
+  return { world, style, set, words, lists, table, clashes, voices: Object.keys(book.voices).filter(v => !world.notVoices.includes(v)) };
 }
 
 /** An invented name that can be said, and isn't in the list or the dictionary. */
@@ -57,7 +57,7 @@ function forge({ model, real }, seed, max) {
 export function writeLine(kit, id, seed) {
   const rnd = dice(mix(seed, id));
   const { world } = kit;
-  const roll = name => rollTable(kit.set, kit.table(name), { seed: mix(seed, name), words: kit.words }).text;
+  const roll = (name, again = '') => rollTable(kit.set, kit.table(name), { seed: mix(seed, name + again), words: kit.words }).text;
   if (id === 'name') {
     const own = kit.style || !world.given;
     const first = own ? forge(kit.lists.get(kit.style || pick(world.forge, rnd)), mix(seed, 'first'), 8) : pick(world.given, rnd);
@@ -70,7 +70,11 @@ export function writeLine(kit, id, seed) {
   if (id === 'voice') {
     const way = pick(kit.voices, rnd);
     const say = upper(way);
-    return { text: `${roll('Sound').replace(/\.$/, '')}. ${say}${/[?!.]”$/.test(say) ? '' : '.'}`, way };
+    // a voice that's never raised can't be a loud one: pick another sound
+    const not = (kit.clashes[way] || []).map(upper);
+    let sound = roll('Sound');
+    for (let n = 2; not.includes(sound) && n < 50; n++) sound = roll('Sound', ` ${n}`);
+    return { text: `${sound.replace(/\.$/, '')}. ${say}${/[?!.]”$/.test(say) ? '' : '.'}`, way };
   }
   // half from anywhere, half from this setting
   const title = upper(id);

@@ -204,5 +204,23 @@
    ],
    "story": "contemporary"
   }
- ]
+ ],
+ "clashes": {
+  "never raises a voice, or a glass": [
+   "much too loud for indoors",
+   "cracked, from shouting or from singing"
+  ],
+  "never raises a voice, or a cup": [
+   "much too loud for indoors",
+   "cracked, from shouting or from singing"
+  ],
+  "gets quieter as the anger goes up": [
+   "much too loud for indoors",
+   "almost a whisper"
+  ],
+  "leaves long gaps and lets others fill them": [
+   "quick and light",
+   "slow, and never interrupted"
+  ]
+ }
 }
