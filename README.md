@@ -15,7 +15,8 @@ site/
   js/poems/             the Poems page (M10): #/poems/<mode>/<form>
   js/gen/erase.js       erasure poems: which words of a passage to keep
   js/gen/scene.js       ekphrastic poems: reads a description of a picture
-  js/gen/artwork.js     ekphrastic poems: finds the description in an artwork's Wikipedia article
+  js/gen/artwork.js     ekphrastic poems: finds the description and the year in an artwork's Wikipedia article
+  js/gen/period.js      ekphrastic poems: a passage from a book of the picture's own time
   js/gen/song.js        songs for the Lyrics page: #/poems/lyric/<shape>
   js/gen/engine-poem.js poem engine: fills a mode's lines to fit a form
   js/stories/           the Stories pages (M11): whole stories, one kind of card, voice lines
@@ -243,6 +244,12 @@ A mode's `kinds` says what its pools hold, so your words know where to go: `noun
 - The sentences go in the description box to edit, with a Wikipedia credit (CC BY-SA 4.0) that is also in the Markdown you copy or save.
 - Some articles say little about how the work looks; the page then asks you to add your own words.
 
+**Something to read beside it (M14.8b).** Under the poems is a passage from a book of the picture's own time. "Made in" holds the year (`1665`, `c. 1500`, `130 BC`), read from the article by `yearOf()` in `js/gen/artwork.js`; leave it empty for no passage.
+
+- The books are in `generators/poem/period.json`: 87 of them, from Homer to 1929, each with the year it was written or came out. `from` is its first words, so an editor's introduction is never quoted, and `until` is where the notes begin. To add one, use its Gutenberg number.
+- `js/gen/period.js` looks through the three books nearest in time (they come from wikipi) and starts with the passage that shares most things and colours with the picture. Passages with notes, numbers, sexual violence or the words in `js/lib/leaveout.js` are skipped.
+- Gutenberg has little after 1929, so a later picture gets the nearest there is, and the page says how many years apart they are.
+
 **Refrain forms.** The villanelle, pantoum and ghazal are written in one go, because their lines depend on each other.
 
 - **Villanelle:** `refrains` marks the lines that repeat (`1` and `2`). The engine writes each once and copies it.
@@ -378,7 +385,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has the Draft doctor, the Library browser, the golden tests, the help and the phone layout so far. M14 has Gutenberg search on the Texts page models of whole authors, and those authors in the poem modes, the horror kit and voice lines, rhymes ranked by what poets used, and erasure poems from Gutenberg books so far.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has the Draft doctor, the Library browser, the golden tests, the help and the phone layout so far. M14 has Gutenberg search on the Texts page models of whole authors, and those authors in the poem modes, the horror kit and voice lines, rhymes ranked by what poets used, erasure poems from Gutenberg books, and period passages beside artwork poems.
 
 ## Licences
 

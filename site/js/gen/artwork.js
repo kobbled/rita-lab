@@ -101,6 +101,35 @@ function score(s, at, shown) {
   return seen * 1.2 + colours + shows * 2.5 - about * 1.1 - years * 1.5 - numbers * 0.3 - past * 0.9 - names * 0.35 - quote - talk * 1.3 - Math.max(0, words.length - 35) * 0.08 + (at < 12 ? 0.8 : 0);
 }
 
+const DATED = /\b(between|is an?|is|from|print|c\.|circa|early|late|about|around|dat(ed|es|ing))\b[^.;]{0,24}$/i;
+const MADE_IN = /\b(paint(ed|ing)|complet(ed|ion)|execut(ed|ion)|creat(ed|es)|made|produced|carved|sculpted|taken|designed|finished|photograph|published)\b[^;]{0,90}$/i;
+const NOT_THEN = /\b(exhibit\w*|acquir\w*|since|bought|sold|museum|died|death|born|discover\w*|excavat\w*|unearthed|found|stolen|restor\w*|donat\w*|auction\w*|shown|showing|displayed|debut\w*|poem|novel|unveiled|moved|remained|entitled|featured|awarded|valued|estimated at|destroyed|replica|copy|copies)\b[^.;]{0,40}$/i;
+/** When it was made, as a number (BC below zero), or null. A range gives its end, and an artist's dates are better than nothing. */
+export function yearOf(sentences) {
+  const spots = [];
+  const lives = [];
+  for (const [n, s] of sentences.slice(0, 14).entries()) {
+    const t = s.replace(/\((?:born |b\. )?(?:c\. )?(1\d{3}|[5-9]\d\d)\s*[–-]\s*(?:c\. )?(\d{3,4})\)/g, (m, b, d) => { if (d - b > 18 && d - b < 105) lives.push((Number(b) + 3 * Number(d)) / 4); return ' '; });
+    const put = (m, year) => {
+      const before = t.slice(0, m.index);
+      spots.push({ year, score: (MADE_IN.test(before) || DATED.test(before) ? 3 : 0) - (NOT_THEN.test(before) ? 5 : 0) + (/^[^.;]{0,30}\b(painting|oil|print|photograph|sculpture|fresco|statue|work)\b/i.test(t.slice(m.index + m[0].length)) ? 1.5 : 0) - n * 0.35 - spots.length * 0.01 });
+    };
+    for (const m of t.matchAll(/\b(\d{1,4})(?:\s*(?:–|-|to|and|or)\s*(\d{1,4}))?\s*BC/g)) put(m, -Number(m[2] || m[1]));
+    for (const m of t.matchAll(/\b(1\d{3})(?:\s*(?:–|-|to|and|or)\s*(1\d{3}|\d\d)\b)?(?!\d|\s*(?:BC|cm|mm|m\b|in\)|kg))(s?)/g)) {
+      const from = Number(m[1]), to = m[2] ? Number(m[2].length === 2 ? m[1].slice(0, 2) + m[2] : m[2]) : from;
+      put(m, to < from || to - from > 30 ? from : m[3] ? from + 5 : to);
+    }
+    for (const m of t.matchAll(/\b(early|mid|late)?[- ]?(\d{1,2})(?:st|nd|rd|th)[- ]century(\s*BC)?/gi)) {
+      const part = { early: 15, mid: 50, late: 85 }[(m[1] || 'mid').toLowerCase()], c = Number(m[2]);
+      put(m, m[3] ? -(c * 100 - part) : (c - 1) * 100 + part);
+      spots.at(-1).score -= 1.5;
+    }
+  }
+  const best = spots.sort((a, b) => b.score - a.score)[0];
+  if (best && best.score > 0) return best.year;
+  return lives.length ? Math.round(lives[0]) : null;
+}
+
 const MOST = { sentences: 6, words: 120 };
 
 /**
@@ -113,7 +142,7 @@ export function readArtwork({ title = '', text = '' }) {
   // "is a 1665 painting": what it is comes after the verb, so a statue in a painting's name doesn't count
   const claim = lead.replace(/\([^()]*\)/g, '');
   const found = WORKS.map(([medium, re]) => ({ medium, at: claim.search(re) })).filter(x => x.at >= 0).sort((a, b) => a.at - b.at)[0];
-  if (!found) return { art: false, medium: '', artist: '', description: '' };
+  if (!found) return { art: false, medium: '', artist: '', year: null, description: '' };
   const artist = artistOf(all);
   const surname = artist.split(' ').pop();
   const ranked = all.map((s, at) => {
@@ -136,5 +165,5 @@ export function readArtwork({ title = '', text = '' }) {
     words += n;
     if (picked.length === MOST.sentences) break;
   }
-  return { art: true, title, medium: found.medium, artist, description: picked.sort((a, b) => a.at - b.at).map(x => x.t).join(' ') };
+  return { art: true, title, medium: found.medium, artist, year: yearOf(all), description: picked.sort((a, b) => a.at - b.at).map(x => x.t).join(' ') };
 }

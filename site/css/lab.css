@@ -289,6 +289,8 @@ button.word.at { background: var(--accent); color: var(--accent-fg); }
 .book .linkish { padding-left: 0; }
 .book > button { flex: none; }
 
+blockquote.beside { margin: 4px 0 10px; padding: 2px 0 2px 14px; border-left: 3px solid var(--line); font: 16px/1.6 Georgia, "Iowan Old Style", serif; white-space: pre-line; overflow-wrap: anywhere; }
+
 /* ---- word pools (M9) ---- */
 a.pill { color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; min-height: 34px; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
 a.pill.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }

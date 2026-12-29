@@ -13,7 +13,8 @@ import { loadClues, mysteryText, newMystery } from '../gen/clues.js';
 import { HOOKS, PROMPTS, partsKit } from '../gen/parts.js';
 import { loadTellers, writeRecap } from '../gen/recap.js';
 import { readArtwork } from '../gen/artwork.js';
-import { readScene, sceneMode } from '../gen/scene.js';
+import { bodyOf, booksNear, lookFor, passagesLike, readYear } from '../gen/period.js';
+import { foundIn, readScene, sceneMode } from '../gen/scene.js';
 import { SHAPES as SONGS, makeSong, readHook } from '../gen/song.js';
 import { linesIn, loadVoices, speak } from '../gen/voice.js';
 import { readWords } from '../gen/yourwords.js';
@@ -116,6 +117,13 @@ export async function allCases() {
   for (const f of list.filter(x => canWrite(pictureMode, x))) {
     add('Ekphrastic poems', `ekphrastic ${f.id}`, f.title, route('poems', 'ekphrastic', f.id), async () => poem(makePoem(await prepare(sceneMode(pictureMode, readScene(PICTURE), { medium: 'photo' })), f, { seed: 51, stanzas: stanzasOf(f, 2) })));
   }
+  add('Ekphrastic poems', 'ekphrastic beside', 'Something to read beside a picture', '#/poems/ekphrastic', async () => {
+    const { books } = await fetch('generators/poem/period.json').then(r => r.json());
+    const look = lookFor(foundIn(readScene(PICTURE)));
+    const text = (await readCorpus('blake')).lines.join('\n');
+    return [`The article says ${readArtwork(ARTICLE).year}`, ...['1665', 'c. 1500', '130 BC', '1942'].map(y => `${y}: ${booksNear(books, readYear(y)).map(b => `${b.title} (${b.year})`).join(', ')}`), `Looking for ${[...look].join(', ')}`,
+      ...passagesLike(bodyOf(text, { verse: true }), look, { verse: true, most: 2 }).map(p => p.text)].join('\n\n');
+  });
   add('Ekphrastic poems', 'ekphrastic article', 'What’s read from an article', '#/poems/ekphrastic', () => { const a = readArtwork(ARTICLE); return `${a.medium}, by ${a.artist}\n\n${a.description}`; });
 
   const worlds = await genres();
