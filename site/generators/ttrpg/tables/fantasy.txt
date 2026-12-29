@@ -1,0 +1,662 @@
+gate: Danger 0-5, start 1
+
+# Adventure (d4)
+> An evening’s play in one go. The session sheet takes it apart.
+1-2: There’s work in {=Town}: {quest}. {Leads there}
+3: {News in town} And there’s work in {=Town}: {quest}
+4: Near {=Town}, {=Beast} has been seen again. {Leads there}
+
+# Town
+- {Town front}{Town end} (x5)
+- {Town word} {Town front}{Town end} (x2)
+- {Town plain} (x2)
+
+# Town front
+- Nettle
+- Candle
+- Otter
+- Thistle
+- Lantern
+- Barley
+- Winter
+- Tallow
+- Honey
+- Badger
+- Bramble
+- Hazel
+
+# Town end
+- ford
+- wick
+- mere
+- gate
+- bridge
+- combe
+- barrow
+- market
+- stow
+- cross
+
+# Town word
+- Nether
+- Little
+- Upper
+- Old
+- Much
+- Market
+
+# Town plain
+- Three Wells
+- Enough
+- Mother’s Elbow
+- Last Supper Hill
+- Saint Corm’s Rest
+- Plenty
+- Half Bridge
+- Goosefair
+- Long Pardon
+- Cold Porch
+
+# Town feature (d12)
+> What everyone mentions first.
+1: a clock tower with no clock. Somebody shouts the hours
+2: a bridge with houses on it, and a toll for looking over the side
+3: a market that’s only open before dawn
+4: a wall on three sides. They ran out of money, or of enemies
+5: bells: {2d6+4} of them, all slightly out
+6: a statue of a hero, and nobody can agree whose
+7: very good cheese, and a guild that’ll fight you over it
+8: a river that runs the other way on feast days
+9: a dragon’s skull over the gate, with swallows nesting in it
+10: a school for wizards, closed until further notice
+11: a hot spring, and the baths, and the queue
+12: {d10*10} cats, and a law about them
+
+# Town custom (d10)
+1: Nobody says thank you. It’s thought to be unlucky.
+2: Strangers are given bread at the gate, and watched until they’ve eaten it.
+3: Every door has a second, smaller door beside it. They’re kept painted.
+4: The dead get a vote. Somebody casts it for them.
+5: Swords are tied into the scabbard with ribbon. The colour matters.
+6: On the last day of the month, everybody swaps hats.
+7: You don’t whistle after dark, and if you hear whistling, you don’t mention it.
+8: All bargains are made standing in the river, up to the knee.
+9: The youngest person in the room speaks first.
+10: They lay one place too many at every table.
+
+# Town trouble (d12)
+> What they won’t tell you until the second drink.
+1: The well’s gone sweet.
+2: {d6+2} people have moved away since spring, and none of them took their shoes.
+3: The mayor’s been dead for {d6+3} weeks. It’s going rather well.
+4: {=Faction} have bought the mill, the bakery and the judge.
+5: Nobody’s been born here for {d6+4} years.
+6: The new wall is to keep something in.
+7: The harvest was too good. Now they’re waiting to be asked for something.
+8: Every child in town is drawing the same picture. It’s {=Beast}.
+9: The graveyard’s full, and last week it wasn’t.
+10: Two families aren’t speaking, and both of them have started digging.
+11: They hanged somebody for it already. It hasn’t stopped.
+12: The road to the {=Dungeon} has been mended, and nobody will say who paid.
+
+# Inn
+- {Inn first} & {Inn second} (x4)
+- {Inn word} {Inn first} (x3)
+- {Inn plain}
+
+# Inn first
+- Goose
+- Bishop
+- Hedgehog
+- Ploughman
+- Mermaid
+- Badger
+- Widow
+- Giant
+- Pilgrim
+- Goat
+- Magpie
+- Hangman
+
+# Inn second
+- Ladder
+- Trumpet
+- Pudding
+- Candle
+- Bucket
+- Crown
+- Thimble
+- Anvil
+- Umbrella
+- Turnip
+
+# Inn word
+- Reluctant
+- Blushing
+- Second
+- Sleeping
+- Wet
+- Honest
+- Left-Handed
+- Forgiven
+
+# Inn plain
+- Last Dry Bed
+- Better Place
+- Wrong Turning
+- Husband’s Excuse
+- Open Hand
+- Roof
+
+# Inside the inn (d10)
+1: low beams, and a line of dents in them at the height of a tall man
+2: warm, loud, and built round a tree that’s still alive
+3: {d4+2} fireplaces, one lit
+4: an old ship, upside down. The cellar’s the crow’s nest
+5: spotless. You’re handed slippers
+6: more doors than rooms
+7: the arms and shields of {2d6*5} adventurers, left as payment
+8: a long table and one very long bench. Everybody stands up together, or nobody does
+9: a stage with the curtain down, and somebody’s feet showing under it
+10: half burned down, and still serving on the other half
+
+# On the menu (d12)
+1: eel pie. Don’t ask for the other pie
+2: a soup that’s been going for {d10*10} years
+3: small beer, large beer, and one called “the apology”
+4: whatever the last party shot
+5: roast swan, on a day when there’s nobody from the palace in
+6: bread, dripping and advice
+7: a cheese that’s kept in a cage
+8: blue porridge. It’s a local thing
+9: cider made from the apples that grow by the gallows
+10: stew. The vegetables are fresh and the meat’s a secret
+11: honey cakes, free, one each. The cook watches you bite
+12: wine from the year of the comet, {d6+1} gold a glass, and it hums
+
+# Patron (d20)
+1: a knight, asleep in full armour. It’s been two days
+2: {d4+1} dwarves, not speaking to one another, with a map face down between them
+3: a hangman on a day off, buying drinks for people
+4: a very old elf, being charged for a drink from before the inn was built
+5: a woman with a covered basket, who keeps telling it to hush
+6: a card player who’s losing on purpose
+7: a wizard’s apprentice, trying to sell a wizard’s things
+8: a priest, counting the exits
+9: a bard with one song. It’s about somebody in the party, and it isn’t kind
+10: a farmer, with a pig in the next chair, and the pig has a drink
+11: two bounty hunters, looking for each other, back to back
+12: a child, winning at arm wrestling
+13: a halfling wearing {d4+2} coats, and still cold
+14: a soldier with a letter for someone who doesn’t exist
+15: somebody in a hood. It’s too obvious. That’s the other one’s plan
+16: a ghost, who thinks that the service has gone downhill
+17: a rat catcher with no rats, and very worried about it
+18: a bride, in the dress, eating a whole chicken
+19: a troll in a good hat, whom nobody will admit is a troll
+20: a cartographer, crossing something out
+
+# Quest (d20)
+> What they’re asked to do.
+1: bring back a boy who went in on a dare, {d6+1} days ago
+2: guard a coffin for one night. It has to be you that opens it in the morning
+3: find the {d4+2} missing pages of a very dull book
+4: steal back a wedding ring, before the wedding
+5: carry a sealed letter, and burn it if anyone’s kind to you
+6: persuade an old friend to come home. Bring rope
+7: kill {=Beast}
+8: kill nothing at all, whatever it says to you
+9: find out who’s been lighting the beacon
+10: escort a goose. It’s a very important goose
+11: win back a farm that was lost at cards
+12: fetch the bell that went down with the church
+13: catch a thief who’s only taken worthless things, {2d6+3} so far
+14: dig up a grandfather, and ask him where he put it
+15: put something back where your parents’ party found it
+16: find a witness. There were {d6+5}, and they’ve all moved away
+17: get to the bottom of the {=Dungeon} before {=Faction} do
+18: pretend to be the heroes who were hired last time, and never came back
+19: lift a curse from someone who’d rather keep it
+20: collect {d6*50} gold that a dead lord still owes
+
+# Quest giver (d12)
+1: the mayor, reading it off a card
+2: a widow. You’d swear that you saw the husband on the way in
+3: {=Faction}, very politely
+4: a notice on a door, signed with a drawing
+5: a small girl, with a purse that’s too heavy for her
+6: the priest, who’d rather that you didn’t tell the god
+7: the last people who tried it. There are fewer of them
+8: somebody’s mother. Everybody’s afraid of her
+9: a magistrate, instead of a sentence
+10: a talking crow, on behalf of a client
+11: the whole town, in a crowd, all looking at their feet
+12: one of you, in a letter dated next year
+
+# Quest pay (d10)
+1-2: {2d6*10} gold, half of it now
+3: {d6*100} gold, and they agreed to it much too fast
+4: a house. There’s a reason that it’s empty
+5: a pardon, for something you haven’t done yet
+6: {d4+1} good horses, and one that isn’t
+7: free beer in {=Town}, for life. It doesn’t say whose life
+8: a title, with a very small amount of land
+9: whatever you find, less a tenth, less another tenth
+10: nothing but thanks. They’re a little bit ashamed about it
+
+# Catch (d12)
+> What they’ve left out.
+1: They’ve hired another party as well.
+2: It’s their own fault. They’ll say so if you ask the right way.
+3: The person you’re sent to save isn’t in any danger, and is very happy there.
+4: {=Faction} are paying for all of it.
+5: It has to be done by the full moon. That’s in {d4+1} days.
+6: Somebody in {=Town} is feeding {=Beast}.
+7: They’ve told you where to find it, and there’s only one way that they could know.
+8: You’re the {d6+3}th to try. The others are still down there, and they’ve got organised.
+9: It worked, the last time. That’s how all of this started.
+10: They don’t think that you’ll come back, and they’ve already sold your horses.
+11: There are two sides to it, and you’ve met the worse one first.
+12: The money’s cursed. They’re sorry. It’s the only money they have.
+
+# Leads there (d10)
+1: The tracks go straight to the {=Dungeon}.
+2: An old map has the {=Dungeon} on it, and somebody’s added a small, neat cross.
+3: Somebody saw lights at the {=Dungeon}, {d6+1} nights ago, and hasn’t slept since.
+4: Everyone you ask looks in the same direction: the {=Dungeon}.
+5: The last person who tried came back with blue mud on their boots. You only get it at the {=Dungeon}.
+6: Whatever goes missing round here turns up in the {=Dungeon}, or it doesn’t turn up.
+7: You’ve all dreamed about a door. It’s the door of the {=Dungeon}.
+8: There’s a key as well, with a label on it: “{=Dungeon}, back way”.
+9: {=Faction} have put a guard on the {=Dungeon}, and he’s easily bored.
+10: The river brings things down from the {=Dungeon}. This week it’s been shoes.
+
+# News in town (d8)
+1: {=Faction} are hiring, and they aren’t asking for references.
+2: Somebody’s sold {=Item}, and wants it back. The buyer’s gone to the hills.
+3: There’s a light in the {=Dungeon} again.
+4: The king’s ill, or there are two kings. The rider was in a hurry.
+5: {d4+1} strangers came through yesterday, asking about you, and they paid for your room.
+6: All of the milk turned at the same minute.
+7: {=Beast} came as far as the gate, sat down, and waited.
+8: They’ve found the old road. It was under the new one, and it’s in better repair.
+
+# Faction
+> All plurals, so they “want” things.
+- the Grey Candles
+- the Brothers of the Salt
+- the Honest Crows
+- the Keepers of the Ninth Door
+- the Daughters of the Plough
+- the Lamplighters
+- the Unbroken Spears
+- the Quiet Hands
+- the Friends of the Old King
+- the Beekeepers
+- the Red Ledgers
+- the Children of the Long Rain
+
+# Faction face (d10)
+> What people think they are.
+1: a burial club. You pay in every week, and it’s a good funeral
+2: knights, once. Now they mostly own warehouses
+3: a choir, and a very good one
+4: thieves, with a pension scheme
+5: a holy order. They’ve taken a vow of helpfulness
+6: midwives, and nobody dares to cross them
+7: tax collectors, in better boots than they should have
+8: heroes. There’s a song about it. They paid for the song
+9: a dining society, by invitation, on nights with no moon
+10: nobody’s ever heard of them. People say so very quickly
+
+# Faction goal (d12)
+1: the deeds to every bridge between here and the sea
+2: to wake something up, gently, so that it’ll be grateful
+3: to put a baker’s boy on the throne. He hasn’t been told
+4: {=Item}, and they’ve got a box ready for it
+5: one more winter without a war, whatever that takes
+6: to marry the river to the mountain. They’ve sent out invitations
+7: to forget something, all of them, at the same time
+8: magic taxed, licensed and kept indoors
+9: to find {=Beast} first, and to say sorry to it
+10: a list with {d10*10} names on it crossed out, one a week
+11: the {=Dungeon} opened, emptied, and turned into a school
+12: to dig. They’ve got to {d6*100} feet, and they can hear singing
+
+# Faction method (d8)
+1: favours, written down
+2: a kind word, and then a visit from the cousins
+3: somebody in every kitchen
+4: the law, which they’ve read, and you haven’t
+5: owls
+6: marriages
+7: small fires
+8: paying for everything, always, before you can stop them
+
+# Faction crack (d10)
+> How to get at them.
+1: The leader’s been replaced. Only the cook has noticed.
+2: They’re broke. The chests in the vault are full of gravel.
+3: Half of them want to stop, and don’t know that they’re half.
+4: One of them is in love with somebody in {=Town}, and is terrible at hiding it.
+5: They swore an oath to anybody who carries {=Item}, and nobody’s tried it.
+6: They’re afraid of {=Beast}, and they won’t say why.
+7: They’ll do anything to keep one name out of it.
+8: There are only {d4+2} of them. It’s done with hats.
+9: Their prophecy has a spelling mistake in it.
+10: They were set up to stop exactly what they’re doing now.
+
+# Dungeon
+- {Dungeon word} {Dungeon kind} (x5)
+- {Dungeon kind} of {Dungeon whose} (x3)
+
+# Dungeon word
+- Drowned
+- Patient
+- Unfinished
+- Hungry
+- Blind
+- Kindly
+- Upside-Down
+- Second
+- Tallow
+- Borrowed
+- Lower
+- Whispering
+
+# Dungeon kind
+- Abbey
+- Granary
+- Lighthouse
+- Cistern
+- Observatory
+- Bathhouse
+- Library
+- Mint
+- Chapel
+- Quarry
+- Nursery
+- Mill
+
+# Dungeon whose
+- Small Mercies
+- the Last Queen
+- Saint Orla
+- Bells
+- the Nine Aunts
+- Other People’s Children
+- the Moth King
+- Broken Promises
+
+# Dungeon now (d10)
+1: under a hill that wasn’t there when it was built
+2: half in the lake. The water’s warm
+3: still lived in, on the top floor, by a family who’ve heard nothing
+4: swept. Somebody’s sweeping it
+5: marked on every map, in a different place
+6: a ruin outside. Inside, it’s this morning
+7: shut from the outside with {d6+3} locks, all new
+8: a picnic spot, for people who leave before four o’clock
+9: sinking, about a foot a week
+10: guarded by goats, and nobody owns the goats
+
+# Way in (d12)
+> Room one: something that’s meant to keep people out.
+1: A stone face, asleep, with the keyhole in its mouth.
+2: {d4+1} suits of armour, and boot prints that go from one of them to the kitchen.
+3: A door that asks for a name, and lets in anyone who gives the wrong one.
+4: A bridge with a troll, who’s only keeping the place for a friend.
+5: The front door’s open. Everybody who’s used it is in the ditch.
+6: A well, with a rope. The rope’s damp up to about here.
+7: {d6+2} skeletons, playing dice for who has to get up.
+8: A porter’s desk, a bell, and a sign: “Back soon”. The ink’s wet.
+9: Thorns. They let you in. They only point one way.
+10: A guard dog with two heads, and one of them likes you.
+11: {=Faction} have left {d4+1} people here. They’d love to be relieved.
+12: A gate that’s only as tall as you are when you’re telling the truth.
+
+# Test (d12)
+> Room two: something to think or talk your way past.
+1: {d4+3} levers, and a dead man holding on to the right one.
+2: A ghost who’ll move when somebody finishes the story.
+3: A pair of scales as big as a cart. One side already has a child’s shoe in it.
+4: A chessboard floor, in the middle of a game. It’s your move, and you’re losing.
+5: Four statues that want to be put in order. They don’t agree what order.
+6: A room full of candles. The door opens only in the dark, and so does something else.
+7: A librarian who’ll swap the key for a secret, and who already knows most of them.
+8: {d4+2} doors, all painted on. One of them’s painted by somebody better.
+9: A mirror in which everybody’s here but one of you.
+10: A bath, full, and the handle’s at the bottom.
+11: A fairy court, holding a trial. You’re the defence.
+12: A bell with no clapper. It wants something to ring it with.
+
+# Trick (d12)
+> Room three: something that costs them, or turns out not to be what it was.
+1: The treasure’s here already, in a heap. It’s breathing.
+2: The floor goes, slowly, starting at the way back.
+3: The prisoner that you’ve just let out was the lock.
+4: A feast, still hot. Eating it’s fine. It’s sitting down that counts.
+5: Everything metal gets heavier, one step at a time.
+6: The last party’s camp. They’re very pleased to see you. They’re using your names.
+7: The stairs go down for {d6*20} steps, and come out at the first room.
+8: All of the torches go out, and there’s one more of you than there was.
+9: A cage drops. It’s round {=Beast}, and that’s the good news.
+10: A hoard of small, nice things, each with one of your names on.
+11: The water starts coming in. It’s only up to the ankles. It’s got a tide.
+12: Somebody’s sold you the wrong map. In this one, that’s the outside wall.
+
+# Worst of it (d12)
+> Room four: the fight, or the thing they’ll wish was a fight.
+1: {=Beast}, awake, between you and the only light.
+2: {=Beast}, and it’s been hurt already. Something else did that.
+3: A king on a throne, {d10*100} years dead, who’d like a word about the noise.
+4: The one who hired you, who took the short way.
+5: {2d6+3} of {=Faction}, half way through a ritual, and one place empty.
+6: A giant’s hand, coming up through the floor, feeling about for something.
+7: A choir of the drowned. They stop when you come in. They’re waiting for a note.
+8: {=Beast}, chained to the thing you’ve come for, and the chain’s only there to keep it warm.
+9: A sorcerer who’s won already, and is bored, and hasn’t had visitors.
+10: Your own shadows, on the far wall, with their swords out first.
+11: An egg the size of a cottage. It’s started.
+12: A child, holding the ceiling up. She’s very tired.
+
+# What it was for (d12)
+> Room five: the prize, and what it tells them.
+1: {=Item}, on a cushion, with a second dent in the cushion beside it.
+2: {=Item}, and a wall with the names of everyone who’s ever carried it. There’s room at the bottom.
+3: Much less gold than they said, and a ledger that shows where it’s been going: {=Town}.
+4: A door to somewhere warm. It only opens from this side, and it’s been knocked on.
+5: A cradle, and {=Item} hung over it, for the baby to look at.
+6: {=Beast}, as it really is: very small, and asleep.
+7: Enough gold for everyone, and a note from the last lot: “We put it back. You should too.”
+8: A map of the kingdom, and {d6+3} other places just like this one. They join up.
+9: {=Item}, and a skeleton that you’ll recognise by the ring.
+10: The heart of the place, beating. It’d make somebody very rich, and it’d stop.
+11: A crown that fits one of you.
+12: A window. It looks out on {=Town}, from above, and it always has.
+
+# Beast
+> What the locals call it. None of them agree on what it looks like.
+- Old Nettlejack
+- Granny Longstep
+- Father Bristle
+- the Caller
+- the Hay King
+- the Sunday Guest
+- Mister Thorn
+- Cold Annet
+- the Neighbour
+- Tom Under
+- the Old Arrangement
+- the One from the Hill
+
+# Beast look (d12)
+1: a stag, as far as the neck. After that it’s mostly doors
+2: a bundle of sticks and wet wool, that stands up when it hears you
+3: a boar in armour. It’s grown into the armour
+4: a heron as tall as a barn, very still, with somebody’s spectacles on
+5: a heap of leaves that goes against the wind
+6: a horse with too much mouth
+7: a hound made of candle wax, and it’s dripping
+8: a knight with water running out of the helmet
+9: a big old bear with a town on its back, bells and all, all empty
+10: a goat that walks upright when it thinks that nobody’s there
+11: a long, long arm. Nobody’s ever seen the other end
+12: a perfectly ordinary lamb, and the grass is dying in a ring round it
+
+# Play it as (d12)
+> A re-skin: take the numbers from something you know, and change what the players see.
+1: a bear, but it opens doors
+2: a pack of wolves, but it’s all one animal
+3: a giant spider, but the web is made of [string | song | shadow]
+4: an ogre, but it’s much cleverer than it lets on
+5: a troll, but it’s [salt | sunlight | an apology] that stops it healing, not fire
+6: a young dragon, but it breathes [bees | silence | cold dishwater]
+7: a ghost, but it can only come in if it’s invited
+8: a knight, but every blow that lands makes it younger
+9: a giant snake, but it’s got a house on the end
+10: a gargoyle, but in butter
+11: a swarm of rats, but they’re [teeth | keys | prayer books]
+12: a wizard, but it’s forgotten the words, and hums them
+
+# Beast habit (d10)
+1: takes one thing from each house, and leaves something better
+2: only ever comes for whoever spoke last
+3: digs up the dead, turns them round, and puts them back
+4: follows weddings
+5: stands outside a window until somebody waves
+6: eats names. You’ve met some of the people it’s eaten
+7: is making a nest, out of roofs
+8: copies whatever it last heard, and lately it’s been screams
+9: won’t cross a threshold that’s been swept
+10: walks to the {=Dungeon} and back every night, as if it’s on guard
+
+# Beast truth (d10)
+> Why it’s doing it, or how to stop it.
+1: It was the lord’s daughter, and the lord knows.
+2: There’s a thorn in it. It’s a sword, and somebody would like that back.
+3: It’s looking for its young. They’re in a cage in {=Town}.
+4: It can’t hurt anyone who’s laughing. Really laughing.
+5: It’s the last one, and it’s been keeping something worse away.
+6: {=Faction} made it, and lost the instructions.
+7: It’ll stop if somebody takes its place. That’s how it got the job.
+8: It’s afraid of [bells | geese | its reflection]. The whole town’s forgotten.
+9: It only wants what it was promised, {d10*10} years ago, in writing.
+10: It’s dead. It died last spring. That’s somebody in the skin.
+
+# Item
+- {Item whose} {Item thing} (x4)
+- the {Item word} {Item thing} (x2)
+
+# Item whose
+- Aldith’s
+- Saint Corm’s
+- Ninefinger’s
+- the Widow’s
+- the Last Knight’s
+- Old Brannoch’s
+- the Hangman’s
+- the Moon’s
+
+# Item word
+- impatient
+- second-best
+- weeping
+- obedient
+- unlucky
+- everlasting
+
+# Item thing
+- spoon
+- lantern
+- thimble
+- cloak
+- whistle
+- sword
+- ring
+- comb
+- hammer
+- mirror
+- hat
+- needle
+
+# Item power (d12)
+1: opens any lock, and locks it again behind you
+2: makes one lie a day true, until sunset
+3: keeps the rain off everyone within {d4+1} yards
+4: points at whoever in the room is most afraid
+5: puts out every fire in sight, and saves them for later
+6: lets you talk to stones. They’re slow, and they’ve seen everything
+7: once a day, puts you back where you stood a minute ago
+8: turns a blow aside, and gives it to a stranger, somewhere
+9: makes anybody who’s asleep answer questions
+10: mends whatever it’s touched to, though never quite the way it was
+11: hides the one who’s carrying it from anybody who’s counting
+12: calls {2d6} mice, and they’ll do their best
+
+# Item quirk (d12)
+1: It’s warm when somebody’s talking about you.
+2: It has to be told that it’s done well.
+3: It’s never where you put it. It’s always near.
+4: Animals bow to it, and they look embarrassed.
+5: It weighs more on holy days.
+6: It smells of the sea, and if you take it to the sea, it smells of home.
+7: It won’t work for anyone who says please.
+8: It sings, very quietly, and only knows the one hymn.
+9: Every time it’s used, somebody forgets your birthday.
+10: It hates {=Faction}, and it’ll go off by itself.
+11: Milk turns, bread rises, and the dog won’t come in.
+12: It thinks that you’re its last owner, and it has opinions about the hair.
+
+# Item history (d12)
+1: Made for a king who asked for something else.
+2: Lost at cards {d6+3} times, and every time by a better player.
+3: Buried with its last owner, and in the morning it was on the step.
+4: It’s one of a pair. The other one’s looking for it.
+5: It ended a war. It was the wrong war.
+6: A god left it behind, after dinner, and hasn’t liked to ask.
+7: A child made it, in an afternoon, and nobody’s been able to make another.
+8: It was taken from the {=Dungeon} once before, and there was a flood.
+9: It’s been owned by {d4+1} saints and a horse.
+10: It was stolen from {=Beast}, who’s never got over it.
+11: It’s a copy. The real one doesn’t work.
+12: It was used for a murder in {=Town}, and they found the wrong man guilty.
+
+# Treasure (d20)
+> For the chest, the shelf or the pockets.
+1: {2d6*10} gold coins, with the face filed off
+2: a necklace of milk teeth, set in silver, worth {d6*20} gold
+3: a chess set with one piece missing. The space is exactly your size, in miniature
+4: {d6+2} bottles of a very old wine, and one of something wearing the same label
+5: a saint’s finger, with a certificate, and it’s pointing
+6: a silk tent that folds up as small as a handkerchief, and unfolds when it likes
+7: a tapestry of this very room, worth {d6*50} gold. You’re in it
+8: a tin of buttons. {d4+1} of them are rubies
+9: a love letter from a queen to a dragon
+10: a golden goose egg, still warm
+11: a crown, made of paper, and guarded better than anything else here
+12: a purse with {d10*10} silver in it, and there’s always one fewer
+13: the deeds to a mountain
+14: a harp strung with somebody’s hair. It’s worth {d6*30} gold to anyone who doesn’t play
+15: {d4+2} spell scrolls, used to wrap fish
+16: a small brass dragon that’s a teapot, or was
+17: a painting of a ship, and the sea in it moves
+18: an emerald the size of a plum, with a bite out of it
+19: a box of seeds, labelled “Not near houses”
+20: a sack of ordinary turnips, under {d6+3} locks
+
+# If nobody helps (d8 + danger)
+> What happens while the party’s looking the other way.
+1: The bread comes out of the oven grey, all over town.
+2: Somebody paints a mark on {d6+3} doors, and yours is one.
+3: The inn stops taking coins. It only takes promises.
+4: A cart comes back from the {=Dungeon}, with nobody driving.
+5: {=Beast} is seen in daylight, in the square.
+6: {=Faction} offer to look after everybody. It’s signed by supper.
+7: The gates of {=Town} are shut. The guards say it’s only for tonight.
+8: Whoever hired you is gone, and the house is as clean as a plate. {danger +1}
+9: All of the wells go dry, and in one of them there’s a stair.
+10: {=Beast} stops hiding. By morning there’s a street that isn’t there.
+11: The dead of {=Town} get up, tidy their graves, and start walking to the {=Dungeon}. {danger +1}
+12: It’s dark at noon, and it’s dark the next day as well. {danger +1}
+13: {=Town} isn’t on the map any more. People who came from there can’t think of the name.

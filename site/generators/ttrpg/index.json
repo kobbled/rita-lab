@@ -6,6 +6,11 @@
    "about": "A fantasy journey: encounters that get worse as the threat rises, weather, camps, and things left by the way."
   },
   {
+   "id": "fantasy",
+   "title": "Fantasy",
+   "about": "A town, its inn, a job, a five-room dungeon, a monster, magic things and treasure. The more danger, the worse it goes for the town if nobody helps."
+  },
+  {
    "id": "dread",
    "title": "Something’s wrong",
    "about": "Slow horror for any age. Rolls cost sanity, and the less there is, the worse the rolls."
@@ -234,6 +239,10 @@
   ]
  },
  "kits": [
+  {
+   "id": "fantasy",
+   "title": "Fantasy"
+  },
   {
    "id": "cyberpunk",
    "title": "Cyberpunk"

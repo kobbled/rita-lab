@@ -1,0 +1,28 @@
+{
+  "id": "fantasy",
+  "title": "Fantasy",
+  "about": "An evening’s adventure: a town with something wrong, its inn, a job with a catch, a dungeon in five rooms, and what lives there.",
+  "tables": "fantasy",
+  "npcs": "fantasy",
+  "heading": "The {=Dungeon}",
+  "sections": [
+    { "id": "town", "title": "The town", "facts": ["Town"], "lines": [
+      ["Name", "{=Town}"], ["Known for", "{Town feature}"], ["Custom", "{Town custom}"], ["Trouble", "{Town trouble}"]] },
+    { "id": "job", "title": "The job", "lines": [
+      ["Asked by", "{Quest giver}"], ["To", "{Quest}"], ["For", "{Quest pay}"], ["The catch", "{Catch}"], ["It leads to", "{Leads there}"]] },
+    { "id": "inn", "title": "The inn", "facts": ["Inn"], "lines": [
+      ["Name", "The {=Inn}"], ["Inside", "{Inside the inn}"], ["To eat", "{On the menu}"], ["Tonight", "{Patron}"], ["", "{Patron}"], ["", "{Patron}"]] },
+    { "id": "host", "title": "Behind the bar", "npc": true, "skip": ["role"] },
+    { "id": "knows", "title": "Somebody who knows more", "npc": true, "lines": [["Has heard", "{News in town}"]] },
+    { "id": "dungeon", "title": "The dungeon", "facts": ["Dungeon"], "note": "Five rooms, in order: a guard, a test, a trick, the worst of it, and the prize.", "lines": [
+      ["Name", "The {=Dungeon}"], ["Now", "{Dungeon now}"], ["1. The way in", "{Way in}"], ["2. A test", "{Test}"], ["3. A trick", "{Trick}"], ["4. The worst", "{Worst of it}"], ["5. The prize", "{What it was for}"]] },
+    { "id": "beast", "title": "The monster", "facts": ["Beast"], "lines": [
+      ["They call it", "{=Beast}"], ["Looks like", "{Beast look}"], ["Play it as", "{Play it as}"], ["Habit", "{Beast habit}"], ["The truth", "{Beast truth}"]] },
+    { "id": "item", "title": "Something magic", "facts": ["Item"], "lines": [
+      ["Name", "{=Item}"], ["Power", "{Item power}"], ["Quirk", "{Item quirk}"], ["History", "{Item history}"], ["Treasure", "{Treasure}"], ["", "{Treasure}"]] },
+    { "id": "faction", "title": "The other side", "facts": ["Faction"], "lines": [
+      ["Name", "{=Faction}"], ["Seem to be", "{Faction face}"], ["Want", "{Faction goal}"], ["They use", "{Faction method}"], ["Weak spot", "{Faction crack}"]] },
+    { "id": "worse", "title": "If nobody helps", "rising": true, "note": "Each is worse than the last. More danger makes for worse trouble.", "lines": [
+      ["First", "{If nobody helps}"], ["Next", "{If nobody helps}", { "danger": 1 }], ["Last", "{If nobody helps}", { "danger": 2 }]] }
+  ]
+}
