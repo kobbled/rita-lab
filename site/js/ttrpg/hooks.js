@@ -3,18 +3,12 @@
 // namedPage() is the page itself: prompts.js uses it as well.
 import { h, route } from '../lib/dom.js';
 import { load, save } from '../lib/store.js';
-import { gameIndex, openSet } from '../lib/tables.js';
+import { gameIndex } from '../lib/tables.js';
 import { loadKit, mendSheet, newSheet } from '../gen/kit.js';
+import { HOOKS, partsKit } from '../gen/parts.js';
 import { field, options } from '../poems/shared.js';
 import { sheetView } from './kit.js';
 import { tabs } from './tables.js';
-
-// the tables are in every kit's own set, under the same names
-const SECTIONS = [
-  { id: 'rumors', title: 'Rumors', note: 'The party hears the first line of each. The second is for you.', lines: [1, 2, 3, 4].flatMap(() => [['They say', '{Rumor}'], ['In truth', '{Rumor truth}']]) },
-  { id: 'hooks', title: 'Hooks', note: 'Ways in, for one of the party or for all of them.', lines: [['One way in', '{Hook}'], ['Another', '{Hook}'], ['Or', '{Hook}']] },
-  { id: 'twists', title: 'Complications', note: 'For the middle of the game, whichever way it’s going.', lines: ['If it’s slow', 'If they’re winning', 'If they’re stuck'].map(t => [t, `{${t}}`]) },
-];
 
 /**
  * A page of parts from one kit's tables, with the names from its session sheet. at: its route. also: other sets it needs tables from.
@@ -29,8 +23,7 @@ export async function namedPage([wanted] = [], { at, title, lede, sections, also
   save(`ttrpg.${at}`, o);
   if (!wanted) history.replaceState(null, '', route('ttrpg', at, id));
   const whole = await loadKit(id);
-  const more = (await Promise.all(also.map(openSet))).flatMap(s => s.tables);
-  const kit = { ...whole, set: { ...whole.set, tables: [...whole.set.tables, ...more.filter(t => !whole.set.tables.some(x => x.name === t.name))] }, heading: heading(whole), sections };
+  const kit = await partsKit(whole, { sections, also, heading: heading(whole) });
   const mine = () => mendSheet(whole, load(`ttrpg.kit.${id}`, null))?.facts;
   const has = !!mine();
   const names = seed => (o.mine && mine()) || newSheet(whole, seed).facts;
@@ -57,7 +50,7 @@ export async function namedPage([wanted] = [], { at, title, lede, sections, also
 }
 
 export const render = args => namedPage(args, {
-  at: 'hooks', title: 'Rumors & hooks', sections: SECTIONS, heading: kit => kit.talk, fresh: 'New rumors and hooks',
+  at: 'hooks', title: 'Rumors & hooks', sections: HOOKS, heading: kit => kit.talk, fresh: 'New rumors and hooks',
   lede: 'What people are saying, ways into the story, and something for when it slows down, goes too well or gets stuck.',
   foot: kit => ['These are Rumor, Hook and the “If…” tables in the ', h('a', { href: route('ttrpg', 'tables', kit.tables, 'rumor') }, `${kit.set.title} dice tables`), '. For something to solve, see ', h('a', { href: '#/ttrpg/clues' }, 'Three clues'), '.'],
 });

@@ -3,7 +3,7 @@
 // The hook comes first (yours, or one it writes), then the chorus around it, then everything else.
 // The chorus and the pre-chorus are written once and come back word for word.
 // Lines follow targets from the lyric fitter: syllables ("8 6 8 6", sung to a steady beat) or a grid ("x X x X").
-import { below, endingsFor, fillLine, hasPartners, measureWord, settle, tryStanza } from './engine-poem.js';
+import { aside, below, endingsFor, fillLine, hasPartners, measureWord, settle, tryStanza } from './engine-poem.js';
 
 export const SHAPES = {
   full: { title: 'Verse, chorus, bridge', parts: 'VCVCBC' },
@@ -29,14 +29,14 @@ const lineFor = ({ n, beats }) => (beats ? { beats } : n % 2 ? { beats: `1${'01'
 
 /**
  * The wordings of a rule that can fit these lines, grouped like writer.stock(). Most can't: they're the wrong length or beat.
- * Finding out uses random numbers, so it's done before the seed is set.
+ * Finding out uses random numbers, so it's done aside: a song mustn't depend on which were worked out before it.
  */
 function fitting(writer, rule, lines) {
   writer.fitting ??= new Map();
   const id = JSON.stringify([rule, writer.vars, lines]);
   if (!writer.fitting.has(id)) {
     const state = { used: new Set(), bound: {} };
-    writer.fitting.set(id, writer.stock(rule).map(group => group.filter(w => w.length === lines.length && w.every((t, i) => fillLine(writer, t, lines[i], state, null)))).filter(g => g.length));
+    writer.fitting.set(id, aside(() => writer.stock(rule).map(group => group.filter(w => w.length === lines.length && w.every((t, i) => fillLine(writer, t, lines[i], state, null)))).filter(g => g.length)));
   }
   return writer.fitting.get(id);
 }

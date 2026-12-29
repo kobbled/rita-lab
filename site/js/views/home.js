@@ -50,6 +50,7 @@ export function render() {
           h('span', { class: `tag${s.done ? ' done' : ''}` }, s.done ? 'ready' : s.ms)),
         h('p', { class: 'small muted', style: 'margin:6px 0 0' }, s.text),
       ))),
+      h('p', { class: 'small muted' }, 'Changed something? ', h('a', { href: '#/tests' }, 'Golden tests'), ' show whether every generator still writes what it did.'),
     ),
   };
 }

@@ -58,6 +58,8 @@ site/
   js/lib/docs.js        documents kept in localStorage and wordtools /api/library (grammars, pools, dice tables)
   js/lib/library.js     grammar library, on top of docs.js
   js/lib/shelf.js       the Library page's list: everything saved, search and tags
+  js/golden/           golden tests: cases.js (what's run), worker.js (the page), setup.js and compare.js (both)
+  golden/expected.json what every case should write
   js/lib/cheatsheet.js  tested RiScript examples
   generators/           poem forms (forms.json) and modes (poem/<mode>.json), as data
   pools/                127 themed word lists + index.json
@@ -323,6 +325,10 @@ The mysteries are in `generators/ttrpg/clues.txt`: each answer under `# who`, `#
 - **Word pools:** `bird: @birds` or `color: red, amber` in the Pools tab gives `$bird`, `$color`. See "Word pools" above.
 - **Library:** saved grammars go to this browser and to wikipi (wordtools `/api/library`, files in `/srv/apps/wordtools/library`, included in the nightly backup), so every device sees them. Newest `updated` wins. Import/export as JSON.
 - **Library page (M13.2):** `#/library` lists starred results, grammars, word lists and dice tables together. Search needs every word you type (also inside the text), `"in quotes"` finds a phrase, and `#tag` looks only at tags. Anything can have tags, which go into the frontmatter when a result is copied or downloaded as Markdown. Starred results stay in the browser until you press *Put on wikipi*, which stores them in `/api/library` as kind `output`. Tags are looked after by `docs.js`: `put()` keeps the ones a document has, and only `tag()` changes them.
+- **Golden tests (M13.5):** 263 cases with fixed seeds cover every generator: each poem mode and form, song shape, genre, kit, table set, voice and name list, and the cheat sheet's examples. Run `node golden.mjs` before you publish, or open `#/tests` (linked at the bottom of the home page). A change you meant is kept with `node golden.mjs --update`; commit `site/golden/expected.json` with it, so git shows what changed. `node golden.mjs story voice` runs only the cases whose names start with those words.
+  - A new form, genre, kit, voice or table set gets a case by itself, and is listed as new until you update.
+  - The tests leave out your own lists, tables and pronunciations, private texts and wordtools. Their clock counts looks, not seconds, so slow devices get the same results.
+  - Anything worked out once and kept while a poem is being written has to go through `aside()` in `engine-poem.js`. Otherwise it moves RiTa's random numbers on, and the same seed gives another poem depending on what came before.
 - **Cheat sheet:** examples tested against RiTa 4.1.0, including what doesn't work in this version (comparison gates like `$lt`, transform arguments, gating a dynamic `$variable`).
 
 ## Conventions
@@ -353,7 +359,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has the Draft doctor and the Library browser so far.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has the Draft doctor, the Library browser and the golden tests so far.
 
 ## Licences
 

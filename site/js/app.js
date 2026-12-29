@@ -21,12 +21,14 @@
 //   #/ttrpg/clues                  a mystery with three clues for each answer
 //   #/ttrpg/prompts/<kit>          lines to say at the table
 //   #/ttrpg/recap                  last session, from your notes
+//   #/tests                golden tests: does every generator still write what it did? (M13.5)
 //   #/library              everything you've saved, to search and tag
 import { h } from './lib/dom.js';
 import { checkWordtools } from './lib/api.js';
 import { releaseSeedBars } from './lib/seed.js';
 import { registerTransforms } from './lib/transforms.js';
 import * as home from './views/home.js';
+import * as tests from './views/tests.js';
 import * as word from './views/word.js';
 import * as rhymes from './tools/rhymes.js';
 import * as meaning from './tools/meaning.js';
@@ -129,6 +131,7 @@ const ROUTES = {
     return h('p', {}, 'No such page. ', h('a', { href: '#/pools' }, 'Word pools'));
   },
   ttrpg: ([page = 'tables', ...rest]) => (Object.hasOwn(TTRPG, page) ? TTRPG[page].render(rest) : h('p', {}, 'No such page. ', h('a', { href: '#/ttrpg/tables' }, 'Dice tables'))),
+  tests: () => tests.render(),
   library: args => library.render(args),
 };
 

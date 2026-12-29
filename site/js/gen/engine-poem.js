@@ -121,6 +121,20 @@ export function loadMode(id) {
 const joined = v => (Array.isArray(v) ? v.join(' | ') : v);
 
 /**
+ * Work something out with random numbers of its own, and leave RiTa's where they were. For what's worked out once and
+ * kept: whenever that happens, it comes out the same, and the poem being written goes on as if it hadn't.
+ */
+export function aside(make) {
+  const r = RiTa.randomizer;
+  const { mt, mti } = r;
+  r.mt = [...mt];
+  try {
+    RiTa.randomSeed(1);
+    return make();
+  } finally { Object.assign(r, { mt, mti }); }
+}
+
+/**
  * Get a mode ready to write: load its words and compile its rules. Returns a writer for makePoem.
  * problems lists word pools that couldn't be loaded.
  */
@@ -157,12 +171,11 @@ export async function prepare(mode) {
     const id = [rule, ...Object.keys(context).filter(v => used.has(v)).map(v => vars[v])].join('/');
     if (!stocks.has(id)) {
       const mine = Object.fromEntries([...used].filter(n => rules[n] !== undefined && n !== rule).map(n => [n, rules[n]]));
-      RiTa.randomSeed(1);
-      stocks.set(id, [mode.rules[rule]].flat().map(start => {
+      stocks.set(id, aside(() => [mode.rules[rule]].flat().map(start => {
         const grammar = RiTa.grammar({ start, ...mine }, context);
         const texts = new Set(Array.from({ length: STOCK }, () => String(grammar.expand()).replace(/\s+/g, ' ').trim()));
         return [...texts].map(text => text.split('/').map(t => parseTemplate(t.trim().replace(/ +([,.;:!?])/g, '$1'))));
-      }));
+      })));
     }
     return stocks.get(id);
   }
