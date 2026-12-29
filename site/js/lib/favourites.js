@@ -1,9 +1,9 @@
-// Favourites: starred outputs, kept in localStorage until the server library (M5.8).
+// Favourites: starred outputs, kept in this browser. The Library page can put a copy on wikipi (see shelf.js).
 import { load, save } from './store.js';
 import { today } from './dom.js';
 
 const KEY = 'favourites';
-const list = () => load(KEY, []);
+const list = () => { const all = load(KEY, []); return Array.isArray(all) ? all.filter(f => typeof f?.text === 'string') : []; };
 const key = (text, seed) => `${seed}\u0000${text}`;
 
 export const allFavourites = () => list().sort((a, b) => b.ts - a.ts);
@@ -24,5 +24,6 @@ export function toggleFavourite({ text, seed, generator, fixed }) {
   return true;
 }
 
+export function changeFavourite(id, changes) { save(KEY, list().map(f => (f.id === id ? { ...f, ...changes } : f))); }
 export function removeFavourite(id) { save(KEY, list().filter(f => f.id !== id)); }
 export function clearFavourites() { save(KEY, []); }

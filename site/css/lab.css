@@ -401,3 +401,15 @@ button.finding .what { color: var(--accent); font-size: 13px; padding-top: 1px; 
   .dline > .small { grid-column: 2; text-align: left; }
   .dline .letter { grid-row: 1 / span 2; }
 }
+
+/* ---- library ---- */
+.saved pre.short { max-height: 13.5em; overflow: hidden; mask-image: linear-gradient(#000 75%, transparent); }
+.savedname { padding: 10px 12px 2px; font-weight: 600; overflow-wrap: anywhere; }
+.saved .meta { overflow-wrap: anywhere; }
+.saved .actions { flex-wrap: wrap; align-items: center; padding-left: 10px; }
+.saved .actions .chips { margin: 0 auto 0 0; align-items: center; }
+.saved > .linkish { margin-left: 6px; }
+.tagedit { padding: 6px 12px 10px; }
+.tagedit input { flex: 1 1 200px; }
+.row + .row[aria-label="Tags"]:not(:empty) { margin-top: 8px; }
+@media (max-width: 760px) { .savedname a { display: inline-block; padding: 10px 0; } }

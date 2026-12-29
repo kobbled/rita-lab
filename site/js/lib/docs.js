@@ -1,11 +1,13 @@
 // Documents kept in two places: this browser (localStorage) and, when wordtools is reachable, wikipi
-// (/srv/apps/wordtools/library, backed up nightly) so every device sees them. Used for grammars and word pools.
-// Merge rule: the copy with the newest `updated` wins.
+// (/srv/apps/wordtools/library, backed up nightly) so every device sees them. Used for grammars, word pools, dice tables and
+// results. Merge rule: the copy with the newest `updated` wins.
+// Every document can have tags. They're set with tag() only: put() keeps the ones that are there, so a page that
+// knows nothing about tags can't lose them.
 import { load, save } from './store.js';
 import { api } from './api.js';
 
 /**
- * kind: the type wordtools stores ('grammar', 'pool'). key: where the browser copies live.
+ * kind: the type wordtools stores ('grammar', 'pool', 'table', 'output'). key: where the browser copies live.
  * fields: what's kept from a document. label: used in error messages.
  */
 export function docStore({ kind, key, fields, label = kind }) {
@@ -17,6 +19,7 @@ export function docStore({ kind, key, fields, label = kind }) {
   function tidy(doc) {
     const out = {};
     for (const f of fields) if (doc[f] !== undefined) out[f] = doc[f];
+    if (Array.isArray(doc.tags) && doc.tags.length) out.tags = doc.tags;
     return out;
   }
 
@@ -57,8 +60,8 @@ export function docStore({ kind, key, fields, label = kind }) {
   }
 
   /** Save locally, then to wikipi. Returns { doc, local: bool, server: bool, error? }. */
-  async function put(doc) {
-    const d = tidy({ ...doc, updated: Date.now() });
+  async function put(doc, tags = local()[doc.id] ? local()[doc.id].tags : doc.tags) {
+    const d = tidy({ ...doc, tags, updated: Date.now() });
     const kept = putLocal(d);
     try {
       await api.libPut(d.id, d);
@@ -67,6 +70,9 @@ export function docStore({ kind, key, fields, label = kind }) {
       return { doc: d, local: kept, server: false, error: e.message };
     }
   }
+
+  /** Change a document's tags, on the newest copy of it. */
+  const tag = async (id, tags) => put(await open(id), tags);
 
   async function remove(id) {
     dropLocal(id);
@@ -95,5 +101,5 @@ export function docStore({ kind, key, fields, label = kind }) {
     try { await api.libPut(id, doc); return true; } catch { return false; }
   }
 
-  return { tidy, list, open, put, remove, all, push };
+  return { tidy, list, open, put, tag, remove, all, push, forget: dropLocal };
 }

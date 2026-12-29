@@ -44,6 +44,8 @@ function poolDocs() {
 }
 /** Read saved pools again (another device may have changed them). */
 export const refreshPools = () => { docsPromise = null; };
+/** For the Library: every saved list, and its tags. */
+export const poolStore = { all: store.all, tag: async (id, tags) => { const got = await store.tag(id, tags); refreshPools(); return got; } };
 
 /** Every list, ready-made and yours: [{file, title, theme, pos, noun, own, doc, localOnly}], plus serverOk and themes. */
 export async function allPools() {

@@ -22,7 +22,7 @@ const SECTIONS = [
   { href: '#/workbench', title: 'Workbench', ms: 'M5', done: true, text: 'Write, debug and save RiScript grammars: trace, cheat sheet, word pools and transforms for rhyme, meter and meaning.' },
   { href: '#/pools', title: 'Word pools', ms: 'M9', done: true, text: 'Themed word lists, from nature to cyberpunk. Check, trim and add to them.' },
   { href: '#/pools/build', title: 'Pool builder', ms: 'M9', done: true, text: 'Make your own list from WordNet meanings, sounds and typed words.' },
-  { href: '#/library', title: 'Library', ms: 'M4', done: true, text: 'Your starred results. Copy or download them as Markdown for the vault.' },
+  { href: '#/library', title: 'Library', ms: 'M13', done: true, text: 'Everything you’ve saved: starred results, grammars, word lists and dice tables. Search it, tag it, share results with your other devices, and download them as Markdown.' },
   { href: '#/poems', title: 'Poems', ms: 'M10', done: true, text: 'Nature, mystic, romantic and surrealist poems in forms from haiku to villanelle, with real rhyme and meter. Or cut up a text. More modes are coming.' },
   { href: '#/poems/lyric', title: 'Lyrics', ms: 'M10', done: true, text: 'Songs with verses, a chorus built on a hook, and a bridge. Bring your own hook, and set the syllables to fit a tune.' },
   { href: '#/poems/visual', title: 'Visual poems', ms: 'M10', done: true, text: 'Set a poem out as a staircase, a scatter, a silhouette or a spiral, then save it as a picture. Use a written one or your own.' },

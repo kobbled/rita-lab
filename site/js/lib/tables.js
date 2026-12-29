@@ -6,6 +6,7 @@ import { poolIndex, wordsOf } from './pools.js';
 const store = docStore({ kind: 'table', key: 'tables', fields: ['id', 'kind', 'name', 'text', 'created', 'updated'], label: 'set of tables' });
 export const saveSet = doc => store.put({ created: Date.now(), ...doc, kind: 'table' });
 export const deleteSet = store.remove;
+export const tableStore = store;
 
 let index = null;
 /** generators/ttrpg/index.json: { tables, npcs, clashes, kits } */

@@ -21,7 +21,7 @@
 //   #/ttrpg/clues                  a mystery with three clues for each answer
 //   #/ttrpg/prompts/<kit>          lines to say at the table
 //   #/ttrpg/recap                  last session, from your notes
-//   #/library              saved grammars and favourites
+//   #/library              everything you've saved, to search and tag
 import { h } from './lib/dom.js';
 import { checkWordtools } from './lib/api.js';
 import { releaseSeedBars } from './lib/seed.js';

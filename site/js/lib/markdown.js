@@ -1,7 +1,7 @@
 // Markdown export with vault-style frontmatter, for pasting into Obsidian.
 import { today } from './dom.js';
 
-const yaml = v => (/^[\w .\-/]+$/.test(String(v)) ? String(v) : JSON.stringify(String(v)));
+const yaml = v => (Array.isArray(v) ? `[${v.map(yaml).join(', ')}]` : /^[\w .\-/]+$/.test(String(v)) ? String(v) : JSON.stringify(String(v)));
 
 /**
  * items: [{text, seed?, generator?, fixed?}] (fixed: spacing matters, so it goes in a code block), meta: {generator, seed, params?}

@@ -8,6 +8,7 @@ export const listGrammars = store.list;
 export const openGrammar = store.open;
 export const saveGrammar = store.put;
 export const deleteGrammar = store.remove;
+export const grammarStore = store;
 
 export function newId(name) {
   const slug = String(name || 'grammar').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'grammar';
