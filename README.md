@@ -21,11 +21,12 @@ site/
   js/stories/           the Stories pages (M11): whole stories, one kind of card, voice lines
   js/gen/engine-story.js  story engine: linked cards from shared facts, with locks and genres
   js/gen/voice.js       a character's lines: Markov, bent by a way of speaking
-  js/ttrpg/             the game table (M12): dice tables, their editor, NPC cards, session sheets, rumors, clues
+  js/ttrpg/             the game table (M12): dice tables, their editor, NPC cards, session sheets, rumors, clues, prompts, recaps
   js/gen/engine-table.js  dice tables: reading, rolling, checking, Markdown
   js/gen/npc.js         NPC cards, line by line
   js/gen/kit.js         session sheets: a page of prep from a kit's tables
   js/gen/clues.js       mysteries with three clues for every answer
+  js/gen/recap.js       last session, from your notes
   js/lib/tables.js      sets of dice tables: ready-made and your own
   js/pools/             word pools: browse, one list, builder (M9)
   js/corpora/           texts, Markov generator, next word, concordance, name forge (M8)
@@ -288,11 +289,15 @@ Your own sets are saved like grammars, in this browser and on wikipi. That needs
 
 `#/ttrpg/kit/horror` is a case to look into: how it starts and what doesn't fit, a newspaper and a letter, three places to look, a witness, somebody who'd rather you stopped, the book and what it costs to read, a cult, what's underneath, wrong details for a quiet moment, and three moments that cost sanity. Doom makes them cost more. The books, authors and names are all invented.
 
-**Rumors & hooks.** `#/ttrpg/hooks/<kit>` writes four rumors with the truth behind each, three hooks (ways in for the party), and three complications: for when it's slow, when they're winning, and when they're stuck. With *Use the names on my session sheet* they talk about the same town, company or ship as your sheet. Lock, re-roll and copy as on the sheet; a locked part keeps its names. They come from the tables `Rumor`, `Rumor truth`, `Hook`, `If it’s slow`, `If they’re winning` and `If they’re stuck`, which every kit's set needs, and the heading is `"talk"` in the kit's JSON.
+**Rumors & hooks.** `#/ttrpg/hooks/<kit>` writes four rumors with the truth behind each, three hooks (ways in for the party), and three complications: for when it's slow, when they're winning, and when they're stuck. With *Use the names on my session sheet* they talk about the same town, company or ship as your sheet. Lock, re-roll and copy as on the sheet; a locked part keeps its names. They come from the tables `Rumor`, `Rumor truth`, `Hook`, `If it’s slow`, `If they’re winning` and `If they’re stuck`, which every kit's set needs (with `Scene opens`, `Scene closes` and `First words`, for the prompts), and the heading is `"talk"` in the kit's JSON.
 
 **Three clues.** `#/ttrpg/clues` writes a mystery: what happened, who did it, why, where the missing thing is, and two people who only look guilty. Every answer has three clues of different kinds (to find, somebody says, to notice, to read) and one to spare (🔁 swaps it in, *Another clue* adds it). Write over anything: it locks as you type. Tick clues as the party finds them; they're ticked in the Markdown as well. *Write my own* starts with empty questions, counts the clues still to write, and has ideas for each (💡). The setting only picks the names.
 
 The mysteries are in `generators/ttrpg/clues.txt`: each answer under `# who`, `# why` or `# where` has four lines, one per kind. `{it}` is what's missing in the crime. An answer or crime marked `| victim` needs somebody who was hurt or taken. The engine is `js/gen/clues.js`.
+
+**Roleplay prompts.** `#/ttrpg/prompts/<kit>` has lines to say at the table: three to open a scene and two to leave it on, somebody's first words, how they answer when they're asked for something (hostile, wary, doesn't care, friendly, devoted), and questions for the players to ask each other. Names, locks and copying work as they do on Rumors & hooks. `Scene opens`, `Scene closes` and `First words` are in every kit's set; the rest are in *Any game*.
+
+**Session recap.** `#/ttrpg/recap` turns your notes, one to a line, into something to read out: told by you, as a trailer, in a letter home, in a log, or by somebody at the bar. It changes who the party is to suit (*Met the priest* becomes *You met…*, *We met…* or *They met…*), leaves what's in quotes alone, and keeps lines that end with a question mark for the end. It adds remarks, never events. The tellers are in `generators/ttrpg/recap.txt`, and the engine is `js/gen/recap.js`.
 
 **Adding a kit.** Write its tables as `tables/<id>.txt`, then `kits/<id>.json`, and list both in `index.json`. The kit names its dice tables, an NPC setting, a heading (`"The {=Ship}"`), and its sections:
 
@@ -342,7 +347,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, and mysteries with three clues.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12.
 
 ## Licences
 

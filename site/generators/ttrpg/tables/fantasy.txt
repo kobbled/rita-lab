@@ -729,3 +729,40 @@ gate: Danger 0-5, start 1
 4: It’s in the song. You’ve been hearing it since {=Town}. Somebody finally sings the second verse.
 5: {=Faction} make a mistake, and send you the letter that was meant for each other.
 6: The dead know. There’s one {d6*10} yards off, and there’s a priest in {=Town} who’s cheap.
+
+# Scene opens (d10)
+> A line to start on. Say it, and then stop talking.
+1: It’s raining in {=Town}, and somebody’s left all of the doors open.
+2: You smell it before you see it: wet stone, tallow, and something sweet underneath.
+3: The fire’s nearly out, and none of you were the one who was meant to be watching it.
+4: Everybody in the {=Inn} is looking at you. They’ve been looking for a little while.
+5: There’s music, two streets away, and it’s the wrong music for a funeral.
+6: The road stops here. It doesn’t end. It’s just stopped.
+7: It’s market day, and there isn’t a sound.
+8: “You’re late,” says somebody that you’ve never met.
+9: The {=Dungeon} looks smaller by daylight. The door doesn’t.
+10: It’s morning. One of you’s already up, and is sitting very still.
+
+# Scene closes (d8)
+> A line to leave on, before it’s quite finished.
+1: And behind you, very politely, somebody bolts the door.
+2: You’re half way home before anyone counts the horses.
+3: The candle goes out. Nobody blew on it.
+4: It’s a good night’s sleep. It’s the last one, and I’d like you to enjoy it.
+5: As you go, the old woman calls after you. She’s got the name wrong. Hasn’t she?
+6: Far off, {=Beast} answers.
+7: In the bottom of the bag, under everything else, there’s a letter. We’ll read it next time.
+8: The bell starts to ring in {=Town}. You all know how many it should be.
+
+# First words (d10)
+> Somebody speaks to the party first.
+1: “You’re shorter than the song.”
+2: “If you’re here about the noise, it’s stopped, and we’d rather that you left it.”
+3: “Which one of you’s the clever one? I’ll talk to the other one.”
+4: “Don’t sit there. Somebody’s going to be sitting there.”
+5: “I’ll give you a silver piece to say that I was with you.”
+6: “You’ve come from the {=Dungeon}. No. You’re going. I always get that wrong.”
+7: “Quick, what’s the year? Good. Good. That’s not so bad.”
+8: “I was told to look for heroes. I suppose you’ll have to do.”
+9: “Take your hats off. She’s not dead yet, but it’s only manners.”
+10: “{=Faction} said that you’d say no. Go on. I’ve got money on it.”

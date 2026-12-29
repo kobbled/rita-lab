@@ -599,3 +599,40 @@ gate: Heat 0-5, start 1
 4: Somebody inside {=Megacorp} props the door open, every night, to smoke. Tonight they want to talk.
 5: It’s in the small print. One of you has to read all of it, and it reads back.
 6: Your worst enemy’s stuck as well, on the other side of the same wall.
+
+# Scene opens (d10)
+> A line to start on. Say it, and then stop talking.
+1: The sign outside {=Place name} has one letter out. It’s a different letter from yesterday.
+2: It’s four in the morning, and the city’s only pretending to be asleep.
+3: The lift goes up for a long time, and it plays you a song about teamwork.
+4: There’s a drone in the rain, not moving, like something on a string.
+5: Everybody on this street’s wearing the same face. It must be in the sales.
+6: You’ve got one bar of signal, and somebody’s using it.
+7: The lobby of {=Megacorp} smells of trees. There aren’t any trees.
+8: The money’s arrived. It’s too much, and it’s too early.
+9: Three of you had the same dream. It had adverts in it.
+10: The noodles are good, the light’s bad, and the man you’re meeting has been dead since six.
+
+# Scene closes (d8)
+> A line to leave on, before it’s quite finished.
+1: And every phone in the room rings, once.
+2: The door shuts. On this side, it hasn’t got a handle.
+3: It’s only when you’re three streets away that somebody says, “Whose coat is that?”
+4: The file opens. It’s a live picture. It’s of you, from behind.
+5: You did it. You’re clear. And the car says, “Good evening,” and it isn’t your car’s voice.
+6: The last thing you see, as the screens go off, is {=Megacorp}’s logo, winking.
+7: {=Gang} let you walk away. Count that. They let you.
+8: There’s one new message. It’s from you. We’ll play it next time.
+
+# First words (d10)
+> Somebody speaks to the crew first.
+1: “Smile. No, not at me. At the light above my head.”
+2: “I know what you charge, and I know what you’re worth, and I’m prepared to meet in the middle.”
+3: “You’re standing on my cable.”
+4: “Before you say anything: this is being recorded, and I’m the one who’s going to sell it.”
+5: “I had your voice for a week once. It’s nicer on you.”
+6: “Are you the ones from {=Place name}? No? Good. Then who are they?”
+7: “We’ve got eleven minutes. I’d like to spend two of them on lunch.”
+8: “I’m legally required to tell you that I’m not a person. After that, we can talk.”
+9: “{=Gang} send their love. That’s what’s in the box.”
+10: “You killed my brother. It’s all right. He came back worse.”

@@ -520,3 +520,40 @@ gate: Dread 0-5, start 1
 4: {=Name for it} has been through there already, and left a hole that’s just big enough.
 5: {=Company} have the plans. They’ll send them, once somebody’s signed for the next contract.
 6: One of the crew left notes, all the way through, in chalk, for somebody shorter than you.
+
+# Scene opens (d10)
+> A line to start on. Say it, and then stop talking.
+1: You wake up cold, with a dry mouth, and the lights are the wrong colour.
+2: The {=Ship} fills the window. She wasn’t due for another day.
+3: Listen. That’s the air. You only notice it when it changes.
+4: There are {d4+4} cups on the table, and there are fewer of you than that.
+5: The torch goes about six metres. After that, you’ll have to take my word for it.
+6: The door opens on its own, all the way, and waits for you.
+7: Nobody’s said anything for an hour. The ship’s mind says, “Shall I put some music on?”
+8: It’s snowing in the corridor.
+9: One of the suits is still warm.
+10: You’re an hour from home, on the plan. You’ve been an hour from home since yesterday.
+
+# Scene closes (d8)
+> A line to leave on, before it’s quite finished.
+1: The airlock closes. The light over it goes from red to green. And then back to red.
+2: You’re all aboard, you’re all safe, and something in the hold puts itself down, gently.
+3: On the screen, the little dot that’s you is moving. The other one’s stopped.
+4: The {=Ship} gets smaller and smaller, and then she doesn’t.
+5: “Good night,” says the ship’s mind. It says it to each of you, by name. It says one name more.
+6: The message from {=Company} is only two words long, and one of them’s “regret”.
+7: Everybody breathes out. It takes a moment to notice that somebody’s still breathing in.
+8: You seal the door, and you write the date on it. We’ll see how long that lasts, next time.
+
+# First words (d10)
+> Somebody speaks to the crew first.
+1: “Oh, thank God. Which of you is the doctor? Please say that one of you’s the doctor.”
+2: “Don’t take the helmets off. Did you take the helmets off?”
+3: “You’re not the ones who came yesterday.”
+4: “There’s soup. I’ve been making it for everyone. There’s ever such a lot left.”
+5: “I’m from {=Company}. I’m here to help. Would you all sign this first?”
+6: “Shh. It likes it when we talk.”
+7: “What’s the date? No, the real one. Not the ship’s.”
+8: “I’ve counted, and there’s air for one more. So have a think, and I’ll be over here.”
+9: “I’ve been dead before. You get a headache.”
+10: “Did {=Name for it} let you in? It’s very good with the doors.”

@@ -582,3 +582,40 @@ gate: Doom 0-5, start 1
 4: {=Cult} will tell you anything you like. They’re proud of it. You’ll have to stay to supper.
 5: Go back to the first place, and look at it from lying down.
 6: The dead man could tell you, and he’d like to. It’s only the once, and it’s your voice that he’ll use.
+
+# Scene opens (d10)
+> A line to start on. Say it, and then stop talking.
+1: The train doesn’t stop at {=Place}. It slows down, and you’re expected to manage.
+2: There’s a light on in the house. You’ve got the only key.
+3: It’s a beautiful morning, and the whole town’s on the beach, with its back to the sea.
+4: The rain’s stopped. You can still hear it.
+5: The landlady’s given you the good room. She’s crying a little.
+6: You’ve been walking for an hour. That’s the same gate.
+7: The clock in the hall says ten past four. So did the one at the station.
+8: There’s an extra place laid at dinner, and nobody mentions it.
+9: “I’m so glad that you came back,” says the priest. You’ve never been here.
+10: The book’s on the desk, shut. It was open.
+
+# Scene closes (d8)
+> A line to leave on, before it’s quite finished.
+1: You turn the light off. The light in the window opposite goes off as well. There’s no house opposite.
+2: And in the morning, there are footprints on the ceiling. We’ll leave it there.
+3: The grave’s empty. That’s a relief, until somebody reads the name.
+4: As the train pulls out, you see yourselves, on the platform, waving.
+5: There’s a knock. It’s low down on the door. It’s about as high as a child, or as something kneeling.
+6: The last line of the letter’s still wet.
+7: {=Cult} stop singing. In the quiet, one voice hasn’t noticed.
+8: You sleep. It’s the last thing that you’re sure of.
+
+# First words (d10)
+> Somebody speaks to the party first.
+1: “You’ll have come about the smell.”
+2: “I’d shake hands, but I’ve been asked not to touch anyone.”
+3: “They said there’d be five of you. I’ve made up five beds. I’ll leave the fifth.”
+4: “Has it got to your dreams yet? It’ll be a corridor, to start with.”
+5: “You’ve got your grandfather’s face. I’d know it anywhere. I helped to bury it.”
+6: “We don’t say its name in {=Place}. We just say ‘the weather’.”
+7: “Read this. No, don’t. Give it back. Did you read it?”
+8: “It isn’t me that’s ill. It’s the house.”
+9: “I’ll tell you all of it, if you’ll hold my hand, and if you’ll tell me when it isn’t my hand.”
+10: “{=Cult} aren’t so bad. They brought a cake when Mother was taken. They brought it the day before.”

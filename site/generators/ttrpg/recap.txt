@@ -1,0 +1,116 @@
+# Session recaps: how each teller starts, joins, interrupts and ends. Your notes go in between.
+#
+# == id | Name | who the party is (you, we or they) | how it's set out (talk, lines or log)
+# open:   the first words. {where} is what you typed for the place; lines with it are left out if you didn't.
+# link:   goes in front of a note, which carries on in the same sentence.
+# aside:  a remark between notes. It has to be true whatever the notes say.
+# loose:  leads in to the notes that are questions.
+# close:  the last words.
+
+== narrator | You, to the players | you | talk
+open: Last time, in {where}.
+open: This is how it stood in {where}, when we left it.
+open: So. {where}. You’ll remember some of this.
+open: Last time.
+open: Sit down, get a drink, and I’ll tell you what you did.
+open: Here’s what happened. I’ve left out the jokes.
+open: Previously, and I’ve got notes.
+link: Then
+link: After that,
+link: And then
+link: Before long,
+link: Next,
+aside: That seemed like a good idea at the time.
+aside: Some of you remember it differently.
+aside: Write that down, if you haven’t.
+aside: I’m only telling you what happened.
+aside: Nobody’s said sorry for that yet.
+aside: We’ll come back to that.
+aside: I’ve still got the dice roll.
+loose: And you still don’t know:
+loose: Which leaves this.
+loose: There’s something you haven’t asked yet, or not out loud.
+close: And that’s where we are. What do you do?
+close: So. It’s quiet, for now. Who speaks first?
+close: That was then. Tell me where you’re standing.
+close: Take a breath. And here we go.
+
+== previously | A trailer | you | lines
+open: Previously, in {where}…
+open: Previously…
+open: The story so far…
+aside: (Music.)
+aside: (A door slams.)
+aside: (Somebody laughs. It isn’t a nice laugh.)
+aside: (A long look.)
+aside: (Thunder, a bit late.)
+loose: And tonight:
+loose: But…
+close: And now, the conclusion. Or the middle.
+close: Tonight: worse.
+close: Tonight, somebody rolls a one.
+close: And now: more of that.
+
+== letter | A letter home | we | talk
+open: Dear Mother, we’re in {where}. Please don’t look it up.
+open: Dear all, thank you for the socks. We’ve been in {where}, and I’d better tell you before somebody else does.
+open: Dear Mother, I’m well. I’m writing with the other hand, but I’m well.
+open: Dear all, you said to write if anything happened.
+open: Dear Mother, you were right about the others. I’ll explain.
+link: Then
+link: After that,
+link: And then
+link: The next thing was,
+aside: Don’t worry.
+aside: I know what you’d say.
+aside: It was funnier if you were there.
+aside: You’d have hated it.
+aside: I’m told that this is normal.
+aside: Please don’t read this part to Grandfather.
+loose: I keep asking myself:
+loose: If you know anybody who could tell us:
+loose: I can’t sleep for wondering.
+close: Must go, there’s somebody at the door. All my love.
+close: Don’t wait up. Your loving child.
+close: I’ll write again soon. If I don’t, don’t sell my things straight away.
+close: Send money, or soup.
+
+== log | A log, for the file | we | log
+open: Log. Place: {where}. All present, more or less.
+open: Log. Location given as {where}. Kept by whoever’s awake.
+open: Log. For the file. Nobody’s to edit this afterwards.
+open: Log. The last person to keep this left no notes on how.
+aside: Noted.
+aside: No further comment.
+aside: This isn’t in the manual.
+aside: Witnesses disagree.
+aside: See the bill.
+loose: Still open:
+loose: Not explained:
+close: End of entry.
+close: End of entry. The pen’s running out.
+close: End of entry. Signed by everybody who could.
+close: End of entry. If you’re reading this, put it back.
+
+== gossip | Talk at the bar | they | talk
+open: You’ll have heard about {where}. No? Sit down.
+open: I wasn’t in {where} myself, but my cousin was, and this is word for word.
+open: You didn’t get this from me.
+open: Buy me a drink, and I’ll tell you about that lot.
+open: I’m not one to talk. So listen.
+link: Then
+link: And then
+link: Next thing you know,
+link: After that,
+aside: That’s what I heard.
+aside: I’m not making this up.
+aside: In broad daylight, some say.
+aside: Well, I wouldn’t have.
+aside: My cousin saw it. Some of it.
+aside: And not a word of thanks to anybody.
+loose: What I’d like to know is this.
+loose: And nobody can tell me:
+close: Anyway. That’s them at the table behind you. Don’t look.
+close: Anyway. Same again?
+close: You’ll see. They’ll be back. That sort always are.
+close: And that’s the truth, or near it.

@@ -33,6 +33,8 @@ const SECTIONS = [
   { href: '#/ttrpg/kit', title: 'Session sheet', ms: 'M12', done: true, text: 'A page of prep in one click: a fantasy adventure, a cyberpunk job, a dead ship in deep space or a case of cosmic horror, with its people, its places and what goes wrong. Lock the parts you like and re-roll the rest.' },
   { href: '#/ttrpg/hooks', title: 'Rumors & hooks', ms: 'M12', done: true, text: 'What people are saying and what’s behind it, ways into the story, and something for when it’s slow, too easy or stuck. With the names from your session sheet.' },
   { href: '#/ttrpg/clues', title: 'Three clues', ms: 'M12', done: true, text: 'A mystery with three clues of different kinds for every answer, and two people who only look guilty. Write over any of it, or start with a mystery of your own.' },
+  { href: '#/ttrpg/prompts', title: 'Roleplay prompts', ms: 'M12', done: true, text: 'Lines to say at the table: how to open a scene and when to leave it, somebody’s first words, how they answer from hostile to devoted, and questions for the players to ask each other.' },
+  { href: '#/ttrpg/recap', title: 'Session recap', ms: 'M12', done: true, text: 'Your notes from last time, one to a line, told by you, by a trailer, in a letter home, in a log or by somebody at the bar.' },
 ];
 
 export function render() {

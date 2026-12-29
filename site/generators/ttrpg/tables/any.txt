@@ -106,3 +106,91 @@ gate: Odds 1-5, start 3
 64: a wedding ring, and no mark on the finger
 65: a list of questions. You’re about to ask the third
 66: nothing at all, and they’re as surprised as you are
+
+# If they’re hostile (d10)
+> The party’s asked for something. What somebody who hates them says and does.
+1: “You’ve got a nerve.” There’s nearly some respect in it.
+2: “No.” And then, since you’re still there, “No.”
+3: “I’d tell you, but I’d like to see you try it without knowing.”
+4: Says nothing, and looks at the door until you do as well.
+5: “Say that again, and say it to all of them.” The room’s gone quiet.
+6: “I was hoping you’d come. Shut the door behind you.”
+7: “Last time you asked me for something, I buried it.”
+8: Agrees at once, and it’s a trap, and it’s not a very good one.
+9: “Ask your friend what happened. Go on. I’ll wait.”
+10: Gives you exactly what you asked for, and it’s broken.
+
+# If they’re wary (d10)
+> What somebody who doesn’t trust them says and does.
+1: “Who’s asking? No. Who’s asking you to ask?”
+2: “I might know. What do you do with people who know things?”
+3: Answers the easy half, and watches to see if you notice.
+4: “You first.”
+5: “Put that down on the table, where I can see it, and then we’ll be friends.”
+6: “I’ve heard that before. It was better the first time.”
+7: Asks for a name, writes it down, and spells it right.
+8: “I’ll tell one of you. That one. Outside.”
+9: “It’ll cost you.” It turns out that the price is a promise.
+10: Tells you something that isn’t true, to see how far it gets.
+
+# If they don’t care (d10)
+> What somebody with no reason to help says and does.
+1: “It’s not really my department.”
+2: “Is it going to take long? I’ve got something on the stove.”
+3: Gives directions, all of them right, without once looking up.
+4: “They’re all the same to me. One of them’s taller.”
+5: “Fine. Whatever you like. Mind the step.”
+6: “You’re the third lot today.”
+7: Would help, for money. Would do most things for money. Says so.
+8: Yawns, and it’s at the worst place in the story.
+9: “If I say yes, will you go?”
+10: “Oh, that. I threw it out.”
+
+# If they’re friendly (d10)
+> What somebody who likes them says and does.
+1: “For you? Go on, then. Don’t tell the others.”
+2: “I shouldn’t. Sit down. I shouldn’t, though.”
+3: Helps, and talks the whole time, and one bit of it matters.
+4: “You look terrible. When did you last eat? We’ll do it after you’ve eaten.”
+5: “I can do better than that. I’ll come with you.” They’d be no use at all.
+6: “I’ll say yes if you promise not to be brave about it.”
+7: Gives you more than you asked for, and will be in trouble for it.
+8: “I’ve been waiting all week for somebody to ask me that.”
+9: “Yes. And if anybody asks, you hit me.”
+10: Says yes too quickly. They want to ask you something as well.
+
+# If they’d do anything (d10)
+> What somebody who’s devoted to them says and does.
+1: “It’s done already.” You hadn’t asked yet.
+2: “Tell me who, and don’t tell me why.”
+3: “I sold the house. You said that you needed money.”
+4: Agrees before the end of the sentence, and the end of it was the dangerous bit.
+5: “I’d never ask what I get. I only want you to know that I’d never ask.”
+6: Has kept something you dropped once. It’s in a little box.
+7: “I told them you’d come. They laughed. They aren’t laughing now. You should come and see.”
+8: “Yes. But look at me when you ask.”
+9: Does it better than you wanted, and to more people.
+10: “If it goes wrong, say that it was me.”
+
+# Ask each other (d20)
+> For the players, in character, when it’s quiet.
+1: What do you do when you can’t sleep?
+2: Which of us would you leave behind, if you had to? Don’t say it. Just nod when I say the name.
+3: Who taught you to do that?
+4: What did you think of me, the first day?
+5: What are you going to do with your share?
+6: When were you last properly happy, and what did you have to eat?
+7: What’s the worst thing that you’ve done and got away with?
+8: Is there anybody who’d come looking for you?
+9: What do you keep checking that you’ve still got?
+10: If it was me that they’d taken, how long would you have waited?
+11: What did you nearly do, instead of this?
+12: What are you pretending not to have noticed?
+13: Who do I remind you of?
+14: What’s that scar?
+15: When this is over, will we still know each other?
+16: What did you say, back there, when you thought that nobody could hear?
+17: What would your mother say if she could see you?
+18: What’s the kindest thing that anyone’s done for you, and did you deserve it?
+19: You hesitated. What was it?
+20: What do you want said about you, and which of us should say it?
