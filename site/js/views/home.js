@@ -13,6 +13,7 @@ const SECTIONS = [
   { href: '#/tools/sound', title: 'Pronunciation', ms: 'M7', done: true, text: 'How any word sounds, real or invented, and how easy it is to say.' },
   { href: '#/tools/scansion', title: 'Scansion', ms: 'M7', done: true, text: 'Marks the beats in a verse and names each line’s meter.' },
   { href: '#/tools/fitter', title: 'Lyric fitter', ms: 'M7', done: true, text: 'Fit lines to a syllable count or stress grid, with same-meaning swaps.' },
+  { href: '#/tools/doctor', title: 'Draft doctor', ms: 'M13', done: true, text: 'Checks a poem, lyric or chapter: where the rhyme or the beat breaks, words that come up too often, adverbs and filler, and how hard it is to read.' },
   { href: '#/corpora/texts', title: 'Texts', ms: 'M8', done: true, text: 'The sources to write from: your own writing, poems, Wikipedia articles, or anything you paste.' },
   { href: '#/corpora/generate', title: 'Generate', ms: 'M8', done: true, text: 'New lines in the style of a text, or a blend of two.' },
   { href: '#/corpora/next', title: 'Next word', ms: 'M8', done: true, text: 'Write with suggestions for what a text would say next.' },

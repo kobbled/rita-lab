@@ -42,6 +42,7 @@ site/
   js/lib/render.js      visual poems: staircase, scatter and covered pages, SVG and PNG
   js/lib/shapes.js      visual poems: silhouettes filled with words, spirals, rings, waves and rain
   js/lib/scan.js        scansion: syllable stress, feet, meter of a line and of a verse
+  js/lib/doctor.js      Draft doctor: rhyme schemes, repeats, parts of speech, readability
   js/lib/fit.js         lyric fitter: targets, measuring a line, swap suggestions
   js/lib/pronounceable.js  how easy an invented word is to say (0-100)
   js/lib/speak.js       "say it" (offline voices only) and tapped rhythm
@@ -92,10 +93,13 @@ Slant scores come from phoneme features (vowel height and backness; consonant ma
 | `#/tools/sound/glimmerous` | How a word sounds: syllables, stress, IPA, ARPAbet, where that came from, and how easy it is to say. Several words give a ranked table |
 | `#/tools/scansion` | Marks strong and weak syllables, splits lines into feet, names each line's meter |
 | `#/tools/fitter` | Checks lines against a target (`8 6 8 6`, or grids like `x X x X \| x X x`) and suggests same-meaning swaps |
+| `#/tools/doctor` | Draft doctor: checks your draft's rhyme, meter, repeated words, parts of speech and readability (M13) |
 
 A word's sound comes from the first of these that has it: your own respelling (kept in the browser under `ritalab.sayas`), a fixed list of contractions, RiTa's lexicon, CMUdict via wordtools, the shipped list in `moresounds.js`, the word's base form plus its ending, RiTa's letter-to-sound guess. RiTa's own sounds for forms like "roses" are often wrong, so `soundOf` in `js/lib/sound.js` works them out instead. Use it rather than `RiTa.analyze`.
 
 Scansion tries each meter on every line as a chain of feet, with a small cost for each substitution, and picks the meter that suits the whole verse. The costs are in `METERS`, `ON` and `OFF` in `js/lib/scan.js`.
+
+**Draft doctor.** Works on the shared draft and never changes it. *Worth a look* lists what stands out, and pressing one marks the place. For verse it finds the rhyme scheme (named patterns are in `SHAPES` in `js/lib/doctor.js`), and flags pairs that should rhyme going by the rest, lines off the beat, and lines with too many or too few beats, including ballad stanzas that go 4 and 3. Near and eye rhymes count when they fill a gap in the pattern. For prose it flags sentences over 40 words, and runs of sentences that start alike. For both: words used too often, repeats a few words apart, phrases that come back, filler, and *-ly* adverbs. A refrain is counted once. Reading ease is the Flesch score. Rhyme and meter stop at 200 lines. *Read it as* overrides the guess between verse and prose.
 
 ## Corpora and Markov (M8)
 
@@ -347,7 +351,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has started with the Draft doctor.
 
 ## Licences
 

@@ -375,3 +375,29 @@ dl.howto dd { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
   .clue { grid-template-columns: minmax(0, 1fr) 44px; }
   .clue .check { grid-column: 1 / -1; padding-top: 4px; min-height: 44px; }
 }
+
+/* ---- draft doctor ---- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+mark { background: var(--star); color: #1d1d1b; border-radius: 3px; padding: 0 1px; }
+ul.findings { list-style: none; margin: 0; padding: 0; }
+ul.findings li { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: center; border-top: 1px solid var(--line); }
+ul.findings li:first-child { border-top: 0; }
+button.finding { flex: 1 1 260px; display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; justify-content: start; text-align: left; font-weight: 400; background: none; color: var(--fg); border: 0; border-radius: 8px; padding: 8px 6px; min-height: 40px; white-space: normal; }
+button.finding:hover, button.finding.on { background: var(--chip); }
+button.finding .what { color: var(--accent); font-size: 13px; padding-top: 1px; }
+.dline { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; font: 16px/1.5 Georgia, "Iowan Old Style", serif; overflow-wrap: anywhere; }
+.dline .small { font-family: system-ui, sans-serif; text-align: right; }
+.dline .letter { min-height: 30px; min-width: 34px; font: 600 13px/1 var(--mono); display: inline-flex; align-items: center; justify-content: center; }
+.prosedraft { max-height: 60vh; overflow: auto; font: 16px/1.6 Georgia, "Iowan Old Style", serif; overflow-wrap: anywhere; }
+.kinds { display: grid; grid-template-columns: 86px minmax(0, 1fr) 40px; gap: 6px 10px; align-items: center; margin-bottom: 8px; }
+.kindbar { height: 10px; border-radius: 5px; background: var(--chip); overflow: hidden; }
+.kindbar i { display: block; height: 100%; background: var(--accent); }
+@media (max-width: 760px) {
+  button.finding { min-height: 44px; }
+  ul.findings li a { display: inline-flex; align-items: center; min-height: 44px; padding-left: 6px; }
+}
+@media (max-width: 480px) {
+  .dline { grid-template-columns: 44px minmax(0, 1fr); padding-bottom: 4px; }
+  .dline > .small { grid-column: 2; text-align: left; }
+  .dline .letter { grid-row: 1 / span 2; }
+}

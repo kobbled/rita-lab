@@ -1,7 +1,7 @@
 // RiTa Lab shell: hash router, sidebar, header status.
 //   #/                     home
 //   #/tools/<tool>/<args>  search tools: word, rhymes, meaning, mosaic, meter, alliteration, palette, ladder, inflect,
-//                         sound, scansion, fitter
+//                         sound, scansion, fitter, doctor
 //   #/workbench            RiScript workbench
 //   #/corpora/<page>/<args>  texts, generate, next, concordance, names (M8)
 //   #/pools/theme/<id>, #/pools/list/<list>, #/pools/build   word pools (M9)
@@ -39,6 +39,7 @@ import * as inflect from './tools/inflect.js';
 import * as sound from './tools/sound.js';
 import * as scansion from './tools/scansion.js';
 import * as fitter from './tools/fitter.js';
+import * as doctor from './tools/doctor.js';
 import * as texts from './corpora/texts.js';
 import * as generate from './corpora/generate.js';
 import * as next from './corpora/next.js';
@@ -63,7 +64,7 @@ import * as library from './views/library.js';
 RiTa.SILENCE_LTS = true; // don't log "Used LTS-rules" for every invented word
 registerTransforms();    // .rhyme() .syn() .iamb() ... available in every grammar
 
-const TOOLS = { word, rhymes, meaning, mosaic, meter, alliteration, palette, ladder, inflect, sound, scansion, fitter };
+const TOOLS = { word, rhymes, meaning, mosaic, meter, alliteration, palette, ladder, inflect, sound, scansion, fitter, doctor };
 const TTRPG = { tables, edit: tableEdit, npc, kit, hooks, clues, prompts, recap };
 const CORPORA = { texts, generate, next, concordance, names };
 
@@ -83,6 +84,7 @@ const NAV = [
   { id: 'tools/sound', label: 'Pronunciation', sub: true },
   { id: 'tools/scansion', label: 'Scansion', sub: true },
   { id: 'tools/fitter', label: 'Lyric fitter', sub: true },
+  { id: 'tools/doctor', label: 'Draft doctor', sub: true },
   { head: 'Write' },
   { id: 'workbench', label: 'Workbench' },
   { id: 'pools', label: 'Word pools' },
