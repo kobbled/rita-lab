@@ -29,6 +29,7 @@ import { checkWordtools } from './lib/api.js';
 import { releaseSeedBars } from './lib/seed.js';
 import { registerTransforms } from './lib/transforms.js';
 import * as home from './views/home.js';
+import * as place from './lib/place.js';
 import * as help from './views/help.js';
 import * as tests from './views/tests.js';
 import * as word from './views/word.js';
@@ -148,16 +149,31 @@ function parse() {
 
 function renderNav(active) {
   const nav = document.getElementById('nav');
-  nav.replaceChildren(...NAV.map(n => {
+  const at = NAV.find(n => n.id === active);
+  // on phones the list is behind this button (lab.css hides one or the other)
+  const button = h('button', { type: 'button', class: 'menu', 'aria-expanded': 'false', 'aria-controls': 'navlist', onclick: () => openMenu(!nav.classList.contains('open')) },
+    h('span', { 'aria-hidden': 'true' }, '☰'), h('span', {}, 'Menu'), h('span', { class: 'at' }, at?.label || ''));
+  nav.classList.remove('open');
+  nav.replaceChildren(button, h('div', { id: 'navlist', class: 'navlist' }, NAV.map(n => {
     if (n.head) return h('div', { class: 'navhead' }, n.head);
     if (n.todo) return h('span', { class: `todo${n.sub ? ' sub' : ''}` }, n.todo, ' ', h('small', {}, `(${n.ms})`));
     const on = n.id === active;
-    return h('a', { href: `#/${n.id}`, class: `${n.sub ? 'sub ' : ''}${on ? 'active' : ''}`, 'aria-current': on ? 'page' : null }, n.label);
-  }));
-  // on phones the nav is a sideways strip: bring the current page into view
-  const on = nav.querySelector('.active');
-  if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
+    // choosing the page you're on just closes the list
+    return h('a', { href: `#/${n.id}`, class: `${n.sub ? 'sub ' : ''}${on ? 'active' : ''}`, 'aria-current': on ? 'page' : null, onclick: () => openMenu(false) }, n.label);
+  })));
 }
+
+function openMenu(open) {
+  const nav = document.getElementById('nav');
+  nav.classList.toggle('open', open);
+  nav.querySelector('.menu').setAttribute('aria-expanded', String(open));
+  if (open) nav.querySelector('.active')?.scrollIntoView({ block: 'nearest' });
+}
+document.addEventListener('keydown', e => {
+  const nav = document.getElementById('nav');
+  if (e.key === 'Escape' && nav.classList.contains('open')) { openMenu(false); nav.querySelector('.menu').focus(); }
+});
+document.addEventListener('click', e => { if (!e.target.closest('#nav')) openMenu(false); });
 
 /** The sidebar entry a page belongs to. */
 function navId(section, args) {
@@ -174,7 +190,9 @@ let cleanup = null;
 async function navigate() {
   const { section, args } = parse();
   const view = ROUTES[section] || (() => h('p', {}, 'Not found. ', h('a', { href: '#/' }, 'Home')));
-  renderNav(navId(section, args));
+  const id = navId(section, args);
+  place.leave();
+  renderNav(id);
 
   if (typeof cleanup === 'function') cleanup();
   releaseSeedBars();
@@ -189,10 +207,11 @@ async function navigate() {
   const node = out?.el ?? out;
   cleanup = out?.cleanup ?? null;
   main.replaceChildren(node);
-  help.addButton(node, section === 'ttrpg' && args[0] === 'edit' ? 'ttrpg/edit' : navId(section, args));
+  help.addButton(node, section === 'ttrpg' && args[0] === 'edit' ? 'ttrpg/edit' : id);
   if (out?.title) document.title = `${out.title} · RiTa Lab`;
   else document.title = 'RiTa Lab';
   out?.mounted?.();
+  place.arrive(id);
   checkWordtools();
 }
 

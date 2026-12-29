@@ -25,7 +25,7 @@ export async function render([wanted] = []) {
   const moved = wanted && wanted !== o.setting;
   if (wanted) o.setting = wanted;
   if (!npcs.some(s => s.id === o.setting)) o.setting = npcs[0].id;
-  if (!wanted) history.replaceState(null, '', route('ttrpg', 'npc', o.setting));
+  if (!wanted) history.replaceState(history.state, '', route('ttrpg', 'npc', o.setting));
   const people = (await nameLists()).filter(l => !/places|corporate/.test(l.id));
   if (!people.some(l => l.id === o.style)) o.style = '';
   let kit = await loadNpcs(o.setting, o.style);

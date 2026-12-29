@@ -21,7 +21,7 @@ export async function namedPage([wanted] = [], { at, title, lede, sections, also
   const id = wanted || (kits.some(k => k.id === o.kit) ? o.kit : kits[0].id);
   o.kit = id;
   save(`ttrpg.${at}`, o);
-  if (!wanted) history.replaceState(null, '', route('ttrpg', at, id));
+  if (!wanted) history.replaceState(history.state, '', route('ttrpg', at, id));
   const whole = await loadKit(id);
   const kit = await partsKit(whole, { sections, also, heading: heading(whole) });
   const mine = () => mendSheet(whole, load(`ttrpg.kit.${id}`, null))?.facts;

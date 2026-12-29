@@ -18,7 +18,7 @@ export async function render([wanted] = []) {
   const last = load('ttrpg.kit', '');
   const id = wanted || (kits.some(k => k.id === last) ? last : kits[0].id);
   save('ttrpg.kit', id);
-  if (!wanted) history.replaceState(null, '', route('ttrpg', 'kit', id));
+  if (!wanted) history.replaceState(history.state, '', route('ttrpg', 'kit', id));
   const kit = await loadKit(id);
   const sheet = sheetView(kit, { key: `ttrpg.kit.${id}`, generator: `Session sheet: ${kit.title}`, stem: `${id}-session` });
   const kitSel = h('select', {}, options(kits.map(k => [k.id, k.title]), id));

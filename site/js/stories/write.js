@@ -248,7 +248,7 @@ function wholeStory(kit, set, wanted, all) {
   if (!set.seed) set.seed = nextSeed();
   if (wanted && wanted !== set.structure) setStructure(wanted);
   // name the structure in the address, so Back returns to it
-  if (!wanted) history.replaceState(null, '', address(set.genre, set.structure));
+  if (!wanted) history.replaceState(history.state, '', address(set.genre, set.structure));
   paint();
 
   return {

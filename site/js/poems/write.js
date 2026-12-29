@@ -125,12 +125,12 @@ export async function render([modeId, formId, textId] = []) {
 
   formSel.addEventListener('change', () => {
     form = pick(formSel.value);
-    history.replaceState(null, '', address());
+    history.replaceState(history.state, '', address());
     paintForm();
     write();
   });
   textSel?.addEventListener('change', () => {
-    history.replaceState(null, '', address());
+    history.replaceState(history.state, '', address());
     status.hidden = true;
     paintForm();
     write();
@@ -142,7 +142,7 @@ export async function render([modeId, formId, textId] = []) {
     title: `${mode.title}: ${form.title}`,
     cleanup: () => { run += 1; },
     mounted: () => {
-      if (formId && formId !== form.id) history.replaceState(null, '', address());
+      if (formId && formId !== form.id) history.replaceState(history.state, '', address());
       write();
     },
     el: h('div', {},

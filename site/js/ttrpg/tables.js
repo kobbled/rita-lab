@@ -47,7 +47,7 @@ export async function render([wantedSet, wantedTable] = []) {
   o.set = id;
   if (table) o.table = { ...o.table, [id]: slug(table.name) };
   keep();
-  if (!wantedTable && table) history.replaceState(null, '', route('ttrpg', 'tables', id, slug(table.name)));
+  if (!wantedTable && table) history.replaceState(history.state, '', route('ttrpg', 'tables', id, slug(table.name)));
 
   // the gates are kept per set, like counters on the table
   let state = fitState(set, o.gates[id]);

@@ -59,6 +59,7 @@ site/
   js/lib/library.js     grammar library, on top of docs.js
   js/lib/shelf.js       the Library page's list: everything saved, search and tags
   js/golden/           golden tests: cases.js (what's run), worker.js (the page), setup.js and compare.js (both)
+  js/lib/place.js      where you were on each page, for Back and reload
   js/help.js           what each tool does, with an example (shown by js/views/help.js)
   golden/expected.json what every case should write
   js/lib/cheatsheet.js  tested RiScript examples
@@ -326,6 +327,8 @@ The mysteries are in `generators/ttrpg/clues.txt`: each answer under `# who`, `#
 - **Word pools:** `bird: @birds` or `color: red, amber` in the Pools tab gives `$bird`, `$color`. See "Word pools" above.
 - **Library:** saved grammars go to this browser and to wikipi (wordtools `/api/library`, files in `/srv/apps/wordtools/library`, included in the nightly backup), so every device sees them. Newest `updated` wins. Import/export as JSON.
 - **Library page (M13.2):** `#/library` lists starred results, grammars, word lists and dice tables together. Search needs every word you type (also inside the text), `"in quotes"` finds a phrase, and `#tag` looks only at tags. Anything can have tags, which go into the frontmatter when a result is copied or downloaded as Markdown. Starred results stay in the browser until you press *Put on wikipi*, which stores them in `/api/library` as kind `output`. Tags are looked after by `docs.js`: `put()` keeps the ones a document has, and only `tag()` changes them.
+- **Phones (M13.4):** below 760 px the menu is behind a button, everything you tap is at least 44 px (apart from links inside a sentence), and text boxes use 16 px text (smaller, and an iPhone zooms in when you tap one). These rules are at the end of `css/lab.css` and also cover touch screens of any size.
+- **Your place on a page:** `js/lib/place.js` starts each tool at its top, and Back or reload returns to where you were. When a view changes its own address, write `history.replaceState(history.state, '', …)`: with `null`, Back forgets the place.
 - **Help (M13.6):** `#/help` lists every tool with a paragraph and an example, and the Help button on each page opens the same thing there. The words are in `js/help.js`, keyed by the tool's address: a new tool needs an entry, or its page has no button. Generator examples are read from `golden/expected.json`, so they're always what the lab really writes.
 - **Golden tests (M13.5):** 263 cases with fixed seeds cover every generator: each poem mode and form, song shape, genre, kit, table set, voice and name list, and the cheat sheet's examples. Run `node golden.mjs` before you publish, or open `#/tests` (linked at the bottom of the home page). A change you meant is kept with `node golden.mjs --update`; commit `site/golden/expected.json` with it, so git shows what changed. `node golden.mjs story voice` runs only the cases whose names start with those words.
   - A new form, genre, kit, voice or table set gets a case by itself, and is listed as new until you update.
@@ -361,7 +364,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has the Draft doctor, the Library browser, the golden tests and the help so far.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has the Draft doctor, the Library browser, the golden tests, the help and the phone layout so far.
 
 ## Licences
 

@@ -165,7 +165,7 @@ export async function render([shapeId] = []) {
     }
   }
 
-  shapeSel.addEventListener('change', () => { history.replaceState(null, '', route('poems', 'lyric', shapeSel.value)); paintShape(); write(); });
+  shapeSel.addEventListener('change', () => { history.replaceState(history.state, '', route('poems', 'lyric', shapeSel.value)); paintShape(); write(); });
   for (const el of [moodSel, rhymeSel, atSel, countSel, slantBox, hookInput, ...Object.values(lineInputs)]) el.addEventListener('change', () => write());
   paintShape();
 

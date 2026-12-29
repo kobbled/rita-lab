@@ -281,7 +281,7 @@ export function render([mode = '', arg = ''] = []) {
 
   paintAdder();
   paintDetails();
-  if (mode === 'edit') openSaved(arg).then(() => { if (alive) history.replaceState(null, '', '#/pools/build'); });
+  if (mode === 'edit') openSaved(arg).then(() => { if (alive) history.replaceState(history.state, '', '#/pools/build'); });
   gather();
 
   return {

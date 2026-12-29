@@ -420,14 +420,14 @@ export function render(args = []) {
       if (doc.id !== id && okToLeave()) {
         try { loadDoc(await lib.openGrammar(id), { isSaved: true }); } catch (e) { toast(e.message); }
       }
-      history.replaceState(null, '', '#/workbench');
+      history.replaceState(history.state, '', '#/workbench');
       refreshList();
     });
   }
 
   // #/workbench/pool/<list> (from the word pool pages)
   if (args[0] === 'pool' && args[1]) {
-    setTimeout(() => { addPool(args[1]); showTab('pools'); history.replaceState(null, '', '#/workbench'); });
+    setTimeout(() => { addPool(args[1]); showTab('pools'); history.replaceState(history.state, '', '#/workbench'); });
   }
 
   const beforeUnload = e => { if (dirty() && doc.id) { e.preventDefault(); e.returnValue = ''; } };

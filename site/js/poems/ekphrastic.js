@@ -189,7 +189,7 @@ export async function render([formId, article] = []) {
     if (medium) mediumSel.value = medium;
     Object.assign(set, { off: [], pronoun: '', named: false, source });
     readBox();
-    history.replaceState(null, '', address());
+    history.replaceState(history.state, '', address());
   }
 
   let turnOf = 0; // lookups: only the last one asked for counts
@@ -249,7 +249,7 @@ export async function render([formId, article] = []) {
     if (set.source?.text && box.value.trim() && !stillAbout(set.source, box.value)) {
       if (!set.named) artistInput.value = '';
       set.source = null;
-      history.replaceState(null, '', address());
+      history.replaceState(history.state, '', address());
     }
     const was = scene?.figure?.head;
     readBox();
@@ -259,7 +259,7 @@ export async function render([formId, article] = []) {
   });
   formSel.addEventListener('change', () => {
     form = pick(formSel.value);
-    history.replaceState(null, '', address());
+    history.replaceState(history.state, '', address());
     paintForm();
     write();
   });
@@ -273,7 +273,7 @@ export async function render([formId, article] = []) {
     cleanup: () => { run += 1; turnOf += 1; },
     mounted: () => {
       if (article && article !== set.source?.article) { look(article); return; }
-      history.replaceState(null, '', address());
+      history.replaceState(history.state, '', address());
       write();
     },
     el: h('div', {},

@@ -157,7 +157,7 @@ export async function render([layoutId] = []) {
   await openMode();
   paint();
   layoutSel.addEventListener('change', () => {
-    history.replaceState(null, '', route('poems', 'visual', layout()));
+    history.replaceState(history.state, '', route('poems', 'visual', layout()));
     paint();
     if (own()) write(); else draw(); // your own text has several scatters but only one of the others
   });

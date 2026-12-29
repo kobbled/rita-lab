@@ -187,7 +187,7 @@ export async function render([textId] = []) {
 
   paint();
   textSel.addEventListener('change', () => {
-    history.replaceState(null, '', textSel.value ? route('poems', 'erasure', textSel.value) : route('poems', 'erasure'));
+    history.replaceState(history.state, '', textSel.value ? route('poems', 'erasure', textSel.value) : route('poems', 'erasure'));
     paint();
     write();
   });
