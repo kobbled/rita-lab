@@ -1,6 +1,7 @@
 // Erasure poems (M10.8c): keep a few words of a passage, in the order they come, and cover the rest.
 // The passage is split into as many stretches as the poem has lines, and each stretch gives up one line: the best
 // path through its words that makes a small sentence or phrase. Your theme and sound push words forward.
+import { HURTFUL } from '../lib/leaveout.js';
 import { density, soundOf } from '../lib/sound.js';
 import { dice } from '../lib/render.js';
 
@@ -46,7 +47,7 @@ export function tokensOf(lines) {
 /** frowning -> frown, smiling -> smile, sitting -> sit */
 const bare = w => { const b = w.replace(/ing$/, ''); return [b, `${b}e`, b.slice(0, -1)].find(x => ALONE.has(x) || NEEDS.has(x)) || b; };
 const is = (t, ...tags) => tags.includes(t.tag) && t.can.some(c => tags.includes(c));
-const solid = t => t.low.length > 2 && !/'/.test(t.low) && !WEAK.has(t.low) && !t.name && !RiTa.isStopWord(t.low);
+const solid = t => t.low.length > 2 && !/'/.test(t.low) && !WEAK.has(t.low) && !t.name && !RiTa.isStopWord(t.low) && !HURTFUL.test(t.low);
 /** What each kind of slot takes. */
 const SLOTS = {
   one: t => ONE.has(t.low) || t.low === 'a' || t.low === 'an',
@@ -208,12 +209,14 @@ export function readPoem(tokens, keep, lines) {
     .filter(Boolean).join('\n');
 }
 
+const PLENTY = 30;
 const wordsIn = line => line.split(/\s+/).filter(w => /\p{L}/u.test(w)).length;
 /**
  * A passage of about `words` words from a text's lines. theme: stems to look for, so the passage has something to keep.
+ * begins: which pieces start a paragraph, if known: a passage starts at one of those.
  * Returns { lines, at, hits }: at is the first line's number, hits how many theme words it has.
  */
-export function findPassage(pieces, { words = 100, theme = new Set(), seed = 1 } = {}) {
+export function findPassage(pieces, { words = 100, theme = new Set(), seed = 1, begins = null } = {}) {
   const roll = dice(seed);
   const sizes = pieces.map(wordsIn);
   const hits = theme.size ? pieces.map(p => (p.toLowerCase().match(/[a-z]+/g) || []).filter(w => theme.has(stemOf(w))).length) : null;
@@ -223,7 +226,7 @@ export function findPassage(pieces, { words = 100, theme = new Set(), seed = 1 }
     while (end < pieces.length && size < words) { size += sizes[end]; found += hits ? hits[end] : 0; end += 1; }
     if (size < words * 0.9 && i > 0) break; // too near the end
     // somewhere a sentence starts, if there is one
-    const clean = i === 0 || /[.!?;:]["”’')]*$/.test(pieces[i - 1]);
+    const clean = begins ? begins[i] : i === 0 || /[.!?;:]["”’')]*$/.test(pieces[i - 1]);
     if (sizes[i]) starts.push({ i, end, hits: found, clean });
     size -= sizes[i];
     found -= hits ? hits[i] : 0;
@@ -231,7 +234,12 @@ export function findPassage(pieces, { words = 100, theme = new Set(), seed = 1 }
   const most = Math.max(...starts.map(s => s.hits));
   const rich = starts.filter(s => s.hits >= most * 0.7);
   const good = rich.filter(s => s.clean);
-  const from = good.length ? good : rich;
+  let from = good.length ? good : rich;
+  if (begins && theme.size && from.length < PLENTY) {
+    // a whole book has more than a page or two about it, so don't keep landing on the same one
+    const more = starts.filter(s => s.clean && s.hits >= Math.max(1, most / 3)).sort((a, b) => b.hits - a.hits).slice(0, PLENTY);
+    if (more.length > from.length) from = more;
+  }
   const s = from[Math.floor(roll() * from.length)];
   return { lines: pieces.slice(s.i, s.end), at: s.i, hits: s.hits };
 }
