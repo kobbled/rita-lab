@@ -1,4 +1,4 @@
-// Texts (M8.1, M8.6): add a source by pasting, from a file or from Wikipedia, and see what's in it.
+// Texts (M8.1, M8.6, M14.2): add a source by pasting, from a file, from Wikipedia or from Project Gutenberg, and see what's in it.
 import { h, route, toast } from '../lib/dom.js';
 import { api } from '../lib/api.js';
 import { db } from '../lib/db.js';
@@ -9,6 +9,66 @@ import { plural, select, textInput } from '../lib/toolkit.js';
 import { busy, count, wantedId } from './shared.js';
 
 const UNITS = [['', 'Work it out'], ['lines', 'Verse: line by line'], ['sentences', 'Prose: sentence by sentence']];
+
+/** An error from wikipi, in plain words. */
+const plain = (e, what) => (/HTTP 404/.test(e.message) ? new Error(`wordtools on wikipi is an older version without ${what}.`)
+  : e instanceof TypeError || /timed out|HTTP 50[234]/.test(e.message) ? new Error('wikipi didn’t answer. Check you’re on the home network, then try again.') : e);
+
+/** "Frankenstein; Or, The Modern Prometheus" -> "Frankenstein": old titles can fill a page. */
+const short = title => (title.length <= 60 ? title : title.split(/[;:]|, or,? /i)[0].slice(0, 60).trim());
+/** "E. M. (Edward Morgan) Forster" -> "E. M. Forster" */
+const byline = author => author.replace(/\s*\([^)]*\)/g, '');
+
+/** Project Gutenberg: search 60,000 books on wikipi and add one. */
+function books(add, msg) {
+  const PAGE = 20;
+  const q = textInput('', 'Book', 'Blake, Frankenstein, sea shanties…');
+  const where = h('select', { 'aria-label': 'Look in' }, h('option', { value: 'q' }, 'Titles and authors'), h('option', { value: 'subject' }, 'Inside the books'));
+  const button = h('button', {}, 'Search');
+  const list = h('div', {});
+  const say = (kind, text) => msg.replaceChildren(h('div', { class: `msg ${kind}` }, text));
+  let run = 0;
+
+  async function search(by, offset = 0) {
+    const mine = ++run;
+    button.disabled = true;
+    say('info', by.subject ? 'Looking inside the books on wikipi. This can take up to a minute.' : 'Searching…');
+    try {
+      const r = await api.books(by, PAGE, offset);
+      if (mine !== run) return;
+      msg.replaceChildren();
+      const rows = r.books.map(b => h('li', { class: 'book' },
+        h('div', {}, h('div', {}, b.title), h('button', { type: 'button', class: 'linkish', 'aria-label': `More by ${byline(b.author)}`, onclick: () => { where.value = 'q'; q.value = byline(b.author); search({ author: b.author }); } }, byline(b.author)), h('span', { class: 'small muted' }, ` no. ${b.id}`)),
+        h('button', { type: 'button', class: 'ghost', 'aria-label': `Add ${short(b.title)}`, onclick: e => take(b, e.currentTarget) }, 'Add')));
+      if (!offset) {
+        list.replaceChildren(h('p', { class: 'small muted', role: 'status' }, r.total ? `${count(r.total)} ${r.total === 1 ? 'book' : 'books'}${by.subject ? ', best match first' : ', most read first'}` : 'No books like that.'
+          + (by.subject ? '' : ' “Inside the books” looks at what they say.')), h('ul', { class: 'books' }, rows));
+      } else {
+        list.querySelector('ul').append(...rows);
+        rows[0]?.querySelector('button').focus();
+      }
+      list.querySelector('.more')?.remove();
+      const seen = offset + r.books.length;
+      if (seen < r.total) list.append(h('button', { type: 'button', class: 'linkish more', onclick: () => search(by, seen) }, `More (${count(r.total - seen)} left)`));
+    } catch (e) { if (mine === run) msg.replaceChildren(h('div', { class: 'msg err' }, plain(e, 'Project Gutenberg').message)); }
+    finally { if (mine === run) button.disabled = false; }
+  }
+
+  async function take(b, btn) {
+    btn.disabled = true;
+    say('info', `Fetching “${short(b.title)}” from wikipi…`);
+    try {
+      const r = await api.book(b.id);
+      if (!r.found || r.words < 50) throw new Error(`“${short(b.title)}” has no text to read here.`);
+      await add({ name: `${short(r.title)} (${byline(r.author)})`, text: r.text, unit: r.verse ? 'lines' : 'sentences',
+        note: `“${r.title}” by ${r.author}, from Project Gutenberg (book ${r.id}). ${r.rights} Headings, notes and the licence are left out.${r.truncated ? ' Cut short because it’s very long.' : ''}` }, true);
+      msg.replaceChildren();
+    } catch (e) { msg.replaceChildren(h('div', { class: 'msg err' }, plain(e, 'Project Gutenberg').message)); }
+    finally { btn.disabled = false; }
+  }
+
+  return h('div', {}, h('form', { class: 'row', onsubmit: e => { e.preventDefault(); if (/[\p{L}\p{N}]/u.test(q.value)) search({ [where.value]: q.value.trim() }); else say('warn', 'Type a title, an author or a subject.'); } }, q, where, button), list);
+}
 
 export function render([arg] = []) {
   const list = h('section', { class: 'card' });
@@ -70,12 +130,13 @@ export function render([arg] = []) {
   // ---------- adding ----------
 
   let how = load('corpora.add', 'paste');
-  const MODES = [['paste', 'Paste'], ['file', 'Text file'], ['wiki', 'Wikipedia']];
+  const MODES = [['paste', 'Paste'], ['file', 'Text file'], ['wiki', 'Wikipedia'], ['books', 'Gutenberg']];
 
-  async function add(doc) {
+  /** stay: keep the form as it is, with its list of books. */
+  async function add(doc, stay = false) {
     const made = await addCorpus(doc);
     toast(`Added “${made.name}”`);
-    paintAdder();
+    if (!stay) paintAdder();
     await refresh(made.id);
     detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
@@ -108,6 +169,8 @@ export function render([arg] = []) {
         } catch (e) { fail(e); }
       });
       body = h('div', { class: 'row' }, file, unitPick);
+    } else if (how === 'books') {
+      body = books(add, msg);
     } else {
       const title = textInput('', 'Article', 'Byzantine Empire, Neon, Deep sea…');
       const book = h('select', { 'aria-label': 'Look in' }, h('option', { value: 'wikipedia' }, 'Wikipedia'), h('option', { value: 'wiktionary' }, 'Wiktionary'));
@@ -127,8 +190,7 @@ export function render([arg] = []) {
           msg.replaceChildren(h('div', { class: 'msg warn' }, r.found ? `“${r.title}” could mean several things:` : choices.length ? `No page called “${t}”. Did you mean:` : `No page called “${t}”.`),
             choices.length ? h('div', { class: 'row' }, choices.slice(0, 24).map(x => h('button', { type: 'button', class: 'pill', onclick: () => go(x) }, x))) : '');
         } catch (e) {
-          fail(/HTTP 404/.test(e.message) ? new Error('wordtools on wikipi is an older version without article lookup.')
-            : e instanceof TypeError || /timed out/.test(e.message) ? new Error('wikipi didn’t answer. Check you’re on the home network, then try again.') : e);
+          fail(plain(e, 'article lookup'));
         } finally { button.disabled = false; }
       };
       body = h('form', { class: 'row', onsubmit: e => { e.preventDefault(); if (title.value.trim()) go(title.value.trim()); } }, title, book, button);

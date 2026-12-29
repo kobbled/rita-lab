@@ -36,6 +36,9 @@ export const api = {
   branch: (root, depth = 12) => get('branch', { root, depth }, 30000),
   // Text of a Wikipedia article or Wiktionary entry. The Pi's disk can take 15 s to find a page the first time
   wiki: (title, book = 'wikipedia') => get('corpus/wiki', { title, book }, 90000),
+  // Project Gutenberg. by: { q } looks in titles and authors, { subject } inside the books (several seconds on the Pi's disk)
+  books: (by, limit = 20, offset = 0) => get('gutenberg/search', { ...by, limit, offset }, 90000),
+  book: id => get('gutenberg/text', { id }, 120000),
   // Shared library (/srv/apps/wordtools/library on wikipi)
   libList: kind => get('library', kind ? { kind } : null, 5000),
   libGet: id => get(`library/${encodeURIComponent(id)}`),

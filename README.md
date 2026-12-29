@@ -110,7 +110,7 @@ Scansion tries each meter on every line as a chain of feet, with a small cost fo
 
 | Page | What it does |
 | --- | --- |
-| `#/corpora/texts` | Add a text by pasting, from a `.txt`/`.md` file, or from Wikipedia/Wiktionary on the Pi. Shows word count and type/token ratio |
+| `#/corpora/texts` | Add a text by pasting, from a `.txt`/`.md` file, from Wikipedia/Wiktionary, or from the 60,000 Project Gutenberg books on the Pi (M14.2). Shows word count and type/token ratio |
 | `#/corpora/generate/dickinson` | New lines in the style of a text: memory (n), strangeness, copy limit, length, start words, rhyme or pattern to end on, and a second text to blend in |
 | `#/corpora/next/dickinson` | An editor that suggests the text's likely next words. Tab adds one; "Finish the line" writes the rest |
 | `#/corpora/concordance/dickinson/sea` | Word counts, every use of a word in context (`rain*` works), and the words it keeps company with |
@@ -364,7 +364,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has the Draft doctor, the Library browser, the golden tests, the help and the phone layout so far.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has the Draft doctor, the Library browser, the golden tests, the help and the phone layout so far. M14 has Gutenberg search on the Texts page so far.
 
 ## Licences
 
