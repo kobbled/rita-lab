@@ -1,0 +1,15 @@
+# Renaissance Italy: places
+cathedral
+cloister
+courtyard
+dock
+foundling home
+fountain
+gate
+hospital
+kitchen garden
+library
+loggia
+shipyard
+square
+staircase

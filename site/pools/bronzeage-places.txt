@@ -1,0 +1,15 @@
+# Bronze Age: places
+burial chamber
+causeway
+colonnade
+courtyard
+furnace
+gateway
+hut
+kiln
+orchard
+stable
+staircase
+storeroom
+trade route
+watchtower

@@ -315,6 +315,8 @@ button.word.cut:hover, button.word.cut:focus-visible { border-color: var(--bad);
 .story .prose { font: 16px/1.55 Georgia, "Iowan Old Style", serif; margin: 0 0 8px; }
 .story dl.kv { margin-bottom: 8px; }
 .story dl.kv + .cardnote { margin-top: 8px; }
+.story .hear { margin: 0; }
+.story .hear a { display: inline-block; }
 .storytitle { margin: 6px 0; }
 .storytitle h2 { font: 600 1.6rem/1.25 Georgia, "Iowan Old Style", serif; }
-@media (max-width: 480px) { .story dl.kv { grid-template-columns: 92px minmax(0, 1fr); } }
+@media (max-width: 480px) { .story dl.kv { grid-template-columns: 92px minmax(0, 1fr); } .story .hear a { padding: 13px 0; } }

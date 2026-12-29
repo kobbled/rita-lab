@@ -62,7 +62,7 @@ export async function allPools() {
 
 const fileCache = new Map();
 /** Words of a ready-made list as shipped. */
-async function shipped(file) {
+export async function shipped(file) {
   if (!fileCache.has(file)) {
     fileCache.set(file, fetch(`pools/${encodeURIComponent(file)}.txt`).then(async r => {
       if (!r.ok) throw new Error(`pool file "${file}" not found`);

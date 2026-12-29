@@ -27,7 +27,7 @@ const SECTIONS = [
   { href: '#/poems/visual', title: 'Visual poems', ms: 'M10', done: true, text: 'Set a poem out as a staircase, a scatter, a silhouette or a spiral, then save it as a picture. Use a written one or your own.' },
   { href: '#/poems/erasure', title: 'Erasure poems', ms: 'M10', done: true, text: 'Black out a page of Blake, Shakespeare or your own text until a poem is left. Then tap words to change it.' },
   { href: '#/poems/ekphrastic', title: 'Ekphrastic poems', ms: 'M10', done: true, text: 'Pick a famous artwork, look one up on Wikipedia, or describe a picture. The poem looks at it, wonders what’s outside the frame, and talks to the artist.' },
-  { href: '#/stories', title: 'Stories', ms: 'M11', done: true, text: 'A premise, its people and its beats as linked cards. Lock the ones you like and re-roll the rest. Three acts, kishōtenketsu, mystery and more.' },
+  { href: '#/stories', title: 'Stories', ms: 'M11', done: true, text: 'A premise, its people and its beats as linked cards. Lock the ones you like and re-roll the rest. Everyday, literary, historical or science fiction, in three acts, as a mystery and more.' },
 ];
 
 export function render() {

@@ -1,0 +1,15 @@
+# Tang China: places
+archive
+back lane
+bathhouse
+bridge
+dock
+embassy
+granary
+graveyard
+kiln
+market
+mosque
+park
+tavern
+teahouse

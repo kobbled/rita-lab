@@ -1,0 +1,159 @@
+{
+  "id": "contemporary",
+  "title": "Contemporary",
+  "note": "Laid over everyday.json. Offices, flats and phones: what other people will think, and how fast they’ll think it. Two cards of its own: the pressure, and what’s on the phone.",
+  "cards": {
+    "pressure": {
+      "title": "The pressure", "note": "Who’s watching, and what it would cost to disappoint them.", "alone": true, "owns": ["pressure"],
+      "lines": [{ "label": "Watching", "text": "$pressure" }, { "label": "They expect", "text": "$pressureExpect" }, { "label": "The price", "text": "$pressurePrice" }]
+    },
+    "phone": {
+      "title": "On the phone", "note": "Notifications to drop between paragraphs.", "alone": true, "owns": ["ping1", "ping2", "ping3", "ping4", "clock1", "clock2", "clock3", "clock4"],
+      "lines": [{ "label": "$clock1", "text": "$ping1" }, { "label": "$clock2", "text": "$ping2" }, { "label": "$clock3", "text": "$ping3" }, { "label": "$clock4", "text": "$ping4" }, { "label": "Not sent", "text": "$draft" }]
+    }
+  },
+  "add": [{ "id": "pressure", "after": "setting" }, { "id": "phone", "after": ["midpoint", "trials", "sho", "herring"] }],
+  "rules": {
+    "#pressure": [
+      { "text": "a group chat of eleven, called “Us”", "expect": "a reply by lunchtime, with a heart on it", "price": "a second group chat, with ten people in it" },
+      { "text": "the whole floor, through the glass", "expect": "$them to look busy and be fine", "price": "the word “concerns”, in a meeting $theyre not in" },
+      { "text": "forty thousand people who followed $them for one joke", "expect": "the same joke", "price": "forty thousand people with an opinion about $their face" },
+      { "text": "the parents at the school gate", "expect": "a cake that looks homemade and isn’t too good", "price": "smiles, and no more invitations" },
+      { "text": "$their family, on a video call every Sunday", "expect": "good news, or a haircut", "price": "an aunt on a plane" },
+      { "text": "friends who all bought houses the same year", "expect": "$them to say it’s only money", "price": "being described as “so free”" },
+      { "text": "a manager who says “we’re a family”", "expect": "weekends", "price": "being told, warmly, that it’s about fit" },
+      { "text": "the building’s message board", "expect": "nobody to make a fuss", "price": "a photograph of $their bins" },
+      { "text": "an ex with a lot of friends in common", "expect": "$them to be the bitter one", "price": "every party for a year" }
+    ],
+    "#ping1": ["Your parcel is one stop away.", "$ally is typing…", "Memories: on this day, 6 years ago", "Low battery. 9% left.", "Reminder: be a person (weekly)", "You have 1 new follower: $rival"],
+    "#ping2": ["$ally: did you see it", "Us (47 unread)", "Mum: no need to ring back. Nothing wrong. Ring when you can", "$rival liked a photo from 2017.", "Missed call (4)", "Your screen time was up 31% last week."],
+    "#ping3": ["Somebody mentioned you in a comment.", "$ally: ok don’t look at it", "Your rent is due tomorrow.", "Meeting moved: “quick chat” is now with HR", "Unknown number: is this $hero", "$rival has removed you from the group."],
+    "#ping4": ["$ally deleted a message.", "Is this still you? New login from another city.", "You have no more events today.", "$ally: I’m outside", "Mum: 👍", "Update installed. Some of your settings may have changed."],
+    "#clock1": ["07:12", "08:51", "11:40"], "#clock2": ["12:58", "13:05", "15:20"], "#clock3": ["17:31", "18:02", "19:47"], "#clock4": ["22:16", "23:59", "02:24"],
+    "draft": ["“It’s fine”, typed and deleted four times.", "“I know what you did, and I think I’d have done it too.”", "“Can I come over.” No question mark.", "Three paragraphs to $rival. Then only the first line. Then nothing.", "“Sorry for the delay!” It’s been two years.", "A thumbs-up, considered for an hour."],
+
+    "#job": [
+      { "text": "content moderator", "does": "looks at the worst of it so that others don’t have to" },
+      { "text": "delivery rider", "does": "knows every lobby in the city and no one in them" },
+      { "text": "junior doctor", "does": "has been awake since yesterday and is told it shows" },
+      { "text": "estate agent", "does": "says “cosy” forty times a week" },
+      { "text": "supply teacher", "does": "is a different person’s name on the board every day" },
+      { "text": "barista with a law degree", "does": "spells everyone’s name right, on purpose" },
+      { "text": "HR officer", "does": "brings the tissues, and the form" },
+      { "text": "wedding photographer", "does": "can tell by the second dance" },
+      { "text": "call-centre supervisor", "does": "listens to other people keeping calm" },
+      { "text": "software tester", "does": "is paid to find out what happens if you do it wrong" },
+      { "text": "care worker", "does": "gets eleven minutes per person, and uses fourteen" },
+      { "text": "social media manager for a brand of soup", "does": "is funnier as the soup than in life" },
+      { "text": "gym instructor", "does": "shouts encouragement at people who are crying" },
+      { "text": "night cleaner in a glass tower", "does": "knows which of them sleep at their desks" },
+      { "text": "podcast editor", "does": "takes out the breaths" },
+      { "text": "parking warden", "does": "has heard about everyone’s sick mother" }
+    ],
+    "#heroAge": ["23", "26", "28", "31", "34", "37", "41", "46", "52"],
+    "+#heroSecret": ["$they $has a second account, and it’s much more popular", "$they $has been to three interviews this week", "$they read$s $rival’s posts every night, from the beginning", "$they sent the screenshot", "$they $has never told anyone what the rent is", "$they invented the flatmate"],
+    "#heroCarries": ["two phones, one of them for “work”", "somebody else’s staff pass", "a charger, and the wrong cable", "a tote bag from a company that no longer exists", "a letter from the landlord, unopened", "the spare key to an ex’s flat", "noise-cancelling headphones, with nothing playing", "a resignation letter, dated March", "a baby monitor, still on", "a loyalty card with nine stamps out of ten"],
+    "+#image": [
+      { "text": "the screen", "open": "$hero falls asleep with the phone in $their hand. It lights up, and goes out, and lights up.", "good": "The phone is charging in another room. $hero sleeps through till seven.", "bad": "$hero lies in the dark, thumb moving, a long way down the page." },
+      { "text": "the desk", "open": "There’s a plant on $hero’s desk. It’s plastic, and $they water$s it, for the look of the thing.", "good": "$hero carries a real plant out of the building, in both arms, and through the turning door.", "bad": "The desk has been cleared. The plastic plant is on somebody else’s, doing well." }
+    ],
+    "#aim": ["keep", "truth", "leave", "win", "mend", "hide"],
+    "#goal": { "by": "aim",
+      "keep": [
+        { "text": "keep $their flat when the building is sold", "thing": "the flat", "stake": "There are nineteen households, and one of them has already done a deal.", "won": "The letter says “at the current rent”. $hero photographs it, in case it changes its mind.", "lost": "On the listing the flat looks bigger. They’ve kept $their curtains." },
+        { "text": "keep the night shift’s break room", "thing": "the break room", "stake": "It has a kettle, a sofa and the only window that opens.", "won": "The sign on the door says “Break Room (Pilot Scheme)”. The sofa is back.", "lost": "It’s a wellness pod now. It has to be booked." },
+        { "text": "keep a small bookshop open against the chain across the road", "thing": "the shop", "stake": "The rent doubles at the end of the lease, and the chain does a better coffee.", "won": "On the last day of the sale there’s a queue, and nobody in it wants the sale to work.", "lost": "The chain has a “local” shelf. $hero’s handwriting is on the cards." }
+      ],
+      "truth": [
+        { "text": "find out who leaked the recording", "thing": "the recording", "stake": "Six people were on that call, and five of them still have jobs.", "won": "It was an accident: a phone in a pocket, a shared folder. It takes four words to say.", "lost": "There’s a new policy about phones. Everybody clicks “I have read this”." },
+        { "text": "find the person behind the account that’s pretending to be $them", "thing": "the account", "stake": "It’s kinder than $they $is, and $their friends have begun to prefer it.", "won": "The account posts one last time: “Sorry. I liked being you.”", "lost": "The account has a blue tick now. $hero is asked to prove who $they $is." },
+        { "text": "prove that the safety report was changed", "thing": "the report", "stake": "The building has four hundred people in it, and one staircase.", "won": "Version nine is read out, and then version ten. The room can hear the difference.", "lost": "“Lessons have been learned,” says the statement. It doesn’t say which." }
+      ],
+      "leave": [
+        { "text": "hand in $their notice before the promotion comes through", "thing": "the promotion", "stake": "It’s everything $they said $they wanted, in writing, to everyone.", "won": "$hero hands back the pass. The gate, for once, is slow to close.", "lost": "There’s a new title in the email signature. $they still check$s it for typing mistakes." },
+        { "text": "leave the group chat", "thing": "the group", "stake": "It has been going for fifteen years, and it’s the only place some of them still speak.", "won": "“$hero left.” By evening three people have rung, actually rung.", "lost": "“lol sorry wrong button,” writes $hero, and is let back in." },
+        { "text": "move out before $their flatmate notices that the friendship is over", "thing": "the tenancy", "stake": "They have the same friends, the same sofa and one more month.", "won": "They split the pans. It turns out that neither of them ever liked the sofa.", "lost": "They renew. It’s only a year." }
+      ],
+      "win": [
+        { "text": "win back the job that went to an algorithm", "thing": "the job", "stake": "$hero trained it. It still uses $their jokes.", "won": "They want a human “in the loop”. The loop has a chair in it, and the chair’s $theirs.", "lost": "It sends $hero a birthday message. It’s exactly what $they would have written." },
+        { "text": "get four thousand signatures by Friday", "thing": "the petition", "stake": "The crossing is outside a school, and it has nearly happened twice.", "won": "Signature four thousand is the lorry driver’s.", "lost": "They get to three thousand nine hundred. Someone has tied flowers to the railing, just in case." },
+        { "text": "beat $their old company to the contract", "thing": "the contract", "stake": "There are three of them, in a room above a nail bar, with a printer that eats paper.", "won": "“You were the only ones who answered the question,” says the client.", "lost": "The other bid has $hero’s old slides in it, with the name changed." }
+      ],
+      "mend": [
+        { "text": "apologise, in public, for something that’s only half true", "thing": "the post", "stake": "The other half would clear $them, and finish somebody else.", "won": "It gets nineteen likes. One of them is the right one.", "lost": "The apology is read out on a podcast, in a funny voice." },
+        { "text": "get back in touch with the friend $they ghosted", "thing": "the last message", "stake": "It’s still there: “home safe?”, two years old, with two blue ticks.", "won": "“Home safe,” writes $hero. The dots appear, and stop, and appear.", "lost": "The message goes with one grey tick, and stays that way." },
+        { "text": "be a decent step-parent by the end of the summer", "thing": "the summer", "stake": "The child is nine, keeps a list, and hasn’t said what the list is for.", "won": "It’s a list of things to do again. It has “chips” on it, and “the wrong bus”.", "lost": "At the station the child shakes hands. It’s very polite." }
+      ],
+      "hide": [
+        { "text": "keep $their colleagues from finding out where $they live$s", "thing": "the address", "stake": "It’s the fourth floor of the office, behind the archive, since April.", "won": "$hero gets a key, and a door, and a street. On the first night $they set$s off the smoke alarm, and is delighted.", "lost": "Somebody has left a blanket outside the archive, folded. There’s no note." },
+        { "text": "hide that the inspiring story is somebody else’s", "thing": "the story", "stake": "It has a book deal now, and a small part for a famous actor.", "won": "The person whose story it is comes to the launch, and asks $hero to sign it “to me”.", "lost": "“Which hospital was that?” asks the interviewer, with a very nice smile." },
+        { "text": "keep a teenager’s mistake off the internet until the exams are over", "thing": "the video", "stake": "Eleven people have seen it, and one of them is thinking.", "won": "The worst day of that summer turns out to be a maths paper.", "lost": "It has music on it by the evening. It has a dance." }
+      ] },
+    "theirs": { "by": "pro", "she": ["hers"], "he": ["his"], "they": ["theirs"] },
+    "#deadline": ["by Friday", "before Monday’s meeting", "before it gets out", "before the end of the quarter", "in the next forty-eight hours", "before the lease is up", "while everyone’s looking at something else"],
+    "#role": { "by": "aim",
+      "keep": [{ "text": "a “community liaison” who used to squat here", "wants": "everyone to be realistic about $goalThing", "why": "$rthey lost the last three, and somebody has to get the good terms" }, { "text": "an area manager with a spreadsheet", "wants": "$goalThing off the bottom line", "why": "it’s this, or eight people" }],
+      "truth": [{ "text": "the head of communications", "wants": "one sentence that everyone can live with", "why": "$rthey wrote the last one too, and know$rs what it left out" }, { "text": "a colleague who sat two desks away", "wants": "$hero to drop $goalThing", "why": "$rthey $rhas a mortgage, a visa and a guess" }],
+      "leave": [{ "text": "the person who recommended $them", "wants": "$hero to give it six more months", "why": "$rthey put $rtheir own name on the line, and it’s a short line" }, { "text": "the funny one", "wants": "everything to stay like the photographs", "why": "$rthey $rhas nowhere else to be funny" }],
+      "win": [{ "text": "a founder in very clean trainers", "wants": "$goalThing, and to be liked for it", "why": "$rtheir last company ate everything $rtheir parents had" }, { "text": "$their old boss", "wants": "$hero to come back and stop this", "why": "$rthey never found out how much $hero did, until it wasn’t done" }],
+      "mend": [{ "text": "the one with the screenshots", "wants": "it said properly, with the date", "why": "$rthey $rwas told, for a year, that it never happened" }, { "text": "a mutual friend who “isn’t taking sides”", "wants": "to be the one who fixes it", "why": "$rthey started it, a bit" }],
+      "hide": [{ "text": "a journalist who’s also a fan", "wants": "it to be true", "why": "it got $rthem through something" }, { "text": "the deputy head", "wants": "to help, by the book", "why": "the last time $rthey let something go, it was in the papers" }],
+      "any": [""] },
+    "+#rivalVoice": ["ends emails with “Thoughts?”", "says “no worries” when there are worries"],
+    "+#rivalSoft": ["reads every reply, and says otherwise", "sends voice notes to a dead brother’s number", "is up at four, baking, and posts none of it"],
+    "#set": [
+      { "text": "an open-plan office the month before the move", "fixed": "", "time": "", "in": "In an open-plan office, the month before the move", "spot": "the fire stairs", "sense": "[forty keyboards, like rain on a caravan | whiteboards nobody dares to wipe]", "rule": "headphones on means no, and both ears means never" },
+      { "text": "a shared house with a rota on the fridge", "in": "In a shared house with a rota on the fridge", "spot": "the roof, through the bathroom window", "sense": "[five kinds of oat milk, all labelled | somebody’s alarm, and nobody getting up]", "rule": "you can use the last of anything, if you confess in the chat" },
+      { "text": "a new development called something like The Foundry", "in": "In a new development called The Foundry, where there was once a foundry", "spot": "the residents’ gym at 3 a.m.", "sense": "[a concierge who knows your parcels | balconies with one chair each]", "rule": "the poor door is round the side, and nobody calls it that" },
+      { "text": "a hospital on the night of the system update", "in": "In a hospital, on the night of the system update", "spot": "the ambulance bay", "sense": "[people running at walking pace | every screen saying “Please wait”]", "rule": "nobody says the word “quiet”" },
+      { "text": "a retail park by a motorway", "in": "In a retail park by a motorway", "spot": "the far end of the car park", "sense": "[the hum, which you stop hearing on the third day | trolleys in a stream]", "rule": "you smile until the shutters are down" },
+      { "text": "a city in the week of the transport strike", "in": "In a city, in the week of the transport strike", "spot": "the middle of the empty flyover", "sense": "[strangers sharing cars and, by Thursday, opinions | a queue for bicycles]", "rule": "everyone’s allowed to be late, and allowed to say why" },
+      { "text": "a suburb with a very active message board", "in": "In a suburb with a very active message board", "spot": "the underpass", "sense": "[doorbells that watch the street | a missing cat, on every lamp post, from three angles]", "rule": "ask before you park, and never say what you paid" },
+      { "text": "a start-up in a former church", "in": "In a start-up in a former church", "spot": "the old pulpit, where people take private calls", "sense": "[stained glass, and stand-up meetings under it | a gong for sales]", "rule": "you may cry in the vestry, by booking" }
+    ],
+    "#helper": ["the security guard, who has seen everything twice", "a teenager with a cracked phone and a law of $their own", "the woman from IT", "somebody’s nan, on speakerphone", "a stranger in the comments, who turns out to be kind", "the cleaner with all the keys"],
+    "#crime": [
+      { "text": "somebody rings nine employees in the managing director’s voice, and all nine do as they’re told", "thing": "the voice", "question": "who made the calls", "fate": "", "victim": "whose voice it was", "how": "It was made from four years of cheerful company podcasts.", "clue": "The voice says “moving forwards”. The real one only says that on the podcast." },
+      { "text": "the charity’s donations are paid, for one night only, into somebody else’s account", "thing": "the donations", "question": "who changed the account number", "victim": "who set up the charity", "how": "Nobody broke in. The number was changed by hand, on the poster.", "clue": "One digit on the poster is a sticker." },
+      { "text": "an influencer vanishes in the middle of a livestream, with nine thousand people watching", "thing": "the livestream", "question": "what happened after the picture froze", "victim": "the influencer, whose real name nobody knew", "how": "It wasn’t live. It was filmed the day before.", "clue": "The clock in the background is right. The weather in the window isn’t." },
+      { "text": "every flat in the building gets the same eviction notice, and the landlord didn’t send it", "thing": "the notice", "question": "who sent the notices", "victim": "the landlord, for once", "how": "It was printed on the residents’ own printer, in the laundry room.", "clue": "There’s the same grey line down the left of every page, and down the laundry rota." },
+      { "text": "the prototype is stolen from a locked office, and the door log shows only the person who reported it", "thing": "the prototype", "question": "who has the prototype", "victim": "who built it", "how": "The thief came in behind a birthday cake. Four people held the door.", "clue": "There’s icing on the inside handle." }
+    ],
+    "#culprit": ["the co-founder", "the most helpful person in the group chat", "the flatmate", "the head of security", "the assistant, whom nobody asked", "the biggest donor", "the friend who does the posters"],
+    "+#motive": [{ "text": "$rival had done all the work, and wasn’t in the photograph.", "clue": "In the launch photograph, somebody’s elbow has been cropped out.", "means": "somebody was left out" }],
+    "+#thread": { "quiet": [
+      { "text": "a playlist with a stranger’s name on it", "thing": "the playlist",
+        "ki": "$hero’s phone finds a playlist called “for D, driving”. It isn’t $theirs. It’s very good.",
+        "sho": "New songs turn up on Fridays. $hero starts to save the washing-up for them. Then for a month there’s nothing.",
+        "ten": "$other sits in a parked car outside a hospital, taking off the sad ones, one by one, so that it will be all right for the drive home.",
+        "ketsu": "There’s one new song. It’s a silly one. At the lights $hero looks across, and in the next car somebody is drumming on the wheel at exactly the same moment." },
+      { "text": "a parcel for the flat next door", "thing": "the parcel",
+        "ki": "$hero takes in a parcel for number nine. The card goes through the door. Nobody comes.",
+        "sho": "There’s another, and another. $hero has a chair made of number nine’s parcels, and has started to put a lamp on them.",
+        "ten": "$other, in a city with a different alphabet, orders one small thing a week to the old address, so as still to live there.",
+        "ketsu": "The bell goes. “I think you have my things,” says $other. “I know,” says $hero, and moves the lamp. “Do you want to sit down?”" }
+    ] },
+    "title": { "by": "kind",
+      "drama": ["$thing", "seen by $hero", "reply all", "$hero is typing", "the trouble with $thing", "no worries if not", "$setSpot", "terms and conditions", "read, 23:59", "everyone but $hero"],
+      "mystery": ["$thing", "who changed $thing", "new login", "a question of $thing", "held the door"],
+      "quiet": ["$threadThing", "$hero and $other", "delivered", "across the landing"] },
+    "+incident": { "all": ["Somebody replies to all.", "$hero wakes up to two hundred notifications, and $goalThing is in every one."] },
+    "#allyRole": ["the only friend from before", "the person at the next desk", "a flatmate, for now", "somebody met online, eleven years ago, and once in person", "the cousin who’s good with forms", "$their ex, against advice", "the neighbour who takes in the parcels"],
+    "refuse": ["$hero puts the phone in a drawer. It buzzes in the drawer.", "$hero mutes it for eight hours, then for a year.", "$hero types “not my circus”, and doesn’t send it."],
+    "commit": ["$hero presses send, and then turns the phone face down, as if that helped.", "$hero says it in the meeting, out loud, before the slide changes.", "$hero books the day off as “personal”, and it is.", "$hero puts $their real name on it.", "$hero takes the lift to the top floor without an appointment."],
+    "threshold": ["The pass stops working at nine the next morning.", "There’s no signal here. $hero keeps getting the phone out, to tell someone.", "$hero is logged out of everything at once.", "It’s the last stop on the line, and $hero has never been past the fourth."],
+    "progress": ["It gets shared. Strangers bring biscuits.", "$ally makes a spreadsheet, and it’s beautiful, and for a week the spreadsheet is winning.", "Somebody makes $hero a T-shirt. $they wear$s it under a jumper.", "There’s a good review, then nine, then somebody asks for a selfie.", "Help comes from an odd direction: $helper."],
+    "midpoint": ["It goes everywhere overnight, with a caption that isn’t true.", "$rival rings, on the actual phone, and offers $them exactly what $they asked for in the first place.", "$hero sees the whole thread, from the top. $ally is in it.", "They win the vote. Then someone reads out how it was counted.", "It turns out that $rival has been defending $them, in rooms $they never heard about."],
+    "low": ["$ally posts a statement. It has “sadly” in it.", "$their access is removed, politely, by somebody $they trained.", "The number of people watching goes down to one, and it’s $rival.", "$hero reads all the comments, in order, until it’s light.", "“Let’s take this offline,” says everyone, and nobody does."],
+    "showdown": ["It comes to a head at $setSpot, with both phones off.", "$hero and $rival get into the same lift. It’s thirty floors.", "$rival is at $setSpot, without the lanyard, and looks about nineteen.", "Everybody’s in the room, and nine more are on the screen. $hero stands up."],
+    "+dramaEnd": { "open": ["The dots appear, under $rival’s name. They stop. They appear.", "$hero has written the message. It’s a good message. The train goes into the tunnel, and the little wheel turns."] },
+    "+sceneAny": [
+      "$hero wants to leave the party without saying goodbye. The host has started a speech, and it has $hero’s name in it. [Yes, but: it’s being filmed. | No, and: $they $is asked to say a few words.]",
+      "$hero wants to ask for a pay rise. The boss wants to talk about resilience. [Yes, but: it’s called a “recognition moment”, and it’s a mug. | No, and: $hero agrees to lead the resilience group.]",
+      "$hero wants to look at $ally’s phone, for one second. $ally hands it over, to show a photograph of a dog. [Yes, but: a message comes in while $they $is holding it. | No, and: there are sixty photographs of the dog.]",
+      "$hero wants to be alone on the train. The seat next to $them is taken by somebody from school. [Yes, but: only after nine stops and one apology. | No, and: “You haven’t changed at all.”]",
+      "$hero wants the landlord to look at the damp. The landlord would like to talk about the market. [Yes, but: the viewing’s on Tuesday. | No, and: it’s “condensation”, caused by breathing.]"
+    ],
+    "+twist": { "drama": ["$rival runs the anonymous account that has been cheering $hero on.", "The screenshot was real, but the date wasn’t.", "$ally was paid.", "Nobody was watching. The numbers were bought."], "mystery": ["$victim posted it.", "The first message was sent by accident, and somebody saw what could be done with it."] }
+  }
+}

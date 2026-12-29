@@ -11,7 +11,13 @@
 // The list for the fact's value is used, or any if there isn't one; all is always added. unlike: facts it can't repeat.
 // A choice is text, or an object: { text, w (weight), other fields }. The fields of fact "goal" are $goal (its text), $goalThing...
 // or, with as: 'r', $rthey, $rthem...
+// Any list can be another rule object, or { from: 'women' } or { from: ['women', 'men'] }: the choices of other rules.
+//
+// A genre (literary.json...) is laid over the everyday world: its rules replace those of the same name, "+name" adds choices to one,
+// pools: rules made from word lists (site/pools), cards: new or changed card types (also: lines to add), add: cards put into every structure, after the first card it has of those named.
+// choose: facts the reader can pick, like the era. extras: cards that can be added to a story.
 import { dice } from '../lib/render.js';
+import { shipped, wordsOf } from '../lib/pools.js';
 
 const CASE_SMALL = new Set('a an and as at but by for from in into nor of off on or out over past the to up with'.split(' '));
 const upper = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -33,47 +39,143 @@ function mix(seed, name) {
 
 const listOf = v => (Array.isArray(v) ? v : v == null ? [] : [v]);
 const textOf = c => (typeof c === 'string' ? c : c.text ?? '');
+const NOT_LISTS = new Set(['by', 'as', 'unlike', 'apart', 'from']);
+const isRule = v => v && typeof v === 'object' && !Array.isArray(v) && ('by' in v || 'from' in v || 'any' in v || 'all' in v);
+
+/** Every choice a rule could give, whatever the story. rules: the plain rules, for from. */
+function everyChoice(rule, rules) {
+  if (Array.isArray(rule)) return rule;
+  return [...listOf(rule.from).flatMap(n => everyChoice(rules.get(n), rules)), ...Object.entries(rule).filter(([k]) => !NOT_LISTS.has(k)).flatMap(([, v]) => everyChoice(isRule(v) ? v : listOf(v), rules))];
+}
 
 /** The names a fact's choices give: goal -> goal, goalThing, goalStake */
-function fieldNames(name, rule) {
-  const lists = Array.isArray(rule) ? [rule] : Object.entries(rule).filter(([k]) => !['by', 'as', 'unlike', 'apart'].includes(k)).map(([, v]) => listOf(v));
-  const keys = new Set(lists.flat().flatMap(c => (typeof c === 'string' ? [] : Object.keys(c).filter(k => k !== 'text' && k !== 'w'))));
+function fieldNames(name, rule, rules) {
+  const keys = new Set(everyChoice(rule, rules).flatMap(c => (typeof c === 'string' ? [] : Object.keys(c).filter(k => k !== 'text' && k !== 'w'))));
   return [name, ...[...keys].map(k => fieldName(name, rule, k))];
 }
 const fieldName = (name, rule, key) => (rule.as !== undefined ? rule.as + key : name + upper(key));
 
+/** Lay a genre over the everyday world. */
+export function overlay(base, genre) {
+  const join = (a, b) => {
+    if (a == null) return b;
+    if (Array.isArray(a) && Array.isArray(b)) return [...a, ...b];
+    if (Array.isArray(a)) return join({ all: a }, b);
+    if (Array.isArray(b)) return { ...a, all: [...listOf(a.all), ...b] };
+    const out = { ...a };
+    for (const [k, v] of Object.entries(b)) out[k] = NOT_LISTS.has(k) ? v : join(out[k], v);
+    return out;
+  };
+  const rules = { ...base.rules };
+  for (const [k, v] of Object.entries(genre.rules || {})) {
+    if (k.startsWith('+')) rules[k.slice(1)] = join(rules[k.slice(1)], v);
+    else rules[k] = v;
+  }
+  return { ...genre, rules };
+}
+
+/** The facts in an order where each only uses the ones before it. */
+function inOrder(facts, rules, factOf) {
+  const byName = new Map(facts.map(f => [f.name, f]));
+  const uses = rule => {
+    const out = new Set(), seen = new Set();
+    const name = k => { if (factOf.has(k)) out.add(factOf.get(k)); else if (rules.has(k) && !seen.has(k)) { seen.add(k); walk(rules.get(k)); } };
+    const walk = v => {
+      if (typeof v === 'string') for (const [, k] of v.matchAll(/\$([A-Za-z_]\w*)/g)) name(k);
+      else if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) (['by', 'from', 'unlike'].includes(k) ? listOf(x).forEach(name) : k !== 'as' && walk(x));
+    };
+    walk(rule);
+    return out;
+  };
+  const done = [], state = new Map();
+  const visit = (f, path) => {
+    if (state.get(f.name) === 2) return;
+    if (state.get(f.name) === 1) throw new Error(`These story facts need each other: ${[...path, f.name].join(' → ')}`);
+    state.set(f.name, 1);
+    for (const d of uses(f.rule)) if (d !== f.name) visit(byName.get(d), [...path, f.name]);
+    state.set(f.name, 2);
+    done.push(f);
+  };
+  facts.forEach(f => visit(f, []));
+  return done;
+}
+
 /** Get a world, the card types and the structures ready to write from. */
 export function prepare(world, { cards }, { structures }) {
   const facts = [], rules = new Map(), factOf = new Map(), ownerOf = new Map();
+  for (const [key, rule] of Object.entries(world.rules)) if (!key.startsWith('#')) rules.set(key, rule);
   for (const [key, rule] of Object.entries(world.rules)) {
-    if (!key.startsWith('#')) { rules.set(key, rule); continue; }
+    if (!key.startsWith('#')) continue;
     const name = key.slice(1);
-    facts.push({ name, rule });
-    for (const f of fieldNames(name, rule)) factOf.set(f, name);
+    const names = fieldNames(name, rule, rules);
+    facts.push({ name, rule, names });
+    for (const f of names) factOf.set(f, name);
   }
+  // the genre's own cards, and its changes to the others
+  cards = { ...cards };
+  for (const [id, { also = [], owns = [], ...c }] of Object.entries(world.cards || {})) {
+    const was = cards[id] || { lines: [] };
+    cards[id] = { ...was, ...c, lines: [...(c.lines || was.lines), ...also], owns: [...(was.owns || []), ...owns] };
+  }
+  structures = structures.map(s => {
+    const list = [...s.cards];
+    for (const { after, ...c } of world.add || []) {
+      // after the first of these that the structure has
+      const at = listOf(after).map(id => list.findIndex(x => x.id === id)).find(i => i >= 0) ?? list.length - 1;
+      list.splice(at + 1, 0, c);
+    }
+    return { ...s, cards: list };
+  });
   for (const [id, c] of Object.entries(cards)) for (const f of c.owns || []) ownerOf.set(f, [...(ownerOf.get(f) || []), id]);
-  return { world, cards, structures, facts, rules, factOf, ownerOf };
+  return { world, cards, structures, facts: inOrder(facts, rules, factOf), rules, factOf, ownerOf };
 }
 
-let ready = null;
-/** The everyday world, loaded once. */
-export function loadStories() {
-  ready ??= Promise.all(['everyday', 'cards', 'structures'].map(async f => {
-    const r = await fetch(`generators/story/${f}.json`);
-    if (!r.ok) throw new Error(`Couldn’t load the story ${f} (HTTP ${r.status})`);
-    return r.json();
-  })).then(([w, c, s]) => prepare(w, c, s)).catch(e => { ready = null; throw e; });
-  return ready;
+const files = new Map();
+function read(name) {
+  if (!files.has(name)) {
+    files.set(name, fetch(`generators/story/${name}.json`).then(r => {
+      if (!r.ok) throw new Error(`Couldn’t load the story ${name} (HTTP ${r.status})`);
+      return r.json();
+    }).catch(e => { files.delete(name); throw e; }));
+  }
+  return files.get(name);
 }
 
-/** The choices of a rule for this story. value(name) looks up a fact. */
-function choicesOf(rule, value) {
+/** The genres: [{ id, title, about }]. The first is the everyday world. */
+export const genres = async () => (await read('index')).genres;
+
+/** A word list as choices, with the user's changes to it. Leaves out words RiScript would try to run. */
+async function choicesFrom(file) {
+  const plain = list => list.filter(w => !/[$@&|()[\]{}]/.test(w));
+  const list = plain(await wordsOf(file));
+  return list.length ? list : plain(await shipped(file));
+}
+
+const kits = new Map();
+/** A genre with the cards and structures. Loaded once, unless it has word lists: those can be changed on the Word pools page. */
+export async function loadStories(id = 'everyday') {
+  if (id !== 'everyday' && (await read(id)).pools) kits.delete(id);
+  if (!kits.has(id)) {
+    kits.set(id, Promise.all([read('everyday'), read('cards'), read('structures'), id === 'everyday' ? null : read(id)]).then(async ([base, cards, structures, genre]) => {
+      const world = genre ? overlay(base, genre) : base;
+      // pools: { eraFood: { by: 'era', rome: 'rome-foods' } } or { food: 'rome-foods' }
+      const words = async v => (typeof v === 'string' ? choicesFrom(v) : Object.fromEntries(await Promise.all(Object.entries(v).map(async ([k, x]) => [k, k === 'by' ? x : await words(x)]))));
+      const rules = { ...world.rules };
+      await Promise.all(Object.entries(world.pools || {}).map(async ([k, v]) => { rules[k] = await words(v); }));
+      return prepare({ ...world, rules }, cards, structures);
+    }).catch(e => { kits.delete(id); throw e; }));
+  }
+  return kits.get(id);
+}
+
+/** The choices of a rule for this story. value(name) looks up a fact; rules: the plain rules, for from. */
+function choicesOf(rule, value, rules) {
   if (Array.isArray(rule)) return rule;
   const at = rule.by ? value(rule.by) : '';
-  return [...(Object.hasOwn(rule, at) && !['by', 'as', 'unlike', 'apart'].includes(at) ? listOf(rule[at]) : listOf(rule.any)), ...listOf(rule.all)];
+  const get = v => (isRule(v) ? choicesOf(v, value, rules) : listOf(v));
+  return [...listOf(rule.from).flatMap(n => choicesOf(rules.get(n), value, rules)), ...get(rule.by && Object.hasOwn(rule, at) && !NOT_LISTS.has(at) ? rule[at] : rule.any), ...get(rule.all)];
 }
-
-const everyChoice = rule => (Array.isArray(rule) ? rule : Object.values(rule).filter(Array.isArray).flat());
 
 function pick(list, roll) {
   let at = roll() * list.reduce((n, c) => n + (c.w || 1), 0);
@@ -95,7 +197,8 @@ function write(text, names, seed) {
 }
 
 /**
- * Write a story. state: { seed, structure, tone, ending ('' for any), name, pronoun ('' for any), rolls: { card: n }, seeds: { card: a seed of its own }, locks: { card: { seed, roll, facts } }, extras: [card ids], only: a card type, for that card alone }
+ * Write a story. state: { seed, structure, tone, ending ('' for any), picks: { fact: choice } for a genre's own, name, pronoun ('' for any), rolls: { card: n }, seeds: { card: a seed of its own }, locks: { card: { seed, roll, facts } }, extras: [card ids], only: a card type, for that card alone }
+ * An extra card is type-1, type-2..., or just its type if there can only be one (once in its spec).
  * Returns { title, cards: [{ id, type, title, note, act, lines: [{ label, text }], locked, held, from, hold }], facts, kept }.
  * held: true when a card that isn't locked is written round facts another card is holding. kept: what a locked card holds against state (tone, ending).
  */
@@ -114,7 +217,7 @@ export function makeStory(kit, state) {
   const picks = {}; // fact -> { c: the choice, seed }
   const kept = [];
   const needs = {}; // fact -> the facts it was written from
-  const own = { name: (state.name || '').replace(/[^\p{L}\p{M}\d '’.-]/gu, '').replace(/\s+/g, ' ').trim(), pro: state.pronoun || '', tone: state.tone || '', ending: state.ending || '' };
+  const own = { name: (state.name || '').replace(/[^\p{L}\p{M}\d '’.-]/gu, '').replace(/\s+/g, ' ').trim(), pro: state.pronoun || '', tone: state.tone || '', ending: state.ending || '', ...state.picks };
   const names = seen => {
     const ctx = {};
     for (const k of Object.keys(values)) ctx[k] = () => { seen.add(k); return values[k]; };
@@ -124,28 +227,31 @@ export function makeStory(kit, state) {
   const allNames = (seen, roll) => {
     const ctx = names(seen);
     const value = k => { seen.add(k); return values[k]; };
-    for (const [k, rule] of kit.rules) ctx[k] = () => textOf(pick(choicesOf(rule, value), roll));
+    for (const [k, rule] of kit.rules) ctx[k] = () => {
+      const list = choicesOf(rule, value, kit.rules);
+      return list.length ? textOf(pick(list, roll)) : '';
+    };
     return ctx;
   };
 
-  for (const { name, rule } of kit.facts) {
+  for (const { name, rule, names: fields } of kit.facts) {
     const seen = new Set();
     const value = k => { seen.add(k); return values[k]; };
     let choice = pinned[name];
     if (!choice) {
       const seed = seedOf(ownerOf(name), name);
-      let list = choicesOf(rule, value);
+      let list = choicesOf(rule, value, kit.rules);
       const taken = listOf(rule.unlike).map(value).filter(Boolean);
       if (taken.length) {
         const free = list.filter(c => !taken.some(t => t === textOf(c) || (rule.apart && t[0].toUpperCase() === textOf(c)[0].toUpperCase())));
         if (free.length) list = free;
       }
       choice = { c: list.length ? pick(list, dice(seed)) : '', seed };
-    } else if (own[name] && own[name] !== textOf(choice.c) && (name === 'tone' || name === 'ending')) kept.push(name);
+    } else if (own[name] && own[name] !== textOf(choice.c) && !['name', 'pro'].includes(name)) kept.push(name);
     picks[name] = choice;
     let { c } = choice;
     // a name or pronoun you've asked for goes into every card, locked or not; the tone and ending can be held by a locked one
-    if (own[name] && (name === 'pro' || !pinned[name])) c = everyChoice(rule).find(x => textOf(x) === own[name]) ?? c;
+    if (own[name] && (name === 'pro' || !pinned[name])) c = everyChoice(rule, kit.rules).find(x => textOf(x) === own[name]) ?? c;
     if (c !== choice.c) picks[name] = { ...choice, c };
     if (name === 'hero' && own.name) c = own.name;
     const ctx = allNames(seen, dice(choice.seed ^ 0x5bd1e995));
@@ -153,7 +259,7 @@ export function makeStory(kit, state) {
     if (typeof c === 'object') for (const [k, v] of Object.entries(c)) if (k !== 'text' && k !== 'w') got[fieldName(name, rule, k)] = write(v, ctx, mix(choice.seed, k));
     needs[name] = new Set([...seen].map(k => kit.factOf.get(k)).filter(f => f && f !== name));
     // a choice may lack a field that others have
-    for (const f of fieldNames(name, rule)) values[f] = got[f] ?? '';
+    for (const f of fields) values[f] = got[f] ?? '';
   }
 
   /** Everything a card rests on: the facts it names, and the ones those were written from. */

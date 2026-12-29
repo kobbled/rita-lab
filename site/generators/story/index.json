@@ -1,0 +1,9 @@
+{
+  "genres": [
+    {"id": "everyday", "title": "Everyday", "about": "Here and now, no particular country."},
+    {"id": "literary", "title": "Literary", "about": "Small stakes at home, what people remember, and endings that don’t settle it."},
+    {"id": "contemporary", "title": "Contemporary", "about": "Work, the city and the phone, and what everyone will think."},
+    {"id": "historical", "title": "Historical", "about": "Nine eras. The food, places and events were chosen from Wikipedia’s articles about them."},
+    {"id": "scifi", "title": "Science fiction", "about": "A “what if”, what follows from it, and who pays. Five kinds."}
+  ]
+}

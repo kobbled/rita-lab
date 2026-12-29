@@ -1,0 +1,15 @@
+# Edo Japan: places
+back alley
+bookshop
+brewery
+brothel
+canal
+checkpoint
+fish stall
+guardhouse
+paddy
+prison
+shrine
+tenement
+theatre
+warehouse

@@ -1,0 +1,11 @@
+# Bronze Age: events
+a banquet
+a burial
+a drought
+a feast
+a funeral
+a palace fire
+a raid by sea
+a revolt
+an earthquake
+an initiation

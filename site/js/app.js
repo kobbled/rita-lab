@@ -10,8 +10,9 @@
 //   #/poems/visual/<layout>  poems set out as pictures (M10.8)
 //   #/poems/erasure/<text>   a passage with most of its words covered (M10.8c)
 //   #/poems/ekphrastic/<form>/<article>   poems about a picture you describe, or an artwork on Wikipedia (M10.9)
-//   #/stories/<structure>  a story as linked cards (M11)
-//   #/stories/card/<type>  several of one kind of card
+//   #/stories/<structure>/<genre>  a story as linked cards (M11)
+//   #/stories/card/<type>/<genre>  several of one kind of card
+//   #/stories/voice/<way of speaking>/<name>  how a character talks
 //   #/library              saved grammars and favourites
 import { h } from './lib/dom.js';
 import { checkWordtools } from './lib/api.js';
@@ -75,6 +76,7 @@ const NAV = [
   { id: 'poems/erasure', label: 'Erasure', sub: true },
   { id: 'poems/ekphrastic', label: 'Ekphrastic', sub: true },
   { id: 'stories', label: 'Stories' },
+  { id: 'stories/voice', label: 'Voice lines', sub: true },
   { head: 'Corpora' },
   { id: 'corpora/texts', label: 'Texts', sub: true },
   { id: 'corpora/generate', label: 'Generate', sub: true },
@@ -126,7 +128,7 @@ let cleanup = null;
 async function navigate() {
   const { section, args } = parse();
   const view = ROUTES[section] || (() => h('p', {}, 'Not found. ', h('a', { href: '#/' }, 'Home')));
-  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section === 'corpora' ? `corpora/${args[0] || 'texts'}` : section === 'pools' && ['build', 'edit'].includes(args[0]) ? 'pools/build' : section === 'poems' && ['lyric', 'visual', 'erasure', 'ekphrastic'].includes(args[0]) ? `poems/${args[0]}` : section);
+  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section === 'corpora' ? `corpora/${args[0] || 'texts'}` : section === 'pools' && ['build', 'edit'].includes(args[0]) ? 'pools/build' : section === 'poems' && ['lyric', 'visual', 'erasure', 'ekphrastic'].includes(args[0]) ? `poems/${args[0]}` : section === 'stories' && args[0] === 'voice' ? 'stories/voice' : section);
 
   if (typeof cleanup === 'function') cleanup();
   releaseSeedBars();

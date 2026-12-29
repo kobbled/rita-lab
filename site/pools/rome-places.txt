@@ -1,0 +1,15 @@
+# Rome: places
+apartment building
+arch
+bakery
+bridge
+brothel
+fountain
+kitchen
+latrine
+mill
+shop
+shrine
+stable
+theatre
+warehouse

@@ -1,0 +1,15 @@
+# Viking Age: places
+bakehouse
+boat landing
+bridge
+burial mound
+earthwork
+jetty
+market place
+meadow
+rampart
+shed
+slave market
+smithy
+stable
+turf house

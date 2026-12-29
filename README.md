@@ -18,8 +18,9 @@ site/
   js/gen/artwork.js     ekphrastic poems: finds the description in an artwork's Wikipedia article
   js/gen/song.js        songs for the Lyrics page: #/poems/lyric/<shape>
   js/gen/engine-poem.js poem engine: fills a mode's lines to fit a form
-  js/stories/           the Stories page (M11): #/stories/<structure>, #/stories/card/<type>
-  js/gen/engine-story.js  story engine: linked cards from shared facts, with locks
+  js/stories/           the Stories pages (M11): whole stories, one kind of card, voice lines
+  js/gen/engine-story.js  story engine: linked cards from shared facts, with locks and genres
+  js/gen/voice.js       a character's lines: Markov, bent by a way of speaking
   js/pools/             word pools: browse, one list, builder (M9)
   js/corpora/           texts, Markov generator, next word, concordance, name forge (M8)
   js/lib/               dom helpers, localStorage, seed bar, output panel,
@@ -50,7 +51,7 @@ site/
   js/lib/library.js     grammar library, on top of docs.js
   js/lib/cheatsheet.js  tested RiScript examples
   generators/           poem forms (forms.json) and modes (poem/<mode>.json), as data
-  pools/                100 themed word lists + index.json
+  pools/                127 themed word lists + index.json
   corpora/              public-domain texts + index.json; names/ has the name forge's lists
   corpora/poets/        poems by others saved in the vault, one text per writer. Git-ignored
   corpora/own/          your own writing, made by own-corpora.py. Git-ignored: this repo is public
@@ -228,9 +229,21 @@ A villanelle needs seven words on one rhyme, so each mode has an `end` pool of w
 
 The page is `js/stories/write.js` and the engine `js/gen/engine-story.js`. The words are in `generators/story/`:
 
-- `everyday.json`: the world. A rule starting `#` is a **fact**: picked once per story and shared, so names, wants and places agree. Other rules are picked wherever they're used. A list can depend on a fact (`"by": "aim"`), and a choice can carry fields that go with it (a goal's stake, and how it's won or lost). A fact can only use facts above it in the file.
+- `everyday.json`: the world. A rule starting `#` is a **fact**: picked once per story and shared, so names, wants and places agree. Other rules are picked wherever they're used. A list can depend on a fact (`"by": "aim"`), and a choice can carry fields that go with it (a goal's stake, and how it's won or lost). Facts can use each other in any order, but not in a circle.
 - `cards.json`: the card types. `owns` lists the facts picked with a card, so re-rolling it changes them and other cards are written again to match. `lines` are RiScript.
 - `structures.json`: which cards, in what order, with titles and notes of their own.
+
+**Genres.** The *Genre* menu changes the world: everyday, literary (a memory with a hole in it, an epiphany, small stakes, open endings), contemporary (work, city and online life, who's watching, phone notifications), historical (nine eras) and science fiction (five kinds, a "what if" chain, and ship, station and planet cards to add). `#/stories/mystery/historical` opens one; everyday is left out of the address. Locked cards belong to their genre, so changing it unlocks them.
+
+A genre is one file in `generators/story/`, listed in `index.json` and laid over `everyday.json`:
+
+- `rules`: replace the rule or fact of the same name. `"+name"` adds choices to it instead.
+- `cards`: new card types, or changes to one (`also` adds lines, `owns` adds facts). `add` puts a card into every structure, `after` the first card named that it has. `extras` can be added by hand; a card with `once` only once.
+- `choose`: facts to pick from a menu, like the era. `pools`: rules made from word lists, with your changes to those lists.
+
+**Eras.** `./era-pools.py rome` lists the foods, workers, things, places and events that the offline Wikipedia's articles about an era mention, using WordNet to tell which is which. The lists in `site/pools/<era>-*.txt` were chosen by hand from that; a few entries were added from general knowledge, and `./era-pools.py --check` names them. The plots are shared between eras, with some kept for older or newer ones. Treat the details as a place to start reading, not as a source.
+
+**Voice lines.** `#/stories/voice` makes new lines in the style of any text on the Corpora pages, then bends them by a way of speaking (`generators/story/voices.json`: every *Voice* in the genres has at least three patterns). *Hear … talk* on a character's card opens it with their voice. The lines aren't about the story: they give you a rhythm to write into.
 
 **Locks.** A locked card holds every fact it was written from, so the cards that change still agree with it. Some cards come entirely from others (a mystery's clues from its culprit); re-rolling one says which card to re-roll instead. The main character's name and pronoun are yours to change even in locked cards. Once cards are locked or re-rolled one by one, the seed alone no longer brings the story back, and the Markdown says so.
 
@@ -273,7 +286,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types and structures; its genres are still to come.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines.
 
 ## Licences
 

@@ -1,0 +1,15 @@
+# WWII home front: places
+aerodrome
+back street
+bomb site
+camp
+church
+dock
+garden
+hospital
+hostel
+kitchen
+nursery
+railway
+tube station
+village hall

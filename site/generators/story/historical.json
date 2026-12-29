@@ -1,0 +1,341 @@
+{
+  "id": "historical",
+  "title": "Historical",
+  "note": "Laid over everyday.json. Nine eras. The era brings its own names, trades, places, law, money and message; its food, places and events come from the word pools (site/pools/<era>-*.txt), chosen from what Wikipedia says about it: see era-pools.py. The plots are shared, so they stick to what could have happened in any of them.",
+  "choose": [{ "fact": "era", "label": "Era" }],
+  "pools": {
+    "eraFood": { "by": "era", "bronzeage": "bronzeage-foods", "rome": "rome-foods", "tang": "tang-foods", "viking": "viking-foods", "renaissance": "renaissance-foods", "edo": "edo-foods", "victorian": "victorian-foods", "twenties": "twenties-foods", "homefront": "homefront-foods" },
+    "eraPlace": { "by": "era", "bronzeage": "bronzeage-places", "rome": "rome-places", "tang": "tang-places", "viking": "viking-places", "renaissance": "renaissance-places", "edo": "edo-places", "victorian": "victorian-places", "twenties": "twenties-places", "homefront": "homefront-places" },
+    "eraEvent": { "by": "era", "bronzeage": "bronzeage-events", "rome": "rome-events", "tang": "tang-events", "viking": "viking-events", "renaissance": "renaissance-events", "edo": "edo-events", "victorian": "victorian-events", "twenties": "twenties-events", "homefront": "homefront-events" },
+    "eraPerson": { "by": "era", "bronzeage": "bronzeage-people", "rome": "rome-people", "tang": "tang-people", "viking": "viking-people", "renaissance": "renaissance-people", "edo": "edo-people", "victorian": "victorian-people", "twenties": "twenties-people", "homefront": "homefront-people" },
+    "eraObject": { "by": "era", "bronzeage": "bronzeage-things", "rome": "rome-things", "tang": "tang-things", "viking": "viking-things", "renaissance": "renaissance-things", "edo": "edo-things", "victorian": "victorian-things", "twenties": "twenties-things", "homefront": "homefront-things" }
+  },
+  "cards": {
+    "premise": { "owns": ["era"] },
+    "period": {
+      "title": "The period", "note": "Details to use, and to check: they’re a place to start reading.", "alone": true, "owns": ["era", "food1", "food2", "food3", "place1", "place2", "person1", "person2", "object1", "object2", "event1", "event2"],
+      "lines": [
+        { "label": "When", "text": "$eraWhen" }, { "label": "Eaten", "text": "$food1, $food2 and $food3" }, { "label": "Passed on the way", "text": "$place1.art() and $place2.art()" },
+        { "label": "In the street", "text": "$person1.art() and $person2.art()" }, { "label": "Somewhere in it", "text": "$object1.art() and $object2.art()" }, { "label": "Talk of", "text": "$event1, and then of $event2" },
+        { "label": "Paid in", "text": "$eraCoin" }, { "label": "In charge", "text": "$eraLaw" }
+      ]
+    }
+  },
+  "add": [{ "id": "period", "after": "setting" }],
+  "rules": {
+    "#era": [
+      { "text": "bronzeage", "age": "old", "title": "Bronze Age", "when": "a palace town by the eastern Mediterranean, about 1250 BCE", "in": "In a palace town, about 1250 BCE", "law": "the palace steward", "court": "the palace", "coin": "barley and bronze, by weight", "letter": "a clay tablet", "letters": "the tablets", "drink": "watered wine", "ride": "an oxcart", "far": "Cyprus", "lord": "the king’s brother", "light": "the lamp" },
+      { "text": "rome", "age": "old", "title": "Rome", "when": "the city of Rome, about 120 CE", "in": "In Rome, about 120 CE", "law": "the watch", "court": "the magistrate", "coin": "sesterces", "letter": "a wax tablet", "letters": "the tablets", "drink": "watered wine", "ride": "a mule", "far": "Alexandria", "lord": "the senator", "light": "the lamp" },
+      { "text": "tang", "age": "old", "title": "Tang China", "when": "Chang’an, about 740 CE", "in": "In Chang’an, about 740 CE", "law": "the ward guards", "court": "the magistrate", "coin": "strings of copper cash", "letter": "a letter, folded small", "letters": "the letters", "drink": "tea", "ride": "a donkey", "far": "Dunhuang", "lord": "the commissioner", "light": "the lantern" },
+      { "text": "viking", "age": "old", "title": "Viking Age", "when": "a trading town on the Baltic, about 960 CE", "in": "In a trading town on the Baltic, about 960 CE", "law": "the jarl’s men", "court": "the assembly", "coin": "silver, by weight", "letter": "a rune stick", "letters": "the rune sticks", "drink": "ale", "ride": "a borrowed horse", "far": "Iceland", "lord": "the jarl", "light": "the lamp" },
+      { "text": "renaissance", "age": "old", "title": "Renaissance Italy", "when": "Florence, about 1490", "in": "In Florence, about 1490", "law": "the night officers", "court": "the magistrates", "coin": "florins", "letter": "a letter with the seal broken", "letters": "the letters", "drink": "wine", "ride": "a mule", "far": "Venice", "lord": "the banker", "light": "the candle" },
+      { "text": "edo", "age": "old", "title": "Edo Japan", "when": "the city of Edo, about 1800", "in": "In Edo, about 1800", "law": "the constables", "court": "the magistrate", "coin": "copper coins", "letter": "a letter, knotted", "letters": "the letters", "drink": "sake", "ride": "a packhorse", "far": "Osaka", "lord": "the retainer", "light": "the lantern" },
+      { "text": "victorian", "age": "new", "title": "Victorian London", "when": "London, 1858", "in": "In London, in 1858", "law": "the constable", "court": "the magistrate", "coin": "shillings", "letter": "a letter with a black border", "unit": "shillings", "letters": "the letters", "drink": "tea", "ride": "a carrier’s cart", "far": "Melbourne", "lord": "the baronet", "light": "the lamp" },
+      { "text": "twenties", "age": "new", "title": "1920s", "when": "New York, 1926", "in": "In New York, in 1926", "law": "the precinct", "court": "the judge", "coin": "dollars", "letter": "a telegram", "unit": "dollars", "letters": "the letters", "drink": "something from a teacup that isn’t tea", "ride": "a borrowed Ford", "far": "Chicago", "lord": "the alderman", "light": "the lamp" },
+      { "text": "homefront", "age": "new", "title": "WWII home front", "when": "an English port, 1941", "in": "In an English port, in 1941", "law": "the constable and the warden", "court": "the magistrates", "coin": "shillings and coupons", "letter": "a letter with a line cut out of it", "unit": "pounds", "letters": "the letters", "drink": "weak tea", "ride": "a bicycle with no lamp", "far": "Canada", "lord": "the major", "light": "the lamp" }
+    ],
+    "#food1": { "from": "eraFood" }, "#food2": { "from": "eraFood", "unlike": ["food1"] }, "#food3": { "from": "eraFood", "unlike": ["food1", "food2"] },
+    "#place1": { "from": "eraPlace" }, "#place2": { "from": "eraPlace", "unlike": ["place1"] },
+    "#person1": { "from": "eraPerson" }, "#person2": { "from": "eraPerson", "unlike": ["person1"] },
+    "#object1": { "from": "eraObject" }, "#object2": { "from": "eraObject", "unlike": ["object1"] },
+    "#event1": { "from": "eraEvent" }, "#event2": { "from": "eraEvent", "unlike": ["event1"] },
+
+    "women": { "by": "era",
+      "bronzeage": ["Kitane", "Alkia", "Erita", "Theodora", "Myrine", "Puabi", "Sidatu", "Wadunia", "Iltani", "Nikkal"],
+      "rome": ["Claudia", "Fabia", "Helpis", "Marcia", "Naevia", "Primilla", "Sabina", "Vibia", "Tertia", "Junia"],
+      "tang": ["Wenji", "Lanying", "Yuhuan", "Caiping", "Xiu", "Meiniang", "Qiu", "Hongyu", "Daiyun", "Pipa"],
+      "viking": ["Astrid", "Bergthora", "Freydis", "Gudrun", "Hild", "Ingunn", "Thora", "Sigrun", "Yrsa", "Ragnhild"],
+      "renaissance": ["Alessandra", "Bianca", "Costanza", "Fiammetta", "Ginevra", "Lisabetta", "Nannina", "Simonetta", "Tessa", "Marietta"],
+      "edo": ["Ohana", "Kiku", "Taki", "Shige", "Mine", "Yuki", "Nao", "Fusa", "Rin", "Haru"],
+      "victorian": ["Ada", "Charlotte", "Dorcas", "Eliza", "Harriet", "Jemima", "Lavinia", "Martha", "Nancy", "Selina"],
+      "twenties": ["Billie", "Clara", "Dolores", "Estelle", "Hazel", "Lottie", "Mabel", "Pearl", "Ruby", "Zelma"],
+      "homefront": ["Doris", "Enid", "Gladys", "Hilda", "Ivy", "Kathleen", "Maureen", "Olive", "Peggy", "Vera"] },
+    "men": { "by": "era",
+      "bronzeage": ["Aktor", "Dakos", "Eumedes", "Hapi", "Kuzi", "Lampos", "Nestor", "Orsos", "Tarhun", "Zimri"],
+      "rome": ["Aulus", "Decimus", "Eros", "Gaius", "Hilarus", "Lucius", "Onesimus", "Publius", "Quintus", "Titus"],
+      "tang": ["Bao", "Chun", "Fu", "Guang", "Jing", "Lingyun", "Shen", "Tuo", "Weimin", "Zhao"],
+      "viking": ["Arnor", "Bjorn", "Einar", "Grim", "Halfdan", "Ketil", "Orm", "Snorri", "Toke", "Ulf"],
+      "renaissance": ["Agnolo", "Bernardo", "Cosimo", "Domenico", "Filippo", "Jacopo", "Lapo", "Niccolo", "Piero", "Taddeo"],
+      "edo": ["Bunzo", "Denji", "Gonpachi", "Heikichi", "Jubei", "Kansuke", "Manzo", "Sakichi", "Tokubei", "Yohei"],
+      "victorian": ["Albert", "Barnaby", "Cornelius", "Edwin", "Gilbert", "Horace", "Josiah", "Obadiah", "Silas", "Thaddeus"],
+      "twenties": ["Archie", "Chester", "Duke", "Emmett", "Floyd", "Harvey", "Leroy", "Mickey", "Otis", "Sal"],
+      "homefront": ["Arthur", "Bert", "Cyril", "Dennis", "Frank", "Harold", "Leonard", "Norman", "Reg", "Wilfred"] },
+    "either": { "by": "era",
+      "bronzeage": ["Swallow", "Reed", "Ash"], "rome": ["Felix", "Corvus", "Lynx"], "tang": ["Little Crane", "Cricket", "Ninth"], "viking": ["Wren", "Skerry", "Frost"], "renaissance": ["Andrea", "Celeste", "Sparrow"],
+      "edo": ["Aoi", "Makoto", "Sen"], "victorian": ["Sparrow", "Evelyn", "Robin"], "twenties": ["Frankie", "Jo", "Teddy"], "homefront": ["Jackie", "Leslie", "Bobbie"] },
+    "bynames": { "by": "era",
+      "bronzeage": ["of the Lower Town", "of the Hill Gate", "of Miletus", "the Lame", "of the Dyers’ Yard", "of the Two Springs", "of the Harbour", "the Younger"],
+      "rome": ["of the Subura", "of the Aventine", "of Ostia", "of the Potters’ Street", "of Antioch", "of the Three Fates Lane", "of Gades", "from across the Tiber"],
+      "tang": ["of the Western Market", "of Luoyang", "of the Pingkang Ward", "of the Willow Canal", "of Yangzhou", "of the South Gate", "of Sogdiana", "of the Ninth Lane"],
+      "viking": ["of Birka", "the Quiet", "Half-Hand", "of the Skerries", "the Late", "from Gotland", "of the North Shore", "Salt-Hair"],
+      "renaissance": ["Bardi", "Corsini", "del Forno", "Ridolfi", "della Pergola", "Salviati", "Tornabuoni", "Baldesi"],
+      "edo": ["of Nihonbashi", "of Asakusa", "of the Carpenters’ Row", "of Fukagawa", "of the Bell House", "of Kanda", "of Shinagawa", "of the River Stairs"],
+      "victorian": ["Cobb", "Pettigrew", "Tapley", "Marchbanks", "Stubbs", "Fairlie", "Gudgeon", "Larkin"],
+      "twenties": ["Castellano", "Doyle", "Freeman", "Kowalski", "Rosen", "Whitaker", "Delacroix", "Lindstrom"],
+      "homefront": ["Braithwaite", "Cotterill", "Hobbs", "Jessop", "Marsden", "Pickles", "Rudge", "Tremlett"] },
+    "#hero": { "by": "pro", "she": { "from": "women" }, "he": { "from": "men" }, "they": { "from": "either" } },
+    "#rival": { "by": "rpro", "unlike": ["hero", "ally"], "apart": true, "she": { "from": "women" }, "he": { "from": "men" }, "they": { "from": "either" } },
+    "#ally": { "from": ["women", "men"], "unlike": ["hero"], "apart": true },
+    "#victim": { "from": ["women", "men"], "unlike": ["hero", "ally", "rival"], "apart": true },
+    "#suspect": { "from": ["women", "men"], "unlike": ["hero", "ally", "rival", "victim"], "apart": true },
+    "#other": { "from": ["women", "men"], "unlike": ["hero", "ally"], "apart": true },
+    "#heroSurname": { "from": "bynames" },
+    "#rivalSurname": { "from": "bynames", "unlike": ["heroSurname"] },
+    "#victimSurname": { "from": "bynames", "unlike": ["heroSurname", "rivalSurname"] },
+    "#otherSurname": { "from": "bynames", "unlike": ["heroSurname"] },
+    "#heroAge": ["17", "19", "23", "26", "31", "35", "40", "46", "52"],
+
+    "#job": { "by": "era",
+      "bronzeage": [{ "text": "seal-cutter", "does": "carves other people’s names, backwards" }, { "text": "tablet scribe", "does": "counts the palace’s sheep, and has never touched one" }, { "text": "dyer", "does": "has purple hands, and smells of the sea" }, { "text": "bronzesmith", "does": "melts down broken swords and doesn’t ask" }, { "text": "ferry-rower", "does": "hears what people say when they think it’s only water" }, { "text": "temple weaver", "does": "makes clothes for a statue" }],
+      "rome": [{ "text": "fuller", "does": "gets the stains out of the togas of the great" }, { "text": "letter-writer in the forum", "does": "is paid by the line, and adds a kind word for nothing" }, { "text": "baker", "does": "is awake before the carts" }, { "text": "midwife", "does": "has been in every house on the hill, by the back door" }, { "text": "mosaic-setter", "does": "spends the day on the floors of the rich" }, { "text": "freed secretary", "does": "still answers to the old name" }],
+      "tang": [{ "text": "failed examination candidate", "does": "writes other people’s poems, for a fee" }, { "text": "lute-mender", "does": "can tell who has been playing sad songs" }, { "text": "camel broker", "does": "speaks five languages, all of them for bargaining" }, { "text": "tea-seller", "does": "has a stool by the gate, and sees who comes back" }, { "text": "copyist of sutras", "does": "is saving other people’s souls at so much a page" }, { "text": "falcon-keeper", "does": "is trusted by the birds" }],
+      "viking": [{ "text": "comb-maker", "does": "buys the antlers, and hears the hunting stories" }, { "text": "boatbuilder", "does": "listens to the planks" }, { "text": "interpreter", "does": "softens things in both directions" }, { "text": "brewer", "does": "decides who’s had enough" }, { "text": "rune-carver", "does": "is asked to spell the names of the dead" }, { "text": "ferry-keeper", "does": "takes everyone across, whatever they’ve done" }],
+      "renaissance": [{ "text": "pigment-grinder", "does": "knows what the blue really costs" }, { "text": "wool-shearer", "does": "has a cough that everybody in the trade has" }, { "text": "notary’s clerk", "does": "reads what others only sign" }, { "text": "lute-maker", "does": "taps things and listens" }, { "text": "apothecary’s widow", "does": "runs the shop, under a dead man’s sign" }, { "text": "caster of bells", "does": "has one ear left, and it’s a good one" }],
+      "edo": [{ "text": "carver of printing blocks", "does": "cuts everything back to front" }, { "text": "firefighter", "does": "pulls down good houses to save better ones" }, { "text": "umbrella-maker", "does": "is the only one in the lane who prays for rain" }, { "text": "lending librarian", "does": "carries the shop about on $their back" }, { "text": "dresser at the puppet theatre", "does": "sews very small sleeves" }, { "text": "night-soil collector", "does": "is told everything, and is asked to dinner by nobody" }],
+      "victorian": [{ "text": "mudlark", "does": "knows what the river gives back" }, { "text": "lamplighter", "does": "sees the street go from grey to gold, twice a day" }, { "text": "governess", "does": "is neither upstairs nor down" }, { "text": "costermonger", "does": "can sell yesterday’s fish, and prefers not to" }, { "text": "photographer of the dead", "does": "is very good with children" }, { "text": "telegraph clerk", "does": "sends other people’s bad news at a penny a word" }],
+      "twenties": [{ "text": "elevator operator", "does": "knows who gets off at whose floor" }, { "text": "cinema pianist", "does": "watches the audience, not the picture" }, { "text": "telephone operator", "does": "is supposed not to listen" }, { "text": "seamstress for a chorus line", "does": "takes in the same dress for six different girls" }, { "text": "obituary writer", "does": "keeps the living on file" }, { "text": "ice-man’s book-keeper", "does": "knows that it isn’t only ice" }],
+      "homefront": [{ "text": "billeting officer", "does": "decides who sleeps in whose spare room" }, { "text": "bus conductor", "does": "calls the stops in the dark, from memory" }, { "text": "parachute packer", "does": "folds each one as if for somebody $they know$s" }, { "text": "telegram deliverer", "does": "has learned to lean the bicycle where they can’t see it" }, { "text": "village baker", "does": "can make a wedding cake out of cardboard and hope" }, { "text": "air raid warden", "does": "knows who sleeps where, and has never said" }] },
+    "#allyRole": ["a friend since they were both too small to carry anything", "$their old teacher", "the neighbour through the thin wall", "the cousin who can read", "someone who owes $them a life, and jokes about it", "the one who knows the back ways", "a sworn friend, on a drunken night, and they both meant it"],
+    "penny": ["last coin"],
+    "minute": ["evening"],
+    "flee": ["goes to the gate, and then through it, and is a day’s walk away before thinking"],
+    "pry": ["goes through $ally’s box"],
+    "proof": ["the name, the place, the reason"],
+    "comply": ["bows, and does as $theyre told"],
+    "#heroSecret": ["$they can’t read, and nod$s", "$they can read, and hide$s it", "$they $was born with another name, in another town", "$they once took the money, and somebody else was beaten for it", "$they $has been feeding somebody in the cellar", "$they swore to do one thing, and $has done the other", "$they $was promised to somebody, and ran", "$they know$s who the father is", "$they broke it, and let the dead man take the blame"],
+    "#heroCarries": ["a knife too small to be any use", "a key to a house that has burned down", "a lucky stone, not very lucky", "half of a broken ring", "a child’s shoe", "a list that somebody else has to read aloud", "a coin from a country nobody has heard of", "a lock of hair, not $their own", "dried fruit, for bribing children and guards", "a charm against drowning"],
+    "#heroVoice": ["answers a question with a question", "never quite finishes a sentence", "counts points off on the fingers of one hand", "says “to be fair” before being unfair", "quotes a grandmother nobody has met", "gets quieter as the anger goes up", "turns formal when frightened", "apologises before, during and after", "talks to the fire, the dog or the mule, never to the person", "understates everything", "repeats the last thing said, to buy time", "gets proverbs slightly wrong", "swears by gods nobody else has heard of"],
+    "+speech": { "talks to the fire, the dog or the mule, never to the person": ["“I’m not telling you about $thing. I’m telling the dog.”"], "swears by gods nobody else has heard of": ["“By the Lady of the Left-Hand Door, leave $thing alone.”"] },
+    "#rivalVoice": { "unlike": ["heroVoice"], "any": ["answers a question with a question", "uses people’s full names", "says “with respect” and means none", "leaves long gaps and lets others fill them", "explains things that everybody knows", "is charming, then precise", "never raises a voice, or a cup", "remembers what you said, word for word", "laughs a second too late", "speaks of absent friends as if they were in the room"] },
+    "#rivalSoft": ["keeps a very old dog, and carries it over the threshold", "can’t refuse a direct question from a child", "still sends money home", "never learned to be thanked", "is afraid of the dark, and knows it’s ridiculous", "sings, when alone, and quite well", "buried two children, and never mentions it", "has a garden nobody has been asked to see"],
+    "#image": { "by": "eraAge", "old": [
+        { "text": "the water", "open": "Every morning $hero carries water for the old woman next door, who has never said thank you.", "good": "The jar outside $hero’s door is full. Somebody else has been up first.", "bad": "$hero carries the water out of habit, and stands there with it. The house next door is empty." }
+      ], "any": [], "all": [
+        { "text": "supper", "open": "$hero eats standing up, with one eye on the door.", "good": "$hero sits down to eat. There are two bowls.", "bad": "$hero eats standing up. The second bowl stays on its shelf." },
+        { "text": "the light", "open": "$hero goes to bed in the dark, to save the light.", "good": "$hero lets $eraLight burn till it goes out by itself.", "bad": "$hero sits in the dark. There’s no need to save it now, and nobody to light it for." },
+        { "text": "the cloak", "open": "$hero sleeps in $their outdoor clothes, as if about to be called away.", "good": "$hero hangs everything up, and sleeps till the street is loud.", "bad": "$hero lies down in $their outdoor clothes. Nobody’s going to call." },
+        { "text": "the threshold", "open": "$hero sweeps the step, and only the step, so that it looks as if there’s somebody at home.", "good": "The door’s open, and there are other people’s footprints right across the clean step.", "bad": "$hero sweeps the step. It wasn’t dirty." }
+      ] },
+    "#goal": { "by": "aim",
+      "keep": { "by": "eraAge", "old": [
+        { "text": "keep the old well open to everyone who has always used it", "thing": "the well", "stake": "$eraLord.cap() has had a lid made for it, with a lock.", "won": "The lid makes a very good table. The queue goes round it.", "lost": "The water’s as sweet as ever, and costs what bread costs." }
+      ], "new": [
+        { "text": "keep the lodging house open to people whom nobody else will take", "thing": "the lodging house", "stake": "There’s been a complaint, and it’s signed by the whole street but one.", "won": "Number eleven knocks, with a cake. She says that she was the one.", "lost": "They go down the steps with their boxes, very politely, each holding the door for the next." }
+      ], "all": [
+        { "text": "keep the workshop from being taken for a debt that has already been paid", "thing": "the workshop", "stake": "The only proof was a handshake, and one of the hands is dead.", "won": "The shutters go up. Somebody has left bread on the bench.", "lost": "There’s another name over the door. They’ve kept the bench." },
+        { "text": "keep $their dead master’s name on $their dead master’s work", "thing": "the master’s work", "stake": "It’s about to be praised, in public, as somebody else’s.", "won": "Somebody reads the name aloud, and gets it nearly right.", "lost": "It’s much admired. $hero stands at the back, and admires it." }
+      ] },
+      "find": { "by": "eraAge", "old": [
+        { "text": "find who made the mark on the bottom of a bowl", "thing": "the maker of the bowl", "stake": "It’s the mark on $hero’s own shoulder.", "won": "The potter turns $hero round, and looks, and has to sit down.", "lost": "It’s a common mark, says everybody. It means “good for soup”." }
+      ], "new": [
+        { "text": "find who has been paying the rent", "thing": "the rent", "stake": "It has been paid for two years, by nobody.", "won": "It’s the landlord. He goes red. He says that it was easier than asking.", "lost": "It stops. Nobody ever says why, and $hero lies awake and thinks of everyone who has moved away." }
+      ], "all": [
+        { "text": "find a brother who went to $eraFar and never sent word", "thing": "the brother", "stake": "Their mother still puts out his bowl.", "won": "He’s fat, and married, and ashamed. He has kept every one of the messages.", "lost": "There’s a man there with his cloak. He bought it fairly, he says, and it was already torn." },
+        { "text": "find the family who hid $them as a child", "thing": "the family who hid $them", "stake": "$they remember$s a blue door, and a hand over $their mouth.", "won": "The door’s green now. “We painted it that night,” says the old woman, “in case you told.”", "lost": "The whole street has gone. A goat is standing where the door was, or near it." }
+      ] },
+      "truth": { "by": "eraAge", "old": [
+        { "text": "find out who opened the gate on the night of the fire", "thing": "the gate", "stake": "A family was driven out for it, and there’s going to be a feast in honour of the wrong man.", "won": "It’s said aloud, at the feast, between the meat and the fruit.", "lost": "They put up a stone, with everybody’s name on it but one." }
+      ], "new": [
+        { "text": "find out what happened to the photograph that’s missing from the album", "thing": "the photograph", "stake": "There are four corners still stuck to the page, and everybody has changed the subject.", "won": "It’s four people laughing. One of them has been cut out, and kept, in somebody’s purse, for thirty years.", "lost": "“What photograph?” says $their aunt. The next time $hero looks, the page has gone as well." }
+      ], "all": [
+        { "text": "prove that an old servant wasn’t a thief", "thing": "the theft", "stake": "The servant is dead, and there’s a daughter who can’t get work.", "won": "The thing was behind the wall the whole time. Mice had made a palace of it.", "lost": "“It’s a long time ago,” they say, meaning no." },
+        { "text": "learn what was in the message that $their father burned", "thing": "the burned message", "stake": "He read it, and burned it, and never spoke to his brother again.", "won": "The man who carried it remembers. He was only a boy. It was good news.", "lost": "Ash is ash. $hero is left with the brother, who asks if there was ever an answer." }
+      ] },
+      "leave": { "by": "eraAge", "old": [
+        { "text": "buy $their way out of $eraLord’s household", "thing": "the price", "stake": "It goes up every time $they $has nearly got it.", "won": "$hero walks out through the front, for the first time, and doesn’t know which way to turn.", "lost": "$hero is given a better room, and the keys, which is what they give you instead." },
+        { "text": "go with the traders when they leave for $eraFar", "thing": "the journey", "stake": "They leave at first light, and they don’t come this way twice.", "won": "At the first hill $hero looks back. It’s smaller than $they thought, and somebody is waving a cloth.", "lost": "$hero hears the bells of the animals for a long time. It’s a very clear morning." }
+      ], "new": [
+        { "text": "get on the boat for $eraFar without being seen off", "thing": "the boat", "stake": "If $their mother comes to the dock, $hero won’t go. They both know it.", "won": "The rail’s cold. On the dock, a long way back, there’s a woman with her face turned politely away.", "lost": "She has brought sandwiches. $hero carries the case home again, and neither of them says a word about it." }
+      ], "all": [
+        { "text": "get out of the house before the wedding", "thing": "the wedding", "stake": "It’s $their own, and the other family has already been paid.", "won": "By the time they come with the flowers, there are only the clothes, laid out as if asleep.", "lost": "Everybody says how quiet $hero was, and how well it suited $them." }
+      ] },
+      "win": { "by": "eraAge", "old": [
+        { "text": "be the first of $their kind let in to the guild", "thing": "the guild", "stake": "There’s a test, and the test has been changed.", "won": "There’s a new line in the book, and the ink is still wet, and somebody blots it on purpose. It can still be read.", "lost": "“Next year,” they say, as they’ve said to better people." }
+      ], "new": [
+        { "text": "win the talent night at the hall", "thing": "talent night", "stake": "It’s five $eraUnit, and somebody’s coming who books people.", "won": "Nobody claps at first, and then there’s a noise like rain on a tin roof.", "lost": "The dog act wins. It’s a very good dog. $hero claps till it hurts." }
+      ], "all": [
+        { "text": "win the commission that every workshop in the city wants", "thing": "the commission", "stake": "It would feed nine people for three years.", "won": "The drawings are chosen, and then there’s the matter of doing it.", "lost": "The other design is safer. In ten years nobody will remember either." },
+        { "text": "win the great race of the year for a street that has never won it", "thing": "the race", "stake": "They’ve put the rent on it, all of them, and told $hero afterwards.", "won": "They carry $hero home. They drop $them twice.", "lost": "Second. Nobody has ever been second before. They carry $hero home anyway." }
+      ] },
+      "mend": [
+        { "text": "bring two households to one table after nineteen years", "thing": "the feud", "stake": "Nobody can remember how it began, and everybody can remember who was killed.", "won": "They eat. They say nothing at all, and pass the salt.", "lost": "There are two feasts, on the same night, on either side of one wall." },
+        { "text": "be forgiven by the widow of the man $they let drown", "thing": "the drowning", "stake": "She has asked for one thing, and it’s to be told exactly.", "won": "$hero tells her. She asks what the water looked like. Then she makes up the fire.", "lost": "She listens to the end. Then she shuts the door, quietly, as you would on a sleeping child." },
+        { "text": "make peace with the child $they gave away", "thing": "the child", "stake": "The child is grown, and has come to buy something, and hasn’t said who $they $is.", "won": "“It’s a fair price,” says the stranger, and doesn’t go.", "lost": "The stranger pays, and counts the change, and counts it again, and goes." }
+      ],
+      "hide": { "by": "eraAge", "old": [
+        { "text": "keep anyone from learning that the relic is a copy", "thing": "the relic", "stake": "People walk for a month to see it. Some of them are cured.", "won": "A blind man says that he can see a little. $hero has to leave the room.", "lost": "It’s shown to be a copy. They keep coming. It makes no difference at all." }
+      ], "new": [
+        { "text": "keep the neighbours from hearing that $their brother is home", "thing": "the brother upstairs", "stake": "He isn’t supposed to be home for another two years.", "won": "The coalman, the postman and the woman opposite all knew. They’ve been leaving things on the step.", "lost": "There’s a knock, and it’s a polite one. Upstairs a floorboard says everything." }
+      ], "all": [
+        { "text": "hide a runaway until the boats leave", "thing": "the runaway", "stake": "The runaway is worth more than the house.", "won": "There’s a hand at the rail, not waving, because that was agreed.", "lost": "$hero says there’s nobody here. Behind the wall, somebody sneezes." },
+        { "text": "hide that $their master can no longer see to do the work", "thing": "the master’s eyes", "stake": "$hero has done every piece since the spring.", "won": "“I’ve never done better,” says the old man, running a thumb along it. He knows. He’s smiling.", "lost": "He signs it in the wrong place, in front of everyone." }
+      ] },
+      "carry": { "by": "eraAge", "old": [
+        { "text": "carry a message that $theyre not supposed to have read", "thing": "the message", "stake": "It says to kill the messenger.", "won": "$hero hands it over with one word scratched out. “It got wet,” $they say$s.", "lost": "There are two horses in the yard, and one of them is for $hero." },
+        { "text": "take a lost child back over the mountains", "thing": "the child", "stake": "There’s snow coming, and the child thinks it’s a game.", "won": "The child runs ahead, and doesn’t look round. $hero is glad about that, by and by.", "lost": "They winter in the pass. By spring the child answers to $hero’s name for it, and has forgotten the other." }
+      ], "new": [
+        { "text": "get a suitcase across the city without looking inside", "thing": "the suitcase", "stake": "It’s much too light, and three people have offered to help.", "won": "It’s opened at the other end, with tears. It’s empty. It’s the suitcase that they wanted.", "lost": "$hero looks. It would have been all right if $they hadn’t looked." }
+      ], "all": [
+        { "text": "take home the ring of a friend who died far away", "thing": "the ring", "stake": "The friend told his family that he was rich, and happy, and coming back.", "won": "$hero tells them he was rich, and happy, and coming back.", "lost": "They look at the ring, and at $hero, and ask how $they came by it." }
+      ] } },
+    "#deadline": { "by": "eraAge", "old": ["before the feast", "before the next moon", "before the rains", "before the roads close"], "new": ["before the end of the month", "by Saturday night", "before the first frost"], "all": ["in nine days", "while $eraLord is away", "before the old man dies"] },
+    "#role": { "by": "aim",
+      "keep": [{ "text": "the steward of $eraLord", "wants": "$goalThing settled quietly", "why": "$rthey $ris beaten when the accounts are short" }, { "text": "a rival from the next street", "wants": "$goalThing, at last", "why": "$rtheir father was cheated of it, or said so" }],
+      "find": [{ "text": "the one who paid for the silence", "wants": "$hero to go home", "why": "it would open a grave, and $rthey dug it" }, { "text": "a paid finder of people", "wants": "to get there first", "why": "$rthey $rhas never failed, and $rhas never asked what happened afterwards" }],
+      "truth": [{ "text": "the hero of the old story", "wants": "the story to stay as it is", "why": "$rthey $rhas told it so often that $rthey remember$rs it" }, { "text": "the clerk who wrote it down", "wants": "$hero to stop asking about $goalThing", "why": "$rthey wrote what $rthey $rwas told, and $rwas given a house" }],
+      "leave": [{ "text": "the head of the household", "wants": "$hero to know when $theyre well off", "why": "$rthey once had the same chance, and stayed, and $rhas to have been right" }, { "text": "the one who’d be left", "wants": "to be taken too", "why": "$rthey can’t say so, and $rhas said everything else" }],
+      "win": [{ "text": "the one who always wins", "wants": "$goalThing, once more", "why": "$rtheir hands have begun to shake, and nobody knows yet" }, { "text": "a favourite of $eraLord", "wants": "it to look fair", "why": "$rthey would have liked, for once, to find out" }],
+      "mend": [{ "text": "the eldest of the other house", "wants": "blood, or a very good reason", "why": "$rthey $rwas the one who had to wash the body" }, { "text": "the go-between", "wants": "to go on being needed", "why": "without $goalThing, $rthey would only be somebody’s old relation" }],
+      "hide": [{ "text": "a searcher with a warrant from $eraCourt", "wants": "to finish, and go home", "why": "$rthey let one go, years ago, and paid for it" }, { "text": "a visitor with sharp eyes", "wants": "to be told the truth", "why": "$rthey $rhas come a long way on a bad leg, and would like to know what for" }],
+      "carry": [{ "text": "a fellow traveller, very good company", "wants": "to know what $hero has in the bag", "why": "$rtheir children are being kept somewhere until $rthey find$rs out" }, { "text": "the one it was meant for", "wants": "it never to arrive", "why": "$rthey $rhas made a new life, and it’s a small, good one" }],
+      "any": [""] },
+    "#crime": { "by": "eraAge", "old": [
+        { "text": "the offering has gone from the shrine, on the one night when the doors were watched", "thing": "the offering", "question": "who took the offering", "victim": "who had sworn to guard it", "how": "It was gone before the doors were shut. What they watched all night was a painted stone.", "clue": "There’s paint under a guard’s fingernail." },
+        { "text": "at the great dinner, the taster drinks, and lives, and the guest of honour doesn’t", "thing": "the cup", "question": "who poisoned the cup", "fate": "dead", "victim": "the guest of honour", "how": "It was on the rim, on one side. The taster was left-handed.", "clue": "The dog that licked the floor is well, and the dog that licked the cup is not." },
+        { "text": "the grain store burns, with the doors barred from the inside", "thing": "the fire", "question": "who set the fire", "victim": "the storekeeper, who’ll be blamed", "how": "There was no grain in it. It had been sold weeks before, and the fire was the receipt.", "clue": "There’s no smell of burnt grain." },
+        { "text": "a messenger is found dead at the crossroads, with the purse still full", "thing": "the message", "question": "who has the message", "fate": "dead", "victim": "the messenger", "how": "He never carried it. It was written on the inside of his belt, and he didn’t know.", "clue": "His belt has been put back on by somebody else, one hole too tight." },
+        { "text": "a portrait, or something very like the great man’s face, is found in the river with a nail through it", "thing": "the nail", "question": "who put in the nail", "victim": "the great man, who has taken to his bed", "how": "The nail came from his own roof, and so did the face.", "clue": "The nail has old lime on it, and his roof is letting in the rain." }
+      ], "new": [
+        { "text": "a message arrives to say that a man has died, and it was sent four hours before he did", "thing": "the message", "question": "who sent the message", "fate": "dead", "victim": "whose death it was", "how": "It was handed in with a dozen others, by a boy, who was told that it was good news.", "clue": "It gives his age, and it’s wrong, and only the family ever got it wrong." },
+      { "text": "a painting is cut from its frame, in a room with three people in it", "thing": "the painting", "question": "who has the painting", "victim": "who sold it, and still says that it’s real", "how": "It was cut out a week ago. What the three of them sat looking at was the back of a tray.", "clue": "The dust on the frame is a week old." }
+      ], "all": [
+        { "text": "a will is read that nobody has seen before, and it leaves everything to a stranger", "thing": "the will", "question": "who wrote the will", "fate": "dead", "victim": "whose will it is", "how": "The seal is real. It was cut from an old letter with a hot knife.", "clue": "The seal and what’s under it have cracked in different directions." }
+      ] },
+    "#culprit": ["the steward, whose accounts are perfect", "the physician", "the younger brother, always at the end of the table", "the one who lit the lamps", "the oldest friend of the house", "the one who leads the prayers, so very helpful", "the cook, whom everybody thanks"],
+    "#motive": [
+      { "text": "$rival owed money to people who don’t send reminders.", "clue": "Somebody has pawned a wedding gift.", "means": "somebody here is in debt" },
+      { "text": "$rival had been passed over for the third time, with a kind word.", "clue": "A set of fine clothes, new, has been cut up for rags.", "means": "somebody expected an honour, and didn’t get it" },
+      { "text": "$victim had found out that $rival wasn’t born to that name.", "clue": "An old nurse has been sent a great deal of money to live somewhere else.", "means": "somebody isn’t who they say they are" },
+      { "text": "$rival was protecting someone, and still won’t say who.", "clue": "Food goes up to a room where nobody lives.", "means": "somebody is being looked after in secret" },
+      { "text": "$rival had loved $victim for years, and had just been laughed at.", "clue": "There’s a gift with $victim’s name on it, broken, and carefully mended.", "means": "somebody loved $victim, and it went badly" }
+    ],
+    "#mark": [
+      { "text": "left-handed", "means": "somebody left-handed", "clue": "The knot in the cord was tied by someone left-handed.", "reveal": "$rival is offered the cup, and reaches for it with the left hand." },
+      { "text": "cloves", "means": "somebody with toothache, and money", "clue": "There’s a smell in the passage, faint and expensive: cloves.", "reveal": "$rival has toothache, and has smelled of cloves all week." },
+      { "text": "the dog", "means": "the dog knew who it was", "clue": "The dog, which barks at everyone, didn’t bark.", "reveal": "The dog crosses the room and puts its head in $rival’s lap." },
+      { "text": "the thread", "means": "somebody has torn a sleeve", "clue": "There’s a thread on the latch, dyed a blue that costs a great deal.", "reveal": "$rival’s sleeve has been mended, and the blue doesn’t quite match." },
+      { "text": "the stairs", "means": "somebody with one stiff leg", "clue": "There are wet footprints on the stairs, always the same foot first.", "reveal": "$rival goes up to fetch a cloak, one stair at a time, the same foot first." }
+    ],
+    "#suspectRole": ["who had a row with $victim in public", "who came back early and didn’t say so", "the foreigner", "who was heard to say “never again”", "who inherits, or thinks so", "who was punished for something small, long ago"],
+    "#alibi": [
+      { "text": "was seen burning something behind the wall.", "truth": "It was a love letter, and it was a kindness to whoever wrote it." },
+      { "text": "lied about being out of the city that night.", "truth": "There was a second family, on the other side of the river." },
+      { "text": "has a cut hand, and three different stories about it.", "truth": "It was an oyster, eaten in secret, on a fast day." },
+      { "text": "has been spending money.", "truth": "It was a win at dice, and a great fear of relatives." },
+      { "text": "washed a cloak in the middle of the night.", "truth": "The cloak belongs to a boy who had been sick on it." }
+    ],
+    "#otherRole": ["a widowed mapmaker", "a night watchman", "who mends nets and gloves", "a retired wrestler", "a bird-seller", "who digs the graves, and grows good beans", "a traveller, on the way back"],
+    "litWindow": { "by": "era", "homefront": [], "any": [
+      { "text": "a lit window", "thing": "the lit window",
+        "ki": "From the yard $hero can see one lit window across the way. When it goes dark, $hero goes to bed.",
+        "sho": "The window stays lit longer, and then half the night. $hero stays up to keep it company, and starts to mend things.",
+        "ten": "$other can’t sleep, and is glad of the light across the way. As long as that one’s lit, $other isn’t the last person awake in the world.",
+        "ketsu": "It’s the dead of night, and both windows are lit. $hero, feeling foolish, covers $eraLight, and uncovers it. After a moment, so does the other." }
+    ] },
+    "#thread": { "by": "kind", "quiet": { "from": "litWindow", "by": "eraAge", "old": [
+        { "text": "a bowl of rice or bread on a wall", "thing": "the bowl on the wall",
+        "ki": "$hero puts the leftovers out on the wall at night, for luck. In the morning the bowl is empty.",
+        "sho": "$hero starts to put out better food and, once, honey. The bowl comes back washed.",
+        "ten": "On the other side of the wall, $other tells the children about a spirit so kind that it brings supper.",
+        "ketsu": "It rains in the night. In the mud there are two lines of footprints to the wall, one on each side. That night $hero puts out two bowls." },
+        { "text": "a knot in a rope", "thing": "the knot",
+        "ki": "There’s a knot in the well rope that nobody made. $hero undoes it. In the morning it’s back.",
+        "sho": "$hero gives up, and finds that the knot is just where a tired hand wants to rest. $ally says that the water has got lighter.",
+        "ten": "$other gets up before it’s light to draw water, being ashamed of how slowly it goes, and ties a knot to hold on by.",
+        "ketsu": "One frosty morning there are two people at the well too early. Neither says anything. $hero ties a second knot, lower down, for the shorter of them." }
+      ], "new": [
+        { "text": "a glove on a wall", "thing": "the glove",
+        "ki": "Somebody has found a glove, and has set it upright on a wall, as if it were waving. $hero passes it twice a day, and has begun to nod.",
+        "sho": "It rains. $hero takes the glove home, dries it by the stove, and puts it back. $ally thinks that this is very funny, and asks after it every evening.",
+        "ten": "Across the city $other has one cold hand, and won’t buy another pair. It would be like giving up on somebody.",
+        "ketsu": "One morning the glove has gone. Where it was, there’s something small and warm in a twist of paper. $hero eats it on the way to work." }
+      ], "all": [
+        { "text": "a tune with a piece missing", "thing": "the tune",
+        "ki": "$hero hums a tune at work. $they $has no idea what it is, or how the middle goes.",
+        "sho": "$ally starts humming it too, and then somebody in the street. They all have the same gap in the middle.",
+        "ten": "Forty years ago, by an open door, $other is singing. The baby always wakes at the same place, so the song always stops there.",
+        "ketsu": "$other, much older, hears it in the market and, without turning round, hums the middle. $hero forgets what $they came to buy." } ] }, "any": [{ "text": "", "thing": "", "ki": "", "sho": "", "ten": "", "ketsu": "" }] },
+
+    "#set": { "by": "era",
+      "bronzeage": [{ "text": "the lower town, under the palace walls", "fixed": "", "time": "", "in": "Under the palace walls", "spot": "the potters’ kilns", "sense": "[smoke that lies down in the evening | goats on the roofs]", "rule": "whatever comes up from the harbour is counted, and whatever comes down from the palace isn’t mentioned" }, { "text": "the harbour, where the copper comes in", "in": "In a harbour where the copper comes in", "spot": "the ship drawn up on the stones", "sense": "[five languages, and one word for “too much” | purple dye, which stinks]", "rule": "a stranger’s first meal is free, and the second is noted" }, { "text": "a sanctuary on a mountain", "in": "In a mountain sanctuary", "spot": "the cave behind the altar", "sense": "[bees, and the sound of the wind in bronze | small clay hands and feet, left by the grateful]", "rule": "nobody asks what anybody prayed for" }],
+      "rome": [{ "text": "a tenement in the Subura, six floors and one stair", "in": "In a tenement in the Subura", "spot": "the top landing, under the tiles", "sense": "[somebody frying something, always | carts all night, and shouting]", "rule": "the higher you live, the less you matter, and the more you hear" }, { "text": "the baths, on an ordinary afternoon", "in": "At the baths", "spot": "the furnace room", "sense": "[echoes, and the slap of hands on backs | steam, and gossip in it]", "rule": "nobody is anybody without clothes, and everybody remembers who was who" }, { "text": "the river wharves at Ostia", "in": "On the wharves at Ostia", "spot": "the grain warehouse", "sense": "[wheat dust, gold in the light | gulls, and the counting of sacks]", "rule": "if the grain ships are late, you keep your voice down" }],
+      "tang": [{ "text": "the Western Market, between two drumbeats", "in": "In the Western Market", "spot": "the camel yard", "sense": "[cumin, camels and wet silk | the drums that shut the gates at dusk]", "rule": "when the drums have finished, you’re wherever you are until morning" }, { "text": "the ward of the entertainers", "in": "In the entertainers’ ward", "spot": "the bridge over the willow canal", "sense": "[somebody tuning a lute, for hours | powder, plum blossom and spilled wine]", "rule": "poems count as payment, if they’re good" }, { "text": "a monastery that lends money", "in": "In a monastery that lends money", "spot": "the bell tower", "sense": "[pine resin, and the click of beads and of an abacus | snow sliding off a tiled roof]", "rule": "everyone is equal here, and there’s a list of who’s more so" }],
+      "viking": [{ "text": "a trading town behind a rampart", "in": "In a trading town behind a rampart", "spot": "the end of the jetty", "sense": "[planks underfoot, and mud under the planks | antler dust from the comb-makers]", "rule": "swords are tied into their scabbards inside the wall, and the knot is looked at" }, { "text": "a farm at the head of a fjord", "in": "On a farm at the head of a fjord", "spot": "the boathouse", "sense": "[peat smoke, and the cattle breathing on the other side of the wall | a light on the water, and everyone standing up]", "rule": "a guest has three nights, and on the fourth is given a rake" }, { "text": "the assembly plain, in the week of the law", "in": "On the assembly plain, in the week of the law", "spot": "the law rock", "sense": "[two hundred tents, and one well | the law being recited, by heart, all afternoon]", "rule": "whatever you say here has been said" }],
+      "renaissance": [{ "text": "a painter’s workshop, behind on three altarpieces", "in": "In a painter’s workshop, three altarpieces behind", "spot": "the scaffold", "sense": "[egg, glue and boiled bones | an apprentice asleep under a saint]", "rule": "the master paints the faces, and nobody says who paints the hands" }, { "text": "the streets by the river, where the wool is washed", "in": "By the river, where the wool is washed", "spot": "the bridge with the butchers on it", "sense": "[blue water one day, and red the next | bells, all disagreeing]", "rule": "you may say what you like about God, but not about the bank" }, { "text": "a convent with excellent accounts", "in": "In a convent with excellent accounts", "spot": "the wheel in the wall where things are left", "sense": "[starch, candle wax and gossip | a garden with a door that’s kept oiled]", "rule": "silence is kept, except about money" }],
+      "edo": [{ "text": "a row of tenements off a back alley", "in": "In a row of tenements off a back alley", "spot": "the fire tower", "sense": "[one well, one bin, and eleven families | paper walls, and what comes through them]", "rule": "if you smell smoke, you shout first and look afterwards" }, { "text": "the theatre district, before the season opens", "in": "In the theatre district, before the season opens", "spot": "the passage under the stage", "sense": "[glue, wigs and grilled eel | banners, still wet]", "rule": "an actor’s real name is known, and isn’t used" }, { "text": "a post town on the great road", "in": "In a post town on the great road", "spot": "the ford", "sense": "[straw sandals, for sale and thrown away | bells on the packhorses, coming and going]", "rule": "the inn will tell you where anyone went, but not that they told you" }],
+      "victorian": [{ "text": "the river stairs, at low tide", "in": "By the river stairs", "spot": "the mud under the bridge", "sense": "[the river, which can be smelled in Parliament | curtains soaked in lime]", "rule": "what the tide leaves belongs to whoever is muddy" }, { "text": "a lodging house where the beds are let in shifts", "in": "In a lodging house where the beds are let in shifts", "spot": "the coal hole", "sense": "[a warm mattress, and not from you | boots, tied to wrists]", "rule": "nobody gives a surname, and everybody counts the spoons" }, { "text": "a tall house in a good square, from below", "in": "Below stairs, in a tall house in a good square", "spot": "the back area steps", "sense": "[a row of bells, each with its own temper | silver, and vinegar, and somebody crying in the scullery]", "rule": "you don’t see it, you don’t hear it, and it’s all round the square by noon" }],
+      "twenties": [{ "text": "a speakeasy behind a flower shop", "in": "In a speakeasy behind a flower shop", "spot": "the cold room, among the lilies", "sense": "[a trumpet with a hat over it | teacups, and nobody drinking tea]", "rule": "no names, no guns, and no crying at the bar" }, { "text": "a Harlem rooming house", "in": "In a Harlem rooming house", "spot": "the roof", "sense": "[four pianos, and all of them good | the rent party on the third floor, getting its second wind]", "rule": "if you can’t pay, you play" }, { "text": "a newspaper office at two in the morning", "in": "In a newspaper office at two in the morning", "spot": "the loading dock", "sense": "[the floor shaking when the presses start | hats, cigars, and one lamp over the night desk]", "rule": "get it first, and find out later whether it’s true" }],
+      "homefront": [{ "text": "a street with a gap in it", "in": "In a street with a gap in it", "spot": "the bomb site", "sense": "[wallpaper, open to the rain, four floors up | willowherb, already]", "rule": "you ask “All right?”, and the answer’s “Mustn’t grumble”" }, { "text": "a village full of other people’s children", "in": "In a village full of other people’s children", "spot": "the station platform", "sense": "[labels, still tied to coats | a school that’s taught in two halves, morning and afternoon]", "rule": "everybody knows what you’ve got in your larder" }, { "text": "a parachute factory on the night shift", "in": "In a parachute factory, on the night shift", "spot": "the drying tower", "sense": "[silk, by the mile, and nobody allowed a scrap | dance music over the machines]", "rule": "you sign for each one, with your own name" }] },
+    "#season": { "by": "tone", "warm": ["the first evening warm enough to sit outside", "the week the swallows come back", "harvest, or whatever they call it here", "a bright, cold morning"], "dark": ["the shortest day", "the third day of fog", "the hungry end of winter", "a month with no moon to speak of"], "wry": ["a feast day, so it’s raining", "the hottest day of the year", "the week of the great procession", "the day after a holiday"] },
+    "#helper": ["a blind singer who sees everything", "a child who can count", "a deserter with good manners", "an old woman who sells eggs, and news", "a gravedigger with time on $their hands", "somebody $hero was rude to on the first day", "a priest who’s losing interest"],
+
+    "title": { "by": "kind",
+      "drama": ["$thing", "$hero and $thing", "what $hero swore", "the road to $eraFar", "$setSpot", "$eraLord’s bread", "the week of $eraEvent", "everyone but $hero", "what $ally knew", "after $eraEvent"],
+      "mystery": ["the affair of $thing", "$thing", "a question of $thing", "the night of $thing", "$eraEvent", "nobody at $setSpot"],
+      "quiet": ["$threadThing", "$hero and $other", "across the way", "a small thing about $threadThing", "after $eraEvent"] },
+    "premise": { "by": "kind",
+      "drama": [
+        "$eraIn, $job.art() who $flaw has to $goal. The trouble is $rival, $role.",
+        "$eraIn: $hero $heroSurname, $job.art(), $flaw. Now, $deadline, $they $has to $goal, and $rival, $role, is in the way.",
+        "$eraIn, all $hero $heroSurname wants is to $goal. But $rival, $role, wants something too, and one of them has to lose.",
+        "$eraIn, with everybody talking about $eraEvent, $hero $heroSurname, $job.art(), sets out to $goal. $rival, $role, has other plans."
+      ],
+      "mystery": [
+        "$eraIn, $crime. $hero $heroSurname, $job.art() who $flaw, is the only one who thinks it matters how.",
+        "$eraIn, $crime. $eraLaw.cap() will settle for anyone. $hero $heroSurname, $job.art(), won’t."
+      ],
+      "quiet": ["$eraIn, there’s $thread. It passes through two lives that have never met: $hero $heroSurname, $job.art(), and $other $otherSurname, $otherRole."] },
+    "quietWant": ["an ordinary week", "for things to stay where they’re put", "a little more light", "to be asked how it’s going, and to say “well enough”, and mean it", "one night without dreams", "for the roof to last another winter"],
+    "leverage": ["knows about the secret, and has said nothing. Yet.", "is owed a favour, and has never mentioned it", "is liked, which is worse than being powerful", "has the ear of $eraLord", "has time. $hero hasn’t.", "was there the last time $hero failed", "holds the debt"],
+    "victimBefore": ["had asked to see $hero about something, and didn’t say what", "had barred the door, which was new", "had been unusually cheerful", "had quarrelled with $suspect, and made it up over $eraDrink", "had told three people three different things", "had just refused someone a loan"],
+    "thanker": { "by": "crimeFate", "dead": ["an old servant of the house"], "any": ["$victim"] },
+    "seems": ["the first to offer to help look", "the only one who cries", "kind, a little slow, and always there", "to have the best reason for being somewhere else", "more upset than the family"],
+    "opening": ["$eraIn, $hero gets up before it’s light. $imageOpen", "$imageOpen $setSpot can be seen from here, if you lean.", "It’s $season. $imageOpen", "Everybody is talking about $eraEvent. $imageOpen"],
+    "incident": { "by": "aim",
+      "keep": ["Two men come and measure. They’re very polite, and they don’t say what for.", "$rival arrives with a witness, a smile and $eraLetter about $goalThing."],
+      "find": ["A pedlar unpacks his goods, and there, among the spoons, is something that belonged to $them.", "A stranger says a name that $hero hasn’t heard spoken since childhood."],
+      "truth": ["At a burial, an old man takes $hero for somebody else, and tells $them about $goalThing.", "A wall is pulled down, and something is behind it."],
+      "leave": ["Somebody congratulates $hero, loudly, in front of everyone who hadn’t been told.", "The day has been brought forward. $rival calls it a kindness."],
+      "win": ["$hero’s name is on the list for $goalThing. $they didn’t put it there.", "The favourite breaks a wrist, and suddenly $goalThing could be anybody’s."],
+      "mend": ["The bride and the groom are from the wrong two houses, and they haven’t told anyone but $hero.", "Somebody is dying, and has asked for both of them."],
+      "hide": ["A search is called, house by house, starting at the far end of the street.", "Somebody new asks an innocent question about $goalThing, and listens to the whole of the answer."],
+      "carry": ["A dying man puts it in $hero’s hand, and closes $their fingers over it.", "$eraLetter.cap() comes, and it’s two lines long. The first says where to go. The second says not to ask."] },
+    "refuse": ["$hero says no, politely, and can’t sleep.", "$hero gives six good reasons for not going, and hears that there are six of them.", "$hero says it’s a matter for $eraLaw, and waits for $eraLaw.", "$hero throws it in the river, and then goes in after it."],
+    "commit": ["$hero says yes before $they $has thought about it, and in front of witnesses.", "$hero sells the one thing $they own$s that’s worth anything, and tells $ally half the reason.", "$hero sets out before it’s light, on $eraRide.", "$hero swears to it, aloud, at $setSpot, where such things are remembered.", "$hero cuts $their hair, and changes $their name, and practises the new one."],
+    "trials": ["Three tests: a door, a debt and a question about $their past. $hero passes two. $helper.cap() helps with the third.", "$hero gets lost, gets robbed and gets lucky, in that order. The luck is $helper.", "Everyone here wants something before they’ll help. $helper.cap() wants only the truth, which is dearer.", "$hero has to do for strangers what $they would never do at home. $helper.cap() watches, and starts to take $them seriously."],
+    "threshold": ["The last familiar thing is $setSpot, getting smaller.", "From here on, nobody knows $hero’s name, or how to say it.", "Beyond the gate they salt their bread differently, and look at $hero’s shoes.", "The gate is shut behind $them. It isn’t locked. It only sounds like it."],
+    "progress": ["For a while it works. $ally turns out to be good at this, and $hero laughs for the first time in months.", "There’s a small win, then another. People start to greet $hero in the street.", "$hero and $ally make a plan over $eraDrink. The first three steps go perfectly.", "Help comes from an odd direction: $helper.", "Doors open. $hero starts to enjoy it, which is the first warning."],
+    "midpoint": ["$ally lets something slip, and $hero understands that $ally has known from the start.", "The money comes, all of it, from someone who won’t give a name. $hero knows the knot in the cord. It’s $rival’s.", "$hero gets what $they asked for, and it’s the wrong thing.", "Then comes $eraEvent, and for nine days nobody can think of anything else. $rival can.", "$rival offers $them a way out. It’s a good one. It would cost $ally everything."],
+    "low": ["$ally is taken away by $eraLaw, and doesn’t look back.", "$eraCourt.cap() decides against $them, in very few words.", "In the morning the money’s gone, and so is $eraRide.", "The one witness has changed the story, and has new shoes.", "$hero is thrown out, in front of everyone, by somebody who’s sorry about it."],
+    "dramaEnd": { "by": "ending",
+      "win": ["$goalWon [$ally cries first. | $hero is the last to leave. | Someone asks $hero for a speech, and gets four words.]"],
+      "cost": ["$goalWon [$ally isn’t there to see it. | It has cost everything $hero had put by, and somebody else’s good opinion. | It’s only afterwards that $hero counts up who’s still speaking to $them.]"],
+      "lose": ["$goalLost [$hero knows exactly which day it went wrong. | $hero tells it as a funny story now, and leaves out the end. | $rival sends a gift, and no message with it.]"],
+      "trade": ["$goalLost [But $ally comes round with something hot, and stays, and $hero lets it happen. | $hero minds less than $they thought $they would. There’s somebody at the fire. | Then $rival asks, awkwardly, if $hero has eaten. $hero hasn’t.]"],
+      "open": ["There’s a knock. It could be $rival, or it could be $ally, and it’s one of two answers. The story stops before $hero lifts the latch.", "$eraLetter.cap() has come. $hero props it by $eraLight, and looks at it, and makes up the fire."] },
+    "gather": ["$hero asks everyone to come to $setSpot, and they do, which is interesting in itself.", "They’re all in one room, waiting for $eraLaw to say they can go, when $hero starts at the beginning.", "$hero goes over it one last time, out loud, with $ally listening, and stops in the middle of a sentence."],
+    "sceneAny": [
+      "$hero wants to borrow $eraRide without saying why. $ally asks why, and then asks again, nicely. [Yes, but: $ally comes too. | No, and: $ally tells the whole street.]",
+      "$hero wants to leave the feast before anyone notices $they came. The one person $theyre avoiding is guarding the door. [Yes, but: $theyre out in the rain, in somebody else’s cloak. | No, and: there’s a speech, and $hero is in it.]",
+      "$hero wants to say sorry to $ally without explaining what for. $ally would like to know what for. [Yes, but: the apology is accepted, for something else entirely. | No, and: $ally thanks $them, and means it, and now it can’t be said at all.]",
+      "$hero wants to see one line of $eraLetters. Whoever keeps them is lonely, and wants to talk. [Yes, but: the line is about $ally. | No, and: $hero’s name will be remembered.]",
+      "$hero wants to get through supper without anyone mentioning $thing. $ally keeps nearly telling the story. [Yes, but: the story gets told with a different ending, and $hero has to agree with it. | No, and: $hero laughs at the wrong moment, and has to explain.]",
+      "$hero wants to buy $eraFood on credit. The seller wants news of $eraEvent. [Yes, but: the news isn’t true, and it travels. | No, and: a queue has formed, and it has opinions.]"
+    ],
+    "sceneRival": [
+      "$hero wants to find out how much $rival knows. $rival is asking $them exactly the same questions. [Yes, but: $rival knew nothing, until now. | No, and: $rival knows everything, and pours $eraDrink.]",
+      "$hero wants to make $rival an offer. $rival has a better one ready. [Yes, but: they shake on it, and $hero’s is the hand that’s shaking. | No, and: $rival shows $them $eraLetter.]",
+      "$hero wants to get to $setSpot before anyone’s up. $rival is already there, feeding the birds. [Yes, but: they have to talk about the birds. | No, and: $rival has been expecting $them, and has brought two cups.]"
+    ],
+    "twist": { "by": "kind",
+      "drama": ["$ally has been talking to $rival since the beginning.", "$rival and $hero want the same thing for the same reason, and neither of them can say so.", "It’s already over. $ally has known for a week, and couldn’t say it.", "$rival is ill, and in a hurry, for a reason nobody thought to ask about.", "The one person who can settle it has been filling the cups in every scene.", "$hero’s secret comes out, and it’s $rival who stands up for $them.", "Two messages were sent. Everyone has been fighting over the wrong one."],
+      "mystery": ["$victim knew it was $rival, and left the door unbarred.", "$ally saw it all, and has been waiting to be asked.", "$suspect confesses, to protect the wrong person.", "There were two crimes that night. $hero has solved the smaller one.", "It was meant for $ally."],
+      "quiet": ["$hero and $other have met before, for a few seconds, and neither of them knows it.", "$ally has known them both all along, and never thought to mention it.", "$other tells this story too, and gets one detail wrong."] },
+    "caseEnd": { "by": "ending",
+      "win": ["$rival doesn’t deny it. [By evening it’s over, and $hero sleeps until noon. | $thanker shakes $hero’s hand, and forgets to let go.]"],
+      "cost": ["$rival is taken away, and $hero has lost [the best company in the city | the only person who ever beat $them at dice]. $thankless"],
+      "trade": ["$hero tells the room it was an accident, and tells $rival, alone, that it wasn’t. $rival has until morning to put it right, and does."],
+      "lose": ["Everybody knows it was $rival. Nobody can prove it. At the next gathering there’s a gift, with love."],
+      "open": ["Everything fits $rival. It would also fit $ally. $hero says both names, once, to the fire, and goes to bed."] }
+  }
+}
