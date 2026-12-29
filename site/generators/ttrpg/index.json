@@ -21,6 +21,11 @@
    "about": "Jobs, companies, gangs, neon, implants, guard programs and street slang. Heat is how much noise the crew has made: it makes the trouble worse."
   },
   {
+   "id": "deepspace",
+   "title": "Deep space horror",
+   "about": "Dead ships, bad contracts, what the crew left, and what’s in there with you. The more dread, the worse the ship and the people hold up."
+  },
+  {
    "id": "people",
    "title": "People",
    "about": "What the NPC cards are written from: how somebody looks and sounds, what they want, what they’re hiding, and how they stand with the party."
@@ -232,6 +237,10 @@
   {
    "id": "cyberpunk",
    "title": "Cyberpunk"
+  },
+  {
+   "id": "deepspace",
+   "title": "Deep space horror"
   }
  ]
 }

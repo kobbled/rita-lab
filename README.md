@@ -254,7 +254,7 @@ A genre is one file in `generators/story/`, listed in `index.json` and laid over
 
 ## Game table (M12)
 
-**Dice tables.** `#/ttrpg/tables` rolls on random tables that lead to other tables, and shows every die. Four sets for play are ready-made (a fantasy road, slow horror, cyberpunk, any game), and a fifth holds the lines of the NPC cards. *Write your own* starts a new set or copies a ready-made one, and checks it as you type. The engine is `js/gen/engine-table.js`, and a set is a text file in `site/generators/ttrpg/tables/`, listed in `index.json`:
+**Dice tables.** `#/ttrpg/tables` rolls on random tables that lead to other tables, and shows every die. Five sets for play are ready-made (a fantasy road, slow horror, cyberpunk, deep space horror, any game), and a sixth holds the lines of the NPC cards. *Write your own* starts a new set or copies a ready-made one, and checks it as you type. The engine is `js/gen/engine-table.js`, and a set is a text file in `site/generators/ttrpg/tables/`, listed in `index.json`:
 
 ```
 gate: Threat 0-6, start 0
@@ -281,14 +281,16 @@ Your own sets are saved like grammars, in this browser and on wikipi. That needs
 
 **Session sheets.** `#/ttrpg/kit/cyberpunk` fills a page of prep in one click: the job, the company, the place, the gang, a fixer, somebody in the way, the system and its guard programs, implants for sale, street slang, and three things that go wrong. Names are shared, so the company in the job is the company on its card. Lock (🔓) the parts you like and *Re-roll the rest*; a name that a locked part uses stays everywhere. Heat makes the trouble worse. *Copy as Markdown* gives the whole page.
 
-**Adding a kit.** Write its tables as `tables/<id>.txt`, then `kits/<id>.json`, and list both in `index.json`. The kit names its dice tables, an NPC setting, the table for the heading, and its sections:
+`#/ttrpg/kit/deepspace` does the same for one dead ship: the contract, the ship, its distress call, three rooms, what's left of the crew, a survivor, the company's person, what's in there, the hold, and what breaks. Dread makes the ship and the people worse. Each kit keeps its own sheet when you switch.
+
+**Adding a kit.** Write its tables as `tables/<id>.txt`, then `kits/<id>.json`, and list both in `index.json`. The kit names its dice tables, an NPC setting, a heading (`"The {=Ship}"`), and its sections:
 
 ```json
 { "id": "place", "title": "The place", "facts": ["Place name"],
   "lines": [["Name", "{=Place name}"], ["Light", "{Neon}"], ["The catch", "{Place catch}"]] }
 ```
 
-`facts` are tables rolled once for the whole sheet: `{=Place name}` gives the same place in every section and in any row they lead to. A section can be an NPC (`"npc": true`), and `"rising": true` puts its lines in table order. The engine is `js/gen/kit.js` and needs no changes for a new kit.
+`facts` are tables rolled once for the whole sheet: `{=Place name}` gives the same place in every section and in any row they lead to. A section can be an NPC (`"npc": true`, with `lines` for anything more), and `"rising": true` puts its lines in table order. The engine is `js/gen/kit.js` and needs no changes for a new kit.
 
 ## Workbench (M5)
 
@@ -329,7 +331,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards and the cyberpunk kit.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, and the cyberpunk and deep space horror kits.
 
 ## Licences
 

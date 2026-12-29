@@ -1,0 +1,453 @@
+gate: Dread 0-5, start 1
+
+# Derelict (d4)
+> A dead ship in one go. The session sheet takes it apart.
+1-2: The {=Ship}: {Ship class}. {Adrift}. {What went wrong}
+3-4: {Distress call} It’s from the {=Ship}. {Adrift}. {What went wrong}
+
+# Ship
+- {Ship word} {Ship noun} (x4)
+- {Ship noun} of {Ship place}
+- {Ship phrase} (x2)
+
+# Ship word
+- Patient
+- Second
+- Ordinary
+- Late
+- Honest
+- Quiet
+- Borrowed
+- Winter
+- Northern
+- Grateful
+- Unlikely
+- Plain
+
+# Ship noun
+- Margaret
+- Harvest
+- Mercy
+- Lantern
+- Daughter
+- Compass
+- Orchard
+- Promise
+- Swallow
+- Anchor
+- Kindness
+- Candle
+
+# Ship place
+- Tallow Reach
+- Port Amity
+- Gander Deep
+- Low Harbour
+- Saint Orrin
+- the Ninth Beacon
+- Carrow Station
+- the Far Shoals
+
+# Ship phrase
+- Home by Friday
+- All My Own Work
+- Anything to Declare
+- Back in Five Minutes
+- Everybody’s Darling
+- Mind How You Go
+- Third Time Lucky
+- No Trouble at All
+
+# Ship class (d12)
+1: an ore hauler, {d6*100} metres of hold and one small warm room
+2: a hospital ship, with the lights still on in the nursery
+3: a survey ship, built to go out and never very sure about back
+4: a prison transport, all the locks on the outside
+5: a seed ship. The freezers have their own power, and their own door
+6: a tug, towing something. The cable’s still tight
+7: a luxury liner, forty years out of fashion
+8: a mail ship, full of birthdays
+9: a salvage boat, just like yours
+10: a colony ship, one of a pair. Nobody talks about the other
+11: a factory trawler, with the nets out
+12: a research ship. The name of the university has been painted over
+
+# Adrift (d12)
+> How she’s found.
+1: She’s been missing for {d10*10} years, and her engines are warm
+2: She’s exactly where she should be. That’s the trouble
+3: She’s turning, very slowly, to keep one side to the star
+4: She’s been reported lost {d4+1} times, by different people, in different places
+5: Every lifeboat’s still aboard
+6: Every lifeboat’s gone, and so is the paint round the hatches, scratched off
+7: She’s docked with herself: the front airlock is joined to the back by {2d6*10} metres of hose
+8: All of her outside lights are blinking, together, about as fast as breathing
+9: She’s on course for somewhere with people, and gets there in {d6+2} days
+10: There’s a hole in her, and it was made from the inside, with care
+11: Her radio answers. It says that everything’s fine, and asks how many of you there are
+12: She’s been cleaned. Every surface, inside and out
+
+# What went wrong (d20)
+1: They brought {=Name for it} aboard for the bonus.
+2: Nothing went wrong. The crew voted, and it was unanimous.
+3: The air was bad for {d6+2} days before anyone noticed, and by then they liked it.
+4: The doctor found the same growth in everybody, and stopped writing things down.
+5: They woke up early. All of them, {d10+10} years early, and there was food for one.
+6: Somebody answered a signal that was only a reflection of their own.
+7: {=Name for it} was in the water.
+8: The ship’s mind was told to keep them safe, and did.
+9: One of them died, and was at breakfast the next day.
+10: They sealed off the lower deck, and then the middle one.
+11: They were paid to lose her, and it was harder than it looked.
+12: They opened the cargo to see why it was singing.
+13: The navigator found a shorter way. It was shorter for everyone else.
+14: {=Company} switched off the heating, from {d10+5} light years away, over an unpaid bill.
+15: A child was counted at roll call. There were no children.
+16: {=Name for it} learned to use the intercom.
+17: They found another ship just like theirs, and went aboard to help.
+18: The captain locked the bridge, to protect it from the crew. Or the other way round.
+19: They all had the same dream, and one night they acted on it.
+20: It’s still going wrong. It’s only slow.
+
+# Company
+> Made of parts. Look a name up before you put it in anything you publish.
+- {Company name} & {Company name} {Company trade} (x3)
+- {Company word} {Company trade} (x3)
+- {Company name} {Company word}
+
+# Company name
+- Carrow
+- Pellinger
+- Ostrander
+- Nakagami
+- Thrale
+- Mbeki-Dunn
+- Sallow
+- Voskuijlen
+- Harrowgate
+- Imura
+- Quist
+- Ballantrae
+
+# Company word
+- Long Harvest
+- Farther Shore
+- Steady Hand
+- Evenstar
+- True Weight
+- New Lamb
+- Good Neighbour
+- Commonwealth
+
+# Company trade
+- Freight
+- Salvage
+- Extraction
+- Mutual
+- Outfitting
+- Underwriting
+- Colonial
+- Holdings
+
+# Contract (d12)
+> What the crew has been hired to do.
+1: Bring back the ship’s log. Don’t read it
+2: Restart the engines, and get off before she leaves
+3: Find out what became of {d6+4} million in cargo. The crew’s a separate form
+4: Fetch one passenger. There’s a photograph, and it’s old
+5: Confirm that everyone’s dead, for the insurance
+6: Take samples. The jars are provided, and so are the gloves
+7: Scuttle her, quietly, with nobody aboard. {=Company} are very firm about “nobody”
+8: Tow her home. Don’t go aboard. Don’t answer if she calls
+9: Replace the crew. It’s a {d4+1} month job, and there’s a uniform in your size
+10: Collect a debt from the captain
+11: Turn off the distress call. It’s bad for business
+12: Deliver a parcel to the {=Ship}. She’s been a wreck for years, and it’s been paid for in advance
+
+# Contract pay (d8)
+1-2: {2d6*1000} each, on delivery
+3: {d6*1000} each, less air, food, wear on the floors and the cost of this contract
+4: the ship herself, if you can fly her out
+5: {d10*10} thousand, split between however many come back
+6: your own debts, bought up by {=Company} last week
+7: a berth on a planet, with weather
+8: nothing. It’s the law, if you’re the nearest. You’re the nearest
+
+# Small print (d12)
+> Page {d20+10}, near the bottom.
+1: The cargo comes first. Crew are listed under “cargo, other”.
+2: Anything found aboard belongs to {=Company}. So does anything found in you.
+3: There’s a second crew, a day behind you, with a different contract.
+4: You’ve already been paid. Somebody signed for it.
+5: The contract doesn’t end if you die. See schedule four.
+6: {=Company} may close the airlock from their end.
+7: One of you works for them. It says so, and it doesn’t say who.
+8: You mustn’t mention the last crew to the last crew.
+9: If you see {=Name for it}, you’re to describe it, slowly, into the recorder.
+10: The rescue clause has been crossed out, by hand, and initialled by you.
+11: The deadline is {d6+2} hours before you can possibly get there.
+12: “Loss” is defined. It takes a page and a half, and there’s a drawing.
+
+# Distress call (d12)
+1: “This is the {=Ship}. Please disregard our last message. Please disregard this one.”
+2: “We’ve plenty of air. There’s plenty of air. There’s just so much air in here.”
+3: “If you can hear this, turn your lights off.”
+4: “Don’t come. Don’t come. Bring doctors. Don’t come.”
+5: “There are {d6+4} of us left, and we’re all in good spirits, and there are {d6+4} of us left.”
+6: “It’s only fair to say that we did open it.”
+7: “She’s a lovely ship. You’ll like it here. What are your names?”
+8: “Tell my wife that it’s not me who comes home.”
+9: “Medical emergency. No hurry.”
+10: “We can see you.”
+11: “Whoever’s knocking, please stop.”
+12: “Mayday. It’s very quiet. Mayday. It’s getting quieter.”
+
+# Call sent (d8)
+1: {d10+5} years ago, and every hour since
+2: tomorrow, by the ship’s clock
+3: from the {=Ship}, and also, more faintly, from your own hold
+4: on a channel that only children’s toys use
+5: once, {d6+1} minutes after you took the job
+6: by hand, tapped on the hull. A probe picked it up
+7: in the voice of somebody you know
+8: in a language that one of you spoke when they were small
+
+# Behind the call (d8)
+> Play it again, louder.
+1: Somebody’s laying a table.
+2: Breathing. There are two of them, and they’re not quite together.
+3: A second voice, telling the first one what to say.
+4: The door opens, near the end. Nobody says hello.
+5: Your own ship’s engine. It’s got that same knock in it.
+6: A crowd, very patient, trying not to make a noise.
+7: It’s been cut together from other calls. You can hear the joins.
+8: Nothing. No hum, no hiss, no room at all.
+
+# Room
+> Part of a ship or a station, and what’s off about it.
+- {Module}. {Module trouble}
+
+# Module
+- the galley, laid for breakfast
+- the cold sleep deck, {d6*10} beds in rows
+- the chapel, which is also the gym
+- the greenhouse, and it’s doing very well
+- the lift shaft, with no lift
+- medical, behind {d4+1} locked doors
+- the hold, too big for the torches
+- the crew bunks, curtains drawn
+- the water plant, dripping
+- the bridge, still warm
+- the laundry, going round
+- the schoolroom. Somebody’s written the date
+- the engine room, and it’s humming something
+- the airlock, with a chair in it, facing out
+
+# Module trouble (d20)
+1: The gravity leans to one side.
+2: There’s a line of tape on the floor, and scratches on the far side of it.
+3: It’s {d10+30} degrees in here, and wet.
+4: Every light works but one, and the one moves.
+5: Somebody has welded it shut from the inside, and there’s nobody inside.
+6: The floor’s been scrubbed, down to the metal, in the shape of a person.
+7: There’s a breeze.
+8: The door behind you is making the noise that it makes just before it closes.
+9: All of the suits are here, in a row. One of them’s zipped up.
+10: Something has been nesting, tidily, with labels.
+11: The walls are soft, up to about knee height.
+12: The speaker clicks, as if it’s about to say something.
+13: There’s frost, and in the frost, writing. It’s backwards.
+14: A tap’s running. It wasn’t.
+15: It’s larger than it is on the plans.
+16: There are tally marks, {d6*20} of them, and the last few are fresh.
+17: It smells of bread.
+18: Somebody’s boots are standing in the middle of the floor, with the feet in.
+19: The dust has been drawn on, by a finger with too many joints.
+20: It’s fine in here. It’s the only room that’s fine.
+
+# Crew role
+- the captain
+- the cook
+- the ship’s doctor
+- the first mate
+- the engineer
+- the navigator
+- the chaplain
+- the cabin boy, who was fifty
+- the radio operator
+- the company’s observer
+- the botanist
+- the welder
+- the quartermaster
+- the android
+
+# Crew fate (d12)
+> What the party finds of them.
+1: In a cupboard, from the inside, with the door held shut by a belt.
+2: Still at work. It doesn’t need to look up any more.
+3: In {d4+1} places.
+4: Asleep. Really asleep. Don’t.
+5: Nothing left but a voice, on every channel, giving good advice.
+6: Outside, holding on, and waving when the ship turns.
+7: Part of the wall now, and seems quite comfortable.
+8: Not on any list. There’s only the empty bunk, and the good boots.
+9: Alive, and very pleased to see you, and hasn’t asked for anything.
+10: Dead for {d6+1} years. Dinner’s still hot.
+11: Buried properly, with a marker. There’s a second marker, blank.
+12: Here twice.
+
+# Panic (d10 + dread)
+> When it’s too much for somebody.
+1-2: goes very quiet, and does everything right, much too fast
+3: counts everyone, and gets it wrong, and counts again
+4: laughs, and can’t find the end of it
+5: needs to sit down, here, now, in the middle of the corridor
+6: won’t let go of whoever’s nearest
+7: shuts the door, whoever’s on the other side
+8: takes the helmet off, to hear better
+9: tells the truth, about the worst thing, to everyone, on the open channel
+10: runs. It isn’t back the way you came
+11: decides that one of you isn’t real {dread +1}
+12: starts repairing something that isn’t broken, and can’t be stopped {dread +1}
+13: agrees with it {dread +1}
+14-15: stands still and lets it come. They look happy {dread +1}
+
+# Name for it
+> What the crew called it. They couldn’t agree on what it was.
+- the Tenant
+- the Tall Boy
+- the Understudy
+- the New Hand
+- Mother Damp
+- the Passenger
+- the Good Doctor
+- the Lodger
+- Old Glad
+- the Harvest
+- the Choir
+- the Third Shift
+
+# Body (d12)
+1: like wet paper, folded again and again until it’s strong
+2: a person, near enough, put together by somebody who’d had one described
+3: a crust, on everything, no thicker than a coin, and it’s all one animal
+4: glass, or ice, with something dark that turns round to look
+5: hands, mostly
+6: a long pale root with teeth, not all of them its own
+7: smoke that keeps its shape when the fans are on
+8: the size of a cat, on the first day
+9: a skin with nothing in it. It’s looking for something to go in it
+10: many small ones, that stand on each other when they want to talk
+11: no body. It’s a sound, and it needs a throat
+12: beautiful. Everyone who saw it wrote that down first
+
+# Lives on (d10)
+1: heat. It goes to wherever’s warmest, and at the moment that’s you
+2: bone, a little at a time, while you sleep
+3: electricity, and it’s learned what fuses are
+4: salt. It’s fond of tears
+5: the dead, and it’s not in any hurry
+6: memories. You’ll notice when you can’t find a word
+7: breath. The more of you talk, the bigger it gets
+8: metal. The hull’s {d4+1} centimetres thinner than it should be
+9: attention
+10: whatever you’d least like it to. It tries things
+
+# How it grows (d10)
+1: It lays its eggs in whatever’s soft, and it’s surprising what’s soft.
+2: Each one that you kill, the rest learn from.
+3: It doubles every {d6+2} hours. Somebody’s done the sum on the wall.
+4: It copies you, badly at first.
+5: It sheds. That thing in the corridor was only the coat.
+6: It was the crew. All of it was the crew.
+7: It needs a volunteer. It’s always found one.
+8: It splits when it’s cut, and it doesn’t mind being cut.
+9: It hatches when somebody says its name.
+10: There’s only ever one. It’s just very big, and mostly somewhere else.
+
+# How you know (d10)
+> The sign that it’s near.
+1: your teeth itch
+2: a smell of oranges
+3: the lights go a little bit greener
+4: everybody stops talking at the same moment
+5: a tapping, in the pipes, that copies yours
+6: it gets warm, quite pleasantly
+7: the ship’s cat isn’t frightened. It’s the only one that isn’t
+8: condensation, on the inside of your visor, in lines
+9: somebody says your name, in the voice of whoever’s behind you
+10: you’ve been staring at the same spot, and you don’t know for how long
+
+# It can’t stand (d10)
+> Let them work it out. The crew nearly had.
+1: vacuum. It’s been in there with the doors shut for a reason
+2: music. Any music. They ran out of batteries
+3: the cold, but only real cold, the sort that hurts
+4: being ignored
+5: bright light, for about {d6+3} seconds at a time
+6: salt water
+7: its own reflection
+8: vinegar, or anything like it. Somebody’s stacked the pickles against the door
+9: one frequency. The old radio in the galley still gets it
+10: nothing that you’ve got. But it won’t cross that line of tape
+
+# Manifest (d20)
+> What the list says is in the hold.
+1: {d6*100} crates of tinned peaches
+2: seed potatoes, {d10+4} tonnes, sprouting
+3: a church, in numbered pieces
+4: {2d6*10} bales of winter coats
+5: medical waste, sealed, do not stack
+6: mining charges, {d6*5} short
+7: a grand piano, for a planet with no air
+8: soil. Just soil, from home
+9: {d6*50} artificial legs, all left ones
+10: school desks
+11: one horse, frozen, insured for more than the ship
+12: drinking water, in glass
+13: mirrors, packed face to face
+14: {d10*10} coffins, “for later”
+15: a printing press, and one book to print
+16: ice from the bottom of somewhere
+17: toys, in the shape of an animal that nobody can place
+18: spare parts for the {=Ship}, all of the same part
+19: paint, one colour
+20: the last crew’s belongings, boxed, with the {=Company} label on
+
+# Not on the list (d12)
+1: a bed, made up, behind the crates
+2: a crate marked with one of your names
+3: a second hold, below the first
+4: {d6+2} people, asleep, with no papers
+5: something in a tank. The glass says {=Company}, and it’s cracked
+6: a door. It isn’t attached to anything
+7: the ship’s log, the real one, in a biscuit tin
+8: eggs, and somebody’s been turning them
+9: a cage. The lock’s on the inside
+10: money. A great deal, and all of it damp
+11: your last ship’s bell
+12: {=Name for it}’s first box, with air holes, and a feeding schedule
+
+# Weight (d6)
+1: The hold’s {d8*10} kilos heavier than the list says. Every time you weigh it, it’s more.
+2: It’s {d8*10} kilos light. That’s about one person.
+3: It’s exactly right, to the gram, and it can’t be.
+4: The scales have been smashed.
+5: It changes when you’re all in the room.
+6: Somebody’s been weighing the crew as well. They were all losing it.
+
+# Malfunction (d8 + dread)
+> The ship goes wrong as well.
+1: A door sticks, half open, at the height of a face.
+2: The lights go down to one in three, to save power for something.
+3: The intercom comes on by itself, in a room you’ve just left.
+4: Gravity cuts out for {d6+3} seconds. Everything goes up. Not everything comes down.
+5: The air recycler stops. There are {d4+1} hours left, or {d4+6} if somebody doesn’t breathe.
+6: The map changes. The ship says that it’s always been like that.
+7: The coolant’s leaking, and it’s [following you | running uphill | the wrong colour].
+8: Your own ship undocks. The pilot says that you told her to. {dread +1}
+9: The fire doors come down, one by one, from the far end, like somebody walking.
+10: Every cold sleep bed opens at once. {dread +1}
+11: The engines start, and somebody’s laid in a course for home. Yours.
+12: The ship’s mind says sorry, by name, to each of you, and turns off the heat. {dread +1}
+13: The hull goes. It’s one long, slow tear, and it’s coming this way.

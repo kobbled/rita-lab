@@ -4,7 +4,7 @@
   "about": "One job, and everything round it: who’s asking, who they’re robbing, who’s in the way, and what happens when it goes wrong.",
   "tables": "cyberpunk",
   "npcs": "cyberpunk",
-  "heading": "Job name",
+  "heading": "{=Job name}",
   "sections": [
     { "id": "job", "title": "The job", "facts": ["Job name"], "lines": [
       ["Client", "{Client}"], ["Target", "{Target}"], ["Where", "{=Place name}"], ["Twist", "{Job twist}"], ["Pay", "{Pay}"]] },

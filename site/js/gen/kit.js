@@ -1,6 +1,6 @@
 // Session sheets (M12.5): one page of prep, made from a kit's dice tables. A kit is generators/ttrpg/kits/<id>.json:
-//   heading: the table that names the sheet     tables: its set of dice tables     npcs: its NPC setting
-//   sections: [{ id, title, note?, facts?, rising?, lines: [[label, text with { }, { gate: how much higher }?]] }]  or  { id, title, npc: true, skip?: [lines] }
+//   heading: the sheet's title, like "The {=Ship}"     tables: its set of dice tables     npcs: its NPC setting
+//   sections: [{ id, title, note?, facts?, rising?, lines: [[label, text with { }, { gate: how much higher }?]] }]  or  { id, title, npc: true, skip?: [lines], lines?: more of them }
 // rising: the lines are put in the order of their table, so each is worse than the one before.
 // facts are tables rolled once for the whole sheet, like the company's name: {=Megacorp} anywhere gives the same one. The
 // section that lists a fact owns it: re-rolling that section changes the name everywhere, unless a locked section uses it.
@@ -81,9 +81,9 @@ export function rerollSection(kit, state, id, n) {
 export function linesOf(kit, state, section) {
   if (state.locks[section.id]) return state.locks[section.id].lines;
   const seed = seedOf(state, section);
-  if (section.npc) return LINES.filter(([id]) => !section.skip?.includes(id)).map(([id, label]) => ({ label, ...writeLine(kit.people, id, seed) }));
+  const person = section.npc ? LINES.filter(([id]) => !section.skip?.includes(id)).map(([id, label]) => ({ label, ...writeLine(kit.people, id, seed) })) : [];
   const seen = new Set();
-  const lines = section.lines.map(([label, text, more], i) => {
+  const lines = (section.lines || []).map(([label, text, more], i) => {
     let got, rows;
     // no two lines should use the same row of a table
     for (let n = 0; n < 30; n++) { got = roll(kit, state, text, mix(seed, `${i} ${n}`), more); rows = got.trail.slice(1).filter(t => t.table.rows.length > 1).map(t => t.row); if (!rows.some(r => seen.has(r))) break; }
@@ -92,7 +92,7 @@ export function linesOf(kit, state, section) {
   });
   // the labels stay in place, and what they say goes from the top of the table down
   const order = section.rising ? [...lines].sort((a, b) => a.at - b.at) : lines;
-  return lines.map(({ label }, i) => ({ label, text: order[i].text, facts: order[i].facts }));
+  return [...person, ...lines.map(({ label }, i) => ({ label, text: order[i].text, facts: order[i].facts }))];
 }
 
 /** Lock a section, holding its words, or let it go. */
@@ -107,7 +107,7 @@ export function lockSection(kit, state, id) {
   return { ...state, locks, seeds: { ...state.seeds, [id]: state.seeds[id] ?? state.seed } };
 }
 
-export const headingOf = (kit, state) => state.facts[kit.heading].replace(/^\p{Ll}/u, c => c.toUpperCase());
+export const headingOf = (kit, state) => kit.heading.replace(/\{=([^{}]+)\}/g, (_, name) => state.facts[name]).replace(/^\p{Ll}/u, c => c.toUpperCase());
 
 /** The whole sheet as Markdown. */
 export const sheetText = (kit, state) => [`# ${headingOf(kit, state)}`, ...kit.sections.map(s => `## ${s.title}\n\n${linesOf(kit, state, s).map(l => `- ${l.label ? `**${l.label}:** ` : ''}${l.text}`).join('\n')}`)].join('\n\n');

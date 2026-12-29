@@ -1,0 +1,28 @@
+{
+  "id": "deepspace",
+  "title": "Deep space horror",
+  "about": "One dead ship: who’s paying you to go aboard, what the crew left, what’s in the hold, and what’s still moving.",
+  "tables": "deepspace",
+  "npcs": "deepspace",
+  "heading": "The {=Ship}",
+  "sections": [
+    { "id": "contract", "title": "The contract", "facts": ["Company"], "lines": [
+      ["From", "{=Company}"], ["The job", "{Contract}"], ["Pay", "{Contract pay}"], ["Small print", "{Small print}"]] },
+    { "id": "ship", "title": "The ship", "facts": ["Ship"], "lines": [
+      ["Name", "The {=Ship}"], ["Class", "{Ship class}"], ["Now", "{Adrift}"], ["What happened", "{What went wrong}"]] },
+    { "id": "call", "title": "The distress call", "lines": [
+      ["It says", "{Distress call}"], ["Sent", "{Call sent}"], ["Behind it", "{Behind the call}"]] },
+    { "id": "aboard", "title": "Aboard", "lines": [
+      ["First", "{Room}"], ["Further in", "{Room}"], ["At the end", "{Room}"]] },
+    { "id": "crew", "title": "What’s left of the crew", "lines": [
+      ["One", "{Crew role}. {Crew fate}"], ["Two", "{Crew role}. {Crew fate}"], ["Three", "{Crew role}. {Crew fate}"]] },
+    { "id": "survivor", "title": "Somebody still alive", "npc": true, "lines": [["In a panic", "{Panic}"]] },
+    { "id": "company", "title": "The company’s person", "note": "On your ship, and not on your side.", "npc": true, "skip": ["role"], "lines": [["In a panic", "{Panic}"]] },
+    { "id": "thing", "title": "What’s in there", "facts": ["Name for it"], "lines": [
+      ["They call it", "{=Name for it}"], ["Body", "{Body}"], ["Lives on", "{Lives on}"], ["Growing", "{How it grows}"], ["It’s near when", "{How you know}"], ["It can’t stand", "{It can’t stand}"]] },
+    { "id": "hold", "title": "The hold", "lines": [
+      ["On the list", "{Manifest}"], ["", "{Manifest}"], ["", "{Manifest}"], ["Not on it", "{Not on the list}"], ["Weight", "{Weight}"]] },
+    { "id": "breaks", "title": "What breaks", "rising": true, "note": "Each is worse than the last. More dread makes for worse trouble.", "lines": [
+      ["First", "{Malfunction}"], ["Next", "{Malfunction}", { "dread": 1 }], ["Last", "{Malfunction}", { "dread": 2 }]] }
+  ]
+}
