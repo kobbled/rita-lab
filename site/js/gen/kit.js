@@ -1,5 +1,5 @@
 // Session sheets (M12.5): one page of prep, made from a kit's dice tables. A kit is generators/ttrpg/kits/<id>.json:
-//   heading: the sheet's title, like "The {=Ship}"     tables: its set of dice tables     npcs: its NPC setting
+//   heading: the sheet's title, like "The {=Ship}"     talk: the title for its rumors and hooks     tables: its set of dice tables     npcs: its NPC setting
 //   sections: [{ id, title, note?, facts?, rising?, lines: [[label, text with { }, { gate: how much higher }?]] }]  or  { id, title, npc: true, skip?: [lines], lines?: more of them }
 // rising: the lines are put in the order of their table, so each is worse than the one before.
 // facts are tables rolled once for the whole sheet, like the company's name: {=Megacorp} anywhere gives the same one. The

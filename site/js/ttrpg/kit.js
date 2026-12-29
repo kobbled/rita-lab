@@ -1,5 +1,6 @@
 // Session sheets (M12.5): a page of prep from a kit's tables. Lock the parts you like, and re-roll the rest.
 //   #/ttrpg/kit/<kit>
+// sheetView() is the sheet itself: hooks.js uses it as well.
 import { h, copyWithToast, download, route, toast } from '../lib/dom.js';
 import { load, save } from '../lib/store.js';
 import { isPinned, nextSeed, seedBar } from '../lib/seed.js';
@@ -7,7 +8,7 @@ import { toMarkdown } from '../lib/markdown.js';
 import { isFavourite, toggleFavourite } from '../lib/favourites.js';
 import { gameIndex } from '../lib/tables.js';
 import { fitState } from '../gen/engine-table.js';
-import { headingOf, linesOf, loadKit, lockSection, mendSheet, newSheet, rerollSection, sheetText } from '../gen/kit.js';
+import { headingOf, heldFacts, linesOf, loadKit, lockSection, mendSheet, newSheet, rerollSection, sheetText } from '../gen/kit.js';
 import { field, options } from '../poems/shared.js';
 import { gateFields, tabs } from './tables.js';
 
@@ -19,15 +20,46 @@ export async function render([wanted] = []) {
   save('ttrpg.kit', id);
   if (!wanted) history.replaceState(null, '', route('ttrpg', 'kit', id));
   const kit = await loadKit(id);
-  const key = `ttrpg.kit.${id}`;
+  const sheet = sheetView(kit, { key: `ttrpg.kit.${id}`, generator: `Session sheet: ${kit.title}`, stem: `${id}-session` });
+  const kitSel = h('select', {}, options(kits.map(k => [k.id, k.title]), id));
+  kitSel.addEventListener('change', () => { location.hash = route('ttrpg', 'kit', kitSel.value); });
+
+  return {
+    title: `${kit.title} · Session sheet`,
+    el: h('div', {},
+      h('h1', {}, 'Session sheet'),
+      h('p', { class: 'lede' }, 'A page of prep for one game. Lock the parts you like, and re-roll the rest round them.'),
+      tabs('kit'),
+      h('section', { class: 'card' },
+        h('div', { class: 'fields' }, kits.length > 1 ? field('Kit', kitSel) : null, sheet.gates),
+        h('p', { class: 'small muted' }, kit.about),
+        h('div', { class: 'row' }, sheet.go, sheet.seeds)),
+      sheet.page,
+      h('p', { class: 'small muted' }, 'Everything here comes from the ', h('a', { href: route('ttrpg', 'tables', kit.tables) }, `${kit.set.title} dice tables`), ' and the ', h('a', { href: route('ttrpg', 'npc', kit.npcs) }, 'NPCs'), '. Look up a company’s name before you publish anything with it in.')),
+  };
+}
+
+/**
+ * A sheet to lock, re-roll and copy: { go, page, seeds, gates, renew }. key: where it's saved. stem: the file's name.
+ * names(seed): the names to use, for a kit whose sections don't roll their own. renew() reads them again.
+ */
+export function sheetView(kit, { key, generator, stem, fresh = 'New sheet', names }) {
   const saved = load(key, null);
   let state = mendSheet(kit, saved);
   let rolls = state && Number.isInteger(saved.rolls) ? saved.rolls : 0; // re-rolls since the sheet was new
   let changed = !!state && !!saved.changed;
-  state ??= newSheet(kit, nextSeed(), { gates: fitState(kit.set) });
+  // names in a locked part stay as they are
+  const named = (s, seed) => {
+    if (!names) return s;
+    const own = names(seed);
+    return { ...s, facts: { ...own, ...Object.fromEntries(heldFacts(s).filter(k => typeof s.facts[k] === 'string').map(k => [k, s.facts[k]])) } };
+  };
+  if (state) state = named({ ...state, facts: names ? { ...saved.facts } : state.facts }, state.seed);
+  else {
+    const seed = nextSeed();
+    state = newSheet(kit, seed, named({ gates: fitState(kit.set), locks: {}, facts: {} }, seed));
+  }
 
-  const kitSel = h('select', {}, options(kits.map(k => [k.id, k.title]), id));
-  kitSel.addEventListener('change', () => { location.hash = route('ttrpg', 'kit', kitSel.value); });
   const gates = gateFields(kit.set, () => state.gates, (k, v) => {
     state = { ...state, gates: { ...state.gates, [k]: v } };
     paint();
@@ -38,7 +70,8 @@ export async function render([wanted] = []) {
   function write() {
     const was = sheetText(kit, state);
     const locked = Object.keys(state.locks).length;
-    state = newSheet(kit, nextSeed(), state);
+    const seed = nextSeed();
+    state = newSheet(kit, seed, named(state, seed));
     rolls = 0;
     changed = locked > 0;
     paint();
@@ -65,11 +98,10 @@ export async function render([wanted] = []) {
     save(key, { ...state, rolls, changed });
     const locked = Object.keys(state.locks).length;
     const full = locked === kit.sections.length;
-    go.textContent = full ? 'All locked' : locked ? 'Re-roll the rest' : 'New sheet';
+    go.textContent = full ? 'All locked' : locked ? 'Re-roll the rest' : fresh;
     go.disabled = full;
     const text = sheetText(kit, state);
-    const generator = `Session sheet: ${kit.title}`;
-    const params = { kit: id, ...state.gates, ...(changed ? { note: 'changed part by part, so the seed alone won’t bring it back' } : {}) };
+    const params = { kit: kit.id, ...(names ? {} : state.gates), ...(changed ? { note: 'changed part by part, so the seed alone won’t bring it back' } : {}) };
     const markdown = () => toMarkdown([{ text }], { generator, seed: state.seed, params });
     const star = h('button', { type: 'button', class: 'icon' });
     const paintStar = () => {
@@ -87,7 +119,7 @@ export async function render([wanted] = []) {
       h('div', { class: 'output-head' },
         h('span', { class: 'meta' }, `Seed ${state.seed}${changed ? ', changed since' : ''}${locked ? ` · ${locked} locked` : ''}`),
         h('button', { type: 'button', class: 'ghost', onclick: () => copyWithToast(markdown(), 'Copied as Markdown') }, 'Copy as Markdown'),
-        h('button', { type: 'button', class: 'linkish', title: 'Download as Markdown', onclick: () => download(`${id}-session-${state.seed}.md`, markdown()) }, '.md'),
+        h('button', { type: 'button', class: 'linkish', title: 'Download as Markdown', onclick: () => download(`${stem}-${state.seed}.md`, markdown()) }, '.md'),
         star),
       h('div', { class: 'storytitle' }, h('h2', {}, headingOf(kit, state))),
       h('div', { class: 'sheet' }, kit.sections.map(s => {
@@ -107,18 +139,5 @@ export async function render([wanted] = []) {
 
   const seeds = seedBar({ onRun: write });
   paint();
-
-  return {
-    title: `${kit.title} · Session sheet`,
-    el: h('div', {},
-      h('h1', {}, 'Session sheet'),
-      h('p', { class: 'lede' }, 'A page of prep for one game. Lock the parts you like, and re-roll the rest round them.'),
-      tabs('kit'),
-      h('section', { class: 'card' },
-        h('div', { class: 'fields' }, kits.length > 1 ? field('Kit', kitSel) : null, gates.els),
-        h('p', { class: 'small muted' }, kit.about),
-        h('div', { class: 'row' }, go, seeds.el)),
-      page,
-      h('p', { class: 'small muted' }, 'Everything here comes from the ', h('a', { href: route('ttrpg', 'tables', kit.tables) }, `${kit.set.title} dice tables`), ' and the ', h('a', { href: route('ttrpg', 'npc', kit.npcs) }, 'NPCs'), '. Look up a company’s name before you publish anything with it in.')),
-  };
+  return { go, page, seeds: seeds.el, gates: gates.els, renew: () => { state = named(state, state.seed); paint(); } };
 }

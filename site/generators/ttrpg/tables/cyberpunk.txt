@@ -530,3 +530,72 @@ gate: Heat 0-5, start 1
 - Goodbye
 - Tuesday
 - Signature
+
+# Rumor (d12)
+> What people are saying. Roll on Rumor truth for what’s behind it.
+1: {=Megacorp} have lost something, and they’re pretending that it’s a stocktake.
+2: {=Gang} have stopped taking money. They only want favours now.
+3: There’s a back room at {=Place name} where the cameras don’t work, and never have.
+4: The new implants listen. You can feel them doing it, just as you’re falling asleep.
+5: Somebody’s been wiping people’s debts, one a night, in alphabetical order. They’ve got as far as M.
+6: {=Megacorp}’s chief executive died {d4+1} years ago, and it was good for the share price, so they didn’t announce it.
+7: Don’t eat at the stall outside {=Place name}. The cook used to be somebody.
+8: The lights on the east side go off for a minute at {d4+1} in the morning. It’s so that something can cross.
+9: There’s a price on whoever did the last job at {=Megacorp}, and it’s gone up twice today.
+10: {=Gang} have got a doctor. A real one, with hands.
+11: You can sell your dreams now. You don’t get them back, and you don’t get different ones.
+12: One of the vending machines is a person.
+
+# Rumor truth (d10)
+> What’s behind a rumor.
+1-2: It’s true.
+3: It’s true, and it’s been priced in.
+4: It was true, {d6+1} weeks ago. Round here that’s history.
+5: It’s true, but it’s about a different company with the same lawyers.
+6: It’s half true. It’s the unlikely half.
+7: It’s an advert. {=Megacorp} are launching something.
+8: It’s false. Your source made it up, and has begun to charge for it.
+9: It’s false, for now. The wrong person’s heard it, and had an idea.
+10: It’s bait. Whoever asks about it goes on a list, and you’ve just asked.
+
+# Hook (d12)
+> A way in, for one of the crew or for all of them.
+1: One of you gets a payment, every month, from {=Megacorp}. It’s always been a mistake. Today it’s stopped, and they want it back.
+2: You’ve woken up with an invoice for a job that none of you remember doing. It’s been marked “excellent work”.
+3: Somebody’s wearing the face that one of you sold.
+4: {=Gang} think that you’re dead. They’ve paid for the flowers, and they’re not happy.
+5: An old friend’s left you a locker key, and {d6+3} messages, each one calmer than the last.
+6: One of your implants has started a countdown. It’s at {d6+1} days.
+7: A child has hired you. The deposit’s cleared, and it’s a very large deposit.
+8: Your landlord’s been bought by {=Megacorp}. They’d like to talk about your lease, and your spleen.
+9: The person in the next flat has been you for {d4+1} months. Same name, same jobs, better furniture.
+10: There’s a mural of the crew outside {=Place name}. It’s got the date of your deaths, in tasteful lettering.
+11: A guard program that you killed last year would like to buy you a drink.
+12: You’ve won a prize. You didn’t enter. It’s a tour of {=Megacorp}, and attendance is compulsory.
+
+# If it’s slow (d6)
+> Something that comes through the door.
+1: Every screen in the street says the same thing. It’s your address.
+2: {=Gang}, {d6+2} of them, looking for somebody who’s just run in here and gone under your table.
+3: The power goes. In the quiet, one thing’s still humming, and it’s in your bag.
+4: A courier, with a parcel, already open, and a face like somebody who’s looked.
+5: A drone taps on the window. It’s holding a white flag.
+6: The person you’re talking to stops, listens to something, and says “I’m so sorry about this.”
+
+# If they’re winning (d6)
+> What it costs.
+1: You’ve taken the wrong copy. This one’s awake.
+2: {=Megacorp} offer you all jobs. It’s good money. One of you’s been asked separately.
+3: Somebody filmed it. {d6*10} thousand people have watched, and they think you’re wonderful.
+4: The way out’s still there. It’s now a gift shop.
+5: {=Gang} have been helping you, all night, very quietly. They’ve kept the receipts.
+6: The alarm didn’t go off, because it’s your client who’s watching it.
+
+# If they’re stuck (d6)
+> A way forward, with a price on it.
+1: The cleaner’s got a pass for every door. The cleaner’s got a daughter who needs a passport.
+2: There’s a program that knows. It’s lonely, and it’d like to come with you.
+3: {=Gang} have done this job before. They’ll sell you the plan. It’s the one that didn’t work.
+4: Somebody inside {=Megacorp} props the door open, every night, to smoke. Tonight they want to talk.
+5: It’s in the small print. One of you has to read all of it, and it reads back.
+6: Your worst enemy’s stuck as well, on the other side of the same wall.

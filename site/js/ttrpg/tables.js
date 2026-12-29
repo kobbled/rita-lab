@@ -15,7 +15,7 @@ const percent = p => (p === 0 ? '–' : p < 0.01 ? '<1%' : `${Math.round(p * 100
 const slug = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'table';
 
 export const tabs = at => h('div', { class: 'row', role: 'group', style: 'margin-bottom:12px', 'aria-label': 'Game table' },
-  [['tables', 'Dice tables'], ['npc', 'NPCs'], ['kit', 'Session sheet'], ['edit', 'Write your own']].map(([id, label]) => h('a', { class: `pill${id === at ? ' on' : ''}`, 'aria-current': id === at ? 'page' : null, href: route('ttrpg', id) }, label)));
+  [['tables', 'Dice tables'], ['npc', 'NPCs'], ['kit', 'Session sheet'], ['hooks', 'Rumors & hooks'], ['clues', 'Three clues'], ['edit', 'Write your own']].map(([id, label]) => h('a', { class: `pill${id === at ? ' on' : ''}`, 'aria-current': id === at ? 'page' : null, href: route('ttrpg', id) }, label)));
 
 /** A counter for each gate. state(): the gates now. onchange(gate, value). paint() shows the state again. */
 export function gateFields(set, state, onchange) {

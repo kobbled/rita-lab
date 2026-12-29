@@ -31,6 +31,8 @@ const SECTIONS = [
   { href: '#/ttrpg/tables', title: 'Dice tables', ms: 'M12', done: true, text: 'Random tables for the game table, that lead to each other and change with the party’s level, the threat or their sanity. Write your own, and copy any of them as Markdown.' },
   { href: '#/ttrpg/npc', title: 'NPCs', ms: 'M12', done: true, text: 'Somebody to meet: a name, a look, a voice, what they want, what they’re hiding, and what they think of the party. Lock a line and re-roll the rest.' },
   { href: '#/ttrpg/kit', title: 'Session sheet', ms: 'M12', done: true, text: 'A page of prep in one click: a fantasy adventure, a cyberpunk job, a dead ship in deep space or a case of cosmic horror, with its people, its places and what goes wrong. Lock the parts you like and re-roll the rest.' },
+  { href: '#/ttrpg/hooks', title: 'Rumors & hooks', ms: 'M12', done: true, text: 'What people are saying and what’s behind it, ways into the story, and something for when it’s slow, too easy or stuck. With the names from your session sheet.' },
+  { href: '#/ttrpg/clues', title: 'Three clues', ms: 'M12', done: true, text: 'A mystery with three clues of different kinds for every answer, and two people who only look guilty. Write over any of it, or start with a mystery of your own.' },
 ];
 
 export function render() {

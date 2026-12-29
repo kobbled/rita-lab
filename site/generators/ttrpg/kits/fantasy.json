@@ -5,6 +5,7 @@
   "tables": "fantasy",
   "npcs": "fantasy",
   "heading": "The {=Dungeon}",
+  "talk": "What they’re saying in {=Town}",
   "sections": [
     { "id": "town", "title": "The town", "facts": ["Town"], "lines": [
       ["Name", "{=Town}"], ["Known for", "{Town feature}"], ["Custom", "{Town custom}"], ["Trouble", "{Town trouble}"]] },

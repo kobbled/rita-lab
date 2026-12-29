@@ -5,6 +5,7 @@
   "tables": "deepspace",
   "npcs": "deepspace",
   "heading": "The {=Ship}",
+  "talk": "What they’re saying about the {=Ship}",
   "sections": [
     { "id": "contract", "title": "The contract", "facts": ["Company"], "lines": [
       ["From", "{=Company}"], ["The job", "{Contract}"], ["Pay", "{Contract pay}"], ["Small print", "{Small print}"]] },

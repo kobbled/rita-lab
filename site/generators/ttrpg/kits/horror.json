@@ -5,6 +5,7 @@
   "tables": "horror",
   "npcs": "horror",
   "heading": "The {=Place} {=Affair}",
+  "talk": "What they’re saying in {=Place}",
   "sections": [
     { "id": "case", "title": "The case", "facts": ["Affair"], "lines": [
       ["It starts with", "{Brought by}"], ["The matter", "{Matter}"], ["Officially", "{Officially}"], ["But", "{But}"]] },

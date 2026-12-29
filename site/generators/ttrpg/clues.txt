@@ -1,0 +1,282 @@
+// Mysteries and their clues (M12.3). Every answer has four clues that point at it, one of each kind: the page uses three.
+// thing: to find.  word: somebody says it.  trace: to notice.  paper: to read.
+// {it} is what's missing: each crime says what that is.
+
+# crime: title | it | what happened | victim, if somebody was hurt or taken
+The Dinner for Nine | the bottle | Somebody was poisoned at a dinner for nine. Everybody ate the same thing. | victim
+The Empty Box | the stone | A sealed box was opened in front of witnesses. The stone that it was made for wasn’t in it.
+The Locked Room | the key | Somebody’s been found dead in a locked room. The key isn’t in there with them. | victim
+The Missing Page | the page | One page has been cut out of a book that nobody’s supposed to have read.
+The Late Ring | the ring | The ring went missing an hour before the wedding, and somebody’s very relieved.
+The Second Will | the will | The owner of the house is dead, and the will’s gone. Everybody says that they were in it.
+The Honest Thieves | the ledger | Somebody broke in, left all of the money, and took a ledger.
+The Long Fall | the letter | Somebody fell from a high window, holding a letter. By the time that help came, there wasn’t a letter. | victim
+The Wrong Grave | the locket | A grave was opened in the night, and closed again, very respectfully. All that’s missing is a locket.
+The Understudy | the real knife | The knife in the play is meant to be blunt. For one night somebody changed it, and afterwards they changed it back. | victim
+The Burned Room | the map | One room burned, in the middle of a building that didn’t. The map that was kept there wasn’t in the ashes.
+The Sleeping Guards | the seal | All of the guards fell asleep at once. When they woke up, the great seal had gone, and nothing else had.
+The Paid Ransom | the necklace | Somebody was taken, a necklace was paid, and they’ve been sent home. The kidnappers say that they never got it. | victim
+The Fourteenth Guest | the invitation | Thirteen people were invited. Fourteen came, and one of them’s dead, and nobody can find the extra invitation. | victim
+
+# who
+Left-handed
+thing: A knot, tied the wrong way round. It’s a good knot, and it was tied with the left hand.
+word: “We shook hands. It was awkward. We both had to start again.”
+trace: There’s a smear across the wet ink, where the side of a hand has followed the pen. Only a left hand follows the pen.
+paper: A school report, kept for some reason: “Will not use the proper hand.”
+
+Has a limp, and hides it
+thing: The heel of a shoe, out by the back way. It’s worn right down on one side.
+word: “I heard somebody on the stairs. One step, and then a sort of half.”
+trace: There are marks in the dust: one foot printed, and one foot dragged.
+paper: A bill for a walking stick, paid, and a note on it: “Not to be sent to the house.”
+
+Can’t read, and hasn’t told anybody
+thing: Two boxes, both clearly labelled. The wrong one’s been forced, and the right one hasn’t been touched.
+word: “I handed over the note, and it got a good long look, and a ‘Quite right.’ It was my shopping.”
+trace: They came in through a door that says “Do not open: wall behind”. They must have been very surprised.
+paper: A receipt, with a very careful drawing of a signature on it. It’s upside down.
+
+Can’t tell red from green
+thing: A pair of gloves, dropped on the way out. One’s red and one’s green.
+word: “I said, ‘It’s in the green one.’ And off to the red one, as sure as anything.”
+trace: The floor’s been washed with great care. It’s a green floor, and all of the red’s still there.
+paper: A list in two colours. Somebody’s written in the margin: “Which are which?”
+
+Trained as a doctor, once, and never mentions it
+thing: A bandage, on somebody who was hurt that night. It’s perfect, and nobody will admit to tying it.
+word: “One look at my wrist, and I was told to rest it for nine days. It was nine days.”
+trace: Somebody was given something to make them sleep. The dose had been worked out to the drop.
+paper: A list of doctors who’ve been struck off. One of the names is nearly a name that you know.
+
+Always chewing aniseed
+thing: A twist of paper, with a few seeds in it. They’re aniseed.
+word: “I didn’t see a face. It was a person who smelled of sweets.”
+trace: The room’s been aired for two days, and the curtains still smell of aniseed.
+paper: A shop’s list of regular orders: one bag of aniseed, every week, and no name, only “the usual”.
+
+Much taller than most people
+thing: A hair, caught in the lamp. It’s higher up than anyone would think of cleaning.
+word: “I couldn’t tell you about the face. The top of the window was in the way.”
+trace: Everything on the top shelf’s been gone through. The steps are still folded up, with dust on them.
+paper: A tailor’s note: “Let down again. There is no more to let down.”
+
+Living under somebody else’s name
+thing: A good travelling case, with somebody’s initials on it, and a newer set put on top.
+word: “I called out, the way you do. Twice. Then came the turning round, as if it had just been remembered.”
+trace: Somebody’s been practising a signature, down the back of a door. The first ten are bad.
+paper: A letter of sympathy, two years old. It’s for the death of somebody who was here on the night.
+
+Can’t bear to be in the dark
+thing: A small lamp, the sort you’d give to a child, dropped on the stairs.
+word: “They asked for the room over the street. It’s noisy, but it’s never dark.”
+trace: Whoever did it put on every light in the place first, and left them on. A thief wouldn’t.
+paper: A bill for lighting. One room uses four times as much as any of the others.
+
+Deaf in one ear
+thing: A drinking glass, for listening at the wall. The mark on it is a right ear, every time.
+word: “I said it twice, and I got a smile. I went round to the other side, and I got an answer.”
+trace: One chair’s been moved, so that everybody else would be on its right.
+paper: Notes of what was said that night, by somebody who nearly heard it: “the well” for “the will”.
+
+Has a burned hand
+thing: One glove. Two of the fingers have been padded, to look full.
+word: “The money was dropped, and picked up with the wrong hand, and I was told that it was the cold.”
+trace: There’s a handprint on the glass, and it hasn’t any lines in it. It’s quite smooth.
+paper: A receipt for ointment, the kind for burns. It’s the same order every month, for years.
+
+Can’t leave anything crooked
+thing: Two drawers. One’s been searched, and it’s much neater than the other one.
+word: “In the middle of all that shouting, somebody straightened my picture.”
+trace: The place was turned upside down, and then everything was put back, square to the edge of the table.
+paper: A threat, in beautiful straight lines. They were ruled first, and then rubbed out.
+
+Lived here once, and says that they’ve never been before
+thing: An old key, left in the door. It’s for a lock that was changed years ago. Somebody tried it first.
+word: “I was asked what we’d done with the old stairs. They’ve been gone for twenty years.”
+trace: The fourth step screams when you tread on it. Nobody heard it that night. Somebody knew to miss it.
+paper: Marks on a door frame, where children were measured. One of the names has been scratched out, lately.
+
+Is very ill, and hasn’t told anybody
+thing: A handkerchief, pushed down behind a seat, with blood on it. Nobody’s been cut.
+word: “They wanted the cheap lining in the coat. ‘It only has to last the winter,’ they said.”
+trace: Somebody stopped to rest, three times, between the door and the top of the stairs. There are marks where they leaned.
+paper: A diary, with nothing in it after next month, and a list of things to give away.
+
+# why
+They were being blackmailed, and the price had gone up
+thing: An envelope of money, counted out to the last coin, and marked with next month’s date.
+word: “Sold a good watch for half what it was worth. In a hurry. That’s the third thing since spring.”
+trace: Something’s been burned in a dish, one page at a time, to be sure of every page.
+paper: Half of a note: “It isn’t the same again. It’s double. Or I tell them.”
+
+They owed money to people who don’t write letters
+thing: A pawn ticket, for something that everybody thinks is still in the house.
+word: “Two people came to the door. Very polite. They admired the children.”
+trace: There are pale squares on the wall, where pictures used to be.
+paper: A page of sums, done over and over. The answer never gets any better.
+
+There was about to be a new will
+thing: A good pen, set out ready, with two chairs for witnesses, and nothing there to sign.
+word: “I was told to come back on the Friday, to be a witness. They wouldn’t say what to.”
+trace: The dust’s been wiped off the drawer where the family papers are kept, and off nothing else.
+paper: A lawyer’s bill: “For drawing up new papers. Not collected.”
+
+They’re in love, and somebody was in the way
+thing: Two tickets, one way, for the day after.
+word: “Always the same table, always the two of them, and always out by different doors.”
+trace: The hinges on the side door have been oiled. Nobody in the house remembers doing it.
+paper: A letter with no name on it: “Soon it will only be us. I’ve seen to it.”
+
+It’s revenge, for something that was done to their family
+thing: An old toy, left at the scene, where it was sure to be found.
+word: “There was a case, years ago. It finished that family. They had a little one. I’ve often wondered.”
+trace: There are fresh flowers on a grave that nobody visits. They were put there the morning after.
+paper: A page of old news, carried about for so long that it’s come apart at the folds.
+
+They were protecting somebody, who doesn’t know about it
+thing: A bag, packed for somebody else, with money in it and no explanation.
+word: “I was asked to keep an eye on the girl, if anything should happen. And then it happened.”
+trace: Somebody’s gone round afterwards, clearing up evidence. It wasn’t their own.
+paper: A confession, signed, with all of the details wrong.
+
+They’d done something worse, and it was about to come out
+thing: A tin box, dug up lately, and empty. The hole was there long before the crime.
+word: “All that old business was going to be looked into, on the Monday. Nobody’s got the time now.”
+trace: The records for one year have gone. It isn’t this year.
+paper: A note that wasn’t sent: “If they open that up, they’ll find both.”
+
+It was meant for somebody else | victim
+thing: Two coats, nearly the same. They’d been put on each other’s hooks that evening.
+word: “I always sit there. But there was a draught, so we changed.”
+trace: Somebody had tried it already, two nights before, on the room next door.
+paper: A description that was written down for somebody. It fits the wrong person better.
+
+They were made to do it. Somebody they love is being held
+thing: An envelope with a lock of hair in it, and nothing written on it.
+word: “Whoever it was, they were crying. I’d thought that I dreamed that part.”
+trace: Somebody’s been laying a table for two, every night, and washing up one plate.
+paper: Instructions, in capitals, with times. The last line’s been torn off, all but “THEN YOU CAN HAVE”.
+
+They believe that it had to be done
+thing: A mark in chalk, underneath the rug. It was drawn slowly, with a ruler.
+word: “I said, ‘What a terrible thing.’ And I got, ‘Yes. But it’s done now,’ as if it was the washing.”
+trace: There was an easier time to do it, and a safer one. Whoever it was waited until midnight exactly.
+paper: Something like a prayer, copied out by hand. One of the lines has been ticked.
+
+Somebody else had taken the credit for their work
+thing: A medal, with the name on it scratched right out.
+word: “At the speeches, somebody laughed. It was just the once, and it was in the wrong place.”
+trace: Nothing valuable’s been touched, but a portrait’s been cut, straight across the brass plate.
+paper: A first draft. It’s older than the famous one, it’s better, and it’s in different handwriting.
+
+They’d been recognised
+thing: A picture of a group of people. One of the faces has been cut out, very neatly.
+word: “I only said, ‘Don’t I know you?’ I was being friendly. You should have seen the look.”
+trace: Somebody changed seats three times that evening, to keep behind the same person.
+paper: An old notice, with a reward on it. Somebody’s tried to scrape the drawing off.
+
+# where
+In the kitchen, baked into a pie
+thing: A bowl, washed and put away wet, on a day when nobody baked.
+word: “Somebody’s been using my oven. I never leave it that clean.”
+trace: There’s flour on the stairs, and it’s going up.
+paper: The kitchen’s own list, and there’s one more pie on it than anybody ordered.
+
+In a coffin, keeping somebody company
+thing: A coffin screw, on the floor, nowhere near a coffin.
+word: “We carried it, the six of us, and it rattled. You don’t like to mention it.”
+trace: The flowers on the new grave have been put back the other way round.
+paper: The visitors’ book from the funeral. Somebody signed in an hour after it finished.
+
+Behind a wall, under new plaster
+thing: A trowel, washed, in with the good spoons.
+word: “There’s such a smell of damp, and that’s the driest room we’ve got.”
+trace: One wall’s a hand’s breadth nearer than it was. The rug doesn’t fit any more.
+paper: A bill for one small bag of plaster. Nobody will say that they ordered it.
+
+At the bottom of the water supply
+thing: A length of cord, tied off at one end, and wet at the other.
+word: “It’s tasted of pennies since that night. We’ve all been drinking beer.”
+trace: The cover’s been moved. There’s a clean ring where it used to sit.
+paper: A notice, very neat, and not official: “Do not drain.”
+
+With a child, who’s been told that it’s a game
+thing: A badge for a secret club. A grown-up’s cut it out.
+word: “I’m not allowed to say,” says a child. “I’m winning.”
+trace: Somebody with small knees has been in and out from under the stairs, a lot, since that day.
+paper: A treasure map, in crayon. The house is all wrong, and the distances are exact.
+
+For sale, in a shop, where anybody can see it
+thing: A price ticket, with no shop’s name on it, dropped on the way out.
+word: “Nobody’s ever asked about that one. It’s funny. It’s priced so that nobody would.”
+trace: Everything in the shop window’s dusty but one thing, right at the back.
+paper: The shop’s list of stock. There’s a line squeezed in, between two others, in newer ink.
+
+In the lost property, with a label on it
+thing: Half of a numbered ticket.
+word: “Somebody handed it in. So honest, and they wouldn’t leave a name.”
+trace: One person was seen with a parcel at the start of the evening, and without it at the end.
+paper: The book where found things are written down: “One item, wrapped. Owner will call.”
+
+It never left the room
+thing: A chair, out of its place, with a footprint on the seat.
+word: “Everyone was searched on the way out. Everyone. I did it myself.”
+trace: There’s dust all along the top of the cupboard, but for one patch, about the right size.
+paper: A list of everything in the room, made last year. Count it again. There’s one thing more.
+
+Up in the ceiling
+thing: Crumbs of plaster, on a floor that was swept that morning.
+word: “I thought that it was rats. It was one big one, and very careful.”
+trace: There are fingermarks round the hatch, and somebody’s borrowed the ladder.
+paper: A plan of the building, left folded open at the part between the floors.
+
+In a parcel, on its way to an address that doesn’t exist
+thing: The end of a ball of string, and what’s left of the paper after something was cut out to size.
+word: “I was asked what happens to parcels that nobody claims. ‘They come back,’ I said. That went down very well.”
+trace: There’s glue on the good table, and nobody’s written a letter for weeks.
+paper: A receipt for a parcel. You’ve been down that street. It stops before that number.
+
+With the one who asked for your help. They’ve had it all along
+thing: The wrapping from it, in a basket, under your host’s own desk.
+word: “I never told anybody that it was {it}. I only said that something was gone.”
+trace: Your host never once looks at the cupboard by the door. Everybody else does. It rattles.
+paper: The letter that asked for your help. It’s dated the day before.
+
+Buried, and something’s been planted on top
+thing: A spade, very clean, on the wrong hook.
+word: “It’s the wrong time of year to plant those. I did say.”
+trace: All of the soil’s dry, but for one patch.
+paper: A packet of seeds, with a date on it. They should have come up by now.
+
+# looks guilty | but
+Was seen running away | Was late for something, and it’s too embarrassing to say what
+Has scratches, and won’t say how | It was a cat. It’s somebody else’s cat
+Has lied about that evening | Was with somebody who’s married
+Had every reason to do it | Had forgiven it already, and hadn’t told anybody
+Has come into money | Won it, and has been told to keep quiet by the people who lost it
+Washed a coat that same night | Had been sick on it
+Won’t look at you | Did something else, much smaller, and thinks that’s why you’re here
+Made a threat, the day before, in front of everyone | Says it about everybody, and hasn’t yet
+Has packed a bag | Packs it once a month, and has never got past the gate
+Left something at the scene | Got there first, found it like that, and ran
+Has confessed | Is protecting somebody who didn’t do it either
+Knew about it before anyone had said | Reads other people’s letters
+
+# ask
+thing: What would have been dropped, broken or left behind?
+thing: What’s missing from where it ought to be?
+thing: What have they got that they shouldn’t have?
+thing: What did they need to do it, and where did they get it?
+word: Who saw something, and took it for something else?
+word: Who’s been told to keep quiet, and isn’t very good at it?
+word: Who sold them something, or let them in?
+word: What does a child say about it?
+trace: What’s too clean, or too tidy?
+trace: What’s different from the day before?
+trace: Who’s changed what they do, since it happened?
+trace: What would you hear, or smell, if you stood in the right place?
+paper: What’s been written down, by somebody who didn’t know that it mattered?
+paper: What was paid for, and when?
+paper: What was burned, and what’s left of it?
+paper: What does somebody say in a letter to somebody else?

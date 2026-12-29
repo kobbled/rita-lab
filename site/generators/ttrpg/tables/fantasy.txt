@@ -660,3 +660,72 @@ gate: Danger 0-5, start 1
 11: The dead of {=Town} get up, tidy their graves, and start walking to the {=Dungeon}. {danger +1}
 12: It’s dark at noon, and it’s dark the next day as well. {danger +1}
 13: {=Town} isn’t on the map any more. People who came from there can’t think of the name.
+
+# Rumor (d12)
+> What people are saying. Roll on Rumor truth for what’s behind it.
+1: The {=Dungeon} has a new owner, and there’s been a delivery of beds.
+2: {=Faction} pay double for anything found in the {=Dungeon}, so long as you don’t say what it was.
+3: {=Beast} only takes people who owe money.
+4: There’s a second key to the {=Dungeon}, and it’s behind the bar of the {=Inn}.
+5: The last lord of {=Town} isn’t dead. He’s in the choir.
+6: {=Item} has turned up in a pawnshop, and it’s been sold {d4+1} times since Monday.
+7: If you leave {=Beast} a pair of shoes, it lets you alone for a year.
+8: The priest’s been hearing confessions from somebody who isn’t there.
+9: They’re going to flood the valley. {=Town} and all.
+10: One of {=Faction} wants to get out, and will say anything to anyone with a horse.
+11: The miller’s flour is so white because of what’s in it.
+12: Somebody in {=Town} has been the same age for {d6*10} years.
+
+# Rumor truth (d10)
+> What’s behind a rumor.
+1-2: It’s true.
+3: It’s true, and it’s worse than they’re saying.
+4: It was true, {d6+2} years ago. Nobody’s checked since.
+5: It’s true, but it happened in the next town.
+6: It’s half true. It’s the unlikely half.
+7: It’s false. {=Faction} are paying for the drinks of anybody who repeats it.
+8: It’s false. The person who told you made it up, and has begun to believe it.
+9: It’s false, for now. The wrong person’s heard it, and had an idea.
+10: It’s a signal. The words don’t matter. Somebody at the next table has just stood up.
+
+# Hook (d12)
+> A way in, for one of the party or for all of them.
+1: One of you has inherited a cottage in {=Town}. There’s somebody living in it, and they’ve been expecting you.
+2: A child in {=Town} knows one of you by a name that you’ve never told anyone.
+3: You wake up at the {=Inn} with a bill for {d4+2} days, and new boots.
+4: One of you owes {=Faction} a favour. They’d like it by Thursday.
+5: There’s a drawing of one of you on the wall of the {=Dungeon}. It’s very old, and it’s a good likeness.
+6: Your horse won’t go past {=Town}. It sits down.
+7: You find a body on the road, dressed as one of you, down to the scar.
+8: An old teacher has written to one of you. The letter’s a list of mistakes, and the last one hasn’t happened yet.
+9: You’re arrested, with great relief, by a guard who’s been looking for anybody at all.
+10: {=Item} is in one of your packs. It wasn’t there last night.
+11: Somebody’s been going from town to town, using your names, and being much better at it than you.
+12: A dying stranger gives you a ring, and says “Not {=Faction}”, and then, “Or was it only {=Faction}?”
+
+# If it’s slow (d6)
+> Something that comes through the door.
+1: Somebody runs in, bars the door, and asks which of you is in charge.
+2: {=Beast}, outside, scratching a word on the wall. It’s nearly spelled right.
+3: The bells ring for a fire. It’s where you left your horses.
+4: One of {=Faction} sits down at your table, puts a bag of gold on it, and starts to cry.
+5: A messenger, with a parcel for whichever of you is going to die first. There’s a space for a signature.
+6: The floor gives way. It isn’t far. It’s somebody’s secret room, and they’re in it.
+
+# If they’re winning (d6)
+> What it costs.
+1: The one you’ve beaten was the only one who knew how to stop it.
+2: A crowd wants to thank you. They’re blocking the only way out, and they’ve brought the children.
+3: {=Faction} say well done, and tell everyone that you work for them.
+4: It’s easy. It’s much too easy. You can hear something being locked.
+5: They surrender, all {d6+4} of them. Now you’ve got to feed them.
+6: You’ve got it, and it’s heavier than it was, and it’s asking for you by name.
+
+# If they’re stuck (d6)
+> A way forward, with a price on it.
+1: Somebody who hates you has the answer. They’ll tell you, for an apology, in front of people.
+2: {=Beast} knows the way. It’d like to be asked nicely.
+3: A thief’s been following you all day, and has already got a copy of the key.
+4: It’s in the song. You’ve been hearing it since {=Town}. Somebody finally sings the second verse.
+5: {=Faction} make a mistake, and send you the letter that was meant for each other.
+6: The dead know. There’s one {d6*10} yards off, and there’s a priest in {=Town} who’s cheap.

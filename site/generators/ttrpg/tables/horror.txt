@@ -513,3 +513,72 @@ gate: Doom 0-5, start 1
 - “This part’s true. I’ve been.”
 - “{=Place}. Ask for the key at the butcher’s.”
 - “If you’re reading this, it’s your turn.”
+
+# Rumor (d12)
+> What people are saying. Roll on Rumor truth for what’s behind it.
+1: Nobody’s been born in {=Place} on a Thursday since the old church came down.
+2: {=Cult} have paid for the new school. All they asked for was a list of the names.
+3: You don’t dig in {=Place}. If you have to dig, you don’t dig straight.
+4: Old Mrs Pell’s been dead for {d6+1} weeks, and she’s still paying her milk bill.
+5: There’s a copy of “{=Tome}” in the public library. It’s in the children’s room, and it’s always out.
+6: The fishermen throw the first catch back, and they say a name when they do it. It’s {=Name}.
+7: The lighthouse isn’t for ships.
+8: If you hear somebody call you from the marsh, it’s only the birds. Don’t tell it that you know that.
+9: The doctor went to {=Place} to cure them, and now he’s got it as well, and he’s never looked better.
+10: They count the graves in {=Place}, every spring, and they don’t like what they get.
+11: The stationmaster won’t sell you a return.
+12: There was a painting of the bay in the hotel. They took it down when the tide went out in it.
+
+# Rumor truth (d10)
+> What’s behind a rumor.
+1-2: It’s true.
+3: It’s true, and whoever told you has left out how they know.
+4: It was true, {d6*10} years ago. It’s about to be true again.
+5: It’s true, but it’s about this town, not that one.
+6: It’s half true. It’s the unlikely half.
+7: It’s false. {=Cult} tell it, so that nobody asks about the other thing.
+8: It’s false. The person who told you made it up, and dreamed about it the same night.
+9: It’s false, for now. Things listen.
+10: Nobody told you that. Think back. There was nobody in the seat.
+
+# Hook (d12)
+> A way in, for one of the party or for all of them.
+1: One of you has been sleepwalking. It’s been {d6+3} nights, and always towards {=Place}.
+2: Your name’s in “{=Tome}”. It’s in the list at the back. There’s a tick by it.
+3: You’re the executor of a will. You’ve never heard of the man, and he’s described you to the life.
+4: One of you had a twin. Your mother’s only just mentioned it. She’s had a card from {=Place}.
+5: {=Cult} have elected you, unanimously. There’s a dinner.
+6: A photograph’s come back from the printer’s with all of you in it, in {=Place}, laughing. You’ve never been.
+7: One of you was found on the beach at {=Place}, as a baby. They’d like to know how you’ve been getting on.
+8: Your old professor’s sent you his notes, his keys and his dog. The dog won’t cross the doorstep.
+9: You’ve all had the same tune in your heads since Sunday. There’s a man on the platform, whistling it.
+10: You lost a week, last autumn. A bill’s come for it, from the hotel at {=Place}.
+11: A blind woman stops one of you in the street and says that you’ve grown.
+12: You’ve been asked to sit with a body overnight. It’s good money. There’s only one rule, and they’ll tell you in the morning.
+
+# If it’s slow (d6)
+> Something that comes through the door.
+1: Somebody knocks, {d4+2} times, on the inside of the wardrobe.
+2: A telegram: DO NOT LET US IN STOP. It’s signed with your names.
+3: The witness is outside, in the rain, in nightclothes, and says that it’s much nicer out here.
+4: The clock strikes, and everybody but you stops talking, and stands up.
+5: {=Cult} have sent flowers. There’s a card with today’s date, and a dash.
+6: The dog comes in, lies down, and says something. It’s only the once, and it’s quite quiet.
+
+# If they’re winning (d6)
+> What it costs.
+1: You’ve burned the book, and it was load-bearing.
+2: The leader of {=Cult} thanks you. There are tears of joy. It’s what they’d never dared to do themselves.
+3: Everybody you saved has started to hum.
+4: It’s over, and the birds are singing, and it’s the same {d4+2} notes.
+5: You did stop it. You’ve got a very clear memory of stopping it. It’s the only clear memory you’ve got.
+6: {=Name} has noticed you. It’s only as you’d notice a crumb.
+
+# If they’re stuck (d6)
+> A way forward, with a price on it.
+1: Somebody in the asylum has it all written down. They’ll swap it for a window that doesn’t face the sea.
+2: It’s in “{=Tome}”, on the next page. One of you would have to turn it.
+3: One of you dreams the answer. Lose {d3} sanity, and you’ll never be sure that it was a dream.
+4: {=Cult} will tell you anything you like. They’re proud of it. You’ll have to stay to supper.
+5: Go back to the first place, and look at it from lying down.
+6: The dead man could tell you, and he’d like to. It’s only the once, and it’s your voice that he’ll use.

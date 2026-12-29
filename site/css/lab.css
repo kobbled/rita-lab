@@ -343,6 +343,15 @@ textarea.paste.tall { min-height: 340px; font: 14px/1.55 ui-monospace, "SF Mono"
 .tryrow { border-top: 1px solid var(--line); padding: 8px 0; align-items: baseline; }
 .tryrow:first-child { border-top: 0; }
 .tryrow > span { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+.cardhead > .small { padding: 7px 6px 0; }
+.cardhead input.ask { flex: 1 1 140px; min-width: 0; font-weight: 600; }
+input.ask.big { width: 100%; font: 600 20px/1.3 Georgia, "Iowan Old Style", serif; margin-bottom: 6px; }
+textarea.fit { min-height: 0; field-sizing: content; resize: none; overflow: hidden; font: 16px/1.45 Georgia, "Iowan Old Style", serif; }
+textarea.fit.answer { margin-bottom: 8px; }
+.clue { display: grid; grid-template-columns: 132px minmax(0, 1fr) 34px; gap: 6px 8px; align-items: start; margin-bottom: 6px; }
+.clue .check { padding-top: 8px; color: var(--muted); }
+.clue.found textarea { opacity: .55; text-decoration: line-through; }
+dl.kv.suspects dt { color: inherit; }
 dl.howto { margin: 8px 0 0; }
 dl.howto dt { margin-top: 10px; overflow-wrap: anywhere; }
 dl.howto dd { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
@@ -363,4 +372,6 @@ dl.howto dd { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
   .npcline .what { grid-column: 1; grid-row: 1; font-size: 12px; padding-top: 4px; }
   .npcline .said { grid-column: 1; grid-row: 2; padding-bottom: 6px; }
   .npcline .acts { grid-column: 2; grid-row: 1 / span 2; }
+  .clue { grid-template-columns: minmax(0, 1fr) 44px; }
+  .clue .check { grid-column: 1 / -1; padding-top: 4px; min-height: 44px; }
 }

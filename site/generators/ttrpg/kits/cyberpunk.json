@@ -5,6 +5,7 @@
   "tables": "cyberpunk",
   "npcs": "cyberpunk",
   "heading": "{=Job name}",
+  "talk": "What they’re saying around {=Place name}",
   "sections": [
     { "id": "job", "title": "The job", "facts": ["Job name"], "lines": [
       ["Client", "{Client}"], ["Target", "{Target}"], ["Where", "{=Place name}"], ["Twist", "{Job twist}"], ["Pay", "{Pay}"]] },
