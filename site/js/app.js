@@ -22,12 +22,14 @@
 //   #/ttrpg/prompts/<kit>          lines to say at the table
 //   #/ttrpg/recap                  last session, from your notes
 //   #/tests                golden tests: does every generator still write what it did? (M13.5)
+//   #/help/<tool>          what a tool does, with an example (M13.6). Every page has a Help button too
 //   #/library              everything you've saved, to search and tag
 import { h } from './lib/dom.js';
 import { checkWordtools } from './lib/api.js';
 import { releaseSeedBars } from './lib/seed.js';
 import { registerTransforms } from './lib/transforms.js';
 import * as home from './views/home.js';
+import * as help from './views/help.js';
 import * as tests from './views/tests.js';
 import * as word from './views/word.js';
 import * as rhymes from './tools/rhymes.js';
@@ -73,6 +75,7 @@ const CORPORA = { texts, generate, next, concordance, names };
 // Sidebar. `todo` entries are shown greyed out as a roadmap.
 const NAV = [
   { id: '', label: 'Home' },
+  { id: 'help', label: 'Help' },
   { head: 'Tools' },
   { id: 'tools/word', label: 'Word', sub: true },
   { id: 'tools/rhymes', label: 'Rhymes', sub: true },
@@ -132,6 +135,7 @@ const ROUTES = {
   },
   ttrpg: ([page = 'tables', ...rest]) => (Object.hasOwn(TTRPG, page) ? TTRPG[page].render(rest) : h('p', {}, 'No such page. ', h('a', { href: '#/ttrpg/tables' }, 'Dice tables'))),
   tests: () => tests.render(),
+  help: args => help.render(args),
   library: args => library.render(args),
 };
 
@@ -155,11 +159,22 @@ function renderNav(active) {
   if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
 }
 
+/** The sidebar entry a page belongs to. */
+function navId(section, args) {
+  if (section === 'tools') return `tools/${args[0] || 'word'}`;
+  if (section === 'corpora') return `corpora/${args[0] || 'texts'}`;
+  if (section === 'pools' && ['build', 'edit'].includes(args[0])) return 'pools/build';
+  if (section === 'poems' && ['lyric', 'visual', 'erasure', 'ekphrastic'].includes(args[0])) return `poems/${args[0]}`;
+  if (section === 'ttrpg') return `ttrpg/${['npc', 'kit', 'hooks', 'clues', 'prompts', 'recap'].includes(args[0]) ? args[0] : 'tables'}`;
+  if (section === 'stories' && args[0] === 'voice') return 'stories/voice';
+  return section;
+}
+
 let cleanup = null;
 async function navigate() {
   const { section, args } = parse();
   const view = ROUTES[section] || (() => h('p', {}, 'Not found. ', h('a', { href: '#/' }, 'Home')));
-  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section === 'corpora' ? `corpora/${args[0] || 'texts'}` : section === 'pools' && ['build', 'edit'].includes(args[0]) ? 'pools/build' : section === 'poems' && ['lyric', 'visual', 'erasure', 'ekphrastic'].includes(args[0]) ? `poems/${args[0]}` : section === 'ttrpg' ? `ttrpg/${['npc', 'kit', 'hooks', 'clues', 'prompts', 'recap'].includes(args[0]) ? args[0] : 'tables'}` : section === 'stories' && args[0] === 'voice' ? 'stories/voice' : section);
+  renderNav(navId(section, args));
 
   if (typeof cleanup === 'function') cleanup();
   releaseSeedBars();
@@ -174,6 +189,7 @@ async function navigate() {
   const node = out?.el ?? out;
   cleanup = out?.cleanup ?? null;
   main.replaceChildren(node);
+  help.addButton(node, section === 'ttrpg' && args[0] === 'edit' ? 'ttrpg/edit' : navId(section, args));
   if (out?.title) document.title = `${out.title} · RiTa Lab`;
   else document.title = 'RiTa Lab';
   out?.mounted?.();

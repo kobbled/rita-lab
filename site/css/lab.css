@@ -421,3 +421,11 @@ progress { width: 100%; accent-color: var(--accent); }
 .diff .in { color: var(--ok); }
 .diff .gap { color: var(--muted); }
 details.card > .result { margin-top: 8px; }
+
+/* ---- help ---- */
+.helpbutton { float: right; margin: 0 0 6px 12px; }
+.helpbox { max-width: 46em; }
+.helpbox p { margin: 8px 0; }
+.helpbox pre { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.example { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; margin: 10px 0; }
+.example .ask { font-family: var(--mono); font-size: 13px; }

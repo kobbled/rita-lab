@@ -404,7 +404,8 @@ export function rollTable(set, table, { seed, state, words = new Map(), given = 
       let got = resolve(m[1], depth, /^[\s.]*$/.test(rest));
       const starts = /(?:^|[.!?]\s+|[.!?][”’]\s+)[“‘(*]*$/.test(out);
       // a title keeps its capital inside quotes: “The Salt Psalter”
-      if (!starts && !out.endsWith('“') && /^(?:An?|The|Some|One|Two|Three|Nothing|Nobody|Someone|Somebody)\b/.test(got)) got = got[0].toLowerCase() + got.slice(1);
+      // “three wolves”, but the town of Three Wells
+      if (!starts && !out.endsWith('“') && /^(?:An?|The|Some|One|Two|Three|Nothing|Nobody|Someone|Somebody)\b/.test(got) && !/^(?:One|Two|Three|Some|Nothing)\s+\p{Lu}/u.test(got)) got = got[0].toLowerCase() + got.slice(1);
       if (starts) got = upper(got);
       // a sentence set inside another loses its full stop
       if (/[^.]\.$/.test(got) && /^\s*[,;:.!?)]|^\s+\p{Ll}/u.test(s.slice(from))) got = got.slice(0, -1);

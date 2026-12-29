@@ -43,7 +43,7 @@ export function render() {
     title: 'Home',
     el: h('div', {},
       h('h1', {}, 'RiTa Lab'),
-      h('p', { class: 'lede' }, 'Offline tools for poetry, song lyrics and fiction. Everything runs in this browser with RiTa; word data comes from wikipi.'),
+      h('p', { class: 'lede' }, 'Offline tools for poetry, song lyrics and fiction. Everything runs in this browser with RiTa; word data comes from wikipi. Every page has a Help button, and ', h('a', { href: '#/help' }, 'Help'), ' has them all.'),
       h('div', { class: 'grid' }, SECTIONS.map(s => h('a', { class: 'card', href: s.href },
         h('div', { class: 'row', style: 'justify-content:space-between' },
           h('strong', {}, s.title),
