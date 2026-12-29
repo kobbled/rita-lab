@@ -30,6 +30,7 @@ site/
   js/lib/mosaic.js      two-word rhyme search
   js/lib/phrases.js     alliteration/assonance phrases from a tag pattern
   js/lib/render.js      visual poems: staircase, scatter and covered pages, SVG and PNG
+  js/lib/shapes.js      visual poems: silhouettes filled with words, spirals, rings, waves and rain
   js/lib/scan.js        scansion: syllable stress, feet, meter of a line and of a verse
   js/lib/fit.js         lyric fitter: targets, measuring a line, swap suggestions
   js/lib/pronounceable.js  how easy an invented word is to say (0-100)
@@ -178,11 +179,14 @@ A mode's `kinds` says what its pools hold, so your words know where to go: `noun
 - **Moods:** heartbreak, love, road, city, home. Each has its own words and its own rules, named `verse1_road` and so on. `verse1` is one line and `verse2` two that belong together; the same goes for `chorus`, `pre` and `bridge`.
 - **Rhyme words** come in three pools: `end` (after "the"), `cend` (after "a", "my", "one more") and `mend` (no article: rain, gold, tears).
 
-**Visual poems (M10.8a).** `#/poems/visual/stairs` and `/scatter` set a poem out as a picture: one written in any mode and form, or your own text (up to 300 words). The page is `js/poems/visual.js`; the layouts and drawing are in `js/lib/render.js`.
+**Visual poems (M10.8a, b).** `#/poems/visual/stairs`, `/scatter`, `/fill` and `/line` set a poem out as a picture: one written in any mode and form, or your own text (up to 300 words). The page is `js/poems/visual.js`; staircase, scatter and the drawing are in `js/lib/render.js`, shapes in `js/lib/shapes.js`.
 
 - **Pieces:** words, phrases or whole lines move together. Phrases never end on a word like "the" or "of".
 - **Staircase:** going down, climbing, or there and back. A line of the poem is one flight.
 - **Scatter:** drifting keeps the reading order, blown apart doesn't. Pieces never overlap, even tilted. "Scatter again" goes to the next arrangement; the same seed and arrangement always give the same picture.
+- **Filled shape:** tree, pine, moon, heart, leaf, raindrop, fish, boat, cat or bottle. `shapeUp()` tries a range of type sizes and shares the words out among the rows so each is as nearly full as it can be; words may be squeezed to 90% or stretched to 118%. To add a silhouette, put a closed outline 480 wide in `OUTLINES` (M, L, C and Z only) and its name in `SHAPES`.
+- **Along a line:** a spiral read from the outside in, rings, waves (a line of the poem each) or rain (each line falls down the page).
+- **Repeating:** a poem of under about 65 words is repeated in full, fainter, until a silhouette, spiral or ring is full (about 100 words). It can be turned off.
 - **Saving:** PNG or SVG, dark on light paper. Copying gives plain text spaced out to match, in a code block for Markdown so Obsidian keeps the gaps.
 - Letter widths are estimated and each piece is fitted to its estimate, so every device shows the same layout.
 
@@ -255,7 +259,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov) and M9 (word pools) are done. M10 (poem generators) has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts, erasure, and ekphrastic poems from a description or a Wikipedia article; shape poems are next.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article.
 
 ## Licences
 

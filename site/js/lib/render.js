@@ -2,8 +2,8 @@
 // Layouts have their own random numbers, so the same text, options and seed always give the same picture.
 // Letter widths are estimated, not measured, and each word is fitted to its estimate: no device moves things around.
 
-const WIDTH = 480; // drawing units, inside the margin
-const MARGIN = 26;
+export const WIDTH = 480; // drawing units, inside the margin
+export const MARGIN = 26;
 const SIZE = 22; // type size; smaller when a line is too long
 const LEAST = 13;
 const ROW = 1.5; // staircase row, in ems
@@ -36,7 +36,7 @@ const LEANS = new Set("a an the my your his her its our their this that these th
 const plain = w => w.toLowerCase().replace(/’/g, "'").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
 
 /** A line's words. A dash on its own stays with the word before it. */
-function tokens(line) {
+export function tokens(line) {
   const out = [];
   for (const w of line.split(/\s+/).filter(Boolean)) {
     if (out.length && !/[\p{L}\p{N}\p{Extended_Pictographic}]/u.test(w)) out[out.length - 1] += ` ${w}`;
@@ -59,14 +59,14 @@ export function phrasesOf(line) {
 }
 
 export const countWords = text => text.split(/\s+/).filter(Boolean).length;
-const stanzasIn = text => text.replace(/\r/g, '').trim().split(/\n\s*\n/).map(s => s.split('\n').map(l => l.trim()).filter(Boolean)).filter(s => s.length);
+export const stanzasIn = text => text.replace(/\r/g, '').trim().split(/\n\s*\n/).map(s => s.split('\n').map(l => l.trim()).filter(Boolean)).filter(s => s.length);
 
 function piecesOf(line, piece) {
   return piece === 'line' ? [line.replace(/\s+/g, ' ')] : piece === 'phrase' ? phrasesOf(line) : tokens(line);
 }
 
 /** Break a piece in two at the space nearest its middle, until every part is at most `most` ems wide. */
-function shorten(piece, most) {
+export function shorten(piece, most) {
   if (emsOf(piece) <= most || !piece.includes(' ')) return [piece];
   const spaces = [...piece.matchAll(/ /g)].map(m => m.index);
   const at = spaces.reduce((best, i) => (Math.abs(i - piece.length / 2) < Math.abs(best - piece.length / 2) ? i : best));
@@ -315,10 +315,11 @@ export function toSvg(pic, { ink = 'currentColor', paper = '', label = '' } = {}
   const words = pic.items.map(it => {
     const y = r1(it.y + it.size * 0.32);
     const turn = it.turn ? ` transform="rotate(${it.turn} ${r1(it.x)} ${r1(it.y)})"` : '';
-    return `<text x="${r1(it.x)}" y="${y}" font-size="${r1(it.size)}" textLength="${r1(it.w)}" lengthAdjust="spacingAndGlyphs"${turn}>${esc(it.text)}</text>`;
+    const fit = it.loose ? '' : ` textLength="${r1(it.w)}" lengthAdjust="spacingAndGlyphs"`; // single letters keep their own shape
+    return `<text x="${r1(it.x)}" y="${y}" font-size="${r1(it.size)}"${fit}${it.faint ? ' fill-opacity="0.5"' : ''}${turn}>${esc(it.text)}</text>`;
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pic.width} ${pic.height}" width="${pic.width}" height="${pic.height}" role="img" aria-label="${esc(label || pic.text.replace(/\s+/g, ' ')).replace(/\n/g, '&#10;')}" font-family="${esc(FONT)}" text-anchor="middle" fill="${ink}">`
-    + `${paper ? `<rect width="100%" height="100%" fill="${paper}"/>` : ''}${words.join('')}</svg>`;
+    + `${paper ? `<rect width="100%" height="100%" fill="${paper}"/>` : ''}${pic.back ? `<path transform="translate(${r1(pic.back.x)} ${r1(pic.back.y)})" d="${pic.back.d}" fill-opacity="0.09"/>` : ''}${words.join('')}</svg>`;
 }
 
 /** The SVG as an element to put on the page. */
