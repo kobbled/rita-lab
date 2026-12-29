@@ -2,9 +2,9 @@
 import { h } from '../lib/dom.js';
 import { GROUPS, currentId, listCorpora } from '../lib/corpora.js';
 
-/** Fill a <select> with every text, grouped. none adds an empty first choice with that label. Returns the entries. */
-export async function fillPicker(select, wanted, { none = '' } = {}) {
-  const all = await listCorpora();
+/** Fill a <select> with every text, grouped. none adds an empty first choice with that label; authors lists whole authors too. Returns the entries. */
+export async function fillPicker(select, wanted, { none = '', authors = false } = {}) {
+  const all = await listCorpora({ authors });
   select.replaceChildren(...[none ? h('option', { value: '' }, none) : null,
     ...Object.entries(GROUPS).map(([g, label]) => {
       const mine = all.filter(c => c.group === g);

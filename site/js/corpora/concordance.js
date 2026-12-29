@@ -11,10 +11,10 @@ const NEAR = 4; // words each side that count as company
 const PAGE = 60;
 const ORDERS = [['place', 'In order'], ['right', 'By the word after'], ['left', 'By the word before']];
 
-/** "rain" or "rain*" -> test for a lower-case word. */
+/** "rain" or "rain*" -> test for a lower-case word. "tis" finds 'tis too. */
 function matcher(q) {
   const w = q.toLowerCase().replace(/’/g, "'").trim();
-  if (!w.includes('*')) return t => t === w;
+  if (!w.includes('*')) return t => t === w || t.replace(/^'|'$/g, '') === w;
   const re = new RegExp(`^${w.split('*').map(p => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*')}$`, 'u');
   return t => re.test(t);
 }
@@ -113,7 +113,7 @@ export function render([arg, query = ''] = []) {
     } catch (e) { out.replaceChildren(h('p', { class: 'err' }, e.message)); }
   }
   source.addEventListener('change', () => open(query));
-  fillPicker(source, wantedId(arg)).then(show).catch(e => out.replaceChildren(h('p', { class: 'err' }, e.message)));
+  fillPicker(source, wantedId(arg), { authors: true }).then(show).catch(e => out.replaceChildren(h('p', { class: 'err' }, e.message)));
 
   return {
     title: query ? `Concordance: ${query}` : 'Concordance',

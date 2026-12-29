@@ -2,7 +2,7 @@
 import { h, route } from '../lib/dom.js';
 import { nextSeed } from '../lib/seed.js';
 import { openCorpus, setCurrent } from '../lib/corpora.js';
-import { generate, isWord, join, suggest, tokenize } from '../lib/markov.js';
+import { capital, generate, isWord, join, suggest, tokenize } from '../lib/markov.js';
 import { verseBox } from '../lib/verse.js';
 import { fillPicker, wantedId } from './shared.js';
 
@@ -80,7 +80,7 @@ export function render([arg] = []) {
   function finish() {
     if (!corpus) return;
     const { typed, half } = context();
-    const spelled = [...typed, ...(half ? [half] : [])].map(t => [t, t.toLowerCase(), t[0].toUpperCase() + t.slice(1)].find(x => corpus.model.has(x)) || t);
+    const spelled = [...typed, ...(half ? [half] : [])].map(t => [t, t.toLowerCase(), capital(t)].find(x => corpus.model.has(x)) || t);
     nextSeed();
     const have = spelled.filter(isWord).length;
     const g = generate([{ model: corpus.model, weight: 1 }], { n: 3, min: Math.max(4, have + 1), max: Math.max(12, have + 8), prompt: spelled, copyLimit: Math.max(6, spelled.length + 1) });
@@ -101,7 +101,7 @@ export function render([arg] = []) {
     } catch (e) { panel.replaceChildren(); why.textContent = e.message; }
   }
   source.addEventListener('change', pick);
-  fillPicker(source, wantedId(arg)).then(pick).catch(e => { why.textContent = e.message; });
+  fillPicker(source, wantedId(arg), { authors: true }).then(pick).catch(e => { why.textContent = e.message; });
 
   return {
     title: 'Next word',

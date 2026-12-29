@@ -4,7 +4,7 @@ import { load, save } from '../lib/store.js';
 import { nextSeed, seedBar } from '../lib/seed.js';
 import { outputPanel } from '../lib/output.js';
 import { openCorpus, setCurrent } from '../lib/corpora.js';
-import { generate, isWord, join, tokenize } from '../lib/markov.js';
+import { capital, generate, isWord, join, tokenize } from '../lib/markov.js';
 import { distance, score, soundOf } from '../lib/sound.js';
 import { lastWord, select, textInput } from '../lib/toolkit.js';
 import { field, fillPicker, numberField, wantedId } from './shared.js';
@@ -104,7 +104,7 @@ export function render([arg] = []) {
       const made = new Set(), ends = new Set(); // with an ending asked for, use each end word once before repeating
       const endOf = tokens => tokens.filter(isWord).pop()?.toLowerCase();
       // "the sea" may only be in the text as "The sea"
-      const prompt = tokenize(o.start).map(t => (sources.some(s => s.model.has(t)) ? t : [t.toLowerCase(), t[0].toUpperCase() + t.slice(1)].find(x => sources.some(s => s.model.has(x))) || t));
+      const prompt = tokenize(o.start).map(t => (sources.some(s => s.model.has(t)) ? t : [t.toLowerCase(), capital(t)].find(x => sources.some(s => s.model.has(x))) || t));
       const settings = {
         n: o.n, temp: o.temp, copyLimit: o.copy || Infinity, min: Math.min(o.min, o.max), max: o.max, prompt, until,
         accept: tokens => { const p = plain(tokens); return !known.has(p) && !made.has(p) && !(until && ends.has(endOf(tokens))); },
@@ -147,8 +147,8 @@ export function render([arg] = []) {
   }
 
   (async () => {
-    const all = await fillPicker(source, wantedId(arg));
-    await fillPicker(blend, o.blend, { none: 'Nothing' });
+    const all = await fillPicker(source, wantedId(arg), { authors: true });
+    await fillPicker(blend, o.blend, { none: 'Nothing', authors: true });
     if (source.value) setCurrent(source.value);
     paintMix();
     if (all.length) run();

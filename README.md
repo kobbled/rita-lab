@@ -67,9 +67,11 @@ site/
   pools/                127 themed word lists + index.json
   corpora/              public-domain texts + index.json; names/ has the name forge's lists
   corpora/poets/        poems by others saved in the vault, one text per writer. Git-ignored
+  corpora/authors/      models of whole authors, made by authors.mjs. Git-ignored: 56 MB
   corpora/own/          your own writing, made by own-corpora.py. Git-ignored: this repo is public
   vendor/rita-4.1.0/    rita.min.js (+ .map) and RiTa's GPL-3.0 LICENSE
 deploy/Caddyfile.snippet   how Caddy serves it
+authors.mjs             ready-made models of whole authors into corpora/authors/ (--push)
 own-corpora.py          turn vault writing into corpora/own/ and poets/ (--list, --push)
 deploy.sh               make wikipi pull the pushed commit (see below)
 ```
@@ -123,6 +125,8 @@ Added texts and built models live in IndexedDB, per browser and per address. Mod
 **Your own writing.** `./own-corpora.py --list` shows what would go in; `./own-corpora.py` writes `site/corpora/own/`; `--push` also copies it to the Pi, where anyone on the home network can read it. It skips `Covers/` folders, songs whose `author:` isn't in `RITA_ME`, and notes with `corpus: false`, and won't write unless git ignores the folder.
 
 **Other poets.** Save poems as notes in the vault's `Topics/Poetry` with an `author:`, and the same script makes one text per poet in `site/corpora/poets/`. They're usually under copyright, so they're git-ignored too. `--push` copies them to the Pi along with your own writing, but not the `books/` folder. Poems or lyrics you have as plain text can be added as `site/corpora/poets/books/<Name>.txt`; the script joins them with that writer's notes. Only public-domain texts belong in `site/corpora/` itself.
+
+**Whole authors (M14.4).** `node authors.mjs` fetches the book collections from the Pi (wordtools' `python -m app.corpus` makes them) and builds one model for each author or group: 17 of them, from 0.2 to 8.4 MB. `--push` copies them to the Pi. The list is `MODELS` at the top of the script. They're under "Whole authors" on the Texts, Generate, Next word and Concordance pages. The browser only downloads the model and never has to build it. Run the script again after changing the collections, or after raising `VERSION` in `js/lib/markov.js`; the lab refuses models from another version. The poem and story pages don't list them yet (M14.5).
 
 **A new name list** is a text file in `site/corpora/names/` with one name per line, plus a line in its `index.json`. Around 60 names or more work well.
 
@@ -364,7 +368,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has the Draft doctor, the Library browser, the golden tests, the help and the phone layout so far. M14 has Gutenberg search on the Texts page so far.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has the Draft doctor, the Library browser, the golden tests, the help and the phone layout so far. M14 has Gutenberg search on the Texts page and models of whole authors so far.
 
 ## Licences
 

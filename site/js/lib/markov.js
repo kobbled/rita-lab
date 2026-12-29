@@ -5,7 +5,7 @@
 //  - prompts must be the start of a sentence in the source;
 //  - it can't mix two texts.
 const START = '<s>', END = '</s>';
-export const VERSION = 2; // bump when tokenizing or the stored shape changes, so cached models are rebuilt
+export const VERSION = 3; // bump when tokenizing or the stored shape changes, so cached models are rebuilt
 
 /** 53-bit string hash, for cache keys (crypto.subtle needs HTTPS). */
 export function hash(text) {
@@ -39,8 +39,29 @@ export function pieces(text, unit) {
   return t.split(/\n+/).filter(p => p.trim()).flatMap(p => RiTa.sentences(p.trim())).filter(Boolean);
 }
 
+// An apostrophe that belongs to its word: 'tis, th', goin', '77, the sisters' house. Any other ' at the edge of a word is a quote mark.
+const ELIDED = /^(?:t|tis|tisn|twas|twasn|twere|twill|twould|twixt|tween|gainst|scape|mid|mong|mongst|neath|em|im|er|pon|bout|cause|gan|un|s|d|ll|re|ve|m|\d\ds?)$/i;
+const DROPPED = /^(?:o|an|ha|wi|th|t|i|a|d|tho|thro|fro|ol|po|kep|giv|tak|awa|stan|natur|mos|las|jes|\p{L}{2,}in)$/iu;
+const unquote = s => s
+  .replace(/(?<![\p{L}\p{N}])'+(?=([\p{L}\p{N}]*))/gu, (q, word) => (ELIDED.test(word) ? "'" : ' '))
+  .replace(/(?<=([\p{L}\p{N}]+))'+(?![\p{L}\p{N}])/gu, (q, word, at, all) => (DROPPED.test(word) || (/s$/i.test(word) && /^ \p{L}/u.test(all.slice(at + q.length))) ? "'" : ' '));
+
+/** RiTa makes "'tis" two tokens, and then writes "say' tis". Put the apostrophe back on its word. */
+function rejoin(tokens) {
+  const out = [];
+  for (let i = 0; i < tokens.length; i++) {
+    if (tokens[i] !== "'") out.push(tokens[i]);
+    else if (tokens[i + 1] && ELIDED.test(tokens[i + 1])) out.push(`'${tokens[++i]}`);
+    else if (out.length && /\p{L}$/u.test(out[out.length - 1])) out[out.length - 1] += "'";
+  }
+  return out;
+}
+
 // quotes and brackets are left out: a generated line would open them and never close them
-const words = piece => RiTa.tokenize(piece.replace(/["()[\]{}<>*_#|]/g, ' ').replace(/(^|\s)'+(?=\s|$)/g, ' ').replace(/([.,;:!?])'+(?=\s|-|—|$)/g, '$1').replace(/(^|\s)-{1,3}(?=\s|$)/g, ' —').replace(/--+/g, ' — ').trim()).filter(t => t && t.trim());
+const words = piece => rejoin(RiTa.tokenize(unquote(piece.replace(/["()[\]{}<>*_#|]/g, ' '))
+  .replace(/\.(?: \.)+/g, '...').replace(/(^|\s)[-–]{1,3}(?=\s|$)/g, ' —').replace(/(?<![\p{L}\p{N}])–|–(?![\p{L}\p{N}])/gu, '—').replace(/--+/g, ' — ').replace(/—(?:\s*(?:[—–]|-(?=\s|$)))+/g, '—').replace(/ {2,}/g, ' ').replace(/ (?=[,.;:!?])/g, '').trim()).filter(t => t && t.trim()));
+/** "the" -> "The", "'tis" -> "'Tis" */
+export const capital = t => t.replace(/\p{L}/u, c => c.toUpperCase());
 const letters = name => [...name.trim().toLowerCase()];
 
 /** Counts of what follows a run of tokens, kept for a while: generation asks the same questions often. */
@@ -83,14 +104,36 @@ export class Model {
     return new Model(x, { chars });
   }
 
+  /** One file for a ready-made model (authors.mjs): 6 bytes a word. Its length and a JSON head, then the index, then the words. */
+  toBytes() {
+    const { input, data, decoder } = this.index;
+    const wide = decoder.length > 65535;
+    let head = JSON.stringify({ version: VERSION, chars: this.chars, size: input.length, wide, decoder });
+    head = new TextEncoder().encode(head);
+    const at = 4 + Math.ceil(head.length / 4) * 4; // the numbers after it have to start at a multiple of 4
+    const out = new Uint8Array(at + input.length * (wide ? 8 : 6)).fill(32, 0, at);
+    new Uint32Array(out.buffer, 0, 1)[0] = at - 4;
+    out.set(head, 4);
+    new Uint32Array(out.buffer, at, input.length).set(data);
+    new (wide ? Uint32Array : Uint16Array)(out.buffer, at + input.length * 4, input.length).set(input);
+    return out;
+  }
+
+  static fromBytes(buffer) {
+    const at = 4 + new Uint32Array(buffer, 0, 1)[0];
+    const { version, chars, size, wide, decoder } = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, at - 4)));
+    if (version !== VERSION) throw new Error('This model was made for another version of the lab. Run authors.mjs again.');
+    return Model.unpack({ chars, decoder, data: new Uint32Array(buffer, at, size), input: new (wide ? Uint32Array : Uint16Array)(buffer, at + size * 4, size) });
+  }
+
   has(token) { return Object.hasOwn(this.index.encoder, token); }
   get size() { return this.index.length; }
 
-  /** The words in order, one array per line or sentence. */
-  units() {
+  /** The words in order, one array per line or sentence; only the first `most` if you say so. */
+  units(most = Infinity) {
     const out = [];
     for (const id of this.index.input) {
-      if (id === this.start) out.push([]);
+      if (id === this.start) { if (out.length >= most) break; out.push([]); }
       else if (id !== this.end) out[out.length - 1].push(this.index.decoder[id]);
     }
     return out;
@@ -221,7 +264,7 @@ function spellings(model, tokens, most = 12) {
   let runs = [[]];
   for (const t of tokens) {
     const low = t.toLowerCase();
-    const forms = [...new Set([t, low, low[0]?.toUpperCase() + low.slice(1)])].filter(x => model.has(x));
+    const forms = [...new Set([t, low, capital(low)])].filter(x => model.has(x));
     if (!forms.length) return [];
     runs = runs.flatMap(r => forms.map(f => [...r, f])).slice(0, most);
   }

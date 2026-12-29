@@ -4,7 +4,7 @@ import { load, save } from './store.js';
 import { VERSION, Model, clean, guessUnit, hash, pieces } from './markov.js';
 
 export const MAX_CHARS = 4_000_000; // about 700,000 words; more would stall a phone
-const GROUPS = { own: 'Your writing', poets: 'Writers you’ve collected', mine: 'Added in this browser', ready: 'Ready-made' };
+const GROUPS = { own: 'Your writing', poets: 'Writers you’ve collected', mine: 'Added in this browser', ready: 'Ready-made', authors: 'Whole authors' };
 export { GROUPS };
 
 const listing = new Map();
@@ -17,14 +17,15 @@ function folder(dir) {
   return listing.get(dir);
 }
 
-/** Every text: [{ id, name, group, unit, note }]. */
-export async function listCorpora() {
-  const [own, poets, ready, mine] = await Promise.all([folder('corpora/own'), folder('corpora/poets'), folder('corpora'), db.all('corpora').catch(() => [])]);
+/** Every text: [{ id, name, group, unit, note }]. Whole authors (authors.mjs) have only a model, so ask for them if that’s enough. */
+export async function listCorpora({ authors = false } = {}) {
+  const [own, poets, ready, whole, mine] = await Promise.all([folder('corpora/own'), folder('corpora/poets'), folder('corpora'), authors ? folder('corpora/authors') : [], db.all('corpora').catch(() => [])]);
   return [
     ...own.map(c => ({ ...c, id: `own-${c.id}`, path: `corpora/own/${c.file}`, group: 'own' })),
     ...poets.map(c => ({ ...c, id: `poet-${c.id}`, path: `corpora/poets/${c.file}`, group: 'poets' })),
     ...mine.sort((a, b) => a.name.localeCompare(b.name)).map(({ text, ...c }) => ({ ...c, group: 'mine' })),
     ...ready.map(c => ({ ...c, path: `corpora/${c.file}`, group: 'ready' })),
+    ...whole.map(c => ({ ...c, id: `author-${c.id}`, path: `corpora/authors/${c.file}`, group: 'authors' })),
   ];
 }
 
@@ -76,6 +77,10 @@ export async function modelOf(units, { chars = false } = {}) {
     model = Model.build(units, { chars });
     if (model.size > 3000) store({ id, ...model.pack(), used: Date.now() });
   } else store({ ...saved, used: Date.now() });
+  return remember(id, model);
+}
+
+function remember(id, model) {
   ready.set(id, model);
   if (ready.size > 4) ready.delete(ready.keys().next().value);
   return model;
@@ -99,8 +104,20 @@ export async function readCorpus(id) {
   return { ...c, lines };
 }
 
-/** The same with its model: { ...entry, lines, model }. */
+async function authorModel(c) {
+  if (ready.has(c.path)) return ready.get(c.path);
+  const r = await fetch(c.path).catch(() => { throw new Error(`Couldn’t load ${c.name}: wikipi didn’t answer. Check you’re on the home network, then try again.`); });
+  if (!r.ok) throw new Error(`Couldn’t load ${c.name} (HTTP ${r.status}).`);
+  return remember(c.path, Model.fromBytes(await r.arrayBuffer()));
+}
+
+/** The same with its model: { ...entry, lines, model }. A whole author has no lines, but { stats } of them. */
 export async function openCorpus(id) {
+  if (String(id).startsWith('author-')) {
+    const c = (await listCorpora({ authors: true })).find(x => x.id === id);
+    if (!c) throw new Error('That author isn’t here any more.');
+    return { ...c, model: await authorModel(c) };
+  }
   const c = await readCorpus(id);
   return { ...c, model: await modelOf(c.lines) };
 }

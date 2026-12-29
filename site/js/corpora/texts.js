@@ -4,7 +4,7 @@ import { api } from '../lib/api.js';
 import { db } from '../lib/db.js';
 import { load, save } from '../lib/store.js';
 import { GROUPS, addCorpus, deleteCorpus, listCorpora, openCorpus, setCurrent, updateCorpus } from '../lib/corpora.js';
-import { stats } from '../lib/markov.js';
+import { join, stats } from '../lib/markov.js';
 import { plural, select, textInput } from '../lib/toolkit.js';
 import { busy, count, wantedId } from './shared.js';
 
@@ -78,7 +78,7 @@ export function render([arg] = []) {
   let gone = false;
 
   async function refresh(id) {
-    const all = await listCorpora();
+    const all = await listCorpora({ authors: true });
     if (gone) return;
     current = all.find(c => c.id === id) || all[0];
     if (current) setCurrent(current.id);
@@ -98,7 +98,8 @@ export function render([arg] = []) {
     let c;
     try { c = await openCorpus(mine.id); } catch (e) { detail.replaceChildren(h('h2', {}, mine.name), h('p', { class: 'err' }, e.message)); return; }
     if (gone || mine !== current) return;
-    const s = stats(c.model.units());
+    const s = c.stats || stats(c.model.units());
+    const top = c.lines ? c.lines.slice(0, 80) : c.model.units(80).map(join);
     const unit = c.unit === 'lines' ? 'line' : 'sentence';
     const rows = [
       ['words', count(s.words)],
@@ -122,7 +123,7 @@ export function render([arg] = []) {
           toast('Deleted');
           refresh();
         } }, 'Delete') : null),
-      h('details', {}, h('summary', {}, 'Look inside'), h('pre', { class: 'peek' }, c.lines.slice(0, 80).join('\n') + (c.lines.length > 80 ? `\n… ${count(c.lines.length - 80)} more` : ''))),
+      h('details', {}, h('summary', {}, 'Look inside'), h('pre', { class: 'peek' }, top.join('\n') + (s.units > top.length ? `\n… ${count(s.units - top.length)} more` : ''))),
       c.note ? h('p', { class: 'small muted' }, c.note) : null,
     ].filter(Boolean));
   }
