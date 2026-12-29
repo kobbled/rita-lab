@@ -30,7 +30,7 @@ const SECTIONS = [
   { href: '#/stories', title: 'Stories', ms: 'M11', done: true, text: 'A premise, its people and its beats as linked cards. Lock the ones you like and re-roll the rest. Everyday, literary, historical or science fiction, in three acts, as a mystery and more.' },
   { href: '#/ttrpg/tables', title: 'Dice tables', ms: 'M12', done: true, text: 'Random tables for the game table, that lead to each other and change with the party’s level, the threat or their sanity. Write your own, and copy any of them as Markdown.' },
   { href: '#/ttrpg/npc', title: 'NPCs', ms: 'M12', done: true, text: 'Somebody to meet: a name, a look, a voice, what they want, what they’re hiding, and what they think of the party. Lock a line and re-roll the rest.' },
-  { href: '#/ttrpg/kit', title: 'Session sheet', ms: 'M12', done: true, text: 'A page of prep in one click: a fantasy adventure, a cyberpunk job, or a dead ship in deep space, with its people, its places and what goes wrong. Lock the parts you like and re-roll the rest.' },
+  { href: '#/ttrpg/kit', title: 'Session sheet', ms: 'M12', done: true, text: 'A page of prep in one click: a fantasy adventure, a cyberpunk job, a dead ship in deep space or a case of cosmic horror, with its people, its places and what goes wrong. Lock the parts you like and re-roll the rest.' },
 ];
 
 export function render() {

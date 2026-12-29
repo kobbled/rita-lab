@@ -254,7 +254,7 @@ A genre is one file in `generators/story/`, listed in `index.json` and laid over
 
 ## Game table (M12)
 
-**Dice tables.** `#/ttrpg/tables` rolls on random tables that lead to other tables, and shows every die. Six sets for play are ready-made (a fantasy road, a fantasy adventure, slow horror, cyberpunk, deep space horror, any game), and a seventh holds the lines of the NPC cards. *Write your own* starts a new set or copies a ready-made one, and checks it as you type. The engine is `js/gen/engine-table.js`, and a set is a text file in `site/generators/ttrpg/tables/`, listed in `index.json`:
+**Dice tables.** `#/ttrpg/tables` rolls on random tables that lead to other tables, and shows every die. Seven sets for play are ready-made (a fantasy road, a fantasy adventure, slow horror, cosmic horror, cyberpunk, deep space horror, any game), and an eighth holds the lines of the NPC cards. *Write your own* starts a new set or copies a ready-made one, and checks it as you type. The engine is `js/gen/engine-table.js`, and a set is a text file in `site/generators/ttrpg/tables/`, listed in `index.json`:
 
 ```
 gate: Threat 0-6, start 0
@@ -284,6 +284,8 @@ Your own sets are saved like grammars, in this browser and on wikipi. That needs
 `#/ttrpg/kit/deepspace` does the same for one dead ship: the contract, the ship, its distress call, three rooms, what's left of the crew, a survivor, the company's person, what's in there, the hold, and what breaks. Dread makes the ship and the people worse. Each kit keeps its own sheet when you switch.
 
 `#/ttrpg/kit/fantasy` is an evening's adventure: a town and its trouble, the job and its catch, the inn and who's in it tonight, two people, a dungeon in five rooms (a guard, a test, a trick, the worst of it, the prize), a monster, something magic, the other side, and what happens if nobody helps. The monster is a re-skin: whose numbers to use, and what to change. Danger makes it worse for the town.
+
+`#/ttrpg/kit/horror` is a case to look into: how it starts and what doesn't fit, a newspaper and a letter, three places to look, a witness, somebody who'd rather you stopped, the book and what it costs to read, a cult, what's underneath, wrong details for a quiet moment, and three moments that cost sanity. Doom makes them cost more. The books, authors and names are all invented.
 
 **Adding a kit.** Write its tables as `tables/<id>.txt`, then `kits/<id>.json`, and list both in `index.json`. The kit names its dice tables, an NPC setting, a heading (`"The {=Ship}"`), and its sections:
 
@@ -333,7 +335,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, and the fantasy, cyberpunk and deep space horror kits.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, and the fantasy, cyberpunk, deep space horror and cosmic horror kits.
 
 ## Licences
 

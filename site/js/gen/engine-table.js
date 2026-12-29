@@ -403,7 +403,8 @@ export function rollTable(set, table, { seed, state, words = new Map(), given = 
       const rest = s.slice(from).replace(REF, (all, x) => (readRef(x, set).kind === 'change' ? '' : all));
       let got = resolve(m[1], depth, /^[\s.]*$/.test(rest));
       const starts = /(?:^|[.!?]\s+|[.!?][”’]\s+)[“‘(*]*$/.test(out);
-      if (!starts && /^(?:An?|The|Some|One|Two|Three|Nothing|Nobody|Someone|Somebody)\b/.test(got)) got = got[0].toLowerCase() + got.slice(1);
+      // a title keeps its capital inside quotes: “The Salt Psalter”
+      if (!starts && !out.endsWith('“') && /^(?:An?|The|Some|One|Two|Three|Nothing|Nobody|Someone|Somebody)\b/.test(got)) got = got[0].toLowerCase() + got.slice(1);
       if (starts) got = upper(got);
       // a sentence set inside another loses its full stop
       if (/[^.]\.$/.test(got) && /^\s*[,;:.!?)]|^\s+\p{Ll}/u.test(s.slice(from))) got = got.slice(0, -1);

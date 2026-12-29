@@ -16,6 +16,11 @@
    "about": "Slow horror for any age. Rolls cost sanity, and the less there is, the worse the rolls."
   },
   {
+   "id": "horror",
+   "title": "Cosmic horror",
+   "about": "A case and its clues: a book and who wrote it, a cult, letters and newspapers, places to look, and what’s underneath. The more doom, the more each moment costs."
+  },
+  {
    "id": "any",
    "title": "Any game",
    "about": "For any setting: first reactions, yes or no, what it cost, and what’s in their pockets."
@@ -250,6 +255,10 @@
   {
    "id": "deepspace",
    "title": "Deep space horror"
+  },
+  {
+   "id": "horror",
+   "title": "Cosmic horror"
   }
  ]
 }

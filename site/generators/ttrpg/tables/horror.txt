@@ -1,0 +1,515 @@
+gate: Doom 0-5, start 1
+
+# Case (d4)
+> A mystery in one go. The session sheet takes it apart.
+1-2: {Brought by} {Matter} {But}
+3: The headline is “{Headline}”. {Matter} {But}
+4: In the margin of “{=Tome}”, in pencil: {written in the margin} {Matter}
+
+# Affair
+> The word that goes after the place in the case’s name.
+- Affair
+- Inheritance
+- Correspondence
+- Bequest
+- Soundings
+- Survey
+- Vigil
+- Subscription
+- Business
+- Collection
+
+# Place
+- {Place front}{Place end} (x5)
+- {Place plain} (x2)
+
+# Place front
+- Eel
+- Wrack
+- Gallow
+- Pell
+- Thorn
+- Hollin
+- Dunnock
+- Tarn
+- Quill
+- Morrow
+
+# Place end
+- mouth
+- ness
+- port
+- sands
+- wick
+- stairs
+- moor
+- haven
+
+# Place plain
+- Low Tidings
+- Grieve
+- Nine Stairs
+- Far Amity
+- Saint Orrin’s
+- Little Penance
+- Lower Ash
+- Lastlight
+
+# Brought by (d10)
+> How it comes to the party.
+1: A letter from an old friend. The funeral was before the postmark.
+2: A lawyer, who won’t come in, and keeps looking back at the street.
+3: An advertisement in {=Paper}, asking for each of you by name.
+4: A parcel with a key in it, wrapped in a page of “{=Tome}”.
+5: The police, unofficially. Two of them have asked to be moved.
+6: An aunt’s will. She’s left you the house, on condition that nobody sleeps in it.
+7: A telephone call. The line’s been dead since the storm.
+8: A child, who’s walked all the way from {=Place}, and isn’t tired.
+9: A doctor with a patient who’s saying your names, in order, over and over.
+10: You were there already. None of you can remember arriving.
+
+# Matter (d20)
+1: {d4+2} people in {=Place} have been found sitting up in bed, quite well, and won’t open their eyes.
+2: A lighthouse has been lit every night since the keeper died.
+3: The professor went to {=Place} for a week. It’s been {d6+2} years, and the letters still say “a week”.
+4: A whole congregation walked into the sea and came back, and they’d like others to try it.
+5: Somebody’s buying up every copy of “{=Tome}”, and burning them, and there’s always one more.
+6: The new well at {=Place} went down {d6*40} feet, and struck a floor.
+7: A photograph has {d4+4} people in it. There were {d4+1} when it was taken.
+8: The museum’s newest exhibit has changed position. It’s facing the door.
+9: All the clocks in {=Place} lose the same {d10+5} minutes, every night, and people have started to miss things.
+10: A ship’s come in with the crew aboard, at their posts, and the logbook’s written up to next March.
+11: Somebody’s been mending the stone circle.
+12: The asylum has let everybody go. It says that they were right.
+13: A painter’s left {d6+6} canvases of one room. It isn’t in the house. Not yet.
+14: The dead man’s been identified by {d4+1} different widows.
+15: Children in {=Place} have a new skipping rhyme, and none of them will say who taught it to them.
+16: The railway wants a tunnel surveyed again. It’s longer on the way back.
+17: A scholar cut the same word out of {d6*20} library books, and then stopped speaking altogether.
+18: The tide went out at {=Place} on Sunday, and hasn’t come back in.
+19: There’s been a run of perfectly ordinary deaths, and every one was announced the day before.
+20: A house has been left to whoever can say how many rooms it has.
+
+# Officially (d10)
+1: a gas leak
+2: drowned, all of them, and most of them nowhere near water
+3: a family matter. The family would like you to leave
+4: hysteria. The doctor who wrote that has since resigned
+5: nothing happened, and it happened on a Tuesday
+6: a prank by students. The college hasn’t any students this term
+7: under investigation, by a department that nobody’s heard of
+8: bad oysters
+9: closed. There’s no file. There’s a gap in the shelf the width of a file
+10: an accident. The form was filled in beforehand
+
+# But (d12)
+> The first thing that doesn’t fit.
+1: The bed had been slept in from underneath.
+2: Everyone who was there tells it in exactly the same words.
+3: The coroner has listed one more hand than there ought to be.
+4: There’s a smell of the sea, and the sea’s {d6*20} miles off.
+5: The door was locked, and it’s not the sort of door that has a lock.
+6: All of the witnesses have started to write with their left hands.
+7: The blood on the floor is {d6*10} years old. The victim was {d10+30}, last week.
+8: Somebody had set out chairs.
+9: The dog won’t stop looking at the same corner. The dog’s been stuffed for years.
+10: The dust on the stairs had been walked in, upwards only.
+11: The last page of the diary’s in your handwriting.
+12: The room’s been measured {d4+2} times, and it’s never the same.
+
+# Paper
+- the Morning Intelligencer
+- the Coast & County Advertiser
+- the Evening Lamp
+- the Weekly Remembrancer
+- the Tidal Gazette
+- the Harbour Post
+
+# Headline (d12)
+1: Sea Found To Be Deeper Than On Friday
+2: No Cause For Alarm At {=Place}, Says Man Who Will Not Give Name
+3: Choir Of {d6*10} Sings For Three Days: ‘We Were Not Tired’
+4: Second Moon A Trick Of The Light
+5: Missing Boy Returns, Older Than Father
+6: Church Bell Rings Under Reservoir. Residents Asked Not To Count
+7: Fishermen Land Something At {=Place}, And Put It Back
+8: Local Man Remembers Wrong War
+9: Stairs Discovered
+10: Council Votes To Stop Digging. Digging Continues
+11: Whole Street Wakes At Same Minute, Will Not Say Why
+12: Correction: There Is No {=Place}
+
+# Small ad (d12)
+> Further down the page.
+1: LOST, near the harbour: one shadow, gentleman’s. No questions asked.
+2: ROOM TO LET. Suit quiet person. Must not mind being looked at.
+3: To the one who took it: it has to be fed.
+4: WANTED: {d4+2} healthy persons, no family. Good singing voice an advantage.
+5: {=Cult} meet on Thursday. New faces always welcome.
+6: PIANO for sale. Cannot be stopped.
+7: In loving memory of the residents of {=Place}, tomorrow.
+8: CLOCKS MENDED. Clocks silenced. Discretion assured.
+9: Will the lady in grey please stop standing in the garden.
+10: BOOKS BOUGHT. Highest price for “{=Tome}”, unopened.
+11: Apology: last week’s crossword should not have been completed.
+12: M.: it knows. Do not come home. Come home. Do not come home.
+
+# Letter (d12)
+> The middle of it, where the writing changes.
+1: “I’ve measured it again. I’ve stopped telling the others what I get.”
+2: “You’ll think that I’m ill. I’ve never slept so well. None of us wakes any more, we just get up.”
+3: “It isn’t a carving. We’d been holding it upside down. It’s a map, and the map is of a face.”
+4: “They’re such kind people here. They’ve given me the room with the drain.”
+5: “Do you remember the noise the ice made, when we were small? It makes that noise when it’s pleased.”
+6: “I translated the last line. I’m sorry. I read it out, to hear how it scanned.”
+7: “There are eleven of us at dinner now. I was sent the bill for twelve.”
+8: “I can see your house from here. I know that I can’t. I can see you reading this.”
+9: “It’s only frightening if you think of it as one thing.”
+10: “The water in the cellar isn’t rising. The cellar’s going down.”
+11: “I asked it what it wanted, and it was so relieved that somebody had asked.”
+12: “Father’s back. He’s very quiet. He’s standing where we buried him.”
+
+# Letter ends (d10)
+1: “Burn this. Then burn whatever’s left. Then move.”
+2: “Come at once. Come in the daytime. Don’t come.”
+3: in the middle of a word, and the pen went on for {d6+3} pages
+4: “With love from all of us”, and {d6+6} signatures, in the same hand
+5: with a pressed flower. No one’s been able to say what kind
+6: “I’m quite all right now.” It’s been underlined until the paper tore
+7: with directions, very exact, that finish under the ground
+8: “PS: it can read.”
+9: with a wet thumbprint. The whorls go the wrong way, and then they go on
+10: “I’ll be there before this is.”
+
+# Location
+> Somewhere to look, and what’s wrong with it.
+- {Site}. {Site trouble}
+
+# Site
+- the boarding house, all its rooms taken and nobody in
+- the county archive, two floors below the street
+- the lighthouse
+- a chapel with the pews facing the wrong way
+- the fish market, before dawn
+- the asylum’s east wing, which isn’t on the plan
+- a doctor’s house, brass plate polished, curtains sewn shut
+- the quarry
+- the college museum, after closing
+- a farmhouse with a new cellar
+- the picture palace. They only show the one film
+- the family vault
+- the telephone exchange
+- the bathing station, out of season
+
+# Site trouble (d20)
+1: The corners are all a little less than square. You can’t see it. You can only feel it in your teeth.
+2: Somebody’s worn a path round the outside, very close to the wall.
+3: The visitors’ book is full. The last {d6*10} names are all “guest”.
+4: There’s a door that’s been wallpapered over, and the paper’s warm.
+5: You can hear the sea in the pipes.
+6: Every bird outside is standing on the ground, facing this way.
+7: It’s been cleared out in a hurry, except for one chair and a rope of hair.
+8: The floor’s been taken up, and put back the other way round.
+9: The caretaker is glad that you’ve come back.
+10: There’s chalk on the ceiling. It’s a tally, or it’s writing. It’s fresh.
+11: Your footsteps are half a step late.
+12: All the drains have been stopped up with wax, from the inside.
+13: Something’s been kept here, in the dark, on milk.
+14: The windows look out on [the wrong season | the wrong street | water].
+15: There’s a map on the wall with {d4+4} pins in it, and one of the pins is this room.
+16: A gramophone’s playing. It’s a recording of this room, with you in it.
+17: The dead flies on the sill have been put in order.
+18: Nothing in here has a shadow but the lamp.
+19: It’s bigger in the dark. You’d better not ask how anyone knows.
+20: Someone’s in there already, asking your questions, a few minutes ahead of you.
+
+# Tome
+- The Salt Psalter
+- Concerning Stairs
+- The Arithmetic of Drowning
+- An Inventory of Absent Things
+- Nine Letters to a Locked Room
+- The Unlit Almanac
+- What the Surveyor Saw
+- A Grammar of the Lower Tongues
+- The Child’s Book of Angles
+- On Being Looked For
+- The Second Genesis of Worms
+- Hymns for an Empty House
+
+# Tome author (d12)
+1: Brother Anselm Quoyle, who was walled up with it, and went on writing
+2: a surveyor called Ichabod Pell. He went to measure a valley and stayed to apologise to it
+3: Dr Hespera Vane, in the {d6+3} days after her death
+4: nobody. It was found in a printer’s tray, already set
+5: the Widow Orlop, from dictation. She was alone in the house
+6: Marius Tench, mathematician, who proved that it was safe, and then found the mistake
+7: {d6+6} different people, in {d6+6} different centuries, all in one handwriting
+8: a schoolmaster at {=Place}, for the use of the lower forms
+9: Lady Isolde Marrable, who sold her eyes to have it finished
+10: Father Eustace Crake. The church says there was no such priest, and has a file on him
+11: a girl of {d6+4}, who’d never been taught her letters
+12: it says that you did. The date’s {d4*100} years ago
+
+# Tome look (d10)
+1: bound in something like calf. It’s got a scar, and the scar’s been stitched
+2: thin, grey and cheap, like a railway timetable, and as heavy as a sleeping child
+3: chained to its shelf. The chain’s to help it keep still
+4: the pages are damp, and the damp is salt
+5: no title. People who handle it know what it’s called
+6: it always falls open at the same page, and that page gets further from the start
+7: beautifully printed, but for the plates, and somebody’s sewn the plates shut
+8: a second-hand copy, with an inscription: “To {=Name}, who’s been very patient”
+9: there are {d6*20} pages. If you count them again, there are more
+10: written in brown ink, and the ink’s been topped up
+
+# Tome says (d12)
+1: that the sky is a lid, and who it was put on for
+2: how to fold a room so that somebody can be left out of it
+3: the true length of the night
+4: the names of everybody who’ll ever read it. It’s not a long list
+5: how to call {=Name}, and nothing at all about how to stop
+6: that people were a way of storing something, and the something’s wanted back
+7: a recipe. It serves {2d6*10}
+8: that the drowned aren’t dead, only waiting to be asked a question
+9: where the other stairs are
+10: how to forget it. That chapter’s been torn out
+11: that there have been {d6+3} worlds already, and what each of them did wrong
+12: a bedtime story, with a gap in it for the child’s name
+
+# Tome cost (d10)
+> What it does to whoever reads it.
+1: You dream in its handwriting. Lose {d4} sanity.
+2: You can’t be in a room with an open door again, or a shut one. Lose {d3} sanity.
+3: You find that you’ve read it aloud. Everybody within hearing loses {d3} sanity.
+4: You’re left-handed now. You always have been. Lose 1 sanity.
+5: It takes {d6+1} nights. You’ll swear it was an hour. Lose {d4} sanity.
+6: You know how you’ll die, and it’s a weight off your mind. Lose {d6} sanity, and you’re never afraid of that again.
+7: You start to count things. You can’t say what they’re adding up to. Lose {d4} sanity.
+8: Dogs know. Lose 1 sanity, and the good opinion of dogs.
+9: You understood all of it, and you’ve lost your sister’s name. Lose {d4+1} sanity.
+10: Nothing happens. Nothing happens for {d6+1} days. Then lose {d6} sanity, all at once, at breakfast.
+
+# Cult
+> All plurals, so they “want” things.
+- the Friends of the Deep Well
+- the Tuesday Circle
+- the Lantern Sisters
+- the Society for Quiet Evenings
+- the Congregation of the Open Hand
+- the Salt Baptists
+- the Amateur Astronomers
+- the Brethren of the Second Tide
+- the Watchers at the Sill
+- the Ladies’ Drainage Committee
+- the Old Boys
+- the Sleepers
+
+# Cult face (d10)
+1: a walking club, with very good maps
+2: the best families in {=Place}, and one of them does the catering
+3: a hospital charity. They visit the ones who’ve got no visitors
+4: a reading group, on the same page for {d6*10} years
+5: fishermen, who come back with full nets and no fish
+6: a school. The uniform’s got gloves
+7: bereaved parents, mostly, and very gentle
+8: a trade union, for a trade that nobody will describe
+9: a choir with {d6+6} voices and {d6+3} members
+10: half the police, and the man who tunes the pianos
+
+# Cult belief (d12)
+1: that {=Name} is their mother, and she’s only late
+2: that somebody has to stay awake, or it’ll notice that nobody’s watching
+3: that it’s going to happen anyway, and it’s better to be thanked
+4: that the world’s been a bad dream, and they’ve found out whose
+5: that the dead can come back, if there’s room. They’re making room
+6: that {=Name} can be bargained with. They’ve been winning, so far
+7: nothing. They stopped believing years ago. It’s started answering
+8: that only the ones who are eaten first will be spared the rest
+9: that God’s real, and that it’s hiding from this
+10: that the stars are holes, and something’s been putting an eye to them
+11: that it’s in pain. They only want to help it be born
+12: that they’re the ones keeping it asleep, and they’re quite right
+
+# Cult rite (d10)
+> What’s to be seen, if somebody follows them.
+1: They stand in the tide, up to the neck, facing the land.
+2: They lay a place at table, and somebody has to sit in it. They draw lots, and the winner’s always so pleased.
+3: They sing one note, for {d4+1} hours, and stop when it’s joined.
+4: They read out a list of names. If yours is on it, you’ve already answered.
+5: They take off their faces. It’s only masks. Under the masks they’re all smiling the same smile.
+6: They dig, with spoons.
+7: They bring it a photograph of someone, and the next day it’s a photograph of a room.
+8: They wash each other’s hands, very thoroughly, and then they bury the water.
+9: They go down {d6*30} steps in the dark, and not all of them come up, and one more does.
+10: They sit in rows and wait. That’s all. That’s all they’ve ever had to do.
+
+# Cult crack (d8)
+> Somebody who might help, or something that might be used.
+1: The youngest wants to go home, and doesn’t remember where that is.
+2: They’ve got the date wrong. It’s sooner.
+3: One of them has been hiding pages of “{=Tome}”, a few at a time, in library books.
+4: They mustn’t be interrupted. If they are, they have to start again from the very first word.
+5: The leader’s been dead since the spring. {=Name} moves the mouth.
+6: They need {d4+6}, and they’ve only got {d4+2}. That’s why they’ve been so friendly.
+7: They’re all frightened of the housekeeper.
+8: They keep a way out for themselves, and there isn’t room in it for everyone.
+
+# Name
+> What it’s called. That isn’t its name.
+- the Long Guest
+- the Slow Star
+- the Listener at the Bottom
+- the Mother of Salt
+- the One Behind the Weather
+- the Sleeper in the Chalk
+- the Unfolded
+- the Pale Arithmetic
+- Hethuun
+- Osh-Imrath
+- the Kind Dark
+- the Last Neighbour
+
+# Shape (d12)
+1: a staircase, seen from the side that stairs don’t have
+2: a crowd, with one outline
+3: something folded up very small, and the fold goes on into the next room
+4: a wheel of arms, or a wheel of roads. It depends where you stand, and you’d better not stand there
+5: like a cathedral, if a cathedral had been grown, from the spire down
+6: as large as the bay. That was only the part that had fingers
+7: a hole in the shape of somebody you miss
+8: always the same size, however far off you are
+9: more like a sentence than an animal
+10: a face, but the features are in the wrong order, and there are {d6+5} of them
+11: every drawing of it is accurate, and no two of them agree
+12: a thing with no inside. It’s been looking for one
+
+# Colour (d10)
+1: the colour that’s left when you’ve shut your eyes on a bright window
+2: grey, but it makes everything near it look as if it had been painted badly
+3: a sort of purple, and you can hear it
+4: the colour of the word “before”
+5: white, like the underneath of something
+6: none. You remember it in a different one each time
+7: black, with a grain in it, like wood, and the grain’s moving
+8: whatever colour your mother’s kitchen was
+9: green, but only on the side that isn’t facing you
+10: one that dogs can see. They’d rather not
+
+# Where it is (d10)
+1: under {=Place}. {=Place} was built to be heavy
+2: {d6+2} minutes from now
+3: in the sound. As long as there’s the sound, there’s it
+4: behind the paint in every picture of the sea
+5: everywhere at once, with its attention somewhere else
+6: asleep. What you’ve met is what it’s dreaming
+7: coming. It set off before there were people
+8: in the people who’ve read “{=Tome}”, a little in each
+9: in the end house, in the bath, for now
+10: here. It’s always been here. It’s the rest that arrived later
+
+# Wants (d10)
+1: to be seen, all of it, by one person, all the way through
+2: nothing. It’s like asking what the tide’s got against you
+3: to be let out of the shape that it’s in
+4: its other half, and that’s in the churchyard at {=Place}
+5: to get through a door that’s the size of a birth
+6: to finish what it was saying
+7: a voice. It’s tried on {d6+3} so far
+8: to go home, and it’s forgotten that there isn’t one
+9: to keep you. It’s very fond of you all, and it isn’t careful
+10: to learn what “no” is. Nobody’s ever said it
+
+# Put off by (d10)
+> Not beaten. Put off, for {d10*10} years, if they’re lucky.
+1: Somebody has to finish the hymn, and get the last verse wrong.
+2: It can’t cross a line that was drawn by somebody who wasn’t afraid.
+3: The plug’s still in the vault. It’s heavier than it was.
+4: It needs to be forgotten, and that means by you as well.
+5: Break the {d4+2} windows, all in the same minute.
+6: Give it what it wants, and give it the wrong one.
+7: The last ones tied it down with their own names. There’s rope left.
+8: Put out the light, and don’t any of you say who’s still in the room.
+9: Salt, iron, fire: those only make it look round. It’s looking round that takes it a hundred years.
+10: Burn “{=Tome}”. Not the copy. The one that’s reading.
+
+# Saw (d12)
+> What the witness will say, on a second visit.
+1: “It was me. I was across the street, and I waved.”
+2: “The hill sat down.”
+3: “He went into the cupboard to get his coat, and he called out, and he was further away than that.”
+4: “They were all looking up. So I looked up. I don’t look up now.”
+5: “It came out of the water, and it was dry.”
+6: “I only saw its shadow, and there was nothing between it and the sun but sky.”
+7: “I counted them in, and I counted them out. I’ll not tell you the numbers.”
+8: “She opened her mouth to scream, and it was the sea.”
+9: “Nothing. I told the others, nothing. It was a very big nothing, and it bent down.”
+10: “It asked me the way to your house. It was so polite.”
+11: “I didn’t see it. I want to be clear about that. Tell it I said so.”
+12: “They folded him.”
+
+# See (d12)
+1: everybody’s reflection has its eyes shut
+2: the rain’s coming down in rows
+3: the horizon’s been moved closer, and there’s a mark where it was
+4: the people in the street are all walking in step, and trying not to
+5: the moon’s in the window, and it’s in the other window as well
+6: the stain on the ceiling is a very good likeness
+7: a moth’s going round the lamp, in a square
+8: the photographs have all been taken from slightly further off
+9: there are {d4+1} sets of wet footprints, and they stop at your bed
+10: one of the stars is getting bigger. It’s been doing it all evening
+11: your hands look right. You’ve checked them {d6+2} times
+12: the snow isn’t settling on [the church | that man | you]
+
+# Hear (d12)
+1: a long way down, a door being closed with great care
+2: the same conversation in the next room, every night, and tonight there’s a pause in it for you
+3: the church clock strikes {d6+13}
+4: scratching in the wall, and it’s got punctuation
+5: nothing, and then your ears pop
+6: a baby, being shushed, in the empty house, by several people
+7: your name, in the noise of the kettle
+8: something heavy, turning over
+9: the waves, and then no waves, and then, very late, one
+10: a wireless that’s giving out tomorrow’s dead
+11: everybody breathing in
+12: the piano: the one low note that the piano hasn’t got
+
+# Smell (d12)
+1: hot pennies
+2: low tide, from the cot
+3: lilies, and something that the lilies are there for
+4: a struck match, in every room, just before you go in
+5: your grandfather’s coat
+6: snow, in July
+7: earth, freshly turned, on somebody’s breath
+8: milk, and it’s coming from the walls
+9: the inside of an old church, though you’re out on the open moor
+10: burned hair and sugar
+11: something you’ve never smelled, and you’re hungry
+12: nothing at all, not even the fish
+
+# As it comes closer (d8 + doom)
+> The moments that cost somebody.
+1: Somebody finishes your sentence, and they’re not in the room. Lose 1 sanity.
+2: The milk’s been drunk from the inside of the bottle. Lose 1 sanity.
+3: You wake up standing, at the window, with {d4+1} other people from the house. Lose 1 sanity.
+4: One of you isn’t in any of the photographs. Lose 1 sanity.
+5: Everybody in {=Place} stops, and turns to face the sea, and then goes on with what they were doing. Lose 2 sanity.
+6: The door you came in by was never there. The landlady’s very patient about it. Lose 2 sanity.
+7: The body sits up, tells you the time, and lies down again. It’s right. Lose 3 sanity.
+8: You find the room from the dream. Your coat’s already on the hook. Lose 3 sanity.
+9: {=Cult} have begun, and you know the words. {doom +1} Lose 4 sanity.
+10: The stars go out from left to right, like somebody closing a book. {doom +1} Lose 5 sanity.
+11: It uses your voice, and it does it better. {doom +1} Lose 6 sanity.
+12: The sea stands up. {doom +1} Lose 8 sanity.
+13: {=Name} looks round. Lose 10 sanity. If there’s any left, you’ll wish that there weren’t.
+
+# Written in the margin
+- “Don’t skip this page. It minds.”
+- “He’s wrong about the stairs. There are more.”
+- “Read as far as here, and stopped, and it went on.”
+- “This part’s true. I’ve been.”
+- “{=Place}. Ask for the key at the butcher’s.”
+- “If you’re reading this, it’s your turn.”
