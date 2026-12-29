@@ -21,9 +21,10 @@ site/
   js/stories/           the Stories pages (M11): whole stories, one kind of card, voice lines
   js/gen/engine-story.js  story engine: linked cards from shared facts, with locks and genres
   js/gen/voice.js       a character's lines: Markov, bent by a way of speaking
-  js/ttrpg/             the game table (M12): dice tables, their editor, NPC cards
+  js/ttrpg/             the game table (M12): dice tables, their editor, NPC cards, session sheets
   js/gen/engine-table.js  dice tables: reading, rolling, checking, Markdown
   js/gen/npc.js         NPC cards, line by line
+  js/gen/kit.js         session sheets: a page of prep from a kit's tables
   js/lib/tables.js      sets of dice tables: ready-made and your own
   js/pools/             word pools: browse, one list, builder (M9)
   js/corpora/           texts, Markov generator, next word, concordance, name forge (M8)
@@ -253,7 +254,7 @@ A genre is one file in `generators/story/`, listed in `index.json` and laid over
 
 ## Game table (M12)
 
-**Dice tables.** `#/ttrpg/tables` rolls on random tables that lead to other tables, and shows every die. Three sets for play are ready-made (a fantasy road, slow horror, any game), and a fourth holds the lines of the NPC cards. *Write your own* starts a new set or copies a ready-made one, and checks it as you type. The engine is `js/gen/engine-table.js`, and a set is a text file in `site/generators/ttrpg/tables/`, listed in `index.json`:
+**Dice tables.** `#/ttrpg/tables` rolls on random tables that lead to other tables, and shows every die. Four sets for play are ready-made (a fantasy road, slow horror, cyberpunk, any game), and a fifth holds the lines of the NPC cards. *Write your own* starts a new set or copies a ready-made one, and checks it as you type. The engine is `js/gen/engine-table.js`, and a set is a text file in `site/generators/ttrpg/tables/`, listed in `index.json`:
 
 ```
 gate: Threat 0-6, start 0
@@ -277,6 +278,17 @@ gate: Threat 0-6, start 0
 Your own sets are saved like grammars, in this browser and on wikipi. That needs a wordtools that knows the kind `table`; an older one refuses, and the set stays in the browser.
 
 **NPCs.** `#/ttrpg/npc` writes somebody to meet, for fantasy, cyberpunk, cosmic horror, deep space or modern games: name, who they are, look, voice, want, secret, and how they stand with the party. Lock or re-roll any line; locked lines survive a change of setting. A group of 3–10 never shares a line. Names are forged from the name forge's lists, voices link to Voice lines (`clashes` in `index.json` keeps apart sounds and ways of speaking that contradict each other), and the rest comes from `tables/people.txt` (half from anywhere, half from the setting). The settings are under `npcs` in `index.json`. The engine is `js/gen/npc.js`.
+
+**Session sheets.** `#/ttrpg/kit/cyberpunk` fills a page of prep in one click: the job, the company, the place, the gang, a fixer, somebody in the way, the system and its guard programs, implants for sale, street slang, and three things that go wrong. Names are shared, so the company in the job is the company on its card. Lock (🔓) the parts you like and *Re-roll the rest*; a name that a locked part uses stays everywhere. Heat makes the trouble worse. *Copy as Markdown* gives the whole page.
+
+**Adding a kit.** Write its tables as `tables/<id>.txt`, then `kits/<id>.json`, and list both in `index.json`. The kit names its dice tables, an NPC setting, the table for the heading, and its sections:
+
+```json
+{ "id": "place", "title": "The place", "facts": ["Place name"],
+  "lines": [["Name", "{=Place name}"], ["Light", "{Neon}"], ["The catch", "{Place catch}"]] }
+```
+
+`facts` are tables rolled once for the whole sheet: `{=Place name}` gives the same place in every section and in any row they lead to. A section can be an NPC (`"npc": true`), and `"rising": true` puts its lines in table order. The engine is `js/gen/kit.js` and needs no changes for a new kit.
 
 ## Workbench (M5)
 
@@ -317,7 +329,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine and NPC cards.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards and the cyberpunk kit.
 
 ## Licences
 

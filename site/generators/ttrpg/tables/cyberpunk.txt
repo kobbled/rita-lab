@@ -1,0 +1,532 @@
+gate: Heat 0-5, start 1
+
+# Job (d4)
+> A whole job in one go. The session sheet takes it apart.
+1-2: The client: {Client}. The target: {Target}. The pay: {Pay}. {Job twist}
+3-4: Wanted, by the end of the week: {Target}. Asking: {Client}. Paying: {Pay}. {Job twist}
+
+# Client
+- somebody inside {=Megacorp}, two floors below where they say they are
+- the widow of the last person who tried it
+- a lawyer, on behalf of nobody
+- {=Megacorp}, through three people who each think that they’re the client
+- a tenants’ committee, with the money in coins
+- a pop idol’s manager, or a very good copy of the manager
+- a building. It has a voice, and a budget
+- {=Gang}, who can’t be seen to need help
+- a child, with a parent’s login
+- a retired {@cyberpunk-people}, doing one last thing properly
+- an insurance assessor who’s tired of being right
+- a priest, for somebody who told them in confession
+
+# Target (d20)
+1: a locked case, chained to a courier who’d quite like to lose it
+2: {d4+1} hours of somebody’s memory, on the only copy
+3: a scientist at {=Megacorp} who wants to leave. Her family don’t
+4: the master recording of a song that was never supposed to work that well
+5: a prototype from {=Megacorp}, about the size of a tooth
+6: the ledger that {=Gang} keep on paper, because paper can’t be hacked
+7: a debt. It has to be gone from three places in the same minute
+8: a face, off every camera in the district, going back {d6+2} days
+9: a coffin, on its way out of town, and whoever’s in it
+10: the test results that {=Megacorp} have been calling a rounding error
+11: a dog, with something in the dog
+12: the voice of a building, before {=Megacorp} replace it
+13: a crate of medicine that’s officially been destroyed
+14: a judge’s eye, the left one, the one that records
+15: the deed to a street
+16: one parcel out of a sorting office that handles {d6*10} thousand an hour
+17: a man who doesn’t know he’s a backup
+18: the key to a door that {=Megacorp} have built a wall in front of
+19: a name off a list, and another one on it
+20: nothing at all. Go in, touch nothing, and be seen
+
+# Job twist (d12)
+1: Another crew has the same job, and a day’s start.
+2: The client is the target.
+3: It’s been stolen already. What’s there now is a very good copy.
+4: The target would like to come along, and has packed.
+5: It only works for as long as it’s [plugged in | lied to | kept warm].
+6: Somebody on the inside is helping. Nobody asked them to.
+7: The last crew didn’t fail. They stayed.
+8: It belongs to {=Gang}, and always did.
+9: The alarm was switched off a week ago, and the bill for it has been paid.
+10: The whole thing’s an advert, and it’s being filmed.
+11: What they’re stealing is evidence, and it’s about the client.
+12: There are people living in there.
+
+# Pay (d10)
+1-2: {2d6*100} each, half of it now
+3: {3d6*100} each, all of it after, and the client’s nervous about “after”
+4: {d6*100} each, and a favour from somebody who hates owing them
+5: rent, for a year, somewhere with a window
+6: a surgeon’s time, no questions, once
+7: {2d6*100} each, in shares of {=Megacorp}. Sell before it’s done
+8: whatever else they find in there
+9: a clean name, one between all of them
+10: far too much
+
+# Megacorp
+> Made of parts. Look a name up before you put it in anything you publish.
+- {Founder}-{Founder} {Trade} (x3)
+- {Founder} & Daughters {Trade}
+- {Kindly} {Trade} (x3)
+- {Kindly} {Founder}
+- {Founder} {Kindly}
+
+# Founder
+- Haldane
+- Orimura
+- Vantongeren
+- Osei
+- Kovarik
+- Castellane
+- Drummle
+- Tsukaguchi
+- Abernath
+- Quillon
+- Ferreiro
+- Lindgard
+- Maddox
+- Oyelaran
+- Strand
+- Wexcombe
+
+# Kindly
+- Goodnight
+- Kindred
+- Tomorrow
+- Gentle
+- Evergrace
+- Second Morning
+- Openhand
+- Lullaby
+- Plainsong
+- Hearthside
+- Bright Water
+- Small Mercy
+
+# Trade
+- Logistics
+- Biomedical
+- Systems
+- Reclamation
+- Atmospherics
+- Security
+- Foods
+- Prosthetics
+- Housing
+- Sleep
+- Weather
+- Futures
+
+# Business
+> What they do, in public.
+- air, by the hour, with a monthly plan
+- arms, and the hands to go with them
+- housing for {d8+2} million people, none of whom own a door
+- sleep. You can have {d4+3} hours without adverts, for a fee
+- water, twice: once in, and once out
+- security, mostly against people who can’t afford it
+- memories, stored, restored and lightly edited
+- meat, of a kind, in every colour
+- prisons with a loyalty scheme
+- weather, inside the domes, and some of it outside
+- the courts, on a {d10*5} year lease
+- children’s television, and what it learns
+
+# Slogan (d20)
+1: You’re already home.
+2: We remember, so you don’t have to.
+3: Because you’d have said yes.
+4: Better hands.
+5: Nobody does nothing like us.
+6: Rest. We’re awake.
+7: Your future called. We answered.
+8: Closer than family.
+9: It was always going to be us.
+10: Terms apply. So do we.
+11: Breathe in.
+12: Less of you to worry about.
+13: There’s a you for everyone.
+14: We’d never.
+15: Safe, on average.
+16: Think of us as weather.
+17: You won’t feel a thing.
+18: Ask us anything. We’ll know.
+19: Tomorrow, with your permission.
+20: Made by people, wherever possible.
+
+# Company secret (d12)
+> What they’d rather nobody asked.
+1: The chairman died {d6+3} years ago. The board likes him better now.
+2: One floor of the tower isn’t on the plans, and it uses most of the power.
+3: They lose money on everything except the fines they pay themselves.
+4: The product is fine. It’s the free trial that never ends.
+5: {=Gang} are on the payroll, under “gardening”.
+6: The founder’s daughter has been trying to give it back.
+7: They’ve recalled {2d6*100} units very quietly, and not all of them wanted to come.
+8: The complaints line is answered by the people who complained.
+9: Everybody on the ninth floor is the same person, on different shifts.
+10: They’ve been bought already. Nobody can find out who by.
+11: It all runs on one old machine that nobody dares to switch off.
+12: There’s a list of who gets out if the district floods. It’s short, and it’s for sale.
+
+# Gang
+- the {Gang word} {Gang people} (x3)
+- the {Gang people} of {Gang turf}
+- the {Gang word} {Gang word two}
+
+# Gang word
+- Ninth
+- Quiet
+- Paper
+- Borrowed
+- Copper
+- Late
+- Drowned
+- Polite
+- Hollow
+- Second-Hand
+- Velvet
+- Unpaid
+
+# Gang people
+- Sisters
+- Widows
+- Tenants
+- Saints
+- Apprentices
+- Lodgers
+- Magpies
+- Choirboys
+- Orphans
+- Ushers
+
+# Gang word two
+- Hours
+- Wires
+- Teeth
+- Lanterns
+- Knives
+- Receipts
+- Umbrellas
+- Hymns
+
+# Gang turf
+- Platform Nine
+- the Escalator
+- the Flooded Mile
+- the Long Car Park
+- Lower Lift Street
+- the Dead Mall
+- the Seventh Stair
+- Under-the-Bridge
+
+# Gang look
+- yellow raincoats, and nothing else that matches
+- the same face, bought in bulk
+- hospital wristbands, all with the same date
+- school uniforms, and none of them under forty
+- one white glove each. The pairs are in a drawer somewhere
+- old arms, rust and all, and proud of it
+- umbrellas, up, indoors and out
+- receipts, pinned on like medals
+- mourning black, with reflective strips
+- mirrors where the eyes should be
+
+# Gang business
+> How they eat.
+- parking. All of it
+- arms, taken off the dead, cleaned and fitted
+- electricity, sold by the cable
+- carrying messages for people who don’t trust anything with a plug
+- queueing. They’ll hold your place for a week
+- funerals, including early ones
+- guarding a clinic that everyone uses, and nobody mentions
+- stealing parcels, and selling them back to the right address
+- lifts. If it goes up, you pay
+- teaching children to read, and then to read cameras
+
+# Gang trouble
+> What’s going on with them this week.
+- the leader hasn’t been seen for {d6+3} days, and is still giving orders
+- they’ve signed something with {=Megacorp}, and half of them don’t know
+- somebody’s been killing them, neatly, in alphabetical order
+- they’ve got hold of something much too big, and it’s in the kitchen
+- two of them are getting married, and the wrong people are invited
+- they’re out of the one drug that keeps their arms on
+- they want to go straight. It’s going badly
+- a rival has started wearing the same thing, and wearing it better
+
+# Place name
+- the {Place word} {Place kind} (x3)
+- {Place kind} {d8+1}
+- the {Place kind} with no [name | door | roof | ceiling]
+
+# Place word
+- Drowned
+- Upside-Down
+- Leftover
+- Third-Best
+- Honest
+- Paper
+- Blind
+- Halfway
+- Violet
+- Forgiven
+
+# Place kind
+- Arcade
+- Noodle Bar
+- Night Market
+- Capsule Hotel
+- Car Park
+- Bathhouse
+- Pawnshop
+- Laundry
+- Clinic
+- Karaoke
+- Footbridge
+- Chapel
+
+# Neon
+> What the light does.
+- a sign with half its letters out, and what’s left is [a threat | a name | good advice]
+- pink light from one side and green from the other, so that everybody has two shadows
+- a hologram of a waterfall, over a real leak
+- one white tube, buzzing, and everyone keeping just outside it
+- adverts that know your name, and get it slightly wrong
+- a sun, forty metres high, selling orange juice in the rain
+- every sign lit but one, and that’s the one that’s open
+- red from the lanterns, blue from the police, and nobody hurrying
+- light through a fish tank, and the fish aren’t real, and one’s dead
+- a dark street, and then every screen on it wakes up as you pass
+
+# Street sense
+> A smell, a sound, something underfoot.
+- hot oil, wet dog and somebody’s good perfume
+- a train overhead every {d4+2} minutes. All the talk stops, and starts again in the same word
+- rain that leaves a tidemark
+- a fan with a playing card in it
+- warm air out of the pavement, breathing in and out
+- two songs from two doorways, in time with each other, by accident
+- burnt sugar and hot plastic
+- everything a bit sticky, as high as a child can reach
+- a voice counting down in a language that nobody here speaks
+- the hum. You only notice when it stops
+
+# Place catch (d10)
+> Why it isn’t simple.
+1: There’s one way in, and it’s also the kitchen.
+2: Every table has a microphone, and the owner sells the highlights.
+3: {=Gang} drink here. It’s a truce, until somebody spills something.
+4: It closes when the tide comes up, and the tide’s early.
+5: Weapons stay at the door, with a boy who’s very short-sighted.
+6: The cameras are fake. The one that isn’t is in the clock.
+7: It belongs to {=Megacorp}, and the staff don’t know yet.
+8: Nothing electric works past the curtain, and that includes arms.
+9: Somebody lives behind the wall, and has opinions.
+10: The whole place is due to be pulled down at {d6+5} in the morning.
+
+# Way in (d8)
+> For whoever’s going in through the wires.
+1: a vending machine that’s on the same network as the vault
+2: the login of a woman who retired in the spring, and still gets birthday messages
+3: a maintenance port, in a corridor, at knee height, in full view
+4: the building’s cat door. It has an address
+5: an old game that the night guards play. It’s still got a chat window
+6: a phone call. Somebody just has to be told that you’re from upstairs
+7: the lift’s emergency line. You’ll have {d6+4} floors
+8: it’s open. Somebody’s left it open for you
+
+# ICE (d12)
+> What’s waiting inside: a guard program, and how it feels to meet it.
+1: A long white corridor, and a receptionist. She’s sorry to keep you. She’ll keep you.
+2: A flock of paper birds. Each one that lands takes a word you know.
+3: Your mother’s kitchen, exactly right. Don’t sit down.
+4: A dog made of doors, all of them opening.
+5: Snow. It’s only slow, until you try to remember which way you came.
+6: A mirror that’s half a second ahead of you.
+7: A very polite queue. If you push in, it turns round.
+8: A tide coming up a staircase. It’s your own pulse, and it’s being counted.
+9: A child with a torch, looking for whoever’s hiding. She’s very good at it.
+10: A chess set with one piece missing. The piece is you.
+11: An auction. The lots are your secrets, and somebody’s bidding.
+12 (heat 2-): An empty chair, still warm. Whatever sits there is on its break.
+12 (heat 3+): Nothing. The dark, and then the dark clears its throat.
+
+# What ICE does (d8)
+> If it catches you.
+1: You’re out, with a nosebleed, and it has your address.
+2: One hand goes to sleep. It wakes up {d6+1} minutes later, typing. {heat +1}
+3: You lose {d4+1} hours. Your friends say you were charming.
+4: It lets you go on, and comes with you.
+5: Every screen in the room shows your face. {heat +1}
+6: You taste metal, and can’t read, until morning.
+7: It asks you, quite nicely, who sent you. You’ve told it before you’ve thought.
+8: It copies you. The copy gets a job there.
+
+# In the files (d10)
+> Something else that they find.
+1: their own names, on a list, with a date
+2: {d10*10} years of security film of one empty room
+3: an unsent letter from somebody at the top of {=Megacorp}, saying sorry
+4: a recipe, encrypted better than anything else in there
+5: a payment to {=Gang}, every month, on the same day
+6: a room full of voices, stored, and some of them notice
+7: the client’s real name
+8: tomorrow’s news
+9: plans for this building, with a floor that isn’t there
+10: somebody else, already in here, going the other way
+
+# Chrome
+> Something fitted, and what it does that isn’t in the brochure.
+- {Fitted}. {Side effect}
+
+# Fitted
+- an eye that sees heat
+- a hand that can open any lock it has touched before
+- a second heart, for emergencies
+- legs that don’t get tired
+- an ear that can pick one voice out of a stadium
+- a tongue that tastes poison, and vintage
+- skin that changes colour, about as fast as a blush
+- a spine rated for {d6*100} kilos
+- a jaw with a phone in it
+- lungs that’ll do {d4*10} minutes under water
+- a clock behind the eyes, never wrong
+- fingertips that can read a drive through the case
+- a memory with an index
+- a throat that can do anybody’s voice, once it’s heard them [laugh | lie | cough]
+
+# Side effect (d20)
+1: It dreams, and the dreams aren’t about you.
+2: It plays an advert when you’re happy.
+3: Dogs won’t come near.
+4: It still answers to the last owner’s name.
+5: It has to be thanked.
+6: It’s slightly magnetic. You’ll find out about spoons.
+7: You cry on that side. It’s only water, they say.
+8: It works perfectly, for {d6+3} more months, and then there’s a subscription.
+9: You can’t whistle any more.
+10: It gets cold a minute before something bad happens, or that’s how you’ll remember it.
+11: It hums in B flat.
+12: In a thunderstorm, it knows a poem.
+13: It reports back. Nothing personal. A few megabytes a night.
+14: It’s a little faster than you are, and it’s embarrassing for everybody.
+15: You don’t like coffee now. You like [celery | chalk | the smell of rain on hot wires].
+16: It’s been recalled.
+17: Every other one that was ever made can feel it when you’re hurt.
+18: Lifts stop for you, at a floor you didn’t ask for.
+19: You’ve got somebody else’s handwriting.
+20: It won’t let you hit one particular man. You’ve never met him.
+
+# Word for the police
+- lids
+- brass rain
+- the weather
+- blue teeth
+- landlords
+- hats
+- the long arm’s short brother
+
+# Word for money
+- salt
+- light
+- teeth
+- wet
+- rungs
+- sugar
+- daylight
+
+# Word for a friend
+- socket
+- cousin
+- stairs
+- blood-adjacent
+- umbrella
+- spare
+- other shoe
+
+# Word for company people
+- lanyards
+- carpets
+- upstairs
+- glass-eaters
+- indoor cats
+- ties
+- dry-feet
+
+# Word for dead
+- offline for good
+- on the roof
+- paid up
+- out of range
+- returned to sender
+- gone to the country
+- unplugged
+
+# Word for good
+- grounded
+- dry
+- loud
+- load-bearing
+- clean-side
+- Sunday
+- two-handed
+
+# Street talk (d12)
+> Slang, made of the words above. Pick a word for each, and keep to them for the whole district.
+1: Easy, {=Word for a friend}. {=Word for the police}, two streets back.
+2: No {=Word for money}, no talk. That’s just manners.
+3: She’s {=Word for good}, that one. She’s {=Word for good} all the way down.
+4: He took {=Word for money} from {=Word for company people}. Now he’s {=Word for dead}.
+5: You smell like {=Word for company people}, {=Word for a friend}.
+6: Don’t run. {=Word for the police}. They love it when you run.
+7: That’s {=Word for good}. Don’t touch it, and it’ll stay {=Word for good}.
+8: I thought you were {=Word for dead}. I’d sold your boots.
+9: {=Word for a friend}, if I had that kind of {=Word for money}, would I be standing in this?
+10: Never trust {=Word for company people} in the rain. They don’t know what it’s for.
+11: {=Word for the police} took a cut. {=Word for company people} took the rest.
+12: Is it {=Word for good}, or are we {=Word for dead}?
+
+# Trouble (d6 + heat)
+> When it goes wrong. Heat is how much noise they’ve made.
+1-2: Somebody’s dog has followed them. It has a camera in it, a cheap one.
+3: The way out is being cleaned, by a man who’s paid by the hour and in no hurry.
+4: A drone, just looking. It’ll look for {d6+2} minutes, and then ask.
+5: The lights go to emergency red, and a kind voice asks everyone to stay where they are. {heat +1}
+6: {=Gang}, {d6+2} of them, and they’d like to know whose job this was.
+7: Somebody they know is on the other side of the glass, holding a badge.
+8: The whole block loses power, except for the thing that’s chasing them. {heat +1}
+9: {=Megacorp} send a negotiator. She has their school reports.
+10: {=Megacorp} stop pretending that it’s the police.
+11: The building is sold, with them in it. The new owners don’t take prisoners, or notes.
+
+# Job name
+- the {Job word} job (x3)
+- {Job word} and Sons
+- one more {Job thing}
+
+# Job word
+- Umbrella
+- Tuesday
+- Goldfish
+- Dentist
+- Piano
+- Wedding
+- Lost Property
+- Birthday
+- Understudy
+- Quiet Carriage
+- Glass Slipper
+- Second Post
+
+# Job thing
+- Umbrella
+- Staircase
+- Funeral
+- Goodbye
+- Tuesday
+- Signature

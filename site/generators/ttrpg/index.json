@@ -16,6 +16,11 @@
    "about": "For any setting: first reactions, yes or no, what it cost, and what’s in their pockets."
   },
   {
+   "id": "cyberpunk",
+   "title": "Cyberpunk",
+   "about": "Jobs, companies, gangs, neon, implants, guard programs and street slang. Heat is how much noise the crew has made: it makes the trouble worse."
+  },
+  {
    "id": "people",
    "title": "People",
    "about": "What the NPC cards are written from: how somebody looks and sounds, what they want, what they’re hiding, and how they stand with the party."
@@ -222,5 +227,11 @@
    "quick and light",
    "slow, and never interrupted"
   ]
- }
+ },
+ "kits": [
+  {
+   "id": "cyberpunk",
+   "title": "Cyberpunk"
+  }
+ ]
 }

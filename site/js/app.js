@@ -16,6 +16,7 @@
 //   #/ttrpg/tables/<set>/<table>   dice tables to roll on (M12)
 //   #/ttrpg/edit/<set>             write your own
 //   #/ttrpg/npc/<setting>          people to meet
+//   #/ttrpg/kit/<kit>              a page of session prep
 //   #/library              saved grammars and favourites
 import { h } from './lib/dom.js';
 import { checkWordtools } from './lib/api.js';
@@ -47,6 +48,7 @@ import * as stories from './stories/write.js';
 import * as tables from './ttrpg/tables.js';
 import * as tableEdit from './ttrpg/edit.js';
 import * as npc from './ttrpg/npc.js';
+import * as kit from './ttrpg/kit.js';
 import * as workbench from './views/workbench.js';
 import * as library from './views/library.js';
 
@@ -54,7 +56,7 @@ RiTa.SILENCE_LTS = true; // don't log "Used LTS-rules" for every invented word
 registerTransforms();    // .rhyme() .syn() .iamb() ... available in every grammar
 
 const TOOLS = { word, rhymes, meaning, mosaic, meter, alliteration, palette, ladder, inflect, sound, scansion, fitter };
-const TTRPG = { tables, edit: tableEdit, npc };
+const TTRPG = { tables, edit: tableEdit, npc, kit };
 const CORPORA = { texts, generate, next, concordance, names };
 
 // Sidebar. `todo` entries are shown greyed out as a roadmap.
@@ -87,6 +89,7 @@ const NAV = [
   { head: 'Play' },
   { id: 'ttrpg/tables', label: 'Dice tables', sub: true },
   { id: 'ttrpg/npc', label: 'NPCs', sub: true },
+  { id: 'ttrpg/kit', label: 'Session sheet', sub: true },
   { head: 'Corpora' },
   { id: 'corpora/texts', label: 'Texts', sub: true },
   { id: 'corpora/generate', label: 'Generate', sub: true },
@@ -139,7 +142,7 @@ let cleanup = null;
 async function navigate() {
   const { section, args } = parse();
   const view = ROUTES[section] || (() => h('p', {}, 'Not found. ', h('a', { href: '#/' }, 'Home')));
-  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section === 'corpora' ? `corpora/${args[0] || 'texts'}` : section === 'pools' && ['build', 'edit'].includes(args[0]) ? 'pools/build' : section === 'poems' && ['lyric', 'visual', 'erasure', 'ekphrastic'].includes(args[0]) ? `poems/${args[0]}` : section === 'ttrpg' ? `ttrpg/${args[0] === 'npc' ? 'npc' : 'tables'}` : section === 'stories' && args[0] === 'voice' ? 'stories/voice' : section);
+  renderNav(section === 'tools' ? `tools/${args[0] || 'word'}` : section === 'corpora' ? `corpora/${args[0] || 'texts'}` : section === 'pools' && ['build', 'edit'].includes(args[0]) ? 'pools/build' : section === 'poems' && ['lyric', 'visual', 'erasure', 'ekphrastic'].includes(args[0]) ? `poems/${args[0]}` : section === 'ttrpg' ? `ttrpg/${['npc', 'kit'].includes(args[0]) ? args[0] : 'tables'}` : section === 'stories' && args[0] === 'voice' ? 'stories/voice' : section);
 
   if (typeof cleanup === 'function') cleanup();
   releaseSeedBars();

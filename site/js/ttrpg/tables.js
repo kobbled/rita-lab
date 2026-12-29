@@ -15,7 +15,21 @@ const percent = p => (p === 0 ? '–' : p < 0.01 ? '<1%' : `${Math.round(p * 100
 const slug = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'table';
 
 export const tabs = at => h('div', { class: 'row', role: 'group', style: 'margin-bottom:12px', 'aria-label': 'Game table' },
-  [['tables', 'Dice tables'], ['npc', 'NPCs'], ['edit', 'Write your own']].map(([id, label]) => h('a', { class: `pill${id === at ? ' on' : ''}`, 'aria-current': id === at ? 'page' : null, href: route('ttrpg', id) }, label)));
+  [['tables', 'Dice tables'], ['npc', 'NPCs'], ['kit', 'Session sheet'], ['edit', 'Write your own']].map(([id, label]) => h('a', { class: `pill${id === at ? ' on' : ''}`, 'aria-current': id === at ? 'page' : null, href: route('ttrpg', id) }, label)));
+
+/** A counter for each gate. state(): the gates now. onchange(gate, value). paint() shows the state again. */
+export function gateFields(set, state, onchange) {
+  const fields = set.gates.map(g => {
+    const k = gateKey(g);
+    const box = numberField(g.name, state()[k], g.min, g.max, v => onchange(k, v));
+    const step = by => { box.value = Math.min(g.max, Math.max(g.min, state()[k] + by)); onchange(k, Number(box.value)); };
+    const el = h('div', { class: 'field' }, h('span', {}, `${g.name} (${g.min}–${g.max})`), h('span', { class: 'pair stepper' },
+      h('button', { type: 'button', class: 'ghost', 'aria-label': `${g.name} down`, onclick: () => step(-1) }, '−'), box,
+      h('button', { type: 'button', class: 'ghost', 'aria-label': `${g.name} up`, onclick: () => step(1) }, '+')));
+    return { k, box, el };
+  });
+  return { els: fields.map(f => f.el), paint: () => { for (const f of fields) f.box.value = state()[f.k]; } };
+}
 
 export async function render([wantedSet, wantedTable] = []) {
   const o = { set: '', table: {}, count: 1, gates: {}, ...load('ttrpg.tables', {}) };
@@ -47,16 +61,8 @@ export async function render([wantedSet, wantedTable] = []) {
   const countSel = h('select', {}, options(COUNTS.map(n => [n, String(n)]), o.count));
   countSel.addEventListener('change', () => { o.count = Number(countSel.value); keep(); });
 
-  const gateFields = set.gates.map(g => {
-    const k = gateKey(g);
-    const box = numberField(g.name, state[k], g.min, g.max, v => { state = { ...state, [k]: v }; saveState(); paintTable(); });
-    const step = by => { state = { ...state, [k]: Math.min(g.max, Math.max(g.min, state[k] + by)) }; saveState(); paintGates(); paintTable(); };
-    const el = h('div', { class: 'field' }, h('span', {}, `${g.name} (${g.min}–${g.max})`), h('span', { class: 'pair stepper' },
-      h('button', { type: 'button', class: 'ghost', 'aria-label': `${g.name} down`, onclick: () => step(-1) }, '−'), box,
-      h('button', { type: 'button', class: 'ghost', 'aria-label': `${g.name} up`, onclick: () => step(1) }, '+')));
-    return { k, box, el };
-  });
-  const paintGates = () => { for (const g of gateFields) g.box.value = state[g.k]; };
+  const gates = gateFields(set, () => state, (k, v) => { state = { ...state, [k]: v }; saveState(); paintTable(); });
+  const paintGates = gates.paint;
 
   const news = h('p', { class: 'small muted', 'aria-live': 'polite' });
   const out = outputPanel({ generator: `Table: ${table?.name}`, emptyText: 'Press Roll.' });
@@ -124,7 +130,7 @@ export async function render([wantedSet, wantedTable] = []) {
       h('p', { class: 'lede' }, 'Random tables that lead to other tables. Roll here, or copy one into your notes and use real dice.'),
       tabs('tables'),
       h('section', { class: 'card' },
-        h('div', { class: 'fields' }, field('Set', setSel), field('Table', tableSel), field('How many', countSel), gateFields.map(g => g.el)),
+        h('div', { class: 'fields' }, field('Set', setSel), field('Table', tableSel), field('How many', countSel), gates.els),
         set.about ? h('p', { class: 'small muted' }, set.about) : null,
         problems.length ? h('p', { class: 'small' }, `${problems.length === 1 ? 'One thing' : `${problems.length} things`} in this set may need fixing. `, h('a', { href: route('ttrpg', 'edit', id) }, set.own ? 'Look at them' : 'Open a copy')) : null,
         h('div', { class: 'row' }, h('button', { type: 'button', onclick: roll }, 'Roll'), seeds.el), news),

@@ -61,7 +61,9 @@ export function writeLine(kit, id, seed) {
   if (id === 'name') {
     const own = kit.style || !world.given;
     const first = own ? forge(kit.lists.get(kit.style || pick(world.forge, rnd)), mix(seed, 'first'), 8) : pick(world.given, rnd);
-    const last = world.surnames ? forge(kit.lists.get(pick(world.surnames, rnd)), mix(seed, 'last'), 9) : '';
+    const family = world.surnames && kit.lists.get(pick(world.surnames, rnd));
+    let last = family ? forge(family, mix(seed, 'last'), 9) : '';
+    if (last === first) last = forge(family, mix(seed, 'last again'), 9);
     const handle = world.handles && rnd() < 0.5 ? `“${pick(world.handles, rnd)}”` : '';
     return { text: [first, handle, last].filter(Boolean).join(' ') };
   }

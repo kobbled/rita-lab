@@ -8,7 +8,7 @@ export const saveSet = doc => store.put({ created: Date.now(), ...doc, kind: 'ta
 export const deleteSet = store.remove;
 
 let index = null;
-/** generators/ttrpg/index.json: { tables, npcs } */
+/** generators/ttrpg/index.json: { tables, npcs, clashes, kits } */
 export function gameIndex() {
   index ??= fetch('generators/ttrpg/index.json').then(r => { if (!r.ok) throw new Error(`Couldn’t load the tables (HTTP ${r.status})`); return r.json(); })
     .catch(e => { index = null; throw e; });

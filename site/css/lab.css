@@ -328,6 +328,13 @@ table.dice td:last-child, table.dice th:last-child { text-align: right; white-sp
 table.dice tr.closed td { opacity: .5; }
 table.dice tr.hit td { background: var(--chip); }
 table.dice td em { font-style: normal; color: var(--muted); }
+.sheet { columns: 2 330px; column-gap: 14px; }
+.sheet .card { break-inside: avoid; margin: 0 0 14px; }
+.sheet .card.kept { border-color: var(--accent); }
+.sheet dl.kv { grid-template-columns: 92px minmax(0, 1fr); }
+.sheet dl.kv dd { font: 16px/1.45 Georgia, "Iowan Old Style", serif; }
+.sheet .cardnote:last-child { margin: 8px 0 0; }
+.stepper { max-width: 240px; }
 .stepper button { min-width: 38px; padding: 4px 10px; }
 .stepper input.num { flex: 1 1 40px; text-align: center; }
 textarea.paste.tall { min-height: 340px; font: 14px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; margin: 10px 0; }
@@ -348,6 +355,7 @@ dl.howto dd { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
 @media (max-width: 760px) {
   .stepper button { min-width: 44px; }
   table.dice td a { display: inline-block; padding: 12px 0; }
+  .sheet dd a { display: inline-block; padding: 13px 0; }
   .npcline .said a { display: inline-block; padding: 13px 0; }
 }
 @media (max-width: 480px) {

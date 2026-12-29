@@ -1,0 +1,28 @@
+{
+  "id": "cyberpunk",
+  "title": "Cyberpunk",
+  "about": "One job, and everything round it: who’s asking, who they’re robbing, who’s in the way, and what happens when it goes wrong.",
+  "tables": "cyberpunk",
+  "npcs": "cyberpunk",
+  "heading": "Job name",
+  "sections": [
+    { "id": "job", "title": "The job", "facts": ["Job name"], "lines": [
+      ["Client", "{Client}"], ["Target", "{Target}"], ["Where", "{=Place name}"], ["Twist", "{Job twist}"], ["Pay", "{Pay}"]] },
+    { "id": "company", "title": "The company", "facts": ["Megacorp"], "lines": [
+      ["Name", "{=Megacorp}"], ["Sells", "{Business}"], ["Slogan", "“{Slogan}”"], ["Secret", "{Company secret}"]] },
+    { "id": "place", "title": "The place", "facts": ["Place name"], "lines": [
+      ["Name", "{=Place name}"], ["Light", "{Neon}"], ["Also", "{Street sense}"], ["The catch", "{Place catch}"]] },
+    { "id": "gang", "title": "The gang", "facts": ["Gang"], "lines": [
+      ["Name", "{=Gang}"], ["Wearing", "{Gang look}"], ["Living off", "{Gang business}"], ["This week", "{Gang trouble}"]] },
+    { "id": "fixer", "title": "The fixer", "npc": true, "skip": ["role"] },
+    { "id": "stranger", "title": "Somebody in the way", "npc": true },
+    { "id": "system", "title": "Inside the system", "lines": [
+      ["Way in", "{Way in}"], ["First", "{ICE}"], ["Then", "{ICE}"], ["If caught", "{What ICE does}"], ["In the files", "{In the files}"]] },
+    { "id": "chrome", "title": "For sale", "note": "Something to spend the money on.", "lines": [
+      ["One", "{Chrome}"], ["Two", "{Chrome}"]] },
+    { "id": "slang", "title": "How they talk", "facts": ["Word for the police", "Word for money", "Word for a friend", "Word for company people", "Word for dead", "Word for good"], "lines": [
+      ["The police", "“{=Word for the police}”"], ["Money", "“{=Word for money}”"], ["A friend", "“{=Word for a friend}”"], ["Company people", "“{=Word for company people}”"], ["Dead", "“{=Word for dead}”"], ["Good", "“{=Word for good}”"], ["Overheard", "“{Street talk}”"], ["", "“{Street talk}”"]] },
+    { "id": "trouble", "title": "When it goes wrong", "rising": true, "note": "Each is worse than the last. More heat makes for worse trouble.", "lines": [
+      ["First", "{Trouble}"], ["Next", "{Trouble}", { "heat": 1 }], ["Last", "{Trouble}", { "heat": 2 }]] }
+  ]
+}

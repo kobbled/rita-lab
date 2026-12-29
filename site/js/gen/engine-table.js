@@ -319,15 +319,17 @@ function withArticle(s) {
 }
 
 /**
- * Roll on a table. words: Map list name -> words. Returns { text, trail: [{ depth, table, dice, total, row }], state: the gates afterwards, changes: ['threat +1'] }.
+ * Roll on a table. words: Map list name -> words. given: { table name: text } it counts as having given already, for {=Table}. Returns { text, trail: [{ depth, table, dice, total, row }], state: the gates afterwards, changes: ['threat +1'], used: names of the tables whose earlier result it repeats }.
  * The same seed, table and gates always give the same result.
  */
-export function rollTable(set, table, { seed, state, words = new Map() }) {
+export function rollTable(set, table, { seed, state, words = new Map(), given = {} }) {
   const rnd = stream(seed);
   const now = { ...fitState(set, state) };
   const trail = [];
   const changes = new Map(); // gate -> how far it moves
   const last = new Map(); // table -> what it last gave
+  for (const [name, text] of Object.entries(given)) { const t = set.tables.find(x => x.name === name); if (t) last.set(t, text); }
+  const used = new Set(); // tables asked for what they gave before
   const path = new Set(); // rows being written: "roll twice" can't land on itself
   const value = k => now[k];
   let left = 400; // rolls in one result: a table that calls itself a lot has to end
@@ -366,7 +368,7 @@ export function rollTable(set, table, { seed, state, words = new Map() }) {
     const x = readRef(inner, set);
     switch (x.kind) {
       case 'roll': { const s = many(x, not => roll(x.table, depth + 1, not), ends); return x.a ? withArticle(s) : s; }
-      case 'again': return last.get(x.table) ?? roll(x.table, depth + 1)?.text ?? 'nothing';
+      case 'again': used.add(x.table.name); return last.get(x.table) ?? roll(x.table, depth + 1)?.text ?? 'nothing';
       case 'word': {
         const list = words.get(x.list) || [];
         const s = many(x, not => { const free = list.filter(w => !not.has(w)); const w = free[Math.floor(rnd() * free.length)]; return w ? { text: w, row: w } : null; }, ends);
@@ -417,8 +419,11 @@ export function rollTable(set, table, { seed, state, words = new Map() }) {
   if (/[.!?]\s/.test(text) && /[\p{L}\d]$/u.test(text)) text += '.';
   const moved = [...changes].filter(([, by]) => by).map(([k, by]) => `${k} ${by < 0 ? '−' : '+'}${Math.abs(by)}`);
   if (moved.length) text = `${text} (${moved.join(', ')})`.trim();
-  return { text, trail, state: now, changes: moved };
+  return { text, trail, state: now, changes: moved, used: [...used] };
 }
+
+/** A line with { } in it, written as if it were a row. Takes and returns what rollTable does. */
+export const rollText = (set, text, options) => rollTable(set, { name: '', diceText: '', dice: parseDice('d4'), rows: [{ from: 1, to: 4, weight: 1, when: [], text }] }, options);
 
 /** "Encounters d12 → 9 · Mood d6 → 2" */
 export const trailText = trail => trail.map(t => `${t.table.name} ${t.dice} → ${t.total}`).join(' · ');
