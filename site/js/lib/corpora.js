@@ -95,10 +95,12 @@ async function store(doc) {
   } catch { /* it will be built again next time */ }
 }
 
-/** A text's entry with its lines or sentences: { ...entry, lines }. */
+/** A text's entry with its lines or sentences: { ...entry, lines }. Of a whole author you get 3,000, taken evenly from everything. */
 export async function readCorpus(id) {
-  const c = (await listCorpora()).find(x => x.id === id);
+  const authors = String(id).startsWith('author-');
+  const c = (await listCorpora({ authors })).find(x => x.id === id);
   if (!c) throw new Error('That text isn’t here any more.');
+  if (authors) return { ...c, lines: (await textOf({ ...c, path: `corpora/authors/${c.sample}` })).split('\n') };
   const lines = pieces(await textOf(c), c.unit);
   if (!lines.length) throw new Error(`${c.name} is empty.`);
   return { ...c, lines };

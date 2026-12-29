@@ -57,6 +57,7 @@ const POOLS = 'color: crimson, amber, slate\nbird: @birds\ntree: @trees, rowan';
 const forms = once(async () => (await loadForms()).forms);
 const mode = memo(async id => prepare(await loadMode(id)));
 const cut = memo(async text => prepare(cutMode(await loadMode('surreal'), (await readCorpus(text)).lines)));
+const phrases = memo(async id => { const [m, ...texts] = id.split(' '); return prepare(cutMode(await loadMode(m), ...(await Promise.all(texts.map(readCorpus))).map(t => t.lines))); });
 const kit = memo(loadKit);
 const genre = memo(loadStories);
 const people = memo(id => loadNpcs(id));
@@ -84,6 +85,9 @@ export async function allCases() {
   add('Poems', 'poem yourwords', 'With your own words', '#/poems/nature/quatrain-abab', async () => poem(makePoem(await mode('nature'), form('quatrain-abab'), { seed: 7, stanzas: 2, words: readWords('lantern, forgive, Edmonton').words })));
   for (const text of ['blake', 'dickinson']) add('Poems', `poem cutup ${text}`, `Cut up from ${text === 'blake' ? 'Blake' : 'Dickinson'}`, route('poems', 'surreal', 'free', text), async () => poem(makePoem(await cut(text), form('free'), { seed: 11, stanzas: 2 })));
 
+  for (const [m, f, ...texts] of [['romantic', 'ode', 'dickinson'], ['romantic', 'haiku', 'sonnets'], ['mystic', 'quatrain-abab', 'blake'], ['mystic', 'free', 'gibran'], ['surreal', 'free', 'gibran', 'sonnets']]) {
+    add('Poems', `poem phrases ${m} ${texts.join(' ')} ${f}`, `${m[0].toUpperCase()}${m.slice(1)}, with phrases from ${texts.join(' and ')}`, route('poems', m, f, ...texts), async () => poem(makePoem(await phrases([m, ...texts].join(' ')), form(f), { seed: 12, stanzas: 2 })));
+  }
   for (const [id, s] of Object.entries(SONGS)) {
     add('Lyrics', `song ${id}`, s.title || id, route('poems', 'lyric', id), async () => makeSong(await mode('lyric'), { seed: 21, vars: { mood: '' }, shape: id, verse: parseTarget('8 6 8 6'), chorus: parseTarget('6 6 8 6'), bridge: parseTarget('8 8'), rhyme: 'XAXA', hook: null, hookAt: '', slant: false, words: [] })?.text);
   }

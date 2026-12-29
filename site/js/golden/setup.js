@@ -10,7 +10,7 @@ export function setUp(read) {
     const path = String(url);
     if (path.startsWith('/')) throw new Error('Golden tests don’t use wordtools');
     // these are on some computers only
-    if (/^corpora\/(own|poets)\//.test(path)) return { ok: false, status: 404, json: async () => [], text: async () => '' };
+    if (/^corpora\/(own|poets|authors)\//.test(path)) return { ok: false, status: 404, json: async () => [], text: async () => '' };
     return read(path);
   };
   // Some generators stop looking after a second or so. Here time passes with each look at the clock, so a slow phone gets as far as a fast computer

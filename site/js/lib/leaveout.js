@@ -1,0 +1,3 @@
+// Old books use words for people that hurt. Shuffled lines have nobody to answer for them, so these are left out of the phrases
+// taken from whole authors (authors.mjs) and the sentences made in their style (gen/passage.js, gen/voice.js). The Corpora pages show the books as they are.
+export const HURTFUL = /(?<!\p{L})(?:nigg(?:er|ah)\w*|negr(?:o|oe|ess|oid)\w*|half-?(?:cast|breed)\w*|mulatto\w*|quadroon\w*|octoroon\w*|mongrel\w*|dark(?:y|ie)s?|savages|chinam[ae]n|chinks?|coolies?|squaws?|redskins?|kaff[ei]rs?|hottentots?|lascars?|eskimos?|esquimaux?|injuns?|blackamoors?|sambo|jew(?:s|ess\w*|ish)?|orientals?|asiatics?|aliens?|swarthy|squint-eyed|cripples?|degenerates?|inferior)(?!\p{L})/iu;

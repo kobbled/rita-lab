@@ -37,6 +37,8 @@ const MODELS = [
   ['verne', 'Jules Verne (translated)', 'verne'],
 ];
 
+const SAMPLE = 3000; // lines
+
 const at = path => new URL(path, import.meta.url).pathname;
 const stop = why => { console.error(why); process.exit(1); };
 const args = process.argv.slice(2);
@@ -53,6 +55,7 @@ if (!existsSync(`${corpus}/index.json`)) stop(`No index.json in ${corpus}. Make 
 runInThisContext(readFileSync(at('site/vendor/rita-4.1.0/rita.min.js'), 'utf8'));
 RiTa.SILENCE_LTS = true;
 const { Model, pieces, stats } = await import('./site/js/lib/markov.js');
+const { HURTFUL } = await import('./site/js/lib/leaveout.js');
 
 const collections = new Map(JSON.parse(readFileSync(`${corpus}/index.json`, 'utf8')).collections.map(c => [c.id, c]));
 mkdirSync(OUT, { recursive: true });
@@ -67,18 +70,23 @@ for (const [id, name, ...parts] of MODELS) {
   const kinds = new Set(books.map(b => b.kind));
   if (kinds.size > 1) stop(`“${name}” mixes verse and prose.`);
   const unit = kinds.has('verse') ? 'lines' : 'sentences';
-  const model = Model.build(books.flatMap(b => pieces(readFileSync(`${corpus}/${b.file}`, 'utf8'), unit).filter(p => !/[~=%|\\]/.test(p))));
+  const lines = books.flatMap(b => pieces(readFileSync(`${corpus}/${b.file}`, 'utf8'), unit).filter(p => !/[~=%|\\]/.test(p)));
+  const model = Model.build(lines);
   const { count, ...figures } = stats(model.units());
-  const file = `${id}.bin`, data = model.toBytes();
+  const file = `${id}.bin`, sample = `${id}.txt`, data = model.toBytes();
   writeFileSync(`${OUT}/${file}`, data);
+  // some of the lines, taken evenly, for the pages that cut a text up: they need the words, not the model
+  const kind = lines.filter(l => !HURTFUL.test(l));
+  const step = Math.max(1, kind.length / SAMPLE);
+  writeFileSync(`${OUT}/${sample}`, Array.from({ length: Math.min(kind.length, SAMPLE) }, (_, i) => kind[Math.floor(i * step)]).join('\n'));
   bytes += data.length;
   const titles = books.map(b => b.title.split(/[;:]|, or,? /i)[0].trim());
-  index.push({ id, name, file, unit, stats: figures,
+  index.push({ id, name, file, sample, unit, stats: figures,
     note: `From ${books.length === 1 ? titles[0] : `${books.length} books: ${titles.join('; ')}`}. Project Gutenberg; public domain in the USA.` });
   console.log(`${name}: ${figures.words.toLocaleString('en')} words from ${books.length} book${books.length === 1 ? '' : 's'}, ${(data.length / 1e6).toFixed(1)} MB`);
 }
 writeFileSync(`${OUT}/index.json`, JSON.stringify(index, null, 1));
-for (const f of readdirSync(OUT)) if (f !== 'index.json' && !index.some(e => e.file === f)) unlinkSync(`${OUT}/${f}`);
+for (const f of readdirSync(OUT)) if (f !== 'index.json' && !index.some(e => e.file === f || e.sample === f)) unlinkSync(`${OUT}/${f}`);
 console.log(`${index.length} models, ${(bytes / 1e6).toFixed(0)} MB, in ${OUT}`);
 
 if (push) {

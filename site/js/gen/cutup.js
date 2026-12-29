@@ -106,7 +106,35 @@ export function scrapsOf(pieces) {
   }));
 }
 
-/** The mode's cut-up rules, with a text's scraps as their words. pieces: the text's lines or sentences. */
-export function cutMode(mode, pieces) {
-  return { ...mode, vars: {}, pools: scrapsOf(pieces), ...mode.cut };
+// What fits after a mode's own words: "O <bare>", "I call <what>". Not "no man", "of sheep", or a phrase left open at the end
+const PLACED = /^(?!(?:of|till|until|than|like|against|as|for|to|from)\b)/i;
+const OWNED = /^(?:a|an|the|my|thy|thine|your|our|his|her|its|their)\s/i;
+const OPEN_END = /\b(?:none|many|much|other|others|same|one|began|gave|made|took|put|seem|seems|seemed|became|becomes|said|saith|says|thing|things)$/i;
+function neat(scraps) {
+  const kept = (list, ok) => { const some = list.filter(s => !OPEN_END.test(s.text) && ok(s.text)); return some.length >= 20 ? some : list; };
+  const what = kept(scraps.what, t => OWNED.test(t));
+  const bare = what.filter(s => /^(?:a|an|the)\s/i.test(s.text) && !/\s(?:of|in|on|at|and|with|to)\s/i.test(s.text)).map(s => ({ ...s, text: s.text.replace(/^\S+\s/, '') }));
+  return {
+    ...Object.fromEntries(Object.entries(scraps).map(([k, list]) => [k, kept(list, () => true)])),
+    what, whats: kept(scraps.whats, t => OWNED.test(t)), where: kept(scraps.where, t => PLACED.test(t)), bare: bare.length ? bare : what,
+  };
+}
+
+/** Two texts' scraps shaken together, so a long one doesn't drown a short one. */
+function mixed(a, b) {
+  return Object.fromEntries(Object.keys(a).map(kind => {
+    const most = Math.max(80, 2 * Math.min(a[kind].length, b[kind].length));
+    const even = list => { const step = Math.max(1, list.length / most); return Array.from({ length: Math.min(list.length, most) }, (_, i) => list[Math.floor(i * step)]); };
+    return [kind, [...even(a[kind]), ...even(b[kind]).map(s => ({ ...s, from: `b${s.from}` }))]];
+  }));
+}
+
+/**
+ * The mode's cut-up rules, with a text's scraps as their words. pieces: the text's lines or sentences; more: those of a
+ * second text. A mode whose rules put scraps among its own words (cut.own) keeps its word lists and pickers too.
+ */
+export function cutMode(mode, pieces, more = null) {
+  const scraps = more ? mixed(scrapsOf(pieces), scrapsOf(more)) : scrapsOf(pieces);
+  if (!mode.cut.own) return { ...mode, vars: {}, pools: scraps, ...mode.cut };
+  return { ...mode, ...mode.cut, pools: { ...mode.pools, ...neat(scraps) }, rules: { ...mode.rules, ...mode.cut.rules } };
 }

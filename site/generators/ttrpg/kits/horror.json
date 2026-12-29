@@ -10,13 +10,13 @@
     { "id": "case", "title": "The case", "facts": ["Affair"], "lines": [
       ["It starts with", "{Brought by}"], ["The matter", "{Matter}"], ["Officially", "{Officially}"], ["But", "{But}"]] },
     { "id": "paper", "title": "On paper", "facts": ["Paper"], "lines": [
-      ["In the news", "“{Headline}” ({=Paper})"], ["Further down", "{Small ad}"], ["A letter", "{Letter}"], ["It ends", "{Letter ends}"]] },
+      ["In the news", "“{Headline}” ({=Paper})"], ["Further down", "{Small ad}"], ["A letter", "{Letter}"], ["It ends", "{Letter ends}"], ["In a diary", "", { "author": "lovecraft" }]] },
     { "id": "place", "title": "Where to look", "facts": ["Place"], "lines": [
       ["The town", "{=Place}"], ["First", "{Location}"], ["Then", "{Location}"], ["In the end", "{Location}"]] },
     { "id": "witness", "title": "Somebody who saw it", "npc": true, "lines": [["Saw", "{Saw}"]] },
     { "id": "helper", "title": "Somebody who’d rather you stopped", "npc": true },
     { "id": "book", "title": "The book", "facts": ["Tome"], "lines": [
-      ["Title", "{=Tome}"], ["Written by", "{Tome author}"], ["The copy", "{Tome look}"], ["It says", "{Tome says}"], ["To read it", "{Tome cost}"]] },
+      ["Title", "{=Tome}"], ["Written by", "{Tome author}"], ["The copy", "{Tome look}"], ["It says", "{Tome says}"], ["Underlined", "", { "author": "lovecraft" }], ["To read it", "{Tome cost}"]] },
     { "id": "cult", "title": "The ones who meet", "facts": ["Cult"], "lines": [
       ["Name", "{=Cult}"], ["Seem to be", "{Cult face}"], ["Believe", "{Cult belief}"], ["At night", "{Cult rite}"], ["A way in", "{Cult crack}"]] },
     { "id": "thing", "title": "What’s underneath", "facts": ["Name"], "lines": [

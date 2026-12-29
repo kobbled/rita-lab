@@ -1,6 +1,7 @@
 // Session sheets (M12.5): one page of prep, made from a kit's dice tables. A kit is generators/ttrpg/kits/<id>.json:
 //   heading: the sheet's title, like "The {=Ship}"     talk: the title for its rumors and hooks     tables: its set of dice tables     npcs: its NPC setting
 //   sections: [{ id, title, note?, facts?, rising?, lines: [[label, text with { }, { gate: how much higher }?]] }]  or  { id, title, npc: true, skip?: [lines], lines?: more of them }
+// A line's third part can also be { author: 'lovecraft' }: a new sentence in that author's style, left out if there's no model of them.
 // rising: the lines are put in the order of their table, so each is worse than the one before.
 // facts are tables rolled once for the whole sheet, like the company's name: {=Megacorp} anywhere gives the same one. The
 // section that lists a fact owns it: re-rolling that section changes the name everywhere, unless a locked section uses it.
@@ -9,6 +10,7 @@
 import { fitState, rollText } from './engine-table.js';
 import { mix } from './engine-story.js';
 import { LINES, loadNpcs, writeLine } from './npc.js';
+import { authorModel, passage } from './passage.js';
 import { openSet, wordsFor } from '../lib/tables.js';
 
 const kits = new Map();
@@ -19,10 +21,11 @@ export async function loadKit(id) {
     kits.set(id, await r.json());
   }
   const spec = kits.get(id);
-  const [set, npcs] = await Promise.all([openSet(spec.tables), loadNpcs(spec.npcs)]);
+  const names = [...new Set(spec.sections.flatMap(s => (s.lines || []).map(l => l[2]?.author)).filter(Boolean))];
+  const [set, npcs, models] = await Promise.all([openSet(spec.tables), loadNpcs(spec.npcs), Promise.all(names.map(authorModel))]);
   // word lists are read every time: they can be changed on the Word pools page
   const { words } = await wordsFor(set);
-  return { ...spec, set, words, people: npcs };
+  return { ...spec, set, words, people: npcs, authors: new Map(names.map((n, i) => [n, models[i]])), said: new Map() };
 }
 
 const seedOf = (state, section) => mix(state.seeds[section.id] ?? state.seed, section.id);
@@ -77,13 +80,23 @@ export function rerollSection(kit, state, id, n) {
   return next;
 }
 
+/** Kept, since a sheet is read several times each time it's shown. */
+function inStyle(kit, author, seed) {
+  const model = kit.authors?.get(author);
+  if (!model) return '';
+  const id = `${author} ${seed}`;
+  if (!kit.said.has(id)) kit.said.set(id, passage(model, seed));
+  return kit.said.get(id);
+}
+
 /** The lines of one section: [{ label, text, way?, facts? }] */
 export function linesOf(kit, state, section) {
   if (state.locks[section.id]) return state.locks[section.id].lines;
   const seed = seedOf(state, section);
   const person = section.npc ? LINES.filter(([id]) => !section.skip?.includes(id)).map(([id, label]) => ({ label, ...writeLine(kit.people, id, seed) })) : [];
   const seen = new Set();
-  const lines = (section.lines || []).map(([label, text, more], i) => {
+  const rolled = (section.lines || []).filter(l => !l[2]?.author);
+  const lines = rolled.map(([label, text, more], i) => {
     let got, rows;
     // no two lines should use the same row of a table
     for (let n = 0; n < 30; n++) { got = roll(kit, state, text, mix(seed, `${i} ${n}`), more); rows = got.trail.slice(1).filter(t => t.table.rows.length > 1).map(t => t.row); if (!rows.some(r => seen.has(r))) break; }
@@ -92,7 +105,13 @@ export function linesOf(kit, state, section) {
   });
   // the labels stay in place, and what they say goes from the top of the table down
   const order = section.rising ? [...lines].sort((a, b) => a.at - b.at) : lines;
-  return [...person, ...lines.map(({ label }, i) => ({ label, text: order[i].text, facts: order[i].facts }))];
+  const done = lines.map(({ label }, i) => ({ label, text: order[i].text, facts: order[i].facts }));
+  // an author's sentences go in their places last, so the rest rolls the same with or without them
+  (section.lines || []).forEach(([label, , more], i) => {
+    const text = more?.author && inStyle(kit, more.author, mix(seed, `${more.author} ${i}`));
+    if (text) done.splice(section.lines.slice(0, i).filter(l => !l[2]?.author || kit.authors?.get(l[2].author)).length, 0, { label, text: `“${text}”`, facts: [] });
+  });
+  return [...person, ...done];
 }
 
 /** Lock a section, holding its words, or let it go. */

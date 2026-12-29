@@ -1,6 +1,7 @@
 {
-  "note": "How each way of speaking (heroVoice and rivalVoice in the genres) bends a line. RiScript, with these words filled in afterwards: LINE and LINE2 (new lines in the style of a text, no full stop at the end), START and END (the first and last few words of LINE), YOU (whoever they’re talking to), ABSENT (somebody who isn’t there). Text outside “ ” is what they do. suggest: the text to start from for each genre.",
+  "note": "How each way of speaking (heroVoice and rivalVoice in the genres) bends a line. RiScript, with these words filled in afterwards: LINE and LINE2 (new lines in the style of a text, no full stop at the end), START and END (the first and last few words of LINE), YOU (whoever they’re talking to), ABSENT (somebody who isn’t there). Text outside “ ” is what they do. suggest: the text to start from for each genre. authors: a whole author to use instead, if they’re there.",
   "suggest": { "everyday": "dickinson", "literary": "gibran", "contemporary": "dickinson", "historical": "sonnets", "scifi": "blake" },
+  "authors": { "historical": "author-austen", "scifi": "author-wells" },
   "you": ["Thomas Edward Marsh", "Margaret Anne Tully", "Josephine Clare Okafor", "William Henry Voss", "Eleanor Ruth Pryce", "Samuel John Quill"],
   "absent": ["Thomas", "Old Margaret", "Josephine", "Uncle William", "Eleanor", "poor Samuel"],
   "voices": {

@@ -390,5 +390,82 @@
       "and yet a voice said, [Child, | Love, | Friend,] the <thing> is <look>;",
       "but I have [touched | heard | worn | known] the <adj> and <adj> <thing>;"
     ]
+  },
+  "cut": {
+    "own": true,
+    "suits": ["author-bible", "blake", "gibran", "author-dickinson", "author-whitman"],
+    "plans": {
+      "villanelle": [["refrain", "echo_cut", "refrain2", "echo", "long_vision", "long_vision", "echo_cut", "echo", "echo_cut", "long_vision", "echo", "echo_cut", "echo"], ["refrain", "long_vision", "refrain2", "echo_cut", "echo", "echo_cut", "long_vision", "long_vision", "echo", "echo_cut", "echo", "echo_cut", "echo"]],
+      "pantoum": [["vision", "cut1", "cut1", "vision"], ["cut1", "vision", "vision", "cut1"]],
+      "pantoum_next": [["cut1", "vision"], ["vision", "cut1"], ["turn", "cut1"]],
+      "ghazal": [["echo4_cut", "echo4"], ["echo4", "echo4_cut"]],
+      "ghazal_next": [["cut1", "echo4_cut"], ["long_vision", "echo4_cut"], ["cut1", "echo4"]],
+      "ghazal_end": [["refrain2", "echo4_cut"]],
+      "haiku": [["cut2", "cut1"], ["cut1", "cut2"]],
+      "tanka": [["cut_open", "cut1", "cut2"], ["cut1", "cut2", "cut2"]],
+      "cinquain": [["cut_open", "cut1", "cut2"], ["cut1", "cut2", "cut2"], ["cut1", "cut2", "cut1", "cut_end"]],
+      "couplet": [["cut_open"], ["cut1", "cut_end"], ["cut2"]],
+      "quatrain": [["cut_open", "cut2"], ["cut_open", "cut1", "cut_end"], ["cut1", "cut2", "cut_end"]],
+      "limerick": [["cut_open", "cut2", "cut_end"], ["cut2", "cut2", "cut_end"]],
+      "sonnet": [["cut_open", "cut1", "cut1", "cut2", "cut2", "cut2", "cut2", "cut2"], ["cut1", "cut1", "cut2", "cut2", "cut2", "cut2", "cut1", "cut1", "cut2"]],
+      "free": [["cut_open", "cut1", "cut2"], ["cut1", "cut2", "cut2"]]
+    },
+    "soften": {"cut_end": "cut1"},
+    "rules": {
+      "echo_cut": [
+        "<what> is older than the <adj> <end>,",
+        "<where>, I saw the <adj> <end>,",
+        "I asked for <what>, and they gave the <end>,",
+        "<says> <where> before the <end>,",
+        "<what> became the <adj> <end>,",
+        "and in <what> there is a <adj> <end>,"
+      ],
+      "echo4_cut": [
+        "<what> is older than the <end>,",
+        "<where> there is a <end>,",
+        "<says> before the <end>,",
+        "I asked for <what>, and the <end>,",
+        "<what> became the <end>,"
+      ],
+      "cut_open": [
+        "I saw <what> <where>, / and <what> <does>.",
+        "O <bare>, O <adj> <bare>, / [come down | rise up | wake now] <where>.",
+        "O <thing> of <element>, O <bare>, / [remember | forgive | receive | awaken] me <where>.",
+        "I saw a <sign> of <element>, / and <what> <where>.",
+        "let <num> <sign:pl> [guard | seal | bless] <what>, / let <element> [guard | seal | bless] <what>.",
+        "I [call | name | praise] the <sign>, I [call | name | praise] <what>, / I [call | name | praise] <what> <where>."
+      ],
+      "cut1": [
+        "<says>,",
+        "<says> <where>,",
+        "<what> <does>,",
+        "<when>,",
+        "<where>, <says>,",
+        "<num> <seeker:pl> <rite_v> <where>,",
+        "the <body> <body_v:s> <where>,",
+        "then [all at once | at last] <what> <does>,",
+        "there came a voice <where>,"
+      ],
+      "cut2": [
+        "there is a <dark> that is <what>, / there is <what> that is a <lamp>.",
+        "<what> <where> / <does>.",
+        "<when>, / <says> <where>.",
+        "I drew a <sign> <where>, / and from it [came | stepped | rose] <what>.",
+        "I asked the <seeker> for <what>. / [The answer was | They gave to me] <what>.",
+        "as in the <sky>, so in <what>; / as in <what>, so in the <thing>.",
+        "<says>, <doing> / <where>.",
+        "a <seeker> <rite_v:s> <where>, / and <what> <does>.",
+        "the <seeker> came to <act> <what> / and [found | heard | became] <what>.",
+        "no <alchemy> and no <bare> / can [open | alter | enter] <what>."
+      ],
+      "cut_end": [
+        "and I became <what>.",
+        "and I am <mood> <where>.",
+        "and [in | behind] the <thing> [is | was] <what>.",
+        "and what was <look> is now <what>.",
+        "and <what> <does>.",
+        "and <says>."
+      ]
+    }
   }
 }

@@ -2,12 +2,13 @@
 import { h } from '../lib/dom.js';
 import { GROUPS, currentId, listCorpora } from '../lib/corpora.js';
 
-/** Fill a <select> with every text, grouped. none adds an empty first choice with that label; authors lists whole authors too. Returns the entries. */
-export async function fillPicker(select, wanted, { none = '', authors = false } = {}) {
+/** Fill a <select> with every text, grouped. none adds an empty first choice with that label; authors lists whole authors too;
+    first is a list of ids to put at the top, under “Suits this mode”. Returns the entries. */
+export async function fillPicker(select, wanted, { none = '', authors = false, first = [] } = {}) {
   const all = await listCorpora({ authors });
   select.replaceChildren(...[none ? h('option', { value: '' }, none) : null,
-    ...Object.entries(GROUPS).map(([g, label]) => {
-      const mine = all.filter(c => c.group === g);
+    ...[['', 'Suits this mode'], ...Object.entries(GROUPS)].map(([g, label]) => {
+      const mine = g ? all.filter(c => c.group === g && !first.includes(c.id)) : first.map(id => all.find(c => c.id === id)).filter(Boolean);
       return mine.length ? h('optgroup', { label }, mine.map(c => h('option', { value: c.id }, c.name))) : null;
     })].filter(Boolean));
   const id = all.some(c => c.id === wanted) ? wanted : none ? '' : all[0]?.id ?? '';

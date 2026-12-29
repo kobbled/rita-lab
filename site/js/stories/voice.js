@@ -25,8 +25,10 @@ export async function render([wanted, name], { genre, links }) {
   const countSel = h('select', {}, options(COUNTS.map(n => [n, String(n)]), set.count));
   const status = h('span', { class: 'small muted', 'aria-live': 'polite' });
   const out = outputPanel({ generator: 'Voice lines' });
-  // until you choose one, the text follows the genre
-  const texts = await fillPicker(textSel, set.text || book.suggest[genre] || '');
+  // until you choose one, the text follows the genre: a novelist of the time if the whole authors are here
+  const period = book.authors[genre];
+  const texts = await fillPicker(textSel, set.text || period || book.suggest[genre] || '', { authors: true });
+  if (!set.text && period && textSel.value !== period && texts.some(t => t.id === book.suggest[genre])) textSel.value = book.suggest[genre];
 
   let running = 0;
   async function write() {

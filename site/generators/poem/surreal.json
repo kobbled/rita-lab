@@ -337,6 +337,7 @@
     ]
   },
   "cut": {
+    "mix": true,
     "plans": {
       "villanelle": [["cut1", "cut1", "cut1", "cut2", "cut1", "cut1", "cut2", "cut1", "cut1", "cut2"], ["cut1", "cut1", "cut1", "cut1", "cut1", "cut2", "cut2", "cut1", "cut1", "cut2"], ["cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1", "cut1"]],
       "pantoum": [["cut1", "cut1", "cut1", "cut1"], ["cut2", "cut2"]],

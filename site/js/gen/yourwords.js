@@ -154,6 +154,7 @@ export function placings(template, word, yours, kindOf, bound = {}) {
 export function scrapForms(word, pool) {
   const b = word.base;
   const past = word.kind === 'verb' ? inflect(b, 'vbd') : '';
+  if (pool === 'bare') return ['noun', 'name'].includes(word.kind) ? [b] : [];
   if (word.kind === 'noun') {
     if (pool === 'what') return ['the', 'my', 'your', 'our', 'this', ...(word.mass ? [] : ['a', 'one', 'every'])].map(d => `${d} ${b}`);
     if (pool === 'whats' && !word.mass) return ['the', 'my', 'your', 'our', 'these'].map(d => `${d} ${plural(b)}`);

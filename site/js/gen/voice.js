@@ -1,4 +1,5 @@
 // A character's lines (M11.8): a new line in the style of a text (Markov, js/lib/markov.js), bent by their way of speaking (generators/story/voices.json).
+import { HURTFUL } from '../lib/leaveout.js';
 import { generate, isWord, join } from '../lib/markov.js';
 
 let file = null;
@@ -19,6 +20,7 @@ function sayable(tokens) {
   const text = join(tokens);
   if (/[“”"()[\]{}_*<>|$@&\\/\d]/.test(text) || /\b(?!I\b)[A-Z]{2,}\b/.test(text)) return false;
   if (/(?:^|\s)['‘’](?!t(?:is|was|will|were)\b)/i.test(text)) return false; // the start of a quotation
+  if (HURTFUL.test(text)) return false;
   const words = tokens.filter(isWord);
   return !WEAK.has(words[words.length - 1].toLowerCase());
 }
