@@ -24,6 +24,7 @@ import { parseTarget } from '../lib/fit.js';
 import { generate, isWord, join } from '../lib/markov.js';
 import { buildPhrases } from '../lib/phrases.js';
 import { buildContext } from '../lib/pools.js';
+import { poetRhymes } from '../lib/poets.js';
 import { pronounceability } from '../lib/pronounceable.js';
 import { LAYOUTS, arrange } from '../lib/render.js';
 import { run } from '../lib/riscript.js';
@@ -31,6 +32,7 @@ import { SHAPES, shapeUp } from '../lib/shapes.js';
 import { PALETTES, soundOf } from '../lib/sound.js';
 import { gameIndex, openSet, wordsFor } from '../lib/tables.js';
 import { registerTransforms } from '../lib/transforms.js';
+import { collect } from '../tools/rhymes.js';
 
 registerTransforms();
 
@@ -170,6 +172,12 @@ export async function allCases() {
 
   const lines = (sources, options = {}) => { RiTa.randomSeed(93); return each(0, 6, () => { const g = generate(sources, { n: 3, copyLimit: 5, min: 4, max: 12, ...options }); return g ? join(g.tokens) : '(nothing)'; }).join('\n'); };
   const model = async (id, weight = 1) => ({ model: (await openCorpus(id)).model, weight });
+  for (const w of ['night', 'love', 'byte']) {
+    add('Rhymes', `rhymes ${w}`, `“${w}”, without wordtools`, route('tools', 'rhymes', w), async () => {
+      const found = collect(w, null, null, await poetRhymes());
+      return Object.entries(found).map(([k, list]) => `${k}: ${list.slice(0, 25).map(x => `${x.word}${x.note ? ` (${x.note})` : ''}`).join(', ') || 'none'}`).join('\n');
+    });
+  }
   add('New lines from a text', 'lines blake', 'From Blake', '#/corpora/generate/blake', async () => lines([await model('blake')]));
   add('New lines from a text', 'lines mixed', 'Blake and Shakespeare mixed', '#/corpora/generate/blake', async () => lines([await model('blake', 0.5), await model('sonnets', 0.5)], { n: 2, temp: 1.4 }));
   add('New lines from a text', 'lines ending', 'Dickinson, ending on -ing', '#/corpora/generate/dickinson', async () => lines([await model('dickinson')], { until: t => isWord(t) && /ing$/i.test(t) }));

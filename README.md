@@ -36,6 +36,7 @@ site/
   js/views/             one module per page; render(args) -> { el, title, cleanup?, mounted? }
   js/lib/riscript.js    run grammars/scripts (seeded, multi-pass), analysis, JSON <-> script
   js/lib/transforms.js  lab transforms registered with RiTa.addTransform
+  js/lib/poets.js       which words real poets rhymed, from corpora/rhymes.txt
   js/lib/sound.js       sound index over RiTa's lexicon, near-rhyme scoring, palettes
   js/lib/moresounds.js  sounds for pool words RiTa's lexicon lacks (from CMUdict)
   js/lib/mosaic.js      two-word rhyme search
@@ -81,7 +82,7 @@ deploy.sh               make wikipi pull the pushed commit (see below)
 
 | Page | Does |
 |---|---|
-| `#/tools/rhymes/light` | Perfect, slant (scored 0–100) and eye rhymes, with part-of-speech, syllable and stress filters. Merges RiTa's lexicon with CMUdict |
+| `#/tools/rhymes/light` | Perfect, slant (scored 0–100) and eye rhymes, the ones poets used first, with part-of-speech, syllable and stress filters. Merges RiTa's lexicon with CMUdict |
 | `#/tools/meaning/night/fear` | Words that rhyme with one word and are near another in WordNet. Needs wordtools |
 | `#/tools/mosaic/orange` | Two-word rhymes for a word or phrase of 2+ syllables |
 | `#/tools/meter/01/night` | Words with a stress pattern (`01`, `x/`, `da DUM`), optionally rhyming |
@@ -106,6 +107,8 @@ Slant scores come from phoneme features (vowel height and backness; consonant ma
 A word's sound comes from the first of these that has it: your own respelling (kept in the browser under `ritalab.sayas`), a fixed list of contractions, RiTa's lexicon, CMUdict via wordtools, the shipped list in `moresounds.js`, the word's base form plus its ending, RiTa's letter-to-sound guess. RiTa's own sounds for forms like "roses" are often wrong, so `soundOf` in `js/lib/sound.js` works them out instead. Use it rather than `RiTa.analyze`.
 
 Scansion tries each meter on every line as a chain of feet, with a small cost for each substitution, and picks the meter that suits the whole verse. The costs are in `METERS`, `ON` and `OFF` in `js/lib/scan.js`.
+
+**Rhymes that poets used (M14.7).** `site/corpora/rhymes.txt` holds how often nine poets, from Shakespeare to Dickinson, rhymed one word with another: about 31,000 rhymes in 14,000 pairs. Rhymes puts those first, with the count (`light 80×` for night), then slant rhymes by closeness, then words the poets rhymed with something else. `node rhymes.mjs` makes the file from `.corpus/`, using the Draft doctor's rhyme finder. It skips stanzas where less than 60% of the lines rhyme, because in blank verse a rhyme is mostly chance, and counts a poem that's in two books once. Only out-of-copyright poets are in it, because the file is in this public repo.
 
 **Draft doctor.** Works on the shared draft and never changes it. *Worth a look* lists what stands out, and pressing one marks the place. For verse it finds the rhyme scheme (named patterns are in `SHAPES` in `js/lib/doctor.js`), and flags pairs that should rhyme going by the rest, lines off the beat, and lines with too many or too few beats, including ballad stanzas that go 4 and 3. Near and eye rhymes count when they fill a gap in the pattern. For prose it flags sentences over 40 words, and runs of sentences that start alike. For both: words used too often, repeats a few words apart, phrases that come back, filler, and *-ly* adverbs. A refrain is counted once. Reading ease is the Flesch score. Rhyme and meter stop at 200 lines. *Read it as* overrides the guess between verse and prose.
 
@@ -373,7 +376,7 @@ For local testing without the Pi, any static server works (`python3 -m http.serv
 
 ## Roadmap
 
-See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has the Draft doctor, the Library browser, the golden tests, the help and the phone layout so far. M14 has Gutenberg search on the Texts page models of whole authors, and those authors in the poem modes, the horror kit and voice lines so far.
+See the "RiTa Lab Plan" note in the vault (`Personal/Computer/homelab/`). M4 (shell), M5 (RiScript workbench), M6 (search tools), M7 (sound and scansion), M8 (corpora and Markov), M9 (word pools) and M10 (poem generators) are done. M10 has the engine, the basic forms, and the nature, mystic, romantic and surrealist modes, refrain forms, cut-ups, your own words, lyric mode, visual layouts and shapes, erasure, and ekphrastic poems from a description or a Wikipedia article. M11 (stories) has the engine, card types, structures, five genres and voice lines. M12 (game table) has the table engine, NPC cards, the fantasy, cyberpunk, deep space horror and cosmic horror kits, rumors and hooks, mysteries with three clues, roleplay prompts and session recaps. That's all of M12. M13 has the Draft doctor, the Library browser, the golden tests, the help and the phone layout so far. M14 has Gutenberg search on the Texts page models of whole authors, and those authors in the poem modes, the horror kit and voice lines, and rhymes ranked by what poets used so far.
 
 ## Licences
 
