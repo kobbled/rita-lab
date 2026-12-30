@@ -101,7 +101,8 @@ button:disabled { opacity: .5; cursor: default; }
 dl.kv { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 12px; margin: 0; }
 dl.kv dt { color: var(--muted); }
 dl.kv dd { margin: 0; overflow-wrap: anywhere; }
-.words a { margin-right: 10px; white-space: nowrap; text-decoration: none; line-height: 1.9; }
+.words { display: inline-flex; flex-wrap: wrap; column-gap: 10px; max-width: 100%; }
+.words a { white-space: nowrap; text-decoration: none; line-height: 1.9; }
 .words a:hover { text-decoration: underline; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .chips a { background: var(--chip); color: var(--chip-fg); border-radius: 999px; padding: 1px 9px; font-size: 13px; text-decoration: none; }
